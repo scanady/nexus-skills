@@ -155,9 +155,12 @@ function validatePluginPackages(availableSkills) {
 const SHARED_REFERENCES_DIR = path.join(__dirname, '..', '..', 'docs', 'shared-references');
 const SHARED_REFERENCES = {
   'project-folder.md': [
-    'design-visual-explainer-video',
+    'design-visual-video',
     'design-product-overview-builder',
-    'design-product-overview-recorder',
+    'design-scroll-storytelling'
+  ],
+  'narrative-craft.md': [
+    'design-visual-video',
     'design-scroll-storytelling'
   ]
 };

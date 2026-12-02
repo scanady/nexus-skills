@@ -10,7 +10,7 @@ metadata:
   role: specialist
   scope: strategic + specification
   output-format: prioritized feature specs with customer outcomes and success metrics
-  related-skills: design-application-ux, design-research-ux-artifacts, data-analysis-business-performance
+  related-skills: design-ux-application, design-research-ux-researcher, data-analysis-business-performance
 ---
 
 # Game-Changing Feature Strategist

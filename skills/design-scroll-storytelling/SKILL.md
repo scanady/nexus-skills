@@ -4,13 +4,13 @@ disable-model-invocation: false
 description: 'Builds layered scroll-driven web experiences: parallax depth scenes, pinned chapters, clip-path section reveals, and products that travel between sections. Use when asked for "scroll storytelling", "parallax landing page", "Apple-style product scroll", "sections that overlap", "product floating between sections", or "text that lights up on scroll".'
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   domain: design
   triggers: add scroll animation, build a parallax hero, pin a section while content changes, use GSAP ScrollTrigger, animate with Framer Motion scroll, make horizontal scroll panels, reveal a section with clip-path, use CSS scroll-timeline, check product PNG backgrounds, audit scroll motion accessibility
   role: specialist
   scope: implementation
   output-format: code
-  related-skills: design-application-ux, design-web-impactful
+  related-skills: design-ux-application, design-web-impactful
 ---
 
 # Scroll Storytelling
@@ -51,6 +51,8 @@ No project folder and no `shared/` files → skip every project step below and w
 
 Before code, answer:
 - What story told across scroll journey?
+- Who reads it, what do they want, what do they know already? Write the viewer profile (`references/narrative-craft.md` §1) in the narrative map
+- What is the concept: the takeaway, the through-line, the tension, the signature moment? Write three, pick one (`references/narrative-craft.md` §2). The signature moment is the climax section
 - Which moments carry emotional weight?
 - Desktop-first or mobile-first?
 - React project or vanilla JS?
@@ -111,6 +113,8 @@ Section 5: Resolution — CTA or conclusion, land cleanly
 ```
 
 Each section = intentional scroll moment. No filler sections.
+
+**Copy and links.** Section copy speaks to the reader as "you", never by a third-person name for them. Each section gives the reader a reason to scroll on: an open question, a "before" that the next section resolves, a surprise (`references/narrative-craft.md` §5). Each section links to the one before: a lead-in line, a callback line, or a carry-over, where an object crosses the section border and takes a new role (`references/inter-section-effects.md`). A clip-path reveal alone is not a link. Rules and the habits to refuse: `references/narrative-craft.md`.
 
 **Depth plan.** Every element gets a level before code:
 
@@ -364,6 +368,7 @@ Never write keys, `.env` files, or caches to `shared/`, `project.json`, or `READ
 | Image inspection, background judgment, user notice, cut-outs | `references/asset-preparation.md` | User supplies images, or a project has shared assets |
 | Shared project folder: layout, join or create, write rules, file formats | `references/project-folder.md` | At the start, when joining or creating a project |
 | Five whole-page plans | `references/blueprints.md` | Planning a full site by type |
+| Reader profile, speaking to the reader, linking sections | `references/narrative-craft.md` | Step 1 and Step 4, before writing section copy |
 
 ## Bundled Scripts
 
@@ -416,7 +421,7 @@ Never write keys, `.env` files, or caches to `shared/`, `project.json`, or `READ
 
 ## Output Checklist
 
-1. Scroll narrative map created — section beats documented (from `shared/brief.md` when present)
+1. Scroll narrative map created — section beats documented (from `shared/brief.md` when present), with the reader profile and the link into each section
 2. Asset audit shown, depth + size per image, user choices recorded (if images supplied or shared); third-party and green-screen flags answered
 3. Library chosen with rationale
 4. Depth level assigned to every element, 3+ layers per scene, one hero

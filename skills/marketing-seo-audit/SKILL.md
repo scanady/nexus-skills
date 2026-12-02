@@ -9,7 +9,7 @@ metadata:
   role: analyst
   scope: analysis
   output-format: report
-  related-skills: marketing-seo-structured-data, marketing-seo-cro, marketing-seo-adsense-readiness, design-application-sitemap
+  related-skills: marketing-seo-structured-data, marketing-seo-cro, marketing-seo-adsense-readiness
 ---
 
 # SEO Audit
