@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-02T14:25:49Z",
+  "generated_at": "2026-12-02T14:29:15Z",
   "sources": [
     {
       "id": "source-1",
@@ -12,11 +12,11 @@
   ],
   "summary": {
     "total_skills": 144,
-    "evaluated": 97,
+    "evaluated": 96,
     "parse_errors": 0,
-    "avg_usage_value": 2.69,
-    "avg_executability": 1.92,
-    "avg_invocability": 1.44,
+    "avg_usage_value": 2.67,
+    "avg_executability": 1.9,
+    "avg_invocability": 1.42,
     "security_risk_distribution": {
       "low": 113,
       "medium": 28,
@@ -1887,16 +1887,16 @@
       }
     },
     {
-      "name": "content-technical-onboarding-docs",
+      "name": "content-technical-project-docs",
       "disable_model_invocation": false,
       "source_id": "source-1",
-      "path": "content-technical-onboarding-docs/SKILL.md",
+      "path": "content-technical-project-docs/SKILL.md",
       "url": null,
       "plugins": [
         "content"
       ],
       "frontmatter": {
-        "name": "content-technical-onboarding-docs",
+        "name": "content-technical-project-docs",
         "disable_model_invocation": false,
         "description": "Write the docs that turn a repository visitor into a user or contributor: a README that hooks a stranger and shows the project working, goal-based quickstart guides, a contributing guide, and a technical overview. Use when asked to \"write a README\", \"make the README more engaging\", \"create quickstart guides\", \"write a contributing guide\", or \"write a technical overview\".",
         "license": "MIT",
@@ -1923,56 +1923,33 @@
         "skill_pattern": "A"
       },
       "evaluation": {
-        "name": "content-technical-onboarding-docs",
         "usage_value": {
-          "score": 4,
-          "rationale": "Domain-specific skill with clear purpose.",
-          "sub_scores": {
-            "problem_clarity": 5,
-            "audience_breadth": 3,
-            "capability_gap": 3,
-            "actionability": 4,
-            "reusability": 3
-          },
-          "weighted_score": 3.7,
-          "domain_calibration_bonus": 0,
-          "method_version": "weighted-v2"
+          "score": 0,
+          "rationale": "Not evaluated"
         },
         "security_risk": {
           "rating": "medium",
-          "rationale": "Evaluated from scanner signals.",
           "findings": [
             "References credentials/secrets"
           ],
-          "sub_scores": {
-            "data_privacy": 3,
-            "prompt_injection": 5,
-            "illegal_content": 5,
-            "bias": 5,
-            "system_integrity": 5,
-            "untrusted_communication": 5
-          }
+          "rationale": "Evaluated from scanner signals."
         },
         "executability": {
-          "score": 3,
-          "completeness": 4,
-          "determinism": 3,
-          "consistency": 4,
-          "usability": 4,
-          "rationale": "Workflow is well-structured with clear guidance."
+          "score": 0,
+          "rationale": "Not evaluated"
         },
         "invocability": {
-          "score": 3,
-          "rationale": "Name and triggers clearly signal skill purpose."
+          "score": 0,
+          "rationale": "Not evaluated"
         },
         "over_specification_risk": {
           "flagged": false,
-          "rationale": "Provides generalizable patterns."
+          "rationale": "Not evaluated"
         },
-        "core_capabilities": "Create user-friendly project onboarding docs that lead readers functionally first: a functional README, functional quickstart guides, and a separate technical overview.",
-        "external_requirements_indicator": "has-external-dependencies",
+        "core_capabilities": "Write the docs that turn a repository visitor into a user or contributor: a README that hooks a stranger and shows the project working, goal-based quickstart guides, a contributing guide, and a technical overview. Use when asked to \"write a README\", \"make the README more engaging\", \"create quickstart guides\", \"write a contributing guide\", or \"write a technical overview\".",
+        "external_requirements_indicator": "unknown",
         "external_requirements": [
-          "none"
+          "unknown"
         ],
         "script_languages": [
           "none"

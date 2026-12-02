@@ -1,5 +1,5 @@
 ---
-name: content-technical-onboarding-docs
+name: content-technical-project-docs
 disable-model-invocation: false
 description: Write the docs that turn a repository visitor into a user or contributor: a README that hooks a stranger and shows the project working, goal-based quickstart guides, a contributing guide, and a technical overview. Use when asked to "write a README", "make the README more engaging", "create quickstart guides", "write a contributing guide", or "write a technical overview".
 license: MIT
@@ -15,7 +15,7 @@ metadata:
   knowledge: README, project positioning, first impression, hero visual, quickstart, contributing guide, technical overview, onboarding, progressive disclosure, developer experience, information architecture, codebase verification
 ---
 
-# Project Onboarding Docs
+# Project Docs
 
 Write the docs that take a stranger from "what is this?" to using the project, and from using it to contributing.
 
