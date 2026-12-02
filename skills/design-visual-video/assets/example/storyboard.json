@@ -1,0 +1,113 @@
+{
+  "design": {
+    "concept": {
+      "takeaway": "The sky is blue because air scatters the blue part of sunlight toward you from every direction.",
+      "throughLine": "One beam of white sunlight, followed from the sun to your eye",
+      "tension": "If sunlight is white, where does the blue come from? Resolved in the scattering scene",
+      "signature": "White light splits at the air; blue flies off to every side while red passes straight through",
+      "alternatives": [
+        "A sunset run backwards to noon",
+        "Two skies side by side: Earth's blue and the Moon's black"
+      ]
+    },
+    "summary": "Hand-drawn paper look: cream and pale-blue paper grounds, ink lines that write on, one paper cut-out sun",
+    "palette": {
+      "paper": "#f4ecd8",
+      "sky": "#e7f1f4",
+      "ink": "#1f1a17",
+      "red": "#d8452f",
+      "teal": "#2f8f8a"
+    },
+    "fonts": [
+      "Caveat 700 (headlines)",
+      "Nunito 400/800 (body)"
+    ],
+    "motion": "Pop entrances on spoken words, ink write-ons, a torn-paper wipe into the mechanism",
+    "voice": "Warm, curious, explaining to a smart friend",
+    "music": "Built-in synth bed, bright, 96 BPM",
+    "theme": {
+      "light": "#f4ecd8",
+      "dark": "#23395b",
+      "ink": "#1f1a17",
+      "inkOnDark": "#f4ecd8",
+      "accent": "#d8452f",
+      "muted": "#6b5e52",
+      "card": "#fffaf0",
+      "border": "#e2d6bd",
+      "display": "Caveat",
+      "serif": "Caveat",
+      "mono": "Nunito"
+    }
+  },
+  "scenes": [
+    {
+      "name": "hook",
+      "title": "Why is the sky blue?",
+      "lines": [
+        0
+      ],
+      "visual": "Big handwritten question with a red underline; a paper sun pops in",
+      "onScreen": [
+        "Why is the sky blue?",
+        "not the water"
+      ],
+      "motion": "Question on screen from frame 0; underline writes on; sun and red note on 'sunlight'",
+      "assets": [
+        "sun"
+      ],
+      "frame": {
+        "layout": "photo-card",
+        "image": "sun",
+        "headline": "Why is the sky blue?",
+        "sub": "not the water"
+      }
+    },
+    {
+      "name": "scatter",
+      "title": "Scattering",
+      "signature": true,
+      "bridge": "Callback: 'Sunlight' picks up the hook's answer; a torn-paper wipe moves into the mechanism",
+      "lines": [
+        1
+      ],
+      "visual": "Six colored rays reach a cluster of air molecules; red to green pass straight through, and blue and violet fly off to every side",
+      "onScreen": [
+        "Short blue waves bounce around the most",
+        "Blue scatters",
+        "Red passes through"
+      ],
+      "motion": "Rays draw on; the air pops in on 'air'; the rays split with a sparkle on 'scatters'; labels on 'short' and 'waves'",
+      "assets": [],
+      "frame": {
+        "layout": "diagram",
+        "bg": "#e7f1f4",
+        "headline": "Short blue waves bounce around the most",
+        "items": [
+          "Sunlight",
+          "Air",
+          "Blue scatters"
+        ]
+      }
+    },
+    {
+      "name": "recap",
+      "title": "Recap",
+      "lines": [
+        2
+      ],
+      "bridge": "Lead with 'So': the recap follows from the scattering just shown",
+      "visual": "An eye with blue arrows arriving from every side",
+      "onScreen": [
+        "Scattered light = blue sky"
+      ],
+      "motion": "Arrows on 'look'; highlight swipe and chime on 'blue'",
+      "assets": [],
+      "frame": {
+        "layout": "type",
+        "headline": "Scattered light",
+        "headline2": "= blue sky"
+      }
+    }
+  ],
+  "questions": []
+}

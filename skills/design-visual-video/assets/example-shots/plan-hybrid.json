@@ -1,0 +1,14 @@
+{
+  "capture": { "base": "http://localhost:3000", "viewport": [1440, 810], "scale": 2, "hide": [] },
+  "concept": { "takeaway": "", "throughLine": "", "tension": "", "signature": "", "alternatives": [] },
+  "look": { "ground": "#F6F5F2", "ink": "#141413", "accent": "#2F6BFF", "muted": "#6F6E69", "display": "Inter Tight", "text": "Inter", "frame": "window" },
+  "voice": { "voice": "Iapetus", "style": "Warm and clear, one person talking to a peer. No hype." },
+  "beats": [
+    { "kind": "intro", "text": "Product name", "sub": "What it is, in four words" },
+    { "kind": "scene", "scene": "problem", "visual": "The viewer's problem, drawn: what happens to them today", "say": "The viewer's problem, said to them as you." },
+    { "kind": "scene", "scene": "idea", "visual": "The idea that changes it, as a diagram that builds", "say": "The idea that changes it, in one sentence." },
+    { "kind": "title", "text": "Here is *how it looks*", "say": "The line that hands over to the product." },
+    { "kind": "shot", "shot": "first", "say": "What this shot means for you." },
+    { "kind": "outro", "text": "Product name", "sub": "The takeaway, in one line", "say": "Product name. The takeaway, in one line." }
+  ]
+}

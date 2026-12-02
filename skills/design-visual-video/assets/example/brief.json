@@ -1,0 +1,19 @@
+{
+  "title": "Why is the sky blue?",
+  "seed": "sky",
+  "audience": "Curious adults with no physics background",
+  "viewer": {
+    "wants": "A simple, true answer they can repeat to a child",
+    "knows": "That sunlight looks white; nothing about how light scatters",
+    "thirdPerson": []
+  },
+  "goal": "Explain in under 20 seconds why the daytime sky is blue",
+  "tone": "Warm, plain, a little playful",
+  "language": "en",
+  "lengthSec": 18,
+  "style": "Paper collage",
+  "motion": "lively",
+  "cta": "",
+  "terms": ["scatter"],
+  "sources": []
+}
