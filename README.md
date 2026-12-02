@@ -81,7 +81,7 @@ Skills are installed into an AI agent's skills directory (e.g., `.github/skills/
 │   ├── content-copy-humanizer/
 │   ├── engineering-quality-tdd/
 │   ├── product-spec-prd-generator/
-│   └── ...                     # 153 skills total
+│   └── ...                     # 144 skills total
 ├── plugin-packages/            # Plugin definitions (manifest + membership + optional MCP)
 │   ├── content/
 │   ├── data/

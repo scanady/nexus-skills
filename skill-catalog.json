@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-11-03T02:03:09Z",
+  "generated_at": "2026-12-02T05:51:36Z",
   "sources": [
     {
       "id": "source-1",
@@ -11,25 +11,25 @@
     }
   ],
   "summary": {
-    "total_skills": 153,
-    "evaluated": 103,
+    "total_skills": 144,
+    "evaluated": 97,
     "parse_errors": 0,
     "avg_usage_value": 2.69,
-    "avg_executability": 1.93,
+    "avg_executability": 1.92,
     "avg_invocability": 1.44,
     "security_risk_distribution": {
-      "low": 119,
-      "medium": 31,
+      "low": 113,
+      "medium": 28,
       "high": 3
     },
     "complexity_distribution": {
-      "compact": 71,
-      "detailed": 36,
-      "comprehensive": 46
+      "compact": 65,
+      "detailed": 35,
+      "comprehensive": 44
     },
     "pattern_distribution": {
-      "A": 126,
-      "B": 26,
+      "A": 118,
+      "B": 25,
       "C": 1
     },
     "over_specification_flagged": 0
@@ -2715,7 +2715,7 @@
           "role": "architect",
           "scope": "design",
           "output_format": "architecture",
-          "related_skills": "ai-model-ml-pipeline, ai-rag-architect, design-system-architect"
+          "related_skills": "ai-model-ml-pipeline, ai-rag-architect"
         }
       },
       "structure": {
@@ -2968,7 +2968,7 @@
           "role": "data-engineer",
           "scope": "design, implementation, review",
           "output_format": "code, architecture, specification",
-          "related_skills": "ai-model-ml-pipeline, design-system-architect"
+          "related_skills": "ai-model-ml-pipeline"
         }
       },
       "structure": {
@@ -3108,190 +3108,6 @@
       }
     },
     {
-      "name": "design-application-sitemap",
-      "disable_model_invocation": false,
-      "source_id": "source-1",
-      "path": "design-application-sitemap/SKILL.md",
-      "url": null,
-      "plugins": [
-        "design"
-      ],
-      "frontmatter": {
-        "name": "design-application-sitemap",
-        "disable_model_invocation": false,
-        "description": "Design comprehensive, user-centered application sitemaps for web and mobile products using modern UI/UX principles. Use when asked to create a sitemap, map application structure, plan page hierarchy, design navigation architecture, organize application screens, define information architecture, plan app routes, structure an application, map user flows to pages, or audit an existing sitemap. Also trigger when the user wants to reorganize an existing app''s navigation, plan a new feature''s page structure, or translate product requirements into a navigable screen hierarchy. This skill produces structured sitemaps, not visual wireframes or coded interfaces.",
-        "license": "MIT",
-        "compatibility": null,
-        "allowed_tools": null,
-        "metadata": {
-          "version": "1.0.0",
-          "triggers": "sitemap, application sitemap, page hierarchy, navigation architecture, information architecture, screen map, app structure, route planning, page organization, IA design, nav structure, site map, screen inventory, page tree",
-          "role": "ia-architect",
-          "scope": "design",
-          "output_format": "document",
-          "related_skills": "design-application-ux, frontend-design"
-        }
-      },
-      "structure": {
-        "has_scripts": false,
-        "has_references": true,
-        "has_agents": false,
-        "has_assets": false,
-        "has_license_file": false,
-        "file_count": 4,
-        "estimated_tokens": 1374,
-        "complexity_class": "comprehensive",
-        "skill_pattern": "A"
-      },
-      "evaluation": {
-        "name": "design-application-sitemap",
-        "usage_value": {
-          "score": 4,
-          "rationale": "Domain-specific skill with clear purpose.",
-          "sub_scores": {
-            "problem_clarity": 5,
-            "audience_breadth": 4,
-            "capability_gap": 3,
-            "actionability": 4,
-            "reusability": 3
-          },
-          "weighted_score": 3.9,
-          "domain_calibration_bonus": 0,
-          "method_version": "weighted-v2"
-        },
-        "security_risk": {
-          "rating": "low",
-          "rationale": "No obvious credential handling or risky execution patterns detected.",
-          "findings": [],
-          "sub_scores": {
-            "data_privacy": 5,
-            "prompt_injection": 5,
-            "illegal_content": 5,
-            "bias": 5,
-            "system_integrity": 5,
-            "untrusted_communication": 5
-          }
-        },
-        "executability": {
-          "score": 3,
-          "completeness": 4,
-          "determinism": 3,
-          "consistency": 4,
-          "usability": 4,
-          "rationale": "Workflow is well-structured with clear guidance."
-        },
-        "invocability": {
-          "score": 2,
-          "rationale": "Name and triggers clearly signal skill purpose."
-        },
-        "over_specification_risk": {
-          "flagged": false,
-          "rationale": "Provides generalizable patterns."
-        },
-        "core_capabilities": "Design comprehensive, user-centered application sitemaps for web and mobile products using modern UI/UX principles.",
-        "external_requirements_indicator": "self-contained",
-        "external_requirements": [
-          "none"
-        ],
-        "script_languages": [
-          "none"
-        ],
-        "license": "MIT"
-      }
-    },
-    {
-      "name": "design-application-ux",
-      "disable_model_invocation": false,
-      "source_id": "source-1",
-      "path": "design-application-ux/SKILL.md",
-      "url": null,
-      "plugins": [
-        "design"
-      ],
-      "frontmatter": {
-        "name": "design-application-ux",
-        "disable_model_invocation": false,
-        "description": "Design and build complete, multi-screen functional application interfaces as production-grade code — portals, dashboards, admin panels, SaaS products, internal tools, mobile apps. Use when asked to \"build an app\", \"design an application\", \"redesign a portal\", \"build a dashboard UI\", \"design admin panel screens\", or \"implement a working product UI end-to-end\". For full application builds that need real code across multiple screens and flows — not for single-component styling (use design-ui-system-advisor), sitemaps only (use design-application-sitemap), design tokens (use design-system-architect), or research artifacts (use design-research-ux-artifacts).",
-        "license": "MIT",
-        "compatibility": null,
-        "allowed_tools": null,
-        "metadata": {
-          "version": "2.3.0",
-          "triggers": "build an application, design a full app UI, redesign a portal, build admin panel screens, implement dashboard UI, design SaaS product interface, end-to-end app UI in code, build internal tool UI, ship multi-screen product interface",
-          "role": "ux-designer",
-          "scope": "implementation",
-          "output_format": "code",
-          "related_skills": "design-application-sitemap, design-system-architect, design-ui-system-advisor, design-research-ux-artifacts, design-research-ux-researcher"
-        }
-      },
-      "structure": {
-        "has_scripts": false,
-        "has_references": true,
-        "has_agents": false,
-        "has_assets": false,
-        "has_license_file": false,
-        "file_count": 7,
-        "estimated_tokens": 3169,
-        "complexity_class": "comprehensive",
-        "skill_pattern": "A"
-      },
-      "evaluation": {
-        "name": "design-application-ux",
-        "usage_value": {
-          "score": 4,
-          "rationale": "Domain-specific skill with clear purpose.",
-          "sub_scores": {
-            "problem_clarity": 5,
-            "audience_breadth": 4,
-            "capability_gap": 3,
-            "actionability": 4,
-            "reusability": 3
-          },
-          "weighted_score": 3.9,
-          "domain_calibration_bonus": 0,
-          "method_version": "weighted-v2"
-        },
-        "security_risk": {
-          "rating": "low",
-          "rationale": "No obvious credential handling or risky execution patterns detected.",
-          "findings": [],
-          "sub_scores": {
-            "data_privacy": 5,
-            "prompt_injection": 5,
-            "illegal_content": 5,
-            "bias": 5,
-            "system_integrity": 5,
-            "untrusted_communication": 5
-          }
-        },
-        "executability": {
-          "score": 4,
-          "completeness": 4,
-          "determinism": 4,
-          "consistency": 4,
-          "usability": 4,
-          "rationale": "Workflow is well-structured with clear guidance."
-        },
-        "invocability": {
-          "score": 2,
-          "rationale": "Name and triggers clearly signal skill purpose."
-        },
-        "over_specification_risk": {
-          "flagged": false,
-          "rationale": "Provides generalizable patterns."
-        },
-        "core_capabilities": "Design and build complete, multi-screen functional application interfaces as production-grade code — portals, dashboards, admin panels, SaaS products, internal tools, mobile apps.",
-        "external_requirements_indicator": "self-contained",
-        "external_requirements": [
-          "none"
-        ],
-        "script_languages": [
-          "none"
-        ],
-        "license": "MIT"
-      }
-    },
-    {
       "name": "design-product-overview-builder",
       "disable_model_invocation": true,
       "source_id": "source-1",
@@ -3313,7 +3129,7 @@
           "role": "expert",
           "scope": "creation",
           "output_format": "content",
-          "related_skills": "design-product-overview-recorder, marketing-content-brand-copywriter, marketing-seo-cro, design-application-ux, marketing-content-product-hunt-launch, content-style-extractor"
+          "related_skills": "design-visual-video, marketing-content-brand-copywriter, marketing-seo-cro, design-ux-application, marketing-content-product-hunt-launch, content-style-extractor"
         }
       },
       "structure": {
@@ -3388,262 +3204,6 @@
       }
     },
     {
-      "name": "design-product-overview-recorder",
-      "disable_model_invocation": true,
-      "source_id": "source-1",
-      "path": "design-product-overview-recorder/SKILL.md",
-      "url": null,
-      "plugins": [
-        "design"
-      ],
-      "frontmatter": {
-        "name": "design-product-overview-recorder",
-        "disable_model_invocation": true,
-        "description": "Record polished UI demo videos with Playwright browser automation. Use when asked to create a demo video, screen recording, product walkthrough, feature tutorial, or UI demo. Produces WebM videos with visible cursor overlay, natural pacing, subtitle narration, and storytelling flow. Use for documentation, onboarding, stakeholder presentations, or product showcases.",
-        "license": "MIT",
-        "compatibility": null,
-        "allowed_tools": null,
-        "metadata": {
-          "version": "1.1.0",
-          "triggers": "demo video, screen recording, ui walkthrough, product demo, feature tutorial, record demo, video recording, app walkthrough, ui demo, product walkthrough, onboarding video, record screen",
-          "role": "specialist",
-          "scope": "creation",
-          "output_format": "content",
-          "related_skills": "design-product-overview-builder"
-        }
-      },
-      "structure": {
-        "has_scripts": true,
-        "has_references": true,
-        "has_agents": false,
-        "has_assets": false,
-        "has_license_file": false,
-        "file_count": 5,
-        "estimated_tokens": 1095,
-        "complexity_class": "compact",
-        "skill_pattern": "B"
-      },
-      "evaluation": {
-        "name": "design-product-overview-recorder",
-        "usage_value": {
-          "score": 4,
-          "rationale": "Domain-specific skill with clear purpose.",
-          "sub_scores": {
-            "problem_clarity": 5,
-            "audience_breadth": 4,
-            "capability_gap": 3,
-            "actionability": 4,
-            "reusability": 3
-          },
-          "weighted_score": 3.9,
-          "domain_calibration_bonus": 0,
-          "method_version": "weighted-v2"
-        },
-        "security_risk": {
-          "rating": "medium",
-          "rationale": "Evaluated from scanner signals.",
-          "findings": [
-            "References credentials/secrets",
-            "Uses execution patterns"
-          ],
-          "sub_scores": {
-            "data_privacy": 3,
-            "prompt_injection": 5,
-            "illegal_content": 5,
-            "bias": 5,
-            "system_integrity": 5,
-            "untrusted_communication": 5
-          }
-        },
-        "executability": {
-          "score": 3,
-          "completeness": 4,
-          "determinism": 3,
-          "consistency": 4,
-          "usability": 4,
-          "rationale": "Workflow is well-structured with clear guidance."
-        },
-        "invocability": {
-          "score": 3,
-          "rationale": "Name and triggers clearly signal skill purpose."
-        },
-        "over_specification_risk": {
-          "flagged": false,
-          "rationale": "Provides generalizable patterns."
-        },
-        "core_capabilities": "Record polished UI demo videos with Playwright browser automation. Use when asked to create a demo video, screen recording, product walkthrough, feature tutorial, or UI demo.",
-        "external_requirements_indicator": "has-external-dependencies",
-        "external_requirements": [
-          "none"
-        ],
-        "script_languages": [
-          "none"
-        ],
-        "license": "MIT"
-      }
-    },
-    {
-      "name": "design-research-lean-ux",
-      "disable_model_invocation": false,
-      "source_id": "source-1",
-      "path": "design-research-lean-ux/SKILL.md",
-      "url": null,
-      "plugins": [
-        "design"
-      ],
-      "frontmatter": {
-        "name": "design-research-lean-ux",
-        "disable_model_invocation": false,
-        "description": "Run design as hypothesis-driven experiments — declare assumptions, turn the riskiest into testable hypotheses, run the smallest experiment that settles them, and measure outcomes over outputs — instead of heavy specs and handoffs. Use for \"Lean UX\", \"what's the smallest experiment\", \"outcome over output\", \"dual-track discovery\", \"design studio session\", or deciding what to build before building it. For facilitating the research sessions themselves, defer to the UX researcher skill.",
-        "license": "MIT",
-        "compatibility": null,
-        "allowed_tools": null,
-        "metadata": {
-          "version": "1.0.0",
-          "triggers": "declare and prioritize assumptions, write a design hypothesis, pick the smallest experiment, measure outcomes not outputs, run a design studio, set up dual-track discovery, avoid building the wrong feature",
-          "role": "lean-ux-practitioner",
-          "scope": "process",
-          "output_format": null,
-          "related_skills": null
-        }
-      },
-      "structure": {
-        "has_scripts": false,
-        "has_references": true,
-        "has_agents": false,
-        "has_assets": false,
-        "has_license_file": false,
-        "file_count": 7,
-        "estimated_tokens": 585,
-        "complexity_class": "compact",
-        "skill_pattern": "A"
-      },
-      "evaluation": {
-        "usage_value": {
-          "score": 0,
-          "rationale": "Not evaluated"
-        },
-        "security_risk": {
-          "rating": "low",
-          "findings": [],
-          "rationale": "No obvious credential handling or risky execution patterns detected."
-        },
-        "executability": {
-          "score": 0,
-          "rationale": "Not evaluated"
-        },
-        "invocability": {
-          "score": 0,
-          "rationale": "Not evaluated"
-        },
-        "over_specification_risk": {
-          "flagged": false,
-          "rationale": "Not evaluated"
-        },
-        "core_capabilities": "Run design as hypothesis-driven experiments — declare assumptions, turn the riskiest into testable hypotheses, run the smallest experiment that settles them, and measure outcomes over outputs — instead of heavy specs and handoffs. Use for \"Lean UX\", \"what's the smallest experiment\", \"outcome over output\", \"dual-track discovery\", \"design studio session\", or deciding what to build before building it. For facilitating the research sessions themselves, defer to the UX researcher skill.",
-        "external_requirements_indicator": "unknown",
-        "external_requirements": [
-          "unknown"
-        ],
-        "script_languages": [
-          "none"
-        ],
-        "license": "MIT"
-      }
-    },
-    {
-      "name": "design-research-ux-artifacts",
-      "disable_model_invocation": false,
-      "source_id": "source-1",
-      "path": "design-research-ux-artifacts/SKILL.md",
-      "url": null,
-      "plugins": [
-        "design"
-      ],
-      "frontmatter": {
-        "name": "design-research-ux-artifacts",
-        "disable_model_invocation": false,
-        "description": "Create one or more research-backed UX artifacts for a product or feature. Use when asked to define personas, map journey maps, structure information architecture, design navigation or user flows, write UX/UI specs, or describe screen layouts, field rules, and interaction behaviors.",
-        "license": "MIT",
-        "compatibility": null,
-        "allowed_tools": null,
-        "metadata": {
-          "version": null,
-          "triggers": null,
-          "role": null,
-          "scope": null,
-          "output_format": null,
-          "related_skills": null
-        }
-      },
-      "structure": {
-        "has_scripts": false,
-        "has_references": true,
-        "has_agents": false,
-        "has_assets": false,
-        "has_license_file": false,
-        "file_count": 6,
-        "estimated_tokens": 786,
-        "complexity_class": "compact",
-        "skill_pattern": "A"
-      },
-      "evaluation": {
-        "name": "design-research-ux-artifacts",
-        "usage_value": {
-          "score": 4,
-          "rationale": "Domain-specific skill with clear purpose.",
-          "sub_scores": {
-            "problem_clarity": 5,
-            "audience_breadth": 4,
-            "capability_gap": 3,
-            "actionability": 4,
-            "reusability": 3
-          },
-          "weighted_score": 3.9,
-          "domain_calibration_bonus": 0,
-          "method_version": "weighted-v2"
-        },
-        "security_risk": {
-          "rating": "low",
-          "rationale": "No obvious credential handling or risky execution patterns detected.",
-          "findings": [],
-          "sub_scores": {
-            "data_privacy": 5,
-            "prompt_injection": 5,
-            "illegal_content": 5,
-            "bias": 5,
-            "system_integrity": 5,
-            "untrusted_communication": 5
-          }
-        },
-        "executability": {
-          "score": 3,
-          "completeness": 4,
-          "determinism": 3,
-          "consistency": 4,
-          "usability": 4,
-          "rationale": "Workflow is well-structured with clear guidance."
-        },
-        "invocability": {
-          "score": 2,
-          "rationale": "Name and triggers clearly signal skill purpose."
-        },
-        "over_specification_risk": {
-          "flagged": false,
-          "rationale": "Provides generalizable patterns."
-        },
-        "core_capabilities": "Create one or more research-backed UX artifacts for a product or feature.",
-        "external_requirements_indicator": "self-contained",
-        "external_requirements": [
-          "none"
-        ],
-        "script_languages": [
-          "none"
-        ],
-        "license": "MIT"
-      }
-    },
-    {
       "name": "design-research-ux-researcher",
       "disable_model_invocation": false,
       "source_id": "source-1",
@@ -3655,27 +3215,27 @@
       "frontmatter": {
         "name": "design-research-ux-researcher",
         "disable_model_invocation": false,
-        "description": "Senior UX researcher and designer. Use when conducting user research, creating data-driven personas, mapping customer journeys, planning usability tests, synthesizing research findings, or validating design decisions with evidence. Invoke for discovery research, generative studies, evaluative testing, insight synthesis, and design recommendations backed by user data.",
+        "description": "Plan, run, and synthesize user research so design decisions rest on evidence from real users — interviews, usability tests, personas, journey maps, insight synthesis. Use when asked to \"plan user research\", \"run a usability test\", \"create personas\", \"map the journey\", or \"why do users struggle with this\". Learns from users; to design or review the product itself, use design-ux-application.",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
           "version": "1.0.0",
-          "triggers": "user research, persona creation, journey mapping, usability testing, research synthesis, design validation, UX research, user interviews, research insights, usability study, jobs to be done, research plan, affinity mapping, design recommendations",
+          "triggers": "recruit research participants, write a screener, synthesize interview notes, build an affinity map, jobs to be done analysis, plan a diary study, run a card sort, analyze usability test results, turn research into recommendations",
           "role": "researcher",
           "scope": "design",
           "output_format": "document",
-          "related_skills": "design-research-ux-artifacts, design-application-ux, design-application-sitemap"
+          "related_skills": "design-ux-application"
         }
       },
       "structure": {
         "has_scripts": true,
-        "has_references": false,
+        "has_references": true,
         "has_agents": false,
         "has_assets": false,
         "has_license_file": false,
-        "file_count": 2,
-        "estimated_tokens": 912,
+        "file_count": 4,
+        "estimated_tokens": 1160,
         "complexity_class": "detailed",
         "skill_pattern": "B"
       },
@@ -3752,12 +3312,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.2.0",
+          "version": "1.3.0",
           "triggers": "add scroll animation, build a parallax hero, pin a section while content changes, use GSAP ScrollTrigger, animate with Framer Motion scroll, make horizontal scroll panels, reveal a section with clip-path, use CSS scroll-timeline, check product PNG backgrounds, audit scroll motion accessibility",
           "role": "specialist",
           "scope": "implementation",
           "output_format": "code",
-          "related_skills": "design-application-ux, design-web-impactful"
+          "related_skills": "design-ux-application, design-web-impactful"
         }
       },
       "structure": {
@@ -3766,8 +3326,8 @@
         "has_agents": false,
         "has_assets": false,
         "has_license_file": false,
-        "file_count": 14,
-        "estimated_tokens": 3632,
+        "file_count": 15,
+        "estimated_tokens": 3822,
         "complexity_class": "compact",
         "skill_pattern": "A"
       },
@@ -3831,425 +3391,28 @@
       }
     },
     {
-      "name": "design-system-architect",
+      "name": "design-ux-application",
       "disable_model_invocation": false,
       "source_id": "source-1",
-      "path": "design-system-architect/SKILL.md",
+      "path": "design-ux-application/SKILL.md",
       "url": null,
       "plugins": [
         "design"
       ],
       "frontmatter": {
-        "name": "design-system-architect",
+        "name": "design-ux-application",
         "disable_model_invocation": false,
-        "description": "Create or audit a reusable product design system for an application interface. Use when asked to define design tokens, colors, typography, spacing, radius, shadows, component consistency rules, styling review criteria, or to audit UI consistency, review styling pull requests, detect generic AI-generated UI patterns, or package a visual system into reusable artifacts.",
-        "license": "MIT",
-        "compatibility": null,
-        "allowed_tools": null,
-        "metadata": {
-          "version": null,
-          "triggers": null,
-          "role": null,
-          "scope": null,
-          "output_format": null,
-          "related_skills": null
-        }
-      },
-      "structure": {
-        "has_scripts": false,
-        "has_references": false,
-        "has_agents": false,
-        "has_assets": false,
-        "has_license_file": false,
-        "file_count": 1,
-        "estimated_tokens": 248,
-        "complexity_class": "compact",
-        "skill_pattern": "A"
-      },
-      "evaluation": {
-        "name": "design-system-architect",
-        "usage_value": {
-          "score": 4,
-          "rationale": "Domain-specific skill with clear purpose.",
-          "sub_scores": {
-            "problem_clarity": 5,
-            "audience_breadth": 4,
-            "capability_gap": 3,
-            "actionability": 4,
-            "reusability": 3
-          },
-          "weighted_score": 3.9,
-          "domain_calibration_bonus": 0,
-          "method_version": "weighted-v2"
-        },
-        "security_risk": {
-          "rating": "low",
-          "rationale": "No obvious credential handling or risky execution patterns detected.",
-          "findings": [],
-          "sub_scores": {
-            "data_privacy": 5,
-            "prompt_injection": 5,
-            "illegal_content": 5,
-            "bias": 5,
-            "system_integrity": 5,
-            "untrusted_communication": 5
-          }
-        },
-        "executability": {
-          "score": 3,
-          "completeness": 3,
-          "determinism": 3,
-          "consistency": 4,
-          "usability": 4,
-          "rationale": "Workflow is well-structured with clear guidance."
-        },
-        "invocability": {
-          "score": 1,
-          "rationale": "Name and triggers clearly signal skill purpose."
-        },
-        "over_specification_risk": {
-          "flagged": false,
-          "rationale": "Provides generalizable patterns."
-        },
-        "core_capabilities": "Create or audit a reusable product design system for an application interface.",
-        "external_requirements_indicator": "self-contained",
-        "external_requirements": [
-          "none"
-        ],
-        "script_languages": [
-          "none"
-        ],
-        "license": "MIT"
-      }
-    },
-    {
-      "name": "design-ui-microinteractions",
-      "disable_model_invocation": false,
-      "source_id": "source-1",
-      "path": "design-ui-microinteractions/SKILL.md",
-      "url": null,
-      "plugins": [
-        "design"
-      ],
-      "frontmatter": {
-        "name": "design-ui-microinteractions",
-        "disable_model_invocation": false,
-        "description": "Design a single self-contained interaction end-to-end using Dan Saffer's four-part structure — trigger, rules, feedback, loops & modes. Use for one contained moment: \"design a toggle\", \"get the button/loading feedback right\", \"pull-to-refresh behavior\", \"what should happen when they tap this\", \"error and empty state behavior\". For overall visual polish defer to the visual-refactor skill; for affordance and discoverability defer to the usability-principles skill.",
+        "description": "Design, review, and improve web applications: records that lead with their outcome and next step, one job per view, page map and navigation, settings, theming, naming, forms, states, risky actions, all against verifiable UX checks. Produces a design spec, a scored review, or the core screens in code. Use for \"design my app\", \"review my app\", \"plan the sitemap\", or \"declutter this dashboard\".",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
           "version": "1.0.0",
-          "triggers": "design a toggle switch, get button press feedback right, loading and progress states, pull to refresh behavior, what happens when they tap this, error and empty state behavior, add a signature delight moment",
-          "role": "interaction-designer",
-          "scope": "single-interaction",
-          "output_format": null,
-          "related_skills": null
-        }
-      },
-      "structure": {
-        "has_scripts": false,
-        "has_references": true,
-        "has_agents": false,
-        "has_assets": false,
-        "has_license_file": false,
-        "file_count": 7,
-        "estimated_tokens": 648,
-        "complexity_class": "compact",
-        "skill_pattern": "A"
-      },
-      "evaluation": {
-        "usage_value": {
-          "score": 0,
-          "rationale": "Not evaluated"
-        },
-        "security_risk": {
-          "rating": "medium",
-          "findings": [
-            "References credentials/secrets"
-          ],
-          "rationale": "Evaluated from scanner signals."
-        },
-        "executability": {
-          "score": 0,
-          "rationale": "Not evaluated"
-        },
-        "invocability": {
-          "score": 0,
-          "rationale": "Not evaluated"
-        },
-        "over_specification_risk": {
-          "flagged": false,
-          "rationale": "Not evaluated"
-        },
-        "core_capabilities": "Design a single self-contained interaction end-to-end using Dan Saffer's four-part structure — trigger, rules, feedback, loops & modes. Use for one contained moment: \"design a toggle\", \"get the button/loading feedback right\", \"pull-to-refresh behavior\", \"what should happen when they tap this\", \"error and empty state behavior\". For overall visual polish defer to the visual-refactor skill; for affordance and discoverability defer to the usability-principles skill.",
-        "external_requirements_indicator": "unknown",
-        "external_requirements": [
-          "unknown"
-        ],
-        "script_languages": [
-          "none"
-        ],
-        "license": "MIT"
-      }
-    },
-    {
-      "name": "design-ui-system-advisor",
-      "disable_model_invocation": false,
-      "source_id": "source-1",
-      "path": "design-ui-system-advisor/SKILL.md",
-      "url": null,
-      "plugins": [
-        "design"
-      ],
-      "frontmatter": {
-        "name": "design-ui-system-advisor",
-        "disable_model_invocation": false,
-        "description": "UI/UX design intelligence for web and mobile. Use when building, designing, reviewing, or implementing: website, landing page, dashboard, SaaS app, e-commerce, admin panel, form, survey, wizard, portfolio, mobile app. Triggers: design system, color palette, typography, UI style, accessibility, UX review, chart type, form design, picking form controls, radio vs dropdown, autocomplete, slider, rating, transfer list, date picker, stack guidelines, choose fonts, implement layout, build component, review UI code. Knowledge base: 50+ styles, 97 palettes, 57 font pairings, 99 UX rules, 40 form-control patterns, 25 chart types, 9 stacks (React, Next.js, Vue, Nuxt, Svelte, SwiftUI, React Native, Flutter, html-tailwind).",
-        "license": "MIT",
-        "compatibility": null,
-        "allowed_tools": null,
-        "metadata": {
-          "version": "1.1.0",
-          "triggers": "design system, ui design, ux review, color palette, typography, landing page, accessibility check, chart recommendation, form design, form controls, radio vs checkbox, radio vs dropdown, autocomplete, combobox, slider, rating, likert, nps, transfer list, date picker, tag input, toggle switch, build ui, create component, review design, implement layout, choose style, font pairing, stack guidelines, design website, build dashboard, create landing page, saas design, mobile ui, dark mode, glassmorphism, brutalism, minimalism",
-          "role": "ui-system-advisor",
-          "scope": "implementation",
-          "output_format": "code",
-          "related_skills": "design-application-ux, design-research-ux-artifacts"
-        }
-      },
-      "structure": {
-        "has_scripts": true,
-        "has_references": false,
-        "has_agents": false,
-        "has_assets": false,
-        "has_license_file": false,
-        "file_count": 28,
-        "estimated_tokens": 1475,
-        "complexity_class": "comprehensive",
-        "skill_pattern": "B"
-      },
-      "evaluation": {
-        "name": "design-ui-system-advisor",
-        "usage_value": {
-          "score": 4,
-          "rationale": "Domain-specific skill with clear purpose.",
-          "sub_scores": {
-            "problem_clarity": 5,
-            "audience_breadth": 4,
-            "capability_gap": 4,
-            "actionability": 4,
-            "reusability": 3
-          },
-          "weighted_score": 4.15,
-          "domain_calibration_bonus": 0.3,
-          "method_version": "weighted-v2"
-        },
-        "security_risk": {
-          "rating": "medium",
-          "rationale": "Evaluated from scanner signals.",
-          "findings": [
-            "References credentials/secrets",
-            "Uses install commands"
-          ],
-          "sub_scores": {
-            "data_privacy": 3,
-            "prompt_injection": 5,
-            "illegal_content": 5,
-            "bias": 5,
-            "system_integrity": 3,
-            "untrusted_communication": 5
-          }
-        },
-        "executability": {
-          "score": 3,
-          "completeness": 3,
-          "determinism": 3,
-          "consistency": 4,
-          "usability": 4,
-          "rationale": "Workflow is well-structured with clear guidance."
-        },
-        "invocability": {
-          "score": 3,
-          "rationale": "Name and triggers clearly signal skill purpose."
-        },
-        "over_specification_risk": {
-          "flagged": false,
-          "rationale": "Provides generalizable patterns."
-        },
-        "core_capabilities": "UI/UX design intelligence for web and mobile.",
-        "external_requirements_indicator": "has-external-dependencies",
-        "external_requirements": [
-          "Package installation",
-          "Python 3+"
-        ],
-        "script_languages": [
-          "python"
-        ],
-        "license": "MIT"
-      }
-    },
-    {
-      "name": "design-ui-usability-principles",
-      "disable_model_invocation": false,
-      "source_id": "source-1",
-      "path": "design-ui-usability-principles/SKILL.md",
-      "url": null,
-      "plugins": [
-        "design"
-      ],
-      "frontmatter": {
-        "name": "design-ui-usability-principles",
-        "disable_model_invocation": false,
-        "description": "Diagnose why a product is confusing or error-prone with Don Norman's foundational usability principles — affordances, signifiers, mappings, constraints, feedback, conceptual models, the two gulfs, and human error. Use when the user asks \"why is this confusing\", \"users keep getting this wrong\", \"is this discoverable\", \"what's the mental model here\", or \"how do I prevent this error\". A diagnostic lens, not visual styling (see the visual-refactor skill) or single-interaction choreography (see microinteractions).",
-        "license": "MIT",
-        "compatibility": null,
-        "allowed_tools": null,
-        "metadata": {
-          "version": "1.0.0",
-          "triggers": "why is this confusing, users keep making this mistake, is this discoverable, prevent this user error, does this afford the right action, whats the mental model here, walk the seven stages of action",
-          "role": "usability-analyst",
-          "scope": "diagnosis",
-          "output_format": null,
-          "related_skills": null
-        }
-      },
-      "structure": {
-        "has_scripts": false,
-        "has_references": true,
-        "has_agents": false,
-        "has_assets": false,
-        "has_license_file": false,
-        "file_count": 11,
-        "estimated_tokens": 744,
-        "complexity_class": "detailed",
-        "skill_pattern": "A"
-      },
-      "evaluation": {
-        "usage_value": {
-          "score": 0,
-          "rationale": "Not evaluated"
-        },
-        "security_risk": {
-          "rating": "low",
-          "findings": [],
-          "rationale": "No obvious credential handling or risky execution patterns detected."
-        },
-        "executability": {
-          "score": 0,
-          "rationale": "Not evaluated"
-        },
-        "invocability": {
-          "score": 0,
-          "rationale": "Not evaluated"
-        },
-        "over_specification_risk": {
-          "flagged": false,
-          "rationale": "Not evaluated"
-        },
-        "core_capabilities": "Diagnose why a product is confusing or error-prone with Don Norman's foundational usability principles — affordances, signifiers, mappings, constraints, feedback, conceptual models, the two gulfs, and human error. Use when the user asks \"why is this confusing\", \"users keep getting this wrong\", \"is this discoverable\", \"what's the mental model here\", or \"how do I prevent this error\". A diagnostic lens, not visual styling (see the visual-refactor skill) or single-interaction choreography (see microinteractions).",
-        "external_requirements_indicator": "unknown",
-        "external_requirements": [
-          "unknown"
-        ],
-        "script_languages": [
-          "none"
-        ],
-        "license": "MIT"
-      }
-    },
-    {
-      "name": "design-ui-visual-refactor",
-      "disable_model_invocation": false,
-      "source_id": "source-1",
-      "path": "design-ui-visual-refactor/SKILL.md",
-      "url": null,
-      "plugins": [
-        "design"
-      ],
-      "frontmatter": {
-        "name": "design-ui-visual-refactor",
-        "disable_model_invocation": false,
-        "description": "Audit an existing UI's visual layer and fix what makes it read as amateur — weak hierarchy, arbitrary spacing, flat depth, clashing color. Produces a scored diagnosis plus concrete edits. Use when the user says \"my UI looks off\", \"make this look more polished\", \"fix the spacing\", \"the design feels amateur\", or \"tighten up this component\". For choosing a design system or component library up front, defer to the UI system advisor; this skill repairs what already exists.",
-        "license": "MIT",
-        "compatibility": null,
-        "allowed_tools": null,
-        "metadata": {
-          "version": "1.0.0",
-          "triggers": "my ui looks off, make this look more polished, fix the spacing and hierarchy, the design feels amateur, why does this look cheap, tighten up this component, refactor the visual design",
-          "role": "ui-refactorer",
-          "scope": "audit-and-fix",
-          "output_format": null,
-          "related_skills": null
-        }
-      },
-      "structure": {
-        "has_scripts": false,
-        "has_references": true,
-        "has_agents": false,
-        "has_assets": false,
-        "has_license_file": false,
-        "file_count": 6,
-        "estimated_tokens": 565,
-        "complexity_class": "compact",
-        "skill_pattern": "A"
-      },
-      "evaluation": {
-        "usage_value": {
-          "score": 0,
-          "rationale": "Not evaluated"
-        },
-        "security_risk": {
-          "rating": "low",
-          "findings": [],
-          "rationale": "No obvious credential handling or risky execution patterns detected."
-        },
-        "executability": {
-          "score": 0,
-          "rationale": "Not evaluated"
-        },
-        "invocability": {
-          "score": 0,
-          "rationale": "Not evaluated"
-        },
-        "over_specification_risk": {
-          "flagged": false,
-          "rationale": "Not evaluated"
-        },
-        "core_capabilities": "Audit an existing UI's visual layer and fix what makes it read as amateur — weak hierarchy, arbitrary spacing, flat depth, clashing color. Produces a scored diagnosis plus concrete edits. Use when the user says \"my UI looks off\", \"make this look more polished\", \"fix the spacing\", \"the design feels amateur\", or \"tighten up this component\". For choosing a design system or component library up front, defer to the UI system advisor; this skill repairs what already exists.",
-        "external_requirements_indicator": "unknown",
-        "external_requirements": [
-          "unknown"
-        ],
-        "script_languages": [
-          "none"
-        ],
-        "license": "MIT"
-      }
-    },
-    {
-      "name": "design-visual-explainer-video",
-      "disable_model_invocation": false,
-      "source_id": "source-1",
-      "path": "design-visual-explainer-video/SKILL.md",
-      "url": null,
-      "plugins": [
-        "design"
-      ],
-      "frontmatter": {
-        "name": "design-visual-explainer-video",
-        "disable_model_invocation": false,
-        "description": "Produce a narrated, animated explainer video (MP4 + offline HTML player) from a topic prompt: research, script, AI voice-over, generated art, music, and code-driven canvas animation rendered frame by frame. Use when asked to \"make an explainer video\", \"animate how X works\", \"create a video explaining\", or \"turn this into a short animated video\".",
-        "license": "MIT",
-        "compatibility": null,
-        "allowed_tools": null,
-        "metadata": {
-          "version": "1.3.0",
-          "triggers": "explain this codebase in a video, make an animated intro, produce a narrated animation, create a whiteboard animation, generate a promo video, turn a script into video, make a short video about a concept",
+          "triggers": "audit a web app's UX, design a dashboard, redesign our portal, validate this design, plan settings and profile pages, what should every app have, pick the right form control, add dark mode properly, check the app's accessibility, review an approval or payment flow",
           "role": "specialist",
-          "scope": "creation",
-          "output_format": "content",
-          "related_skills": "design-product-overview-recorder, design-visual-image-generator, content-narrative-story-brief"
+          "scope": "design",
+          "output_format": "specification",
+          "related_skills": "design-research-ux-researcher, design-web-impactful"
         }
       },
       "structure": {
@@ -4258,8 +3421,8 @@
         "has_agents": false,
         "has_assets": true,
         "has_license_file": false,
-        "file_count": 50,
-        "estimated_tokens": 2705,
+        "file_count": 19,
+        "estimated_tokens": 3831,
         "complexity_class": "comprehensive",
         "skill_pattern": "B"
       },
@@ -4269,14 +3432,9 @@
           "rationale": "Not evaluated"
         },
         "security_risk": {
-          "rating": "high",
-          "findings": [
-            "References credentials/secrets",
-            "Makes outbound network calls",
-            "Uses execution patterns",
-            "Uses install commands"
-          ],
-          "rationale": "Evaluated from scanner signals."
+          "rating": "low",
+          "findings": [],
+          "rationale": "No obvious credential handling or risky execution patterns detected."
         },
         "executability": {
           "score": 0,
@@ -4290,7 +3448,7 @@
           "flagged": false,
           "rationale": "Not evaluated"
         },
-        "core_capabilities": "Produce a narrated, animated explainer video (MP4 + offline HTML player) from a topic prompt: research, script, AI voice-over, generated art, music, and code-driven canvas animation rendered frame by frame. Use when asked to \"make an explainer video\", \"animate how X works\", \"create a video explaining\", or \"turn this into a short animated video\".",
+        "core_capabilities": "Design, review, and improve web applications: records that lead with their outcome and next step, one job per view, page map and navigation, settings, theming, naming, forms, states, risky actions, all against verifiable UX checks. Produces a design spec, a scored review, or the core screens in code. Use for \"design my app\", \"review my app\", \"plan the sitemap\", or \"declutter this dashboard\".",
         "external_requirements_indicator": "unknown",
         "external_requirements": [
           "unknown"
@@ -4458,6 +3616,80 @@
         ],
         "script_languages": [
           "none"
+        ],
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "design-visual-video",
+      "disable_model_invocation": false,
+      "source_id": "source-1",
+      "path": "design-visual-video/SKILL.md",
+      "url": null,
+      "plugins": [
+        "design"
+      ],
+      "frontmatter": {
+        "name": "design-visual-video",
+        "disable_model_invocation": false,
+        "description": "Produce a finished narrated video (MP4) from a prompt: an animated explainer, a product demo, a product overview, or a walkthrough series. Covers script, storyboard review, AI voice, generated art, live recording of a running product, music, and render. Use when asked to \"make an explainer video\", \"make a product demo video\", \"record a walkthrough of our app\", or \"create a launch video\".",
+        "license": "MIT",
+        "compatibility": null,
+        "allowed_tools": null,
+        "metadata": {
+          "version": "3.1.0",
+          "triggers": "animate how X works, explain this codebase in a video, turn this into a short animated video, produce a narrated animation, make a product overview video, film a feature demo, show our dashboard in a video, make an onboarding video of the product, explain our product in a video, create a feature announcement video",
+          "role": "specialist",
+          "scope": "creation",
+          "output_format": "content",
+          "related_skills": "design-visual-image-generator, design-product-overview-builder, design-scroll-storytelling, content-narrative-story-brief"
+        }
+      },
+      "structure": {
+        "has_scripts": true,
+        "has_references": true,
+        "has_agents": false,
+        "has_assets": true,
+        "has_license_file": false,
+        "file_count": 88,
+        "estimated_tokens": 5718,
+        "complexity_class": "comprehensive",
+        "skill_pattern": "B"
+      },
+      "evaluation": {
+        "usage_value": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "security_risk": {
+          "rating": "high",
+          "findings": [
+            "References credentials/secrets",
+            "Makes outbound network calls",
+            "Uses execution patterns",
+            "Uses install commands"
+          ],
+          "rationale": "Evaluated from scanner signals."
+        },
+        "executability": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "invocability": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "over_specification_risk": {
+          "flagged": false,
+          "rationale": "Not evaluated"
+        },
+        "core_capabilities": "Produce a finished narrated video (MP4) from a prompt: an animated explainer, a product demo, a product overview, or a walkthrough series. Covers script, storyboard review, AI voice, generated art, live recording of a running product, music, and render. Use when asked to \"make an explainer video\", \"make a product demo video\", \"record a walkthrough of our app\", or \"create a launch video\".",
+        "external_requirements_indicator": "unknown",
+        "external_requirements": [
+          "unknown"
+        ],
+        "script_languages": [
+          "javascript"
         ],
         "license": "MIT"
       }
@@ -8554,7 +7786,7 @@
           "role": "analyst",
           "scope": "analysis",
           "output_format": "report",
-          "related_skills": "marketing-seo-structured-data, marketing-seo-cro, marketing-seo-adsense-readiness, design-application-sitemap"
+          "related_skills": "marketing-seo-structured-data, marketing-seo-cro, marketing-seo-adsense-readiness"
         }
       },
       "structure": {
@@ -9131,7 +8363,7 @@
           "role": "product-manager",
           "scope": "workflow",
           "output_format": "document",
-          "related_skills": "data-analysis-business-performance, design-research-ux-researcher, design-research-ux-artifacts"
+          "related_skills": "data-analysis-business-performance, design-research-ux-researcher"
         }
       },
       "structure": {
@@ -9453,7 +8685,7 @@
           "role": "specialist",
           "scope": "strategic + specification",
           "output_format": "prioritized feature specs with customer outcomes and success metrics",
-          "related_skills": "design-application-ux, design-research-ux-artifacts, data-analysis-business-performance"
+          "related_skills": "design-ux-application, design-research-ux-researcher, data-analysis-business-performance"
         }
       },
       "structure": {
@@ -9719,7 +8951,7 @@
       "frontmatter": {
         "name": "product-strategy-habit-loops",
         "disable_model_invocation": false,
-        "description": "Design habit-forming product loops with Nir Eyal's Hook Model — trigger → action → variable reward → investment — moving users from external prompts to internal triggers, and stress-test the ethics with the Manipulation Matrix. Use for \"users aren't coming back\", \"build an engagement/retention loop\", \"habit formation\", \"variable rewards\", or \"why won't this product stick\". For single-interaction feedback choreography, defer to design-ui-microinteractions.",
+        "description": "Design habit-forming product loops with Nir Eyal's Hook Model — trigger → action → variable reward → investment — moving users from external prompts to internal triggers, and stress-test the ethics with the Manipulation Matrix. Use for \"users aren't coming back\", \"build an engagement/retention loop\", \"habit formation\", \"variable rewards\", or \"why won't this product stick\".",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -9982,7 +9214,7 @@
           "role": "product-strategist",
           "scope": "design",
           "output_format": "document",
-          "related_skills": "product-strategy-okr-specialist, design-system-architect"
+          "related_skills": "product-strategy-okr-specialist"
         }
       },
       "structure": {
@@ -12457,7 +11689,7 @@
           "role": "analyst",
           "scope": "analysis",
           "output_format": "report",
-          "related_skills": "research-market-opportunity, research-market-researcher, strategy-planning-startup, product-strategy-validator, data-analysis-business-performance, design-research-lean-ux"
+          "related_skills": "research-market-opportunity, research-market-researcher, strategy-planning-startup, product-strategy-validator, data-analysis-business-performance"
         }
       },
       "structure": {
@@ -12467,7 +11699,7 @@
         "has_assets": true,
         "has_license_file": false,
         "file_count": 9,
-        "estimated_tokens": 1497,
+        "estimated_tokens": 1496,
         "complexity_class": "compact",
         "skill_pattern": "A"
       },

@@ -1,16 +1,16 @@
 ---
 name: design-research-ux-researcher
 disable-model-invocation: false
-description: Senior UX researcher and designer. Use when conducting user research, creating data-driven personas, mapping customer journeys, planning usability tests, synthesizing research findings, or validating design decisions with evidence. Invoke for discovery research, generative studies, evaluative testing, insight synthesis, and design recommendations backed by user data.
+description: Plan, run, and synthesize user research so design decisions rest on evidence from real users — interviews, usability tests, personas, journey maps, insight synthesis. Use when asked to "plan user research", "run a usability test", "create personas", "map the journey", or "why do users struggle with this". Learns from users; to design or review the product itself, use design-ux-application.
 license: MIT
 metadata:
   version: "1.0.0"
   domain: design
-  triggers: user research, persona creation, journey mapping, usability testing, research synthesis, design validation, UX research, user interviews, research insights, usability study, jobs to be done, research plan, affinity mapping, design recommendations
+  triggers: recruit research participants, write a screener, synthesize interview notes, build an affinity map, jobs to be done analysis, plan a diary study, run a card sort, analyze usability test results, turn research into recommendations
   role: researcher
   scope: design
   output-format: document
-  related-skills: design-research-ux-artifacts, design-application-ux, design-application-sitemap
+  related-skills: design-ux-application
 ---
 
 # Design Research: UX Researcher
@@ -154,9 +154,9 @@ When transitioning from research to design execution, the next artifact to produ
 | Topic | Reference | Load When |
 |---|---|---|
 | Persona generation from data | `scripts/persona_generator.py` | Structured behavioral/survey data available |
-| UX artifact templates | `design-research-ux-artifacts` skill | Deliverable creation phase |
-| Application UX design | `design-application-ux` skill | Research transitions to design execution |
-| Design token file format | `design-application-ux/references/design-system-guide.md` Section 0 | Producing the visual identity token file after research |
+| Persona template | `references/personas.md` | Writing up personas from research evidence |
+| Journey map template | `references/journey-maps.md` | Mapping stages, moments, emotions, and pain points |
+| Application UX design | `design-ux-application` skill, if available | Research transitions to design |
 
 ## Constraints
 

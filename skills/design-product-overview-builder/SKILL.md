@@ -11,7 +11,7 @@ metadata:
   role: expert
   scope: creation
   output-format: content
-  related-skills: design-product-overview-recorder, marketing-content-brand-copywriter, marketing-seo-cro, design-application-ux, marketing-content-product-hunt-launch, content-style-extractor
+  related-skills: design-visual-video, marketing-content-brand-copywriter, marketing-seo-cro, design-ux-application, marketing-content-product-hunt-launch, content-style-extractor
 ---
 
 # Product Overview & Tour Builder
@@ -85,7 +85,7 @@ The page and everything it uses live in a project folder that other skills can s
 | `shared/ui-map.md` | Real routes, exact labels, and flows. It drives the capture plan (Step 4a) and the How It Works steps. |
 | `shared/assets.json`, `shared/screenshots/` | Existing captures of the product. Reuse one when it shows what a section needs (Step 4a). |
 | `shared/images/` | Logos and generated art. Check each entry's `text`, `background`, and `rights` before use; confirm `third-party` with the user. |
-| `project.json` → `outputs` | An `explainer-video` or `demo-recording` output with a non-null `entry` can be embedded in the page (Step 7, Linked Outputs). |
+| `project.json` → `outputs` | An `explainer-video` or `product-video` output (`demo-recording` in older projects) with a non-null `entry` can be embedded in the page (Step 7, Linked Outputs). |
 
 Final structure of your output folder:
 ```
@@ -415,7 +415,7 @@ Add the remaining sections:
 
 #### Linked Outputs (when present)
 
-When `project.json` lists an `explainer-video` or `demo-recording` output with a non-null `entry`, ask the user whether to show it on the page. If yes:
+When `project.json` lists an `explainer-video` or `product-video` output (`demo-recording` in older projects) with a non-null `entry`, ask the user whether to show it on the page. If yes:
 - Link to the file in place; do not copy it. The path is `../` plus the `entry` value, for example `../video/why-is-the-sky-blue.mp4` or `../demo/index.html`.
 - A video file (`.mp4`, `.webm`): embed it with `<video controls preload="metadata" src="../video/<file>">` in the hero or the How It Works section, with a text label stating what it shows.
 - An HTML entry: link to it from a secondary CTA ("Watch the demo").

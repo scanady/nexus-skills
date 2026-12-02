@@ -15,7 +15,7 @@ metadata:
   scope: workflow
   output-format: document
   archetype: workflow-conversational
-  related-skills: data-analysis-business-performance, design-research-ux-researcher, design-research-ux-artifacts
+  related-skills: data-analysis-business-performance, design-research-ux-researcher
 ---
 
 # Product Discovery & Spec Toolkit

@@ -124,7 +124,7 @@ Go/no-go: [YES / NO / CONDITIONAL — one-sentence rationale]
 Pair with:
 - `product-spec-brainstorming` to explore requirements before a diagnostic
 - `product-spec-prd-generator` when the go/no-go is YES and a full PRD is needed
-- `design-research-ux-artifacts` if user definition needs depth
+- `design-research-ux-researcher` if user definition needs depth
 
 ## Constraints
 

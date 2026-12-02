@@ -2,7 +2,7 @@
 
 Several skills can build outputs for the same subject in one shared project folder. Each skill owns one subfolder. They exchange material only through `shared/` and `project.json`. Every skill works alone, and in any order: a missing file means "do your normal research or capture", never an error.
 
-The skills that follow this layout: `design-visual-explainer-video` (`video/`), `design-product-overview-builder` (`overview/`), `design-product-overview-recorder` (`demo/`), and `design-scroll-storytelling` (`scroll/`).
+The skills that follow this layout: `design-visual-video` (`video/` for an explainer, `demo/`, `overview-video/`, and `walkthrough-<part>/` for product videos), `design-product-overview-builder` (`overview/`), and `design-scroll-storytelling` (`scroll/`).
 
 ## Layout
 
@@ -31,7 +31,7 @@ The user picks `<parent>` and names `<project>`. Ask for both unless the prompt 
 1. When `<parent>/<project>/project.json` exists, **join** the project. Read `project.json` and everything in `shared/` before you research, capture, or generate anything.
 2. When the folder does not exist, **create** it: `project.json`, `README.md`, and an empty `shared/`.
 3. When the folder exists without `project.json` and is not empty, stop and ask the user. Never adopt a folder you did not create.
-4. Pick your output folder. Use your skill's default name (`video`, `overview`, `demo`, `scroll`). When `project.json` already lists that folder for another run, ask the user for a suffix, such as `video-vertical`. Never write into an existing output folder that is not yours to update.
+4. Pick your output folder. Use your skill's default name (`video`, `demo`, `overview-video`, `walkthrough-<part>`, `overview`, `scroll`). When `project.json` already lists that folder for another run, ask the user for a suffix, such as `video-vertical`. Never write into an existing output folder that is not yours to update.
 
 ## Write rules
 
@@ -58,7 +58,7 @@ All paths in these files are relative to the project folder and use forward slas
   "outputs": [
     {
       "dir": "video",
-      "skill": "design-visual-explainer-video",
+      "skill": "design-visual-video",
       "kind": "explainer-video",
       "entry": "video/why-is-the-sky-blue.mp4",
       "status": "delivered",
@@ -69,7 +69,7 @@ All paths in these files are relative to the project folder and use forward slas
 ```
 
 - `name` is the project folder name. `title` is the human title; set it once, change it only when the user asks.
-- One `outputs` entry per output folder, keyed by `dir`. `kind` is one of `explainer-video`, `product-overview`, `demo-recording`, `scroll-story`. `entry` is the main deliverable, or `null` until there is one. `status` is `in-progress` or `delivered`. `updated` is an ISO date.
+- One `outputs` entry per output folder, keyed by `dir`. `kind` is one of `explainer-video`, `product-video`, `product-overview`, `scroll-story`. (A project made before the video skills were merged may list `demo-recording`, and the skill names `design-visual-explainer-video` or `design-visual-product-video`: treat them as `product-video` and `design-visual-video`.) `entry` is the main deliverable, or `null` until there is one. `status` is `in-progress` or `delivered`. `updated` is an ISO date.
 - When `schema` is greater than 1, read the fields you know, keep the rest, and tell the user the folder was made by a newer version.
 
 ## README.md

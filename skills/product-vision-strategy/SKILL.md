@@ -10,7 +10,7 @@ metadata:
   role: product-strategist
   scope: design
   output-format: document
-  related-skills: product-strategy-okr-specialist, design-system-architect
+  related-skills: product-strategy-okr-specialist
 ---
 
 # Product Vision & Strategy

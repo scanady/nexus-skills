@@ -13,7 +13,7 @@ metadata:
   scope: analysis
   output-format: report
   priority: specific
-  related-skills: research-market-opportunity, research-market-researcher, strategy-planning-startup, product-strategy-validator, data-analysis-business-performance, design-research-lean-ux
+  related-skills: research-market-opportunity, research-market-researcher, strategy-planning-startup, product-strategy-validator, data-analysis-business-performance
 ---
 
 # Opportunity Assessment
@@ -195,7 +195,6 @@ This skill evaluates one specific opportunity. It should stay separate from adja
 
 - **`research-market-opportunity`** — Generates new ideas, scans markets, maps unmet needs, and creates opportunity briefs before assessment.
 - **Portfolio prioritizer** — Compares many assessed opportunities and allocates time, capital, and sequencing across the user's active and backlog portfolio.
-- **`design-research-lean-ux`** — This skill names one cheapest test. Hand off when a `Validate` or `Launch` call needs a full experiment backlog, hypothesis set, and outcome tracking.
 - **Market research specialist** — Produces evidence-backed market sizing, competitor maps, and customer research when this assessment flags low-confidence market assumptions.
 
 ## Knowledge Reference
