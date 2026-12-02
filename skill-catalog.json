@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-02T05:51:36Z",
+  "generated_at": "2026-12-02T14:29:15Z",
   "sources": [
     {
       "id": "source-1",
@@ -12,11 +12,11 @@
   ],
   "summary": {
     "total_skills": 144,
-    "evaluated": 97,
+    "evaluated": 96,
     "parse_errors": 0,
-    "avg_usage_value": 2.69,
-    "avg_executability": 1.92,
-    "avg_invocability": 1.44,
+    "avg_usage_value": 2.67,
+    "avg_executability": 1.9,
+    "avg_invocability": 1.42,
     "security_risk_distribution": {
       "low": 113,
       "medium": 28,
@@ -1887,28 +1887,28 @@
       }
     },
     {
-      "name": "content-technical-onboarding-docs",
+      "name": "content-technical-project-docs",
       "disable_model_invocation": false,
       "source_id": "source-1",
-      "path": "content-technical-onboarding-docs/SKILL.md",
+      "path": "content-technical-project-docs/SKILL.md",
       "url": null,
       "plugins": [
         "content"
       ],
       "frontmatter": {
-        "name": "content-technical-onboarding-docs",
+        "name": "content-technical-project-docs",
         "disable_model_invocation": false,
-        "description": "Create user-friendly project onboarding docs that lead readers functionally first: a functional README, functional quickstart guides, and a separate technical overview. Use when asked to \"write a README\", \"create quickstart guides\", \"document onboarding paths\", \"write a technical overview\", or \"generate getting started docs\" for a repo.",
+        "description": "Write the docs that turn a repository visitor into a user or contributor: a README that hooks a stranger and shows the project working, goal-based quickstart guides, a contributing guide, and a technical overview. Use when asked to \"write a README\", \"make the README more engaging\", \"create quickstart guides\", \"write a contributing guide\", or \"write a technical overview\".",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.2.0",
-          "triggers": "generate readme overview, build onboarding docs, write functional readme, design getting started flow, create quickstart guides, write technical overview, refresh project docs, map documentation path, design power user shortcuts, plan proficiency progression",
+          "version": "1.3.0",
+          "triggers": "improve project readme, fix readme first impression, add screenshots to readme, build onboarding docs, design getting started flow, document onboarding paths, onboard new contributors, generate getting started docs, refresh project docs",
           "role": "technical-documentation-architect",
           "scope": "documentation",
           "output_format": "document",
-          "related_skills": "content-technical-doc-coauthoring"
+          "related_skills": "content-technical-doc-coauthoring, content-copy-clear-writing"
         }
       },
       "structure": {
@@ -1917,62 +1917,39 @@
         "has_agents": false,
         "has_assets": false,
         "has_license_file": false,
-        "file_count": 5,
-        "estimated_tokens": 856,
+        "file_count": 8,
+        "estimated_tokens": 1498,
         "complexity_class": "detailed",
         "skill_pattern": "A"
       },
       "evaluation": {
-        "name": "content-technical-onboarding-docs",
         "usage_value": {
-          "score": 4,
-          "rationale": "Domain-specific skill with clear purpose.",
-          "sub_scores": {
-            "problem_clarity": 5,
-            "audience_breadth": 3,
-            "capability_gap": 3,
-            "actionability": 4,
-            "reusability": 3
-          },
-          "weighted_score": 3.7,
-          "domain_calibration_bonus": 0,
-          "method_version": "weighted-v2"
+          "score": 0,
+          "rationale": "Not evaluated"
         },
         "security_risk": {
           "rating": "medium",
-          "rationale": "Evaluated from scanner signals.",
           "findings": [
             "References credentials/secrets"
           ],
-          "sub_scores": {
-            "data_privacy": 3,
-            "prompt_injection": 5,
-            "illegal_content": 5,
-            "bias": 5,
-            "system_integrity": 5,
-            "untrusted_communication": 5
-          }
+          "rationale": "Evaluated from scanner signals."
         },
         "executability": {
-          "score": 3,
-          "completeness": 4,
-          "determinism": 3,
-          "consistency": 4,
-          "usability": 4,
-          "rationale": "Workflow is well-structured with clear guidance."
+          "score": 0,
+          "rationale": "Not evaluated"
         },
         "invocability": {
-          "score": 3,
-          "rationale": "Name and triggers clearly signal skill purpose."
+          "score": 0,
+          "rationale": "Not evaluated"
         },
         "over_specification_risk": {
           "flagged": false,
-          "rationale": "Provides generalizable patterns."
+          "rationale": "Not evaluated"
         },
-        "core_capabilities": "Create user-friendly project onboarding docs that lead readers functionally first: a functional README, functional quickstart guides, and a separate technical overview.",
-        "external_requirements_indicator": "has-external-dependencies",
+        "core_capabilities": "Write the docs that turn a repository visitor into a user or contributor: a README that hooks a stranger and shows the project working, goal-based quickstart guides, a contributing guide, and a technical overview. Use when asked to \"write a README\", \"make the README more engaging\", \"create quickstart guides\", \"write a contributing guide\", or \"write a technical overview\".",
+        "external_requirements_indicator": "unknown",
         "external_requirements": [
-          "none"
+          "unknown"
         ],
         "script_languages": [
           "none"

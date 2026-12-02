@@ -64,7 +64,7 @@ Pick directories that matter for orientation. Don't list every folder.
 
 ## Linking Strategy
 
-- Link from README "Additional resources" into technical overview.
+- Link from README "How it works" section into technical overview. Link from the contributing guide's "Find your way around" section when that guide exists.
 - Link from quickstart "Next steps" and "Going further" when internals help reader continue.
 - Link from inside technical overview into specific source files via relative paths — power user navigates by code, not prose.
 - Add short "Where to start reading" subsection near top so contributors jump straight to relevant section.
