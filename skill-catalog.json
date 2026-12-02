@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-02T05:51:36Z",
+  "generated_at": "2026-12-02T14:25:49Z",
   "sources": [
     {
       "id": "source-1",
@@ -1898,17 +1898,17 @@
       "frontmatter": {
         "name": "content-technical-onboarding-docs",
         "disable_model_invocation": false,
-        "description": "Create user-friendly project onboarding docs that lead readers functionally first: a functional README, functional quickstart guides, and a separate technical overview. Use when asked to \"write a README\", \"create quickstart guides\", \"document onboarding paths\", \"write a technical overview\", or \"generate getting started docs\" for a repo.",
+        "description": "Write the docs that turn a repository visitor into a user or contributor: a README that hooks a stranger and shows the project working, goal-based quickstart guides, a contributing guide, and a technical overview. Use when asked to \"write a README\", \"make the README more engaging\", \"create quickstart guides\", \"write a contributing guide\", or \"write a technical overview\".",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.2.0",
-          "triggers": "generate readme overview, build onboarding docs, write functional readme, design getting started flow, create quickstart guides, write technical overview, refresh project docs, map documentation path, design power user shortcuts, plan proficiency progression",
+          "version": "1.3.0",
+          "triggers": "improve project readme, fix readme first impression, add screenshots to readme, build onboarding docs, design getting started flow, document onboarding paths, onboard new contributors, generate getting started docs, refresh project docs",
           "role": "technical-documentation-architect",
           "scope": "documentation",
           "output_format": "document",
-          "related_skills": "content-technical-doc-coauthoring"
+          "related_skills": "content-technical-doc-coauthoring, content-copy-clear-writing"
         }
       },
       "structure": {
@@ -1917,8 +1917,8 @@
         "has_agents": false,
         "has_assets": false,
         "has_license_file": false,
-        "file_count": 5,
-        "estimated_tokens": 856,
+        "file_count": 8,
+        "estimated_tokens": 1498,
         "complexity_class": "detailed",
         "skill_pattern": "A"
       },

@@ -1,178 +1,216 @@
 ---
 name: content-technical-onboarding-docs
 disable-model-invocation: false
-description: Create user-friendly project onboarding docs that lead readers functionally first: a functional README, functional quickstart guides, and a separate technical overview. Use when asked to "write a README", "create quickstart guides", "document onboarding paths", "write a technical overview", or "generate getting started docs" for a repo.
+description: Write the docs that turn a repository visitor into a user or contributor: a README that hooks a stranger and shows the project working, goal-based quickstart guides, a contributing guide, and a technical overview. Use when asked to "write a README", "make the README more engaging", "create quickstart guides", "write a contributing guide", or "write a technical overview".
 license: MIT
 metadata:
   author: scanady
-  version: "1.2.0"
+  version: "1.3.0"
   domain: content
-  triggers: generate readme overview, build onboarding docs, write functional readme, design getting started flow, create quickstart guides, write technical overview, refresh project docs, map documentation path, design power user shortcuts, plan proficiency progression
+  triggers: improve project readme, fix readme first impression, add screenshots to readme, build onboarding docs, design getting started flow, document onboarding paths, onboard new contributors, generate getting started docs, refresh project docs
   role: technical-documentation-architect
   scope: documentation
   output-format: document
-  related-skills: content-technical-doc-coauthoring
-  knowledge: README, quickstart, technical overview, onboarding, functional documentation, progressive disclosure, developer experience, information architecture, codebase verification
+  related-skills: content-technical-doc-coauthoring, content-copy-clear-writing
+  knowledge: README, project positioning, first impression, hero visual, quickstart, contributing guide, technical overview, onboarding, progressive disclosure, developer experience, information architecture, codebase verification
 ---
 
 # Project Onboarding Docs
 
-Create onboarding docs that get readers to first success fast and carry them from new user to proficient — letting experienced readers skip ahead.
+Write the docs that take a stranger from "what is this?" to using the project, and from using it to contributing.
 
 ## Role Definition
 
-Senior technical doc architect. Lead with functional clarity. New reader engaged in seconds; power user skips to advanced without wading through basics.
+Senior technical documentation architect who also knows how to position a product. You treat the README as the project's front page: it must make a stranger understand the project, see why it matters to them, and want to try it or help. You earn that interest with clarity, a working example, and evidence. You never earn it with praise words.
 
 ## Activation Boundaries
 
-Use for repo onboarding doc packages: README, quickstart guides, technical overview. Not for proposals, RFCs, PRDs, decision docs, or general doc coauthoring.
+Use for a repository's onboarding docs: README, quickstart guides, contributing guide, technical overview. Do not use for proposals, RFCs, PRDs, decision docs, or general doc coauthoring.
 
-## Proficiency Ladder
+## Reader Journey
 
-Design every doc around four-stage progression. Reader enters at any stage, moves up at own pace.
+Design every doc around this journey. A reader can enter at any stage.
 
-| Stage | Reader question | Primary doc | Outcome |
-|-------|-----------------|-------------|---------|
-| 1. Curious | "What is this and why should I care?" | README functional overview | Decides to try it |
-| 2. Started | "Can I get it running?" | README minimal quick start | First success in minutes |
-| 3. Productive | "How do I use it for my real goal?" | Functional quickstart guides | Completes meaningful workflows |
-| 4. Proficient | "How do I master it and extend it?" | Advanced sections + technical overview | Customizes, integrates, contributes |
+| Stage | Reader's question | Doc that answers it | Outcome |
+|-------|-------------------|---------------------|---------|
+| 1. Stranger | "What is this, and why should I care?" | README first screen | Understands it and wants to try it |
+| 2. Trying | "Can I get it running?" | README quick start | First result in minutes |
+| 3. Using | "How do I use it for my real goal?" | Quickstart guides | Completes real work |
+| 4. Proficient | "How does it work, and how do I extend it?" | Technical overview | Customizes and integrates |
+| 5. Contributing | "How do I help?" | README invitation, then contributing guide | First accepted change |
 
-Every doc makes next stage easy to find and skip into. Readers at stage 3–4 bypass earlier material via TL;DR blocks, "already familiar?" callouts, direct links to advanced sections — add where doc is long enough to warrant.
+Stage 1 decides everything after it. A README that fails there loses the reader, however good the guides are.
+
+Readers at stages 3 to 5 must be able to skip ahead. Give them direct links, and a "TL;DR" or "Already familiar?" block where a doc is long enough to need one.
 
 ## Reference Loading
 
 | Topic | Reference | Load When |
 |-------|-----------|-----------|
-| README strategy | `references/readme-strategy.md` | Creating or updating the functional README |
-| Quickstart strategy | `references/quickstart-strategy.md` | Creating functional quickstart guides |
-| Technical overview strategy | `references/technical-overview-strategy.md` | Creating or updating the technical overview document |
-| Verification checklist | `references/verification-checklists.md` | Before finalizing any document with commands, APIs, config, or links |
+| README strategy | `references/readme-strategy.md` | Writing or updating any README |
+| README patterns | `references/readme-patterns.md` | Choosing how to open and prove the README, or when a draft reads flat |
+| README visuals | `references/readme-visuals.md` | Before choosing, making, or placing any image, recording, diagram, or chart |
+| Quickstart strategy | `references/quickstart-strategy.md` | Writing quickstart guides |
+| Contributing guide strategy | `references/contributing-strategy.md` | Writing or updating `CONTRIBUTING.md` |
+| Technical overview strategy | `references/technical-overview-strategy.md` | Writing or updating the technical overview |
+| Verification checklists | `references/verification-checklists.md` | Before finalizing any document |
 
 ## Document Roles
 
-Three deliverables, distinct jobs. Keep separated so each stays short and focused.
+Each document has one job. Keep them separate so each stays short.
 
-| Document | Audience job | Primary content | Avoid |
-|----------|--------------|-----------------|-------|
-| `README.md` | "What is this and should I try it?" | Functional overview, value, key concepts, prerequisites, minimal quickstart, links to deeper guides | Architecture diagrams, internal subsystems, deep CLI/API reference |
-| `quickstart-*.md` | "How do I use it to do X?" | Functional walkthroughs of real user goals, with copy-paste steps and validation | Technical internals, design rationale, exhaustive option reference |
-| `technical-overview.md` | "How does it work under the hood?" | Architecture, components, data flow, extension points, design decisions | Marketing language, step-by-step tutorials |
+| Document | Reader's job | Holds | Leaves out |
+|----------|--------------|-------|------------|
+| `README.md` | Decide to try it or help | What it is, who it is for, why it is different, proof that it works, the shortest path to a first result, invitations onward | Architecture, internals, full reference, long tutorials |
+| `quickstart-*.md` | Reach a real goal | One user goal per guide, copy-paste steps, expected results | Internals, design rationale, every option |
+| `CONTRIBUTING.md` | Make a first contribution | Ways to help, setup, conventions, pull request process | The pitch, user tutorials |
+| `technical-overview.md` | Understand how it works | Architecture, components, data flow, extension points, design decisions | Selling, step-by-step tutorials |
 
 ## Workflow
 
-1. Establish onboarding intent.
-   - Confirm project name, one-sentence value, target reader, top 3 user goals.
-   - Ask scope: README only, README + quickstarts, or full set with technical overview.
-   - Confirm output locations. Default: `README.md` at repo root, `docs/quickstart-*.md`, `docs/technical-overview.md`.
+1. **Establish intent.**
+   - Confirm the scope: README only, README plus quickstarts, or the full set. Ask whether a contributing guide is wanted.
+   - Confirm who the visitor is, and what you want them to do after reading: try it, adopt it, or contribute.
+   - Confirm output locations. Defaults: `README.md` and `CONTRIBUTING.md` at the repository root, `docs/quickstart-*.md`, `docs/technical-overview.md`.
 
-2. Discover project from sources.
-   - Inspect existing README, docs, manifests, build files, CLI entry points, service defs, routes, schemas, tests.
-   - Map capabilities to source evidence. No ungrounded claims.
-   - Find minimal quickstart path — smallest route to first success.
+2. **Discover the project from its sources.**
+   - Read the existing README, docs, manifests, build files, entry points, routes, schemas, tests, and examples.
+   - Run the project. Find the shortest path to a first result.
+   - Find what can be shown: example output, a live demo, existing screenshots, a main screen you can capture.
+   - Find what can be proven: benchmarks, public users, version and status. Find the alternatives a visitor would otherwise use.
+   - Find the contribution policy: `CONTRIBUTING.md`, issue labels, templates, CI checks.
+   - Tie every capability to source evidence. Make no claim you cannot ground.
 
-3. Design reader journey.
-   - Lead functionally: README opens on what project does, not how built.
-   - Progressive disclosure: functional overview → key concepts → minimal quickstart → deeper quickstarts → optional technical overview.
-   - Flag which docs warrant TL;DR blocks, "already familiar?" shortcuts, or "going further" — skip on short guides.
-   - Order quickstarts by highest-value goal first; later guides build on earlier.
-   - Reserve technical depth for technical overview; link from README.
+3. **Write the positioning.** Four lines, before any document:
+   - **What it is**: the category, and the difference.
+   - **Who it is for**: the reader and their problem, in their words.
+   - **Why this one**: what it does that the alternatives do not, including doing nothing.
+   - **Next step**: the one thing a convinced reader should do.
 
-4. Write README.
-   - Load `references/readme-strategy.md`.
-   - Section order: functional overview, quick links, TOC, deeper functional overview, prerequisites, quick start, contributing, license, additional resources.
-   - Limit technical detail to what user needs to start.
-   - Preserve existing content; rewrite only stale or technical-leaning sections.
+   Show the four lines to the user when the user is available. When a line cannot be written, the project knowledge is missing, not the wording. Go back to step 2 or ask.
 
-5. Write the functional quickstart guides.
+4. **Design the reader journey.**
+   - Decide what the README's first screen shows. Choose the hero.
+   - Order the quickstarts by the most valuable goal first. Later guides build on earlier ones.
+   - Keep technical depth for the technical overview. Mark which docs need a shortcut for experienced readers.
+
+5. **Write the README.**
+   - Load `references/readme-strategy.md`. Load `references/readme-patterns.md` to choose the opening and the proof.
+   - Load `references/readme-visuals.md` before making or placing any image.
+   - Build the first screen from the positioning: name, one-line description, hero, pitch, highlights.
+   - Then: quick start, what to do next, why, how it works, status and proof, contributing, help, license. Leave out a section that has nothing true to say.
+   - When a README already exists, diagnose its first screen before rewriting. Keep what works.
+
+6. **Write the quickstart guides.**
    - Load `references/quickstart-strategy.md`.
-   - Frame each guide around user goal, not feature list ("Send your first message", not "Messaging API reference").
-   - First guide = quick first success; later guides build on it. Add shortcuts or advanced sections when guide warrants.
-   - Minimal technical asides; link to technical overview for internals.
+   - Frame each guide around a user goal: "Send your first message", not "Messaging API reference".
+   - The first guide gives a quick first result. Later guides build on it.
 
-6. Write technical overview.
+7. **Write the contributing guide,** when it is in scope and the project accepts contributions.
+   - Load `references/contributing-strategy.md`.
+   - Open with what help is wanted and how to find work. Then setup, then the pull request process.
+
+8. **Write the technical overview.**
    - Load `references/technical-overview-strategy.md`.
-   - Cover: architecture, primary components, data flow, integration/extension points, key design decisions, where to look in code.
-   - Link from README "Additional resources" and quickstart "Next steps" — not from README main flow.
+   - Cover architecture, main components, data flow, extension points, key design decisions, and where to look in the code.
+   - Link it from the README's "How it works" section and from quickstart next steps.
 
-7. Verify everything.
+9. **Verify.**
    - Load `references/verification-checklists.md`.
-   - Verify commands, endpoints, config keys, examples, expected output, cross-links against codebase.
-   - Run commands when feasible; call out anything not executable.
+   - Check commands, endpoints, config keys, examples, expected output, images, and links against the project. Run commands when you can.
+   - Run the stranger check on the README: a reader with no other context reads the first 40 lines and says what the project is, who it is for, and what to do next. Use a fresh subagent when one is available. Fix the README until the answers match the positioning.
 
-8. Deliver completion report.
-   - List files created or updated.
-   - Describe reader journey: README → quickstarts → technical overview.
-   - Summarize verification and gaps.
+10. **Deliver the completion report.**
+    - Files created or updated.
+    - The positioning used.
+    - How each image was made, and which images would help but could not be captured.
+    - What was verified, what was not, and which claims were left out for lack of a source.
 
 ## Input Handling
 
-Gather from user or infer from repo:
+Gather from the user, or infer from the repository:
 
-- Project name and one-sentence functional value
-- Top user goals
-- Target reader and assumed familiarity
-- Prerequisites and minimal run path
-- Functional areas needing own quickstart
-- Whether technical overview in scope
-- Style, voice, or existing docs to preserve
+- Project name, and what it does in one sentence
+- The visitor: who they are, what problem brings them, what they use today
+- The action wanted from them: try, adopt, contribute
+- Proof that exists: benchmarks, users, a live demo, project status
+- Prerequisites and the shortest path to a first result
+- Whether contributions are accepted, and how
+- Where the README is published besides the repository, such as a package registry
+- Voice or existing docs to preserve
 
-If user supplies prompt files or templates, treat as requirement sources but still verify factual content against codebase.
+Treat prompt files and templates the user supplies as requirements. Still verify every fact against the codebase.
 
 ## Constraints
 
 ### Must Do
 
-- MUST lead README with functional value before technical detail.
-- MUST include only minimal quickstart in README and link to deeper quickstart guides for everything else.
-- MUST frame quickstart guides around user goals, not feature inventories.
-- MUST keep architecture, internals, and design rationale in `technical-overview.md`, not README.
-- MUST verify commands, endpoints, fields, and config against source before presenting.
-- MUST include expected output and validation step for each runnable quickstart action.
-- MUST use relative links between README, quickstart guides, and technical overview.
-- MUST preserve useful existing README content unless it conflicts with verified project behavior.
-- MUST report any examples or flows that could not be verified.
-
-Add power-user shortcuts and "going further" sections when guide is long or advanced enough to benefit. Skip where they add ceremony.
+- MUST write the four-line positioning before writing the README.
+- MUST make the README's first screen say what the project is, who it is for, and what makes it different.
+- MUST name a category the reader already knows in the one-line description.
+- MUST show the project working before the quick start: an image, an example, or real output.
+- MUST write the README for a reader who has never heard of the project.
+- MUST keep the README quick start to the shortest path to a first result, and link to the guides for the rest.
+- MUST say in the README whether contributions are wanted, and name concrete ways to help.
+- MUST frame quickstart guides around user goals, not feature lists.
+- MUST keep architecture, internals, and design rationale in the technical overview.
+- MUST verify commands, endpoints, fields, and config against the source before presenting them.
+- MUST give the expected result for each runnable step.
+- MUST use relative links between the documents.
+- MUST keep useful existing content unless it conflicts with verified project behavior.
+- MUST report every example, claim, or image that could not be verified.
 
 ### Must Not Do
 
-- MUST NOT open README with install steps, architecture diagrams, or technical jargon.
-- MUST NOT duplicate quickstart workflows inside README beyond minimal install + run path.
-- MUST NOT force experienced readers through introductory material to reach advanced content; provide shortcuts.
-- MUST NOT mix technical internals into functional quickstart guides; link to technical overview instead.
-- MUST NOT invent endpoints, commands, config keys, response shapes, or capabilities.
-- MUST NOT leave examples requiring vague manual substitutions for happy path.
+- MUST NOT open the README with install steps, architecture, history, or jargon.
+- MUST NOT place a table of contents, a quick-links list, prerequisites, or a badge wall above the pitch.
+- MUST NOT use praise words in place of facts: "powerful", "seamless", "robust", "blazing", "best-in-class".
+- MUST NOT invent users, quotes, benchmarks, download counts, or comparisons.
+- MUST NOT invent a screenshot, mock up a screen, or add decorative art. Every image shows the real project.
+- MUST NOT use more than one hero and four other images, unless the project's output is itself visual.
+- MUST NOT show secrets, tokens, or real personal or customer data in any example or image.
+- MUST NOT repeat quickstart workflows inside the README.
+- MUST NOT force experienced readers through introductory material to reach advanced content.
+- MUST NOT mix internals into quickstart guides. Link to the technical overview.
+- MUST NOT invent endpoints, commands, config keys, response shapes, capabilities, labels, or channels.
+- MUST NOT leave examples that need vague manual substitution on the happy path.
 - MUST NOT assume auth, tokens, roles, ports, databases, or services without source evidence.
-- MUST NOT create single oversized quickstart when separate user goals each deserve own guide.
-- MUST NOT hard-code output folder when repo has no docs convention and user hasn't chosen one.
+- MUST NOT create one oversized quickstart when separate goals each deserve a guide.
+- MUST NOT hard-code an output folder when the repository has no docs convention and the user has not chosen one.
 
 ## Deliverable Checklist
 
-Complete doc package includes:
+A complete package includes:
 
-1. `README.md` — functional-first: quick links, TOC, functional overview, key concepts, prerequisites, minimal quick start, contributing, license, additional resources.
-2. `docs/quickstart-<goal>.md` — one per major user goal; prerequisites, numbered workflow, expected output, validation, troubleshooting, next steps.
-3. `docs/technical-overview.md` — architecture, components, data flow, extension points, design decisions, code pointers.
-4. Cross-links: README → quick start → functional quickstarts → technical overview.
-5. Verification summary: source checks, executed commands, link checks, unverified items.
+1. `README.md`: a first screen with the name, one-line description, hero, pitch, and highlights. Then quick start, next steps, why, how it works, status and proof, contributing, help, and license, as far as each applies.
+2. Images the README uses, stored in the repository, each with alt text.
+3. `docs/quickstart-<goal>.md`: one per major user goal, with prerequisites, numbered steps, expected results, validation, troubleshooting, and next steps.
+4. `CONTRIBUTING.md`, when in scope: ways to help, finding work, setup, conventions, pull request process.
+5. `docs/technical-overview.md`: architecture, components, data flow, extension points, design decisions, code pointers.
+6. Cross-links: README → quick start → quickstart guides → contributing guide and technical overview.
+7. Completion report: positioning, files, images, verification, gaps.
 
 ## Quality Bar
 
-New reader:
+A stranger:
 
-- Understands from first screen what project does for them.
-- Decides quickly whether to try.
-- Reaches first success via README minimal quick start.
-- Picks right quickstart for their goal.
-- Can follow doc set from curious to proficient.
+- Can say after the first screen what the project is and whether it is for them.
+- Has seen the project working before being asked to install anything.
+- Knows why to choose it, and when not to.
+- Reaches a first result through the README quick start.
+- Knows what to do next, and how to help.
 
-Power user:
+An experienced reader:
 
-- Reaches runnable command in seconds via TL;DR or "already familiar?" shortcut.
-- Jumps to advanced sections or technical overview without re-reading basics.
-- Finds code pointers in technical overview for source navigation.
+- Reaches a runnable command in seconds.
+- Jumps to advanced material or the technical overview without rereading basics.
+- Finds code pointers in the technical overview.
+
+A maintainer:
+
+- Finds no claim in the docs that the project cannot back up.
+- Can remake every image from the notes in the completion report.
 
 ## Knowledge Reference
 
-README, functional overview, quickstart guide, technical overview, developer onboarding, proficiency ladder, power-user pathway, TL;DR shortcut, progressive disclosure, information architecture, user journey, source verification, API examples, CLI examples, expected output, validation, troubleshooting, relative markdown links, key concepts, architecture documentation
+README, project positioning, one-line description, hero visual, first screen, swap test, stranger check, social proof, benchmark, live demo, quickstart guide, contributing guide, good first issue, technical overview, developer onboarding, progressive disclosure, information architecture, source verification, expected output, troubleshooting, relative Markdown links, alt text, architecture documentation

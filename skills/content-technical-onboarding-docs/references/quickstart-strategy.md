@@ -33,7 +33,7 @@ Follow this order. Optional sections apply when guide is long or advanced enough
 
 1. **Title** — Goal-oriented: "Send your first message", "Import a dataset", "Run your first analysis".
 2. **Who this is for** — One or two sentences: reader and situation.
-3. **What you will accomplish** — Short bullet list of outcomes.
+3. **What you will accomplish** — Short bullet list of outcomes. When the result can be shown, show it here: the finished screen, the output, or the file the reader will have at the end.
 4. **Already familiar?** *(optional)* — Power-user shortcut: TL;DR commands or direct link to advanced section.
 5. **Prerequisites** — Link back to README quick start, plus anything specific to this guide.
 6. **Workflow** — Two to four numbered steps from start to outcome.
@@ -100,6 +100,7 @@ Few lines per item. Link out; don't expand inline.
 
 ## Progression Principles
 
+- Show the end result before the first step, so the reader knows what they are working toward.
 - Open with step that produces visible progress fast.
 - Build forward: create/initialize → use → validate → extend.
 - Save IDs, tokens, filenames, or generated values explicitly before later steps reference them.
