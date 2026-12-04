@@ -1,5 +1,37 @@
 # Changelog
 
+## [2.0.0](https://github.com/scanady/nexus-skills/compare/nexus-agents-v1.4.0...nexus-agents-v2.0.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* **engineering-github-repo-standards:** references/script-template.sh and .ps1 are removed. The skill applies rulesets instead of classic branch protection. Version 3.0.0.
+* **content-technical-project-docs:** content-technical-onboarding-docs is now content-technical-project-docs. Remove the old skill and install the new name.
+* **design-ux-application:** nine design skills are removed. Use design-ux-application for application UX, and a visual design skill for the visual system.
+* **design-visual-video:** design-visual-explainer-video and design-product-overview-recorder are removed. Install design-visual-video instead.
+
+### Features
+
+* add site-readiness skill and remove dangling skill references ([a2e0acc](https://github.com/scanady/nexus-skills/commit/a2e0acce513d1db92e8e9f79c39d924f6cabdc4c))
+* **content-technical-onboarding-docs:** make the README hook a first-time visitor ([607acd5](https://github.com/scanady/nexus-skills/commit/607acd5d2e5c1befd5061da2d3aba1f596bcefab))
+* **content-technical-project-docs:** design documents for the rendered page ([f7f71a4](https://github.com/scanady/nexus-skills/commit/f7f71a4bf17f22d0394ae307b38df300dfe13faf))
+* **content-technical-project-docs:** rename content-technical-onboarding-docs ([6c9b8bf](https://github.com/scanady/nexus-skills/commit/6c9b8bfe3f4f5041d349d75c42c1f835c1438254))
+* **design-ux-application:** add one application UX skill and retire nine overlapping skills ([0fa3f22](https://github.com/scanady/nexus-skills/commit/0fa3f22796d4f24746a9fdb39b48a1f03e820bc9))
+* **design-visual-video:** merge the explainer and product video skills into one ([cf188cb](https://github.com/scanady/nexus-skills/commit/cf188cbe882109f1f9c6539a14c4ea0fec416bb9))
+* **devops-deploy-site-readiness:** add site launch-readiness skill ([f618382](https://github.com/scanady/nexus-skills/commit/f618382e8f06e76c6d7badf62784146f9c599aa7))
+* **engineering-github-repo-standards:** apply rulesets and fix broken API calls ([bad0edb](https://github.com/scanady/nexus-skills/commit/bad0edbec8f8759d6937020159f96a1b59d36528))
+* **explainer-video:** add speech check, fresh reviews, viewer checks, and folder guards ([165db80](https://github.com/scanady/nexus-skills/commit/165db807e97a66383f4021d35961cfd3e74ed1c5))
+* **explainer-video:** add speech check, fresh reviews, viewer checks, and folder guards ([1a9b6d9](https://github.com/scanady/nexus-skills/commit/1a9b6d958f5fa370db55aca880eba753f0ea287c))
+* repo-standards rulesets (3.0.0) and render-aware project docs (1.4.1) ([427fe14](https://github.com/scanady/nexus-skills/commit/427fe14e34e9c2f8dfc66055284def689d907b9c))
+* shared project folder for explainer, overview, recorder, and scroll skills ([934a390](https://github.com/scanady/nexus-skills/commit/934a390059a11506431252f74749323095ffe1b4))
+* shared project folder for explainer, overview, recorder, and scroll skills ([0d13a83](https://github.com/scanady/nexus-skills/commit/0d13a839b409b21807dea33349f84d8308e435a3))
+
+
+### Bug Fixes
+
+* **skills:** remove references to skills that are not in this repo ([f1b3b79](https://github.com/scanady/nexus-skills/commit/f1b3b79545cad7b108937a4ba4bc52de0fd16a44))
+* track scaffolder starter .claude/CLAUDE.md shim ([c7aed2b](https://github.com/scanady/nexus-skills/commit/c7aed2b35af1df924676c67ba7974e8aed408e06))
+
 ## [1.4.0](https://github.com/scanady/nexus-skills/compare/nexus-agents-v1.3.0...nexus-agents-v1.4.0) (2026-10-04)
 
 
