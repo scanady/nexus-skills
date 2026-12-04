@@ -27,7 +27,7 @@ Most READMEs of widely used projects carry one to three images besides badges an
 | Form | Use for | Avoid when |
 |------|---------|------------|
 | Code block with real output | Command-line tools, libraries, APIs | The appeal is how it looks, such as color or layout |
-| Screenshot | Applications, dashboards, styled terminal output | The screen is mostly empty or holds private data |
+| Screenshot | Applications, dashboards, styled terminal output | The screen is mostly empty or holds private data. A tall, narrow screen needs the handling in "Fit the Page" |
 | Short recording (GIF or video) | An interaction that a still cannot show: fuzzy search, drag and drop, live update | A still image tells the same story |
 | Diagram | A platform with several parts, a flow with three or more steps | The diagram would show internals. Those belong in the technical overview |
 | Chart | A measured comparison | The method is not published |
@@ -43,7 +43,10 @@ Capture from the real project while it runs. Use whatever screenshot, browser, o
 
 - Fill the screen with realistic sample data. Use no real names, emails, keys, or customer data.
 - Show the state that proves the value: the finished result, not an empty first screen.
-- Set the window to 1280 to 1600 pixels wide. Crop to the subject. Hide browser chrome, bookmarks, and unrelated tabs.
+- Show one subject, not the whole window. Pick the part of the screen that answers the reader's question: the result, the chart, the card. Leave out navigation, sidebars, banners, and anything the reader must ignore to find the point.
+- Capture small enough to read. A README shows the image at most 720 pixels wide, so a 1400-pixel window shrinks to half size and its text becomes too small to read. Use a window about 900 to 1000 pixels wide for a desktop screen, or a phone-sized viewport for a mobile app. Zoom the page in when its text is small.
+- Make the subject fill the frame. Shrink the window or viewport height until no empty band remains. Hide browser chrome, bookmarks, and unrelated tabs.
+- Crop on a boundary between elements. Never cut through a card, a chart, or a line of text.
 - Use the light theme unless the project is known for its dark one.
 
 **Terminal**
@@ -71,18 +74,59 @@ Capture from the real project while it runs. Use whatever screenshot, browser, o
 - Put the workload in the caption, and link to the method.
 - Use measured numbers from this project. Never copy numbers from another source without a link.
 
+## Fit the Page
+
+An image is judged where it renders, not in the file. GitHub shows a README in a column about 830 pixels wide, and a reader's window shows about 600 pixels of it before scrolling. Load `references/rendering.md` for the hosts, the HTML that survives, and how to view the rendered page.
+
+These rules apply to every image, whatever its shape or source.
+
+| Rule | Limit | Why |
+|------|-------|-----|
+| Fit the box | At most 720 pixels wide and 400 pixels tall as rendered | A larger image fills the first screen by itself and pushes the words off it |
+| Stay readable | The smallest text that matters renders at 11 pixels or more | An image the reader cannot read proves nothing |
+| One subject | The reader can say what the image shows in one glance | A whole application window makes the reader search for the point |
+| Clean edges | The image ends on a boundary between elements | A cut-off card or chart looks like a mistake |
+| Centered | Every image narrower than the column is centered, with a set width | A plain Markdown image renders at full size against the left edge |
+
+Work out the rendered size before placing an image:
+
+- Rendered height = displayed width × the image's height ÷ its width.
+- Rendered text size = the text's size on screen at capture × displayed width ÷ the capture's width in screen pixels. A 14-pixel label in a 1400-pixel window, shown 720 wide, renders at 7 pixels: unreadable.
+
+When an image breaks a limit, fix the capture first: show less of the screen, use a smaller window, zoom in. Reduce the displayed width only when the text stays readable.
+
+| Image | Markup |
+|-------|--------|
+| Wider than tall: a region of a desktop screen, terminal, diagram, chart | `<p align="center"><img src="…" alt="…" width="720"></p>`. A shape near 16:9 or 2:1 fits the box at full width |
+| Taller than wide: phone screen, narrow panel | A centered row of two or three screens that show different states, each `width="30%"`. Each renders about 250 wide, so capture or crop to at most 1.6 times as tall as wide |
+| Taller than wide, and only one screen is worth showing | One centered image, `width="250"` |
+| Small: logo, icon | Centered, at its natural size or smaller. Never scale an image above its natural size |
+
+```html
+<p align="center">
+  <img src="docs/images/deal-a-card.png" alt="A question card dealt for a group of teens" width="30%">
+  <img src="docs/images/trivia-round.png" alt="A trivia round with the team's typed answer accepted" width="30%">
+  <img src="docs/images/session-end.png" alt="The closing card with Call it a night and Keep going" width="30%">
+</p>
+```
+
+- Never place an image with plain `![alt](path)` Markdown unless its natural size already fits the box and it is meant to sit at the left.
+- Size the screens in a row as a percentage. A row sized in pixels breaks into a tall stack on a phone.
+- A row of screens counts as one image toward the limits in "How Many". Give each screen in the row a different state to show.
+- Check the first screen with the image in place. The name, the one-line description, the hero, and the start of the pitch fit in the first 600 pixels. When they do not, make the hero shorter, or put the pitch first and the hero directly after it.
+- Capture at twice the displayed width when the tool allows, so the image stays sharp on dense screens. Stay under the file-size limit in "Storing".
+
 ## Placing and Marking Up
 
 - Put the hero directly under the one-line description, before the pitch or directly after it.
-- Give every image alt text that says what it shows: `![The dashboard with one week of visits charted by day](docs/images/dashboard.png)`.
+- Give every image alt text that says what it shows.
 - Add a one-line caption in italics when the image needs context: what was run, which screen, which data.
-- Cap the display width so a large image does not fill the page: `<img src="docs/images/dashboard.png" alt="…" width="720">`.
 - When the project has light and dark versions of an image, serve each to the matching theme:
 
 ```html
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.png">
-  <img src="docs/images/hero-light.png" alt="…" width="720">
+  <img src="docs/images/hero-light.png" alt="The dashboard with one week of visits charted by day" width="720">
 </picture>
 ```
 
