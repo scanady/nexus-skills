@@ -1,0 +1,16 @@
+# The last matching pattern wins. Approval from any one listed owner satisfies a
+# line, so every path that needs security sign-off lists the security team alone.
+# Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owner. No file is left unowned.
+*                    REPLACE_WITH_OWNING_TEAM
+
+# One line per area that has a different owner than the default.
+REPLACE_WITH_PATH    REPLACE_WITH_PATH_OWNER
+
+# Security sign-off: pipelines, ownership rules, infrastructure, configuration, key material.
+/.github/            REPLACE_WITH_SECURITY_TEAM
+REPLACE_WITH_SENSITIVE_PATH    REPLACE_WITH_SECURITY_TEAM
+**/secrets.*         REPLACE_WITH_SECURITY_TEAM
+**/*.pem             REPLACE_WITH_SECURITY_TEAM
+**/*.key             REPLACE_WITH_SECURITY_TEAM

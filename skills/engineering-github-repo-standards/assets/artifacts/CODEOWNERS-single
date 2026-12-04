@@ -1,0 +1,4 @@
+# One owner for every file. Their review is requested on each pull request.
+# Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+* REPLACE_WITH_OWNER
