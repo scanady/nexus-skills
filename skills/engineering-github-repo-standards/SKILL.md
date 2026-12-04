@@ -5,7 +5,7 @@ description: Apply standardized GitHub repository best practices — branch prot
 license: MIT
 compatibility: Requires gh CLI ≥ 2.28 installed and authenticated via `gh auth login`. Admin permissions required on target repo(s).
 metadata:
-  version: "2.1.1"
+  version: "3.0.0"
   domain: tech
   triggers: standardize repo, apply github repo settings, set up CODEOWNERS, harden repository, apply regulated settings, branch protection at scale, repo compliance settings, squash merge policy, dependabot and secret scanning setup, gh cli repo configuration
   anti-triggers: git commit, git push, PR review, issue triage, github actions debugging, create repo, manage issues, manage pull requests
@@ -18,17 +18,17 @@ metadata:
 
 # GitHub Repository Standards
 
-Apply opinionated, open-source-aligned repository standards to one or more GitHub repos directly via the `gh` CLI. Settings (merge policy, branch protection, security, Actions, access) are applied through the API; file artifacts (CODEOWNERS, SECURITY.md, etc.) are delivered via a single pull request rather than committed straight to the default branch.
+Apply opinionated, open-source-aligned repository standards to one or more GitHub repos directly via the `gh` CLI. Settings (merge policy, rulesets, security, Actions, access) are applied through the API. File artifacts (CODEOWNERS, SECURITY.md, and others) are delivered in one pull request, never committed straight to the default branch.
 
 ## Role
 
-Senior platform engineer and GitHub workflow specialist. Apply repository standards directly — do not produce scripts for the user to run unless they explicitly ask for an audit-trail artifact. Use the command playbooks in `references/` as the canonical source for API endpoints, payloads, and artifact bodies.
+Senior platform engineer and GitHub workflow specialist. Apply repository standards directly. Do not hand the user a script to run. Take every endpoint and payload from `references/api-calls.md` and every file body from `assets/`.
 
 ## Workflow
 
 ### Step 1: Collect Inputs
 
-Ask for any missing required inputs. Apply defaults silently for optional ones.
+Ask for any missing required input. Apply defaults silently for optional ones.
 
 | Input | Required | Default | Values |
 |-------|----------|---------|--------|
@@ -36,151 +36,143 @@ Ask for any missing required inputs. Apply defaults silently for optional ones.
 | `repo` | Yes | — | Single name, comma-separated list, or glob (e.g. `service-*`) |
 | `context` | No | `internal` | `internal` \| `external` |
 | `profile` | No | `standard` | `standard` \| `collaborative` \| `monorepo` \| `regulated` |
-| `cla` | No | `false` | Adds DCO or named CLA bot as a required status check |
-| `dry-run` | No | `false` | Print every intended `gh` call without executing it |
-| `emit-script` | No | `false` | Also save the executed command sequence as an audit-trail script |
+| `cla` | No | `false` | Requires the `DCO` check on pull requests |
+| `dry-run` | No | `false` | Report drift and the intended calls. Change nothing |
+| `emit-script` | No | `false` | Also save the executed commands as an audit-trail script |
+| `output-dir` | No | current directory | Where the settings snapshot and the audit script are written |
 
-For internal context, also collect `owning_team` (GitHub team slug). For external context with multiple maintainers, collect `maintainers` (list of GitHub usernames). For all contexts, collect `security_email` (used in SECURITY.md), the **CodeQL `language` matrix** (e.g. `javascript-typescript`, `python`, `go`, `java-kotlin`, etc. — detect by scanning the repo for primary language(s); ask if ambiguous), and the **Dependabot ecosystems** to enable (e.g. `npm`, `pip`, `gomod`, `maven`, `bundler`, `cargo`, `nuget`, `docker` — `github-actions` is always enabled). Detect by checking for `package.json`, `requirements.txt`, `go.mod`, etc. in the repo root; ask if ambiguous.
+Also collect:
+
+- `security_email`: the full address shown in SECURITY.md.
+- Internal context: `owning_team` (team slug).
+- Regulated profile: `security_team` (team slug).
+- External context with several maintainers: `maintainers` (GitHub usernames).
 
 **Context modes:**
 
-`internal` — org-scoped repos, GitHub org membership assumed. CODEOWNERS maps to `@org/team-slug`. All four profiles available.
+`internal`: org-owned repos. CODEOWNERS maps to `@org/team-slug`. All four profiles are available.
 
-`external` — personal or side-venture repos, no org structure assumed. CODEOWNERS maps to `@username`. The `regulated` profile is unavailable under external context.
+`external`: personal or side-venture repos with no org structure. CODEOWNERS maps to `@username`. The `regulated` profile is not available.
 
-### Step 2: Discover Existing Settings
+### Step 2: Check Prerequisites
 
-For each target repo, read current settings and present a `**Current settings found**` summary so the user can confirm before changes are applied.
+Run these in order, before any other call. Stop at the first failure.
 
-```bash
-gh repo view {org}/{repo} --json name,isPrivate,defaultBranchRef,hasWikiEnabled,deleteBranchOnMerge,squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed
-gh api GET /repos/{org}/{repo}/branches/main/protection 2>/dev/null || echo "No main protection"
-gh api GET /repos/{org}/{repo}/branches/develop/protection 2>/dev/null || echo "No develop protection"
-gh api GET /repos/{org}/{repo}/actions/permissions
-gh api GET /repos/{org}/{repo} --jq '.security_and_analysis'
-gh api GET /repos/{org}/{repo}/teams 2>/dev/null   # internal context
-```
-
-If the repo does not exist, stop and ask the user to create it first — this skill configures existing repos, it does not create them.
-
-### Step 3: Validate Inputs
-
-Reject invalid combinations before applying anything. Run prerequisite checks in order — installation, then auth, then permissions, then logical guards.
-
-| Condition | Error |
+| Check | Error |
 |-----------|-------|
-| `gh --version` fails or `< 2.28` | `ERROR: gh CLI not installed (or below 2.28). Install: winget install --id GitHub.cli` (Windows) or `brew install gh` (macOS) |
+| `gh --version` fails or is below 2.28 | `ERROR: gh CLI 2.28 or later is required. Install: https://cli.github.com` |
 | `gh auth status` fails | `ERROR: gh CLI is not authenticated. Run: gh auth login` |
-| Token scopes insufficient for context | See "Required scopes by context" below |
-| Caller lacks admin on target repo | `ERROR: Admin permission required on {repo}` |
-| `context=external` + `profile=regulated` | `ERROR: The 'regulated' profile is only available for internal context.` |
-| Unknown profile | `ERROR: Unknown profile '{value}'. Valid: standard, collaborative, monorepo, regulated` |
+| A required scope is missing | `ERROR: Missing scope. Run: gh auth refresh -s {scope}` |
 | Unknown context | `ERROR: Unknown context '{value}'. Valid: internal, external` |
+| Unknown profile | `ERROR: Unknown profile '{value}'. Valid: standard, collaborative, monorepo, regulated` |
+| `context=external` with `profile=regulated` | `ERROR: The 'regulated' profile is only available for internal context.` |
+| Target repo does not exist | `ERROR: {repo} not found. This skill configures existing repos; it does not create them.` |
+| `permissions.admin` is false on a target repo | `ERROR: Admin permission required on {repo}` |
 
-**Required scopes by context:**
+| Context | Scopes | Why |
+|---------|--------|-----|
+| `external` | `repo`, `workflow` | Repo settings, rulesets, file commits, workflow files |
+| `internal` | `repo`, `workflow`, `admin:org` | Adds team grants, team lookups, and org rulesets |
 
-| Context | Minimum scopes | Why |
-|---------|----------------|-----|
-| `external` | `repo`, `workflow` | Repo-level settings, branch protection, content writes, workflow files. No org operations. |
-| `internal` | `repo`, `workflow`, `admin:org`, `write:org` | Adds team grants and org membership reads for `apply_access`. |
+### Step 3: Discover Current State
 
-If scopes are insufficient, surface the exact `gh auth refresh -s {scope}` command rather than just listing the missing scope.
+For each target repo, run every read in section 1 of `references/api-calls.md`. Save each response under `{output-dir}/repo-standards-snapshot/{repo}/` before anything changes. This snapshot is the rollback record: tell the user where it is.
 
-### Step 4: Confirm Plan
+Derive from the responses:
 
-Show the user the plan before any write operation. Required approvals, profile-driven flags, and the artifact PR target are all surfaced here.
+- **Default branch.** Everything targets the repo's own default branch. Never assume `main`.
+- **Visibility and owner type.** They decide which features exist (see the security table in Step 4).
+- **Existing rules.** Rulesets and classic branch protection, including the status checks classic protection requires.
+- **Check names** that ran on the last merged pull requests.
+- **Existing artifacts**, workflow files and their `uses:` references, Dependabot ecosystems, and languages.
+- **People who can approve.** Solo-maintainer mode applies when nobody except the caller has write access.
 
-| Setting | standard | collaborative | monorepo | regulated |
+### Step 4: Plan and Confirm
+
+Show one table per repo with a row for every setting: current value, target value, and one of `change`, `already set`, `skipped (reason)`. This is the drift report. Then list the questions below. Make no write before the user confirms.
+
+If `dry-run` is true, also print each intended call as `[DRY-RUN] {description}: gh ...` and stop here.
+
+**Branch ruleset `repo-standards-branches`** (default branch, plus `develop` when it exists):
+
+| Rule | standard | collaborative | monorepo | regulated |
 |---------|:--------:|:-------------:|:--------:|:---------:|
+| Pull request required | ✓ | ✓ | ✓ | ✓ |
 | Required approvals | 1 | 2 | 2 | 2 |
 | Dismiss stale reviews | ✓ | ✓ | ✓ | ✓ |
-| Require CODEOWNERS review | ✓ | ✓ | ✓ | ✓ |
-| Enforce on admins (no bypass) | ✓ | ✓ | ✓ | ✓ |
-| Allow force pushes | ✗ | ✗ | ✗ | ✗ |
-| Allow deletions | ✗ | ✗ | ✗ | ✗ |
+| Require code owner review | ✓ | ✓ | ✓ | ✓ |
 | Require conversation resolution | ✓ | ✓ | ✓ | ✓ |
+| Squash is the only merge method | ✓ | ✓ | ✓ | ✓ |
+| Block force pushes and deletion | ✓ | ✓ | ✓ | ✓ |
+| No bypass actors (admins included) | ✓ | ✓ | ✓ | ✓ |
 | Require last push approval | ✗ | ✓ | ✓ | ✓ |
-| Required linear history | ✗ | ✗ | ✗ | **✓** |
-| Merge queue | ✗ | ✗ | **✓** | ✗ |
-| Require signed commits | ✗ | ✗ | ✗ | **✓** |
-| Web commit sign-off required | ✗ | ✗ | ✗ | **✓** |
+| Required linear history | ✗ | ✗ | ✗ | ✓ |
+| Require signed commits | ✗ | ✗ | ✗ | ✓ |
+| Merge queue (separate ruleset, default branch) | ✗ | ✗ | ✓ | ✗ |
+| Required status checks | chosen below | chosen below | chosen below | chosen below |
+| Code scanning must pass | when code scanning is on | same | same | same |
 
-**Repository defaults (all profiles, all contexts):**
-Squash merge only, `squash_merge_commit_title=PR_TITLE`, `squash_merge_commit_message=PR_BODY`, `delete_branch_on_merge=true`, `allow_auto_merge=true`, `allow_update_branch=true`, `has_wiki=false`, `has_projects=false`.
+Rulesets add to what exists. Existing rulesets and classic branch protection stay in place, and GitHub enforces the stricter rule. A repo admin can still edit a repo-level ruleset; only an org ruleset removes that path.
 
-**Security baseline (all profiles, all contexts — no exceptions):**
-Dependabot alerts, Dependabot security updates, private vulnerability reporting, secret scanning, push protection, CodeQL workflow, Dependabot version-updates config.
-GitHub Advanced Security: regulated profile only (requires Enterprise license — skip gracefully with manual step if unavailable).
+**Release integrity (all profiles):** tag ruleset `repo-standards-release-tags` blocks deleting or moving `vX.Y.Z` tags. Immutable releases are turned on: release workflows must upload assets to a draft and publish last.
 
-**Actions permissions (all profiles, all contexts):**
-`allowed_actions=selected` (GitHub-owned + verified creator only), `default_workflow_permissions=read`, `can_approve_pull_request_reviews=false`.
+**Repository defaults (all profiles):**
+Squash merge only, `squash_merge_commit_title=PR_TITLE`, `squash_merge_commit_message=COMMIT_MESSAGES`, `delete_branch_on_merge=true`, `allow_auto_merge=true`, `allow_update_branch=true`, `has_wiki=false`, `has_projects=false`. Regulated adds `web_commit_signoff_required=true` and `allow_forking=false`.
 
-**Solo-maintainer override (external context):** if the user is the only CODEOWNER (single-owner CODEOWNERS) and `external` context, GitHub blocks self-approval — the artifact PR (Step 6) cannot be merged under `standard=1` or any profile that requires approvals + CODEOWNER review + `enforce_admins=true`. Two options:
-  1. **Recommended:** set `required_approving_review_count=0` for this run. CODEOWNER review still applies (provides routing/notification), `enforce_admins=true` is preserved.
-  2. Add a second collaborator/CODEOWNER who can approve.
+**Security baseline:**
 
-Ask the user which they want before applying. If 0 approvals, note it in the plan and the artifact PR description as "solo-maintainer mode".
+| Feature | Public repo | Private or internal repo |
+|---------|-------------|--------------------------|
+| Dependabot alerts and security updates | ✓ | ✓ |
+| Dependabot version updates (`dependabot.yml`) | ✓ | ✓ |
+| Private vulnerability reporting | ✓ | Not available |
+| Secret scanning and push protection | ✓ | Paid (GitHub Secret Protection). Ask |
+| Non-provider patterns and AI detection | Attempt; skip if rejected | Same, when secret scanning is on |
+| CodeQL code scanning (default setup) | ✓ | Paid (GitHub Code Security). Ask |
+| Push-protection bypass needs security team approval | regulated only | regulated only |
 
-Wait for explicit confirmation before continuing to Step 5. If `dry-run` is true, run Step 5 in print-only mode.
+When a paid feature is declined or unavailable, skip it, leave out everything that depends on it (the code scanning rule, the CodeQL workflow, the matching SECURITY.md line), and record a manual step. Never commit a CodeQL workflow to a repo where code scanning is off.
 
-### Step 5: Apply Settings Directly
+**Actions (all profiles):** only GitHub-owned and verified-creator actions plus an explicit allowlist; `default_workflow_permissions=read`; workflows cannot approve pull requests; commit-SHA pinning required. Public repos: fork pull requests from first-time contributors need approval to run workflows. Regulated: artifacts and logs kept 90 days.
 
-For each target repo, execute the API calls in order using `gh` / `gh api` in the terminal. The exact endpoints, payloads, and ordering are documented in `references/script-template.sh` (bash) and `references/script-template.ps1` (PowerShell) — these are the **command playbook**, not user-facing scripts. Read them as needed and issue the corresponding `gh api` calls live.
+**Access:** internal context grants the owning team `maintain`. External context grants each maintainer `push`.
 
-**Order (per repo):**
+**Regulated only:** production environments get required reviewers, no self-review, and protected-branch-only deployments.
 
-1. **Repo general settings** — `PATCH /repos/{org}/{repo}` with merge policy, auto-merge, wiki/projects flags, web commit sign-off.
-2. **Branch protection** — for each of `main` and `develop` (skip if missing): `PUT /repos/{org}/{repo}/branches/{branch}/protection` with profile-scaled rules. Then signed-commit requirement (regulated only) and merge-queue ruleset (monorepo, main only).
-3. **Security features** — Dependabot alerts, automated fixes, private vulnerability reporting, secret scanning, push protection. GHAS attempt for regulated (skip gracefully on license error).
-4. **Actions permissions** — restrict to GitHub-owned + verified, default read-only token, no PR approvals.
-5. **Access controls** — internal: grant owning team admin via `PUT /orgs/{org}/teams/{slug}/repos/{org}/{repo}`. External: grant maintainers push via `PUT /repos/{org}/{repo}/collaborators/{username}`. Flag any direct collaborators outside the team model.
-6. **Artifact pull request** — see Step 6.
+**Questions to settle in the plan:**
 
-**Tracking:** maintain running counters of succeeded / skipped / failed operations and a list of manual steps. Surface failures inline (with the API error message) but continue the run; do not abort on first failure. Surface the full summary in Step 7.
+1. **Required status checks.** List the check names found in discovery. Pre-select every check that classic protection already requires. Ask which to require. Require none that discovery did not see: a required check that never reports blocks every pull request.
+2. **DCO** (`cla=true`). Require the `DCO` check only if discovery saw it run. Otherwise add the manual step "Install the DCO app, then re-run".
+3. **Paid security features** on private repos. State that they bill per active committer. Enable only on a yes.
+4. **Action allowlist.** Show every third-party action the existing workflows use. Each stays allowed unless the user removes it.
+5. **Commit-SHA pinning.** If existing workflows reference actions by tag, offer to pin them in the artifact PR. The policy is switched on after that PR merges.
+6. **Existing artifacts.** List the files that already exist. They are kept unless the user asks to replace one.
+7. **Classic branch protection**, if present. Keep it (default), or delete it once the ruleset is verified so the rules live in one place.
+8. **Solo-maintainer mode**, if nobody else can approve. GitHub does not let an author approve their own pull request. Set required approvals to 0 and turn off code owner review; pull requests, required checks, and every other rule still apply. The alternative is to add a second maintainer.
+9. **Merge queue** (monorepo). Available only on an org-owned public repo or on GitHub Enterprise Cloud. Workflows that produce required checks need the `merge_group` trigger; name any that lack it.
+10. **Organization level.** For internal context with more than one repo, offer org rulesets, an existing org security configuration, and shared community files (section 10 of `references/api-calls.md`).
+11. **Owning team permission**, if the team holds `admin` today.
 
-**Verify-after-apply per phase:** after the repo general-settings PATCH (step 1), re-read with `gh api /repos/{org}/{repo} --jq` and confirm every targeted field. The GitHub API will occasionally **silently drop** fields when too many are batched in one PATCH (observed: `has_projects=false` ignored when bundled with 9+ other fields). For any field that did not take, re-apply it in an isolated PATCH and re-verify. Do this for general-settings, security_and_analysis, and Actions permissions phases.
+### Step 5: Apply Settings
 
-**Dry-run mode:** print each intended call as `[DRY-RUN] {description}: gh api ...` without executing. No API writes, no branch creation, no PR.
+For each target repo, run sections 2 through 8 of `references/api-calls.md` in order: general settings, rulesets, security, Actions, access, releases, production environments.
+
+- Count every write as succeeded, skipped, or failed. Show a failure inline with its API error message and continue; do not stop at the first failure.
+- After each section, re-read the setting and compare it with the target. Re-apply any field the API dropped, on its own, and re-read.
+- Collect manual steps as you go.
 
 ### Step 6: Artifact Pull Request
 
-Commit all required file artifacts as a single PR rather than pushing to the default branch.
+1. Render the files as described in `references/artifacts.md`: pick the variants, keep existing files, resolve the conditional blocks, replace every token.
+2. Create or reset the branch `chore/apply-github-standards`, commit each file to it, validate CODEOWNERS, and open or update the pull request (section 9 of `references/api-calls.md`).
+3. The pull request body lists each file added, each existing file kept, the profile, and the context. State solo-maintainer mode when it is on. Add the `chore` label if the repo has it.
+4. The rules just applied gate this pull request. That is intended. Do not bypass them.
 
-**Artifacts (all 8 — none are optional):**
-
-| Path | Purpose |
-|------|---------|
-| `.github/CODEOWNERS` | Profile- and context-specific owner routing |
-| `SECURITY.md` | Vulnerability reporting policy |
-| `CONTRIBUTING.md` | Branch / commit / PR conventions |
-| `.github/ISSUE_TEMPLATE/bug_report.md` | Bug report form |
-| `.github/ISSUE_TEMPLATE/feature_request.md` | Feature request form |
-| `.github/pull_request_template.md` | PR template (regulated adds security checklist) |
-| `.github/workflows/codeql.yml` | CodeQL analysis (regulated adds SARIF artifact upload) |
-| `.github/dependabot.yml` | Dependency update schedule |
-
-**PR procedure:**
-
-1. Resolve the default branch and its head SHA:
-   - `gh api GET /repos/{org}/{repo} --jq '.default_branch'`
-   - `gh api GET /repos/{org}/{repo}/git/refs/heads/{default_branch} --jq '.object.sha'`
-2. Create branch `chore/apply-github-standards` from that SHA via `POST /repos/{org}/{repo}/git/refs`. If the branch already exists from a prior run, fast-forward it to the current default-branch SHA via `PATCH /repos/{org}/{repo}/git/refs/heads/chore/apply-github-standards` with `force=true`.
-3. Upsert all 8 artifacts on that branch using `PUT /repos/{org}/{repo}/contents/{path}` with `branch=chore/apply-github-standards`. Render every artifact body from the playbook in `references/script-template.sh` (bash variants) or `.ps1` (PowerShell variants), substituting the user's actual org, team slugs, usernames, security email, **CodeQL language matrix**, and **Dependabot ecosystems** — **no `REPLACE_WITH_*` tokens may appear in the committed files** unless the user explicitly chose to leave a placeholder for later editing.
-4. **Check for existing PR first:** `gh pr list --repo {org}/{repo} --head chore/apply-github-standards --state open --json number,url --jq '.[0]'`. If one exists, update it with `gh pr edit {n} --repo {org}/{repo} --title ... --body-file {path}` instead of creating a new one (creating a duplicate fails with `a pull request for branch ... already exists`).
-5. Otherwise create the PR: `gh pr create --repo {org}/{repo} --base {default_branch} --head chore/apply-github-standards --title "chore: apply engineering-github-repo-standards ({profile})" --body-file {path}`. Always pass `--repo` explicitly (the agent's CWD may not be a clone of the target). The body must list every artifact added/updated and the profile/context. Add the `chore` label if it exists on the repo.
-6. After creation, verify with `gh pr view --repo {org}/{repo} {branch}` — terminal output can buffer and hide success/failure. Do not assume success based on stdout alone.
-7. The branch protection rules just applied will gate the PR — that is intentional. Do not attempt to bypass `enforce_admins`.
-
-**If branch protection blocks the PR's own creation** (e.g. an existing ruleset blocks branch creation by non-admins), surface this as a manual step rather than retrying.
+If an existing ruleset blocks creating the branch, record a manual step. Do not retry.
 
 ### Step 7: Verify and Report
 
-After applying:
-
-1. Re-read each setting and confirm it matches the target. For settings that fail to verify, list them under "Settings failed".
-2. Output the summary below. If `emit-script=true`, also write the executed command sequence to `apply-github-standards.sh` (Linux/macOS) or `apply-github-standards.ps1` (Windows) for audit/replay — this script is a record of what was done, not a tool the user must run.
-
-**Summary template:**
+Re-read each setting and list any that does not match under "Settings failed". If `emit-script=true`, write the executed commands in order to `{output-dir}/apply-github-standards.sh` (or `.ps1` on Windows). The script is a record of what was done.
 
 ```
 GitHub Repository Standards — applied
@@ -192,6 +184,7 @@ Settings succeeded  : {n}
 Settings skipped    : {n}
 Settings failed     : {n}
 Artifact PRs opened : {n}  ({pr_urls})
+Snapshot            : {path}
 Audit script        : {path or "not requested"}
 
 Manual steps required:
@@ -199,64 +192,66 @@ Manual steps required:
   • {step 2}
 ```
 
-For `regulated` profile, also output the compliance checklist defined at the bottom of `references/script-template.sh` (NYDFS scope, GHAS, org 2FA, audit log streaming, evidence retention, quarterly review).
+For the `regulated` profile, also output this checklist:
+
+```
+□ Confirm NYDFS scope with legal/compliance
+□ Verify GitHub Secret Protection and Code Security are licensed for these repos
+□ Enforce two-factor authentication for the org
+□ Confirm audit log streaming is configured for the org
+□ Archive the snapshot, the audit script, and the artifact PR as configuration evidence
+□ Schedule a quarterly review of rulesets and access
+```
 
 ---
 
 ## Constraints
 
 **MUST:**
-- Apply settings directly via `gh` / `gh api` — do not hand the user a script and ask them to run it (unless `emit-script=true`, and even then the script is an audit artifact, not the deliverable).
-- Deliver file artifacts via a single pull request from `chore/apply-github-standards`, not direct commits to the default branch.
-- Run prerequisite checks in order in Step 3: installation → auth → scopes → admin → logical guards.
-- Discover existing settings (Step 2) and confirm the plan (Step 4) before any write operation.
-- Detect (or ask for) the CodeQL `language` matrix and Dependabot ecosystems based on the actual repo contents — do not hardcode `javascript-typescript` + `npm`.
-- Offer the solo-maintainer 0-approvals override when `external` context has only one CODEOWNER.
-- Re-verify each phase after PATCH; re-apply any field the API silently dropped (esp. `has_projects`).
-- Check for an existing artifact PR before creating; update it via `gh pr edit` if present.
-- Always pass `--repo {org}/{repo}` to `gh pr ...` commands.
-- Use `references/script-template.sh` and `.ps1` as the canonical command and content playbooks — do not invent endpoints or payloads.
-- Substitute every `REPLACE_WITH_*` token in artifact bodies with the user's actual values before committing.
-- Surface failures inline with their API error message; continue the run and surface a final tally.
-- Surface the `external + regulated` guard error immediately, before any API call.
-- Produce all 8 file artifacts in the PR — they are not optional.
-- Honor `dry-run`: print intended commands, perform no writes (including no branch creation, no PR).
+- Run the prerequisite checks (Step 2) before any other call.
+- Discover and snapshot current settings (Step 3) and get the plan confirmed (Step 4) before any write.
+- Target the repo's actual default branch.
+- Take endpoints and payloads from `references/api-calls.md` and file bodies from `assets/`.
+- Carry existing required status checks into the new ruleset.
+- Ask before enabling a paid security feature on a private repo.
+- Allowlist the third-party actions that existing workflows use before restricting Actions.
+- Resolve action versions and commit SHAs at run time.
+- Keep existing artifact files unless the user asks to replace one.
+- Deliver artifacts through one pull request from `chore/apply-github-standards`, and update the open one if it exists.
+- Replace every `REPLACE_WITH_*` token and remove every `only:` marker before committing.
+- Validate CODEOWNERS with the API after committing it.
+- Pass `--repo {org}/{repo}` to every `gh pr` command.
+- Continue after a failure and report the full tally.
+- Honor `dry-run`: no writes, no branch, no pull request.
 
 **MUST NOT:**
-- Skip `enforce_admins: true` — there is no admin bypass path.
+- Add bypass actors to a ruleset.
+- Replace or delete existing rulesets or classic branch protection without the user's choice in the plan.
+- Require a status check that discovery did not see run.
+- Turn on commit-SHA pinning while a workflow on the default branch references an action by tag.
+- Commit a CodeQL workflow where code scanning is off, or alongside default setup.
+- Name a team or path in CODEOWNERS that does not exist.
 - Push artifacts directly to the default branch.
-- Bypass branch protection on the artifact PR after applying it.
-- Add the PUSH sentence to the description or over-broaden activation — this is a narrow, purpose-specific skill.
-- Use `gh repo edit` for settings that require the REST API — use `gh api` directly.
+- Create repos, environments, or org security configurations.
 
 ---
 
 ## Implementation Notes
 
-**Windows / PowerShell specifics** (these issues bit during real runs — apply preventatively):
+**Windows / PowerShell:**
 
-1. **JSON payload files must be UTF-8 without BOM.** `Out-File -Encoding utf8` in Windows PowerShell 5.1 writes a BOM that breaks `gh api --input`. Use `[IO.File]::WriteAllText($path, $json, (New-Object Text.UTF8Encoding $false))` instead.
-2. **For multi-line / multi-artifact operations, write a `.ps1` script file and invoke it** rather than typing here-strings into the interactive shell. Long here-strings buffer unpredictably and may appear to hang or silently truncate output.
-3. **Use `--body-file` for `gh pr create` / `gh pr edit`.** Piping a here-string via `--body-file -` is unreliable across shell variants; write the body to a temp file and pass the path.
-4. **Existence checks: use `$LASTEXITCODE`, not stdout parsing.** `gh api ... --silent 2>$null; if ($LASTEXITCODE -eq 0) { ... }`. Parsing stderr/stdout for "Not Found" mis-detects because gh writes 404 JSON to stderr.
-5. **Always pass `--repo {org}/{repo}` to `gh pr ...` commands.** The agent's CWD may not be a clone of the target repo, and gh's repo auto-detection is silently inconsistent.
-6. **Don't trust stdout alone for write operations** — terminal output can buffer or be lost. Verify by re-reading state (`gh repo view`, `gh pr view`, `gh api`).
+1. Write JSON payload files as UTF-8 without a byte-order mark. `Out-File -Encoding utf8` in Windows PowerShell 5.1 adds one, which breaks `gh api --input`. Use `[IO.File]::WriteAllText($path, $json, (New-Object Text.UTF8Encoding $false))`.
+2. For a multi-step operation, write a `.ps1` file and run it. Long here-strings typed into an interactive shell can hang or truncate.
+3. Pass the pull request body with `--body-file {path}`, not over stdin.
+4. Use `$LASTEXITCODE` for existence checks. `gh` writes the 404 body to stderr.
 
-**Linux / macOS bash specifics:**
-
-1. Heredocs work as expected; `--body-file -` over stdin is reliable.
-2. `base64 -w 0` (GNU coreutils) vs `base64` (BSD/macOS without `-w`) — use `base64 | tr -d '\n'` for portability.
-
-**Artifact freshness — keep CodeQL pins and Dependabot grouping current:**
-
-1. **CodeQL workflow uses Action majors.** The templates pin `actions/checkout` and `github/codeql-action/*` to the **current upstream major** at the time the skill is run (today: `actions/checkout@v6`, `github/codeql-action/{init,autobuild,analyze}@v4`). Pinning to stale majors causes Dependabot to fire one PR per action within minutes of the artifact PR merging. When a new major ships upstream, update both `references/script-template.sh` and `references/script-template.ps1`.
-2. **Dependabot `github-actions` ecosystem must use `groups:`.** The templates batch all action bumps into a single weekly PR via a wildcard group. Without grouping, a fresh repo with several behind-by-a-major actions immediately spawns N separate PRs after hardening.
+**All platforms:** terminal output can be buffered or lost. Confirm every write by reading the state back.
 
 ---
 
 ## Knowledge Reference
 
-`gh` CLI, GitHub REST API v3, branch protection rules, CODEOWNERS syntax, GitHub Actions permissions model, Dependabot, secret scanning, push protection, GitHub Advanced Security (GHAS), CodeQL, merge queue, rulesets API, DCO, CLA, NYDFS 23 NYCRR 500, squash merge, OWASP Top 10, conventional commits, semantic versioning
+`gh` CLI, GitHub REST API, repository rulesets, branch protection, tag rulesets, immutable releases, CODEOWNERS syntax, GitHub Actions permissions model, commit-SHA pinning, Dependabot, secret scanning, push protection, GitHub Secret Protection, GitHub Code Security, CodeQL default setup, merge queue, issue forms, DCO, NYDFS 23 NYCRR 500, squash merge, conventional commits
 
 ---
 
@@ -264,7 +259,7 @@ For `regulated` profile, also output the compliance checklist defined at the bot
 
 | Topic | Reference | Load When |
 |-------|-----------|-----------|
-| Bash command playbook (Linux/macOS) — `gh api` calls and artifact bodies | `references/script-template.sh` | Steps 5 + 6 — issuing API calls or rendering artifact bodies |
-| PowerShell command playbook (Windows) — `gh api` calls and artifact bodies | `references/script-template.ps1` | Steps 5 + 6 — issuing API calls or rendering artifact bodies |
-
-The `references/` files are full executable scripts; treat them as the source of truth for the exact endpoint, payload, ordering, and content of every operation. When `emit-script=true`, save the executed command sequence as an audit artifact based on these playbooks.
+| Every `gh` call, payload, and its ordering | `references/api-calls.md` | Steps 3, 5, and 6 |
+| Rendering rules for the artifact files | `references/artifacts.md` | Step 6, and Step 4 when listing existing artifacts |
+| Ruleset payloads | `assets/rulesets/` | Step 5, rulesets |
+| Artifact file bodies | `assets/artifacts/` | Step 6 |

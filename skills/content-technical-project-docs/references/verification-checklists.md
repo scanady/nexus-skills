@@ -20,6 +20,18 @@ Run these checks before finalizing the README, quickstart guides, contributing g
 - Every number, benchmark, named user, quote, and comparison has a source that was checked.
 - The project's status is stated when the project is not stable.
 
+## Rendering
+
+- Each document was rendered the way its host renders it, and the rendered page was looked at, at desktop width and at phone width.
+- The README's first screen shows the name, the one-line description, the hero, and at least the start of the pitch.
+- Every image has a set display width and is centered when narrower than the column.
+- No image renders larger than 720 pixels wide or 400 pixels tall.
+- The text that matters in each image is readable at its rendered size.
+- Each image shows one subject and ends on a boundary between elements. None is mostly empty space, cut off mid-element, or scaled above its natural size.
+- No table or code block is cut off at the edge of the column.
+- No raw markup shows: stray HTML tags, an unrendered diagram, a broken image.
+- Nothing depends on a feature a publishing host lacks: CSS, Mermaid, alerts, relative image paths.
+
 ## Reader Journey
 
 - The README's quick start is short, shows what success looks like, and ends with links into the guides.
@@ -89,5 +101,6 @@ In completion summary, include:
 - Reader journey: README → quickstarts → contributing guide → technical overview.
 - Commands or checks run.
 - Each image: what it shows and how it was made. Each image that would help but could not be captured.
+- Where each document renders, and whether the rendered page was viewed. Name any page the user should open because it could not be viewed.
 - Anything not verified, including claims left out for lack of a source.
 - Follow-up work to improve onboarding quality.

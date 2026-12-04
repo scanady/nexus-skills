@@ -1,0 +1,64 @@
+# CodeQL advanced setup. Use only when default setup cannot be used.
+# Docs: https://docs.github.com/en/code-security/code-scanning
+
+name: CodeQL
+
+on:
+  push:
+    branches: [REPLACE_WITH_PROTECTED_BRANCHES]
+  pull_request:
+    branches: [REPLACE_WITH_PROTECTED_BRANCHES]
+  merge_group:
+  schedule:
+    - cron: "0 2 * * 0"
+
+permissions: {}
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # only:language
+          - language: REPLACE_WITH_LANGUAGE
+            build-mode: REPLACE_WITH_BUILD_MODE
+          # end:only
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@REPLACE_WITH_CHECKOUT_SHA # REPLACE_WITH_CHECKOUT_TAG
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@REPLACE_WITH_CODEQL_SHA # REPLACE_WITH_CODEQL_TAG
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          # only:regulated
+          queries: security-extended
+          # end:only
+
+      - name: Perform CodeQL analysis
+        uses: github/codeql-action/analyze@REPLACE_WITH_CODEQL_SHA # REPLACE_WITH_CODEQL_TAG
+        with:
+          category: "/language:${{ matrix.language }}"
+          # only:regulated
+          output: sarif-results
+          # end:only
+
+      # only:regulated
+      - name: Upload SARIF as compliance evidence
+        if: always()
+        uses: actions/upload-artifact@REPLACE_WITH_UPLOAD_ARTIFACT_SHA # REPLACE_WITH_UPLOAD_ARTIFACT_TAG
+        with:
+          name: codeql-sarif-${{ matrix.language }}-${{ github.run_id }}
+          path: sarif-results
+          retention-days: 90
+      # end:only

@@ -5,7 +5,7 @@ description: Write the docs that turn a repository visitor into a user or contri
 license: MIT
 metadata:
   author: scanady
-  version: "1.3.0"
+  version: "1.4.1"
   domain: content
   triggers: improve project readme, fix readme first impression, add screenshots to readme, build onboarding docs, design getting started flow, document onboarding paths, onboard new contributors, generate getting started docs, refresh project docs
   role: technical-documentation-architect
@@ -50,6 +50,7 @@ Readers at stages 3 to 5 must be able to skip ahead. Give them direct links, and
 | README strategy | `references/readme-strategy.md` | Writing or updating any README |
 | README patterns | `references/readme-patterns.md` | Choosing how to open and prove the README, or when a draft reads flat |
 | README visuals | `references/readme-visuals.md` | Before choosing, making, or placing any image, recording, diagram, or chart |
+| Rendering | `references/rendering.md` | Before laying out any document, and again before finalizing, to view the rendered page |
 | Quickstart strategy | `references/quickstart-strategy.md` | Writing quickstart guides |
 | Contributing guide strategy | `references/contributing-strategy.md` | Writing or updating `CONTRIBUTING.md` |
 | Technical overview strategy | `references/technical-overview-strategy.md` | Writing or updating the technical overview |
@@ -72,6 +73,7 @@ Each document has one job. Keep them separate so each stays short.
    - Confirm the scope: README only, README plus quickstarts, or the full set. Ask whether a contributing guide is wanted.
    - Confirm who the visitor is, and what you want them to do after reading: try it, adopt it, or contribute.
    - Confirm output locations. Defaults: `README.md` and `CONTRIBUTING.md` at the repository root, `docs/quickstart-*.md`, `docs/technical-overview.md`.
+   - Confirm where each document renders: the repository host, and any package registry or docs site it is published to.
 
 2. **Discover the project from its sources.**
    - Read the existing README, docs, manifests, build files, entry points, routes, schemas, tests, and examples.
@@ -93,10 +95,11 @@ Each document has one job. Keep them separate so each stays short.
    - Decide what the README's first screen shows. Choose the hero.
    - Order the quickstarts by the most valuable goal first. Later guides build on earlier ones.
    - Keep technical depth for the technical overview. Mark which docs need a shortcut for experienced readers.
+   - Load `references/rendering.md`. Lay out every document for the page its host renders, not for the Markdown source.
 
 5. **Write the README.**
    - Load `references/readme-strategy.md`. Load `references/readme-patterns.md` to choose the opening and the proof.
-   - Load `references/readme-visuals.md` before making or placing any image.
+   - Load `references/readme-visuals.md` before making or placing any image. Size and place each image by its rendered width and height.
    - Build the first screen from the positioning: name, one-line description, hero, pitch, highlights.
    - Then: quick start, what to do next, why, how it works, status and proof, contributing, help, license. Leave out a section that has nothing true to say.
    - When a README already exists, diagnose its first screen before rewriting. Keep what works.
@@ -118,12 +121,14 @@ Each document has one job. Keep them separate so each stays short.
 9. **Verify.**
    - Load `references/verification-checklists.md`.
    - Check commands, endpoints, config keys, examples, expected output, images, and links against the project. Run commands when you can.
+   - Render each document the way its host does and look at the rendered page, at desktop width and at phone width. Fix the layout and render again until the page passes the rendering checks.
    - Run the stranger check on the README: a reader with no other context reads the first 40 lines and says what the project is, who it is for, and what to do next. Use a fresh subagent when one is available. Fix the README until the answers match the positioning.
 
 10. **Deliver the completion report.**
     - Files created or updated.
     - The positioning used.
     - How each image was made, and which images would help but could not be captured.
+    - Where each document renders, and any rendered page that could not be viewed.
     - What was verified, what was not, and which claims were left out for lack of a source.
 
 ## Input Handling
@@ -159,6 +164,8 @@ Treat prompt files and templates the user supplies as requirements. Still verify
 - MUST use relative links between the documents.
 - MUST keep useful existing content unless it conflicts with verified project behavior.
 - MUST report every example, claim, or image that could not be verified.
+- MUST lay out each document for the page its host renders, and look at the rendered page before delivering.
+- MUST set a display width on every image, and center any image narrower than the text column.
 
 ### Must Not Do
 
@@ -168,6 +175,8 @@ Treat prompt files and templates the user supplies as requirements. Still verify
 - MUST NOT invent users, quotes, benchmarks, download counts, or comparisons.
 - MUST NOT invent a screenshot, mock up a screen, or add decorative art. Every image shows the real project.
 - MUST NOT use more than one hero and four other images, unless the project's output is itself visual.
+- MUST NOT place an image that renders larger than 720 by 400 pixels, whose text is too small to read at its rendered size, or that shows a whole screen where one part makes the point.
+- MUST NOT rely on CSS, `style`, or `class` for layout. Hosts strip them.
 - MUST NOT show secrets, tokens, or real personal or customer data in any example or image.
 - MUST NOT repeat quickstart workflows inside the README.
 - MUST NOT force experienced readers through introductory material to reach advanced content.
@@ -183,7 +192,7 @@ Treat prompt files and templates the user supplies as requirements. Still verify
 A complete package includes:
 
 1. `README.md`: a first screen with the name, one-line description, hero, pitch, and highlights. Then quick start, next steps, why, how it works, status and proof, contributing, help, and license, as far as each applies.
-2. Images the README uses, stored in the repository, each with alt text.
+2. Images the README uses, stored in the repository, each with alt text and a set display width that fits the rendered page.
 3. `docs/quickstart-<goal>.md`: one per major user goal, with prerequisites, numbered steps, expected results, validation, troubleshooting, and next steps.
 4. `CONTRIBUTING.md`, when in scope: ways to help, finding work, setup, conventions, pull request process.
 5. `docs/technical-overview.md`: architecture, components, data flow, extension points, design decisions, code pointers.
@@ -196,6 +205,7 @@ A stranger:
 
 - Can say after the first screen what the project is and whether it is for them.
 - Has seen the project working before being asked to install anything.
+- Sees a first screen where the hero and the pitch sit together, with no oversized image and no empty space beside one.
 - Knows why to choose it, and when not to.
 - Reaches a first result through the README quick start.
 - Knows what to do next, and how to help.

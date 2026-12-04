@@ -1,0 +1,12 @@
+# The last matching pattern wins. When a line lists several owners, approval
+# from any one of them satisfies the rule.
+# Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owner for anything not matched below.
+*                    REPLACE_WITH_DEFAULT_OWNER
+
+# One line per area that has a different owner than the default.
+REPLACE_WITH_PATH    REPLACE_WITH_PATH_OWNER
+
+# Repository automation and the ownership rules themselves.
+/.github/            REPLACE_WITH_DEFAULT_OWNER

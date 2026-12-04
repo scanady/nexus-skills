@@ -25,7 +25,7 @@ Questions 1 to 4 belong on the first screen. Most visitors read nothing else.
 
 ## The First Screen
 
-The first screen is everything above the first scroll: about 25 rendered lines. It holds, in this order:
+The first screen is everything above the first scroll: about 25 rendered lines, or 600 pixels. An image counts by its rendered height, so a tall hero can use the whole first screen by itself. It holds, in this order:
 
 1. **The name.**
 2. **The one-line description.** What the project is, in words a stranger knows.
@@ -248,3 +248,4 @@ Run every check before delivery.
 - **Leak check.** No example shows a scratch path, a user name, a host name, or any other trace of the machine it was made on.
 - **Next-step check.** The quick start ends with links to what to do next, and the contributing section names concrete ways to help.
 - **Image check.** Every image loads, shows the real project, and has alt text.
+- **Render check.** You looked at the rendered page. The hero and the start of the pitch share the first screen. Every image is readable at its rendered size, shows one subject, and is not oversized, cut off, stranded at the left edge, or mostly empty. See `references/rendering.md`.

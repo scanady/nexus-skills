@@ -1,0 +1,32 @@
+# Dependabot version updates
+# Docs: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+
+version: 2
+updates:
+  # One grouped pull request a week for every action bump. Dependabot also
+  # updates actions pinned to a commit SHA, together with their version comment.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  # only:ecosystem
+  - package-ecosystem: "REPLACE_WITH_ECOSYSTEM"
+    directory: "REPLACE_WITH_DIRECTORY"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 10
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+  # end:only
