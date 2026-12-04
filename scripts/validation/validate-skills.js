@@ -178,6 +178,25 @@ function validateSharedReferences() {
   return errors;
 }
 
+/*
+ * A skill names other skills by name only, and only ones that ship from this
+ * repo. `related-skills` is read from the frontmatter of each SKILL.md.
+ */
+function validateRelatedSkills(all) {
+  const known = new Set(all);
+  const errors = [];
+  for (const skill of all) {
+    const [, frontmatter = ''] = fs.readFileSync(path.join(SKILLS_DIR, skill, 'SKILL.md'), 'utf8').split(/^---\s*$/m);
+    const line = frontmatter.match(/^\s*related-skills:\s*(.*)$/m);
+    if (!line) continue;
+    for (const name of line[1].replace(/["']/g, '').split(',').map(n => n.trim()).filter(Boolean)) {
+      if (name === skill) errors.push(`${skill}: related-skills lists the skill itself`);
+      else if (!known.has(name)) errors.push(`${skill}: related-skills names "${name}", which is not a skill in this repo`);
+    }
+  }
+  return errors;
+}
+
 function main() {
   const args = parseArgs(process.argv.slice(2));
   const all = getAvailableSkills();
@@ -225,6 +244,11 @@ function main() {
     shared.forEach(e => console.log(`❌ ${e}`));
     console.log(`\nChecked ${Object.keys(SHARED_REFERENCES).length} shared reference(s) — ${shared.length} error(s)`);
     errors += shared.length;
+
+    const related = validateRelatedSkills(all);
+    related.forEach(e => console.log(`❌ ${e}`));
+    console.log(`\nChecked related-skills in ${all.length} skills — ${related.length} error(s)`);
+    errors += related.length;
   }
 
   if (errors > 0 || (args.strict && warnings > 0)) {

@@ -5,13 +5,13 @@ description: Plan and de-risk legacy modernization with strangler fig, expand-co
 license: MIT
 metadata:
   author: https://github.com/Jeffallan
-  version: "1.2.0"
+  version: "1.2.1"
   domain: tech
   triggers: strangler fig migration, expand and contract schema change, reconcile migrated data, generate rollback runbook, plan database cutover, break up monolith incrementally, reduce legacy technical debt, characterize legacy behavior
   role: specialist
   scope: design-and-implementation
   output-format: plan+code
-  related-skills: tech-spec-miner, engineering-quality-tdd, devops-infra-engineer
+  related-skills: engineering-quality-tdd, devops-infra-engineer
 ---
 
 # Legacy Modernizer

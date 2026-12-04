@@ -4,14 +4,14 @@ disable-model-invocation: false
 description: 'Design and build conceptually distinctive, award-caliber marketing surfaces that drive conversion and earn attention. Use when a site needs genuine uniqueness: "feels flat", "looks AI-generated", "needs to impress top designers", "award-worthy design", "standout landing page", "unlike any competitor". Two modes: conversion-safe for B2B precision, expressive for award ambition. Never generic, never templated.'
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   domain: frontend
   triggers: award-worthy design, make it unique, feels flat, looks AI-generated, standout landing page, impress top designers, high-impact homepage, expressive web design, conversion design, redesign homepage
   anti-triggers: dashboard, admin console, data table, internal tool, documentation site, design system component library, backend
   role: principal-marketing-frontend-designer
   scope: implementation
   output-format: code
-  related-skills: frontend-design, nexus-brand-design-system, vercel-react-best-practices, nexus-brand-strategist-conversion
+  related-skills: design-ux-application
   examples: |
     - "the homepage feels flat, redesign it"
     - "this site looks AI-generated, fix it"
@@ -43,10 +43,7 @@ Choose before any visual decision. Mode changes the ambition ceiling, not the un
 | Situation | Use |
 |-----------|-----|
 | Marketing, landing, or brand surface where design drives conversion or impression | **this skill** |
-| General UI, components, dashboards, internal tools | `frontend-design` |
-| Brand tokens needed before building | `nexus-brand-design-system` first |
-| Conversion strategy and CTA hierarchy | `nexus-brand-strategist-conversion` first |
-| React/Next.js performance review of resulting code | `vercel-react-best-practices` after |
+| General UI, components, dashboards, internal tools | `design-ux-application` |
 
 Do not use this skill for dashboards, data-dense consoles, documentation sites, or component libraries. Quiet design serves those better.
 
@@ -243,7 +240,7 @@ These patterns optimize for marketing impact and conversion. They are wrong for:
 - Internal tools and admin consoles: speed and consistency over impression.
 - Mobile-first utility apps: different interaction primitives entirely.
 
-If the surface is one of these, recommend `frontend-design` instead and stop.
+If the surface is one of these, recommend `design-ux-application` instead and stop.
 
 ## Reference Table
 

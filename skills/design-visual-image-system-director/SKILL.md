@@ -4,14 +4,14 @@ disable-model-invocation: false
 description: 'Plan and direct high-impact cohesive website or campaign image systems before generation. Use when images feel isolated, inconsistent, generic, too similar, low-value, not premium enough, or not aligned to site content; when creating a coordinated set of hero images, service-page visuals, editorial images, diagrams, texture assets, or prompt packs; or when orchestrating image generation with design-visual-image-generator.'
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: design
   triggers: cohesive image set, website imagery, image system, art direction, prompt pack, visual system, consistent generated images, isolated image generation, campaign image suite, hero image set, service page imagery, premium imagery, consulting-grade imagery, high-impact visuals, enterprise-grade art direction
   anti-triggers: single image, logo design, icon-only set, image editing, code implementation, screenshot QA
   role: art-director
   scope: design
   output-format: specification
-  related-skills: design-visual-image-generator, nexus-brand-design-system, nexus-brand-design-ux
+  related-skills: design-visual-image-generator
 ---
 
 # Image System Director

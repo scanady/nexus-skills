@@ -3,13 +3,13 @@ name: content-narrative-story-brief
 description: 'Develops the outcome, audience alignment, and narrative arc behind a presentation, brief, or memo before any drafting starts, producing a structured story brief rather than slides or draft copy. Use when asked to "find the story for this deck", "shape the narrative before I build it", "align this to the audience", "flip the story for executives", or "nail the story arc first".'
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: content
   triggers: develop the story arc, build a story brief, define the ask and takeaways, structure this for the board, front-load the ask for executives, outline the story before the deck, identify the driver for this change, distinguish the ask from the fyi
   role: strategist
   scope: creation
   output-format: document
-  related-skills: doc-coauthoring
+  related-skills: content-technical-doc-coauthoring
 ---
 
 # Content Narrative Story Brief

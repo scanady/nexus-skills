@@ -4,13 +4,13 @@ disable-model-invocation: true
 description: 'Runs live sequential interrogation of a plan or design: exactly one high-leverage question per assistant turn, with recommended answer. Use when asked "grill me", "ask one at a time", "walk the decision tree", or "question my plan".'
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: strategy
   triggers: ask one question, probe plan gaps, resolve design branch, test proposal dependency, challenge rollout choice, interrogate implementation plan, pressure-check architecture call, grill me
   role: specialist
   scope: design
   output-format: document
-  related-skills: strategy-critical-reasoning, strategy-decision-council, product-spec-brainstorming, grill-with-docs
+  related-skills: strategy-critical-reasoning, strategy-decision-council, product-spec-brainstorming
   anti-triggers: write docs inline, create ADR, update CONTEXT.md, convene council, run red team report
   priority: specific
 ---
@@ -36,7 +36,6 @@ Use neighbor instead:
 - `strategy-critical-reasoning` for structured reasoning report, red team, pre-mortem, evidence audit
 - `strategy-decision-council` for multi-voice decision verdict under ambiguity
 - `product-spec-brainstorming` for collaborative feature design before implementation
-- `grill-with-docs` when session must update `CONTEXT.md`, ADRs, or domain docs inline
 
 ## Workflow
 
@@ -101,7 +100,7 @@ Keep asking one question at time until major branches are resolved or user stops
 - Do not ask compound questions joined by "and", "or", "also", or parenthetical sub-questions
 - Do not write implementation code during interrogation
 - Do not produce full critique report unless user asks to stop live questioning
-- Do not update ADRs, `CONTEXT.md`, or docs; use `grill-with-docs` for that lane
+- Do not update ADRs, `CONTEXT.md`, or docs
 - Do not convene multi-agent council; use `strategy-decision-council` for that lane
 - Do not challenge for performance. Every challenge must reduce real ambiguity
 - Do not ask factual questions that workspace search can answer

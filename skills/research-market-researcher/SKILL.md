@@ -4,7 +4,7 @@ disable-model-invocation: false
 description: Produce decision-ready market research with triangulated TAM/SAM/SOM, per-segment survey sample plans, and gated target segments, plus competitor, investor, and vendor diligence. Use when asked to "size a market", "plan a survey sample", "pick target segments", "compare competitors", or "evaluate an investor".
 license: MIT
 metadata:
-	version: "1.1.0"
+	version: "1.1.1"
 	domain: strategy
 	triggers: reconcile top-down and bottom-up TAM, calculate survey sample size, check segment substantiality, research a vendor, assess industry trends, validate a business thesis, diligence a fund, map a category
 	anti-triggers: weekly AI news, daily briefing, news roundup, signal classification, threat assessment, AI monthly brief, cluster customer data
@@ -12,7 +12,7 @@ metadata:
 	scope: analysis
 	output-format: report
 	priority: specific
-	related-skills: research-ops, research-market-analyst, research-market-competitor-intel, data-analysis-business-performance, marketing-customer-segmentation
+	related-skills: research-market-analyst, research-market-competitor-intel, data-analysis-business-performance, marketing-customer-segmentation
 ---
 
 # Market Research
@@ -241,7 +241,6 @@ Use adjacent skills when the ask crosses into a narrower lane:
 
 | Skill | Load When |
 |-------|-----------|
-| `research-ops` | The task needs fresh evidence gathering across multiple research lanes or should become a repeatable monitoring workflow |
 | `research-market-analyst` | The ask is more about threat and opportunity scanning than a direct recommendation memo |
 | `research-market-competitor-intel` | The user needs a single-competitor deep dive or leverage-oriented battlecard output |
 | `data-analysis-business-performance` | The recommendation depends on financial modeling, KPI analysis, or quantified business performance scenarios |

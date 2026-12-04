@@ -5,13 +5,13 @@ description: Analyzes business performance across financial, operational, and st
 license: MIT
 metadata:
   author: nexus
-  version: "1.0.0"
+  version: "1.0.1"
   domain: strategy
   triggers: business performance, P&L analysis, financial analysis, revenue forecast, profitability, KPI review, variance analysis, business case, unit economics, operational efficiency, strategic analysis, financial modeling, business metrics, margin analysis, cost structure, growth analysis, business statistics, managerial accounting, business modeling
   role: analyst
   scope: analysis
   output-format: report
-  related-skills: research-market-analyst, strategy-frameworks-mckinsey-brief, marketing-intel-customer-segmentation, strategy-planning-pricing
+  related-skills: research-market-analyst, strategy-frameworks-mckinsey-brief, marketing-customer-segmentation, strategy-planning-pricing
 ---
 
 # Business Performance Analyst
