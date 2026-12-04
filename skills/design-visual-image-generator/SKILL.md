@@ -4,7 +4,7 @@ disable-model-invocation: false
 description: 'Generate general-purpose images from a user-approved creative brief using Google AI Studio (Gemini). Use when asked to "make an image", "generate artwork", "create a scene", "render an illustration", "produce a visual", or turn a rough prompt into image files.'
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: design
   triggers: turn prompt into image, ask image clarifiers, create concept artwork, render product visual, produce campaign visual, build image prompt, generate reference art, create scene image
   anti-triggers: logo concepts, agent icon, visual identity assets, product overview page, screenshot capture, image editing from reference
@@ -12,7 +12,7 @@ metadata:
   scope: creation
   output-format: image-set
   priority: broad
-  related-skills: nexus-brand-logo-concepts, agents-design-visual-identity, design-product-overview-builder
+  related-skills: agents-design-visual-identity, design-product-overview-builder
 ---
 
 # Image Generator

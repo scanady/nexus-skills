@@ -3,7 +3,7 @@ name: research-market-analyst
 disable-model-invocation: false
 description: Score competitive, technology, and market signals to produce strategic intelligence with confidence, impact, threats, and opportunities. Use when asked for "competitive analysis", "threat assessment", "opportunity scoring", "signal classification", "strategic intelligence", or a decision-oriented competitor brief rather than a simple news roundup or TAM/SAM/SOM study.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: strategy
   triggers: competitive analysis, threat assessment, opportunity scoring, signal classification, strategic intelligence, competitor threat analysis, technology signal assessment, industry intelligence, strategic briefing
   anti-triggers: weekly AI news, daily briefing, news roundup, market sizing, investor diligence, generic press coverage
@@ -11,7 +11,7 @@ metadata:
   scope: analysis
   output-format: report
   priority: specific
-  related-skills: research-market-researcher, research-analyst, research-ai-landscape-brief, marketing-intel-customer-segmentation, research-market-competitor-intel
+  related-skills: research-market-researcher, research-analyst, research-ai-landscape-brief, marketing-customer-segmentation, research-market-competitor-intel
 ---
 
 # Strategy Research Analyst

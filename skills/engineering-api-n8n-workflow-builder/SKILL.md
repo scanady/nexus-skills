@@ -4,13 +4,13 @@ disable-model-invocation: true
 description: Expert n8n workflow designer. Turns a user prompt into a production-ready, importable n8n workflow JSON file with triggers, nodes, connections, AI agents, error handling, retries, and a getting-started guide. Use when the user asks to "build an n8n workflow", "create an n8n automation", "design an n8n flow", "automate [task] with n8n", "convert this process to n8n", "n8n workflow from prompt", or mentions n8n alongside automation, integration, webhook, AI agent, Zapier-alternative, or no-code workflow orchestration. Interviews the user for objectives, inputs, outputs, services, and reliability needs before generating the JSON.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: tech
   triggers: n8n, n8n workflow, n8n automation, build n8n flow, n8n JSON, workflow automation, no-code automation, webhook workflow, AI agent workflow, zapier alternative, make.com alternative, process automation, integration workflow, orchestration pipeline
   role: n8n-workflow-architect
   scope: design
   output-format: specification
-  related-skills: data-eng-pipeline-architect, tech-api, agents-skill-plugin-builder
+  related-skills: data-eng-pipeline-architect, agents-skill-plugin-builder
 ---
 
 # n8n Workflow Builder

@@ -3,13 +3,13 @@ name: strategy-change-management
 disable-model-invocation: false
 description: Plan and execute organizational change initiatives affecting people, processes, and technology using structured, human-centric frameworks. Use when asked to "manage change", "plan a change initiative", "change management plan", "organizational transformation", "digital transformation", "culture change", "process change", "technology adoption", "stakeholder engagement plan", "resistance management", "change readiness assessment", "communication plan for change", "training plan for rollout", "change impact analysis", "mindset transformation", "organizational restructuring", or when needing to drive adoption, reduce resistance, or ensure smooth transitions for any initiative that disrupts how people work.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: strategy
   triggers: change management, organizational change, transformation, adoption, resistance, stakeholder engagement, change readiness, communication plan, training rollout, culture change, process change, technology change
   role: strategist
   scope: design
   output-format: document
-  related-skills: marketing-intel-customer-segmentation, marketing-campaign-go-to-market, people-comms-announce-organizational
+  related-skills: marketing-customer-segmentation, marketing-campaign-go-to-market, people-comms-announce-organizational
 ---
 
 # Change Management

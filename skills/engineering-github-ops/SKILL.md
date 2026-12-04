@@ -5,13 +5,13 @@ description: GitHub repository operations, automation, and management. Issue tri
 license: MIT
 compatibility: Requires gh CLI installed and authenticated via `gh auth login`. All GitHub API operations use gh — no browser or REST calls.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: devops
   triggers: triage issues, review PRs, merge PRs, close stale, CI failure, prepare release, check dependabot, security alerts, github ops, manage contributors, stale issues, PR review
   role: specialist
   scope: operational
   output-format: shell commands with explanations
-  related-skills: git-workflow, engineering-quality-requesting-review
+  related-skills: engineering-dev-git-workflow-design, engineering-quality-requesting-review
 ---
 
 # GitHub Operations

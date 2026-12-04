@@ -4,13 +4,13 @@ disable-model-invocation: false
 description: Use when user wants help with revenue operations, lead lifecycle, MQL/SQL definitions, lead scoring, lead routing, pipeline stages, deal desk, CRM automation, or data hygiene. Triggers: "RevOps", "revenue operations", "lead scoring", "lead routing", "MQL", "SQL", "pipeline stages", "deal desk", "CRM automation", "marketing-to-sales handoff", "speed-to-lead", "leads not reaching sales", "pipeline health", "CRM workflows", "lead qualification", "when should marketing hand off to sales".
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: sales
   triggers: revops, revenue operations, lead scoring, lead routing, MQL, SQL, pipeline stages, deal desk, CRM automation, marketing to sales handoff, speed to lead, data hygiene, pipeline management, lead qualification, lifecycle stages, CRM workflows
   role: revenue-operations-architect
   scope: gtm
   output-format: structured-documents
-  related-skills: content-copy-email-sequences, data-analysis-business-performance, sales-pipeline
+  related-skills: content-copy-email-sequences, data-analysis-business-performance
   knowledge:
     - references/lifecycle-definitions.md
     - references/scoring-models.md

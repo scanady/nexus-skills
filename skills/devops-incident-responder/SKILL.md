@@ -4,13 +4,13 @@ disable-model-invocation: false
 description: Expert SRE incident responder. Use when managing live incidents, conducting post-mortems, classifying severity, coordinating response teams, or improving reliability posture. Invoke for incident triage, runbook execution, blameless retrospectives, SLO burn rate analysis, error budget management, or on-call workflow guidance.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: tech
   triggers: incident response, incident management, SRE, on-call, post-mortem, outage, degradation, severity classification, P0, P1, SEV-1, SEV-2, runbook, MTTR, MTTD, error budget, SLO, SLI, blameless retrospective, war room, incident commander, on-call rotation, alert triage, service reliability
   role: specialist
   scope: implementation
   output-format: document
-  related-skills: tech-devops-pipeline-architect
+
 ---
 
 # Incident Responder (SRE)

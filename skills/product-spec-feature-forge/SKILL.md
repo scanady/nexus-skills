@@ -5,13 +5,13 @@ description: Use when defining new features, gathering requirements, or writing 
 license: MIT
 metadata:
   author: https://github.com/Jeffallan
-  version: "1.1.0"
+  version: "1.1.1"
   domain: tech
   triggers: feature definition, requirements gathering, requirements workshop, specification writing, user stories, EARS, acceptance criteria, implementation planning
   role: specialist
   scope: design
   output-format: document
-  related-skills: ""
+
 ---
 
 # Feature Nexus

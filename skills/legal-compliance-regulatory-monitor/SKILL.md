@@ -4,7 +4,7 @@ disable-model-invocation: false
 description: Collect and maintain upstream compliance intelligence for financial services and life insurance marketing across company, industry, federal, and state guidance. Use when teams need regulatory monitoring, state-by-state scans, standards-register updates, evidence libraries, or compliant language strategy for future reviews rather than a line-by-line go/no-go review of one asset.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: legal
   triggers: compliance research, regulatory monitoring, federal and state compliance scan, standards register, compliance evidence library, regulatory watchlist, state DOI guidance, SEC advertising guidance
   anti-triggers: pre-approval review, compliance review of an ad, release recommendation, line-by-line copy review, risk rating report
@@ -12,7 +12,7 @@ metadata:
   scope: analysis
   output-format: report
   priority: specific
-  related-skills: legal-compliance-creative-review, marketing-brand-strategist, content-copy-clear-writing
+  related-skills: marketing-brand-strategist, content-copy-clear-writing
   knowledge: financial services marketing compliance, life insurance advertising requirements, FINRA communications principles, SEC advertising framework, state insurance department bulletins, NAIC model activity, UDAAP principles, substantiation standards, disclosure usability, supervisory expectations, evidence governance, change monitoring, risk triage, compliant rewrite strategy
 ---
 
@@ -155,7 +155,7 @@ Load references by task context.
 - Record effective dates and applicability tags for every control
 - Surface jurisdictional conflicts and operationalize into review guardrails
 - Provide compliant language alternatives for high-risk claim categories
-- Keep outputs directly usable by legal-compliance-creative-review reviews
+- Keep outputs directly usable in creative compliance reviews
 - Flag uncertainty explicitly and route unresolved interpretation to legal/compliance
 
 ### MUST NOT DO

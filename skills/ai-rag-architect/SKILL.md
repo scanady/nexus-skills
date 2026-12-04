@@ -4,13 +4,13 @@ disable-model-invocation: false
 description: Design, evaluate, and optimize RAG systems including vector databases, chunking pipelines, retrieval strategies, and semantic search. Use when building or debugging knowledge-grounded AI applications, selecting embedding models, comparing vector stores, or improving retrieval quality.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   domain: ai
   triggers: RAG, retrieval-augmented generation, vector search, embeddings, semantic search, vector database, document retrieval, knowledge base, context retrieval, similarity search
   role: architect
   scope: system-design
   output-format: architecture
-  related-skills: python-pro, database-optimizer, monitoring-expert, api-designer
+  related-skills: data-eng-database-optimizer
 ---
 
 # RAG Architect

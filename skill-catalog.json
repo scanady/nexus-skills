@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-04T22:22:43Z",
+  "generated_at": "2026-12-04T22:28:33Z",
   "sources": [
     {
       "id": "source-1",
@@ -11,25 +11,25 @@
     }
   ],
   "summary": {
-    "total_skills": 144,
+    "total_skills": 145,
     "evaluated": 96,
     "parse_errors": 0,
-    "avg_usage_value": 2.67,
-    "avg_executability": 1.9,
-    "avg_invocability": 1.42,
+    "avg_usage_value": 2.65,
+    "avg_executability": 1.88,
+    "avg_invocability": 1.41,
     "security_risk_distribution": {
       "low": 113,
-      "medium": 28,
+      "medium": 29,
       "high": 3
     },
     "complexity_distribution": {
       "compact": 65,
       "detailed": 35,
-      "comprehensive": 44
+      "comprehensive": 45
     },
     "pattern_distribution": {
       "A": 118,
-      "B": 25,
+      "B": 26,
       "C": 1
     },
     "over_specification_flagged": 0
@@ -700,12 +700,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "triggers": "prompt engineering, prompt optimization, chain-of-thought, few-shot learning, prompt testing, LLM prompts, prompt evaluation, system prompts, structured outputs, prompt design",
           "role": "expert",
           "scope": "design",
           "output_format": "document",
-          "related_skills": "test-master"
+          "related_skills": null
         }
       },
       "structure": {
@@ -792,12 +792,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.1.0",
+          "version": "1.1.1",
           "triggers": "RAG, retrieval-augmented generation, vector search, embeddings, semantic search, vector database, document retrieval, knowledge base, context retrieval, similarity search",
           "role": "architect",
           "scope": "system-design",
           "output_format": "architecture",
-          "related_skills": "python-pro, database-optimizer, monitoring-expert, api-designer"
+          "related_skills": "data-eng-database-optimizer"
         }
       },
       "structure": {
@@ -1644,12 +1644,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "triggers": "develop the story arc, build a story brief, define the ask and takeaways, structure this for the board, front-load the ask for executives, outline the story before the deck, identify the driver for this change, distinguish the ask from the fyi",
           "role": "strategist",
           "scope": "creation",
           "output_format": "document",
-          "related_skills": "doc-coauthoring"
+          "related_skills": "content-technical-doc-coauthoring"
         }
       },
       "structure": {
@@ -2043,12 +2043,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "triggers": "business performance, P&L analysis, financial analysis, revenue forecast, profitability, KPI review, variance analysis, business case, unit economics, operational efficiency, strategic analysis, financial modeling, business metrics, margin analysis, cost structure, growth analysis, business statistics, managerial accounting, business modeling",
           "role": "analyst",
           "scope": "analysis",
           "output_format": "report",
-          "related_skills": "research-market-analyst, strategy-frameworks-mckinsey-brief, marketing-intel-customer-segmentation, strategy-planning-pricing"
+          "related_skills": "research-market-analyst, strategy-frameworks-mckinsey-brief, marketing-customer-segmentation, strategy-planning-pricing"
         }
       },
       "structure": {
@@ -2848,12 +2848,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "triggers": "pandas, DataFrame, data wrangling, data manipulation, data cleaning, missing values, fillna, dropna, groupby, aggregation, merge, join, concat, time series, pivot table, vectorization, memory optimization, chunking, dtype optimization, method chaining, SettingWithCopyWarning, categorical dtype, downcast",
           "role": "expert",
           "scope": "implementation",
           "output_format": "code",
-          "related_skills": "python-pro, ai-model-ml-pipeline"
+          "related_skills": "ai-model-ml-pipeline"
         }
       },
       "structure": {
@@ -3101,12 +3101,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "3.1.0",
+          "version": "3.1.1",
           "triggers": "product overview, product tour, feature page, feature showcase, platform walkthrough, product marketing page, feature tour, explore the platform, product showcase, how it works page, feature highlights, product demo page, SaaS landing page, conversion page, architecture diagram, process flow, product screenshots",
           "role": "expert",
           "scope": "creation",
           "output_format": "content",
-          "related_skills": "design-visual-video, marketing-content-brand-copywriter, marketing-seo-cro, design-ux-application, marketing-content-product-hunt-launch, content-style-extractor"
+          "related_skills": "design-visual-video, marketing-content-brand-copywriter, marketing-seo-cro, design-ux-application, marketing-campaign-product-hunt-launch, content-style-extractor"
         }
       },
       "structure": {
@@ -3453,12 +3453,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "triggers": "turn prompt into image, ask image clarifiers, create concept artwork, render product visual, produce campaign visual, build image prompt, generate reference art, create scene image",
           "role": "specialist",
           "scope": "creation",
           "output_format": "image-set",
-          "related_skills": "nexus-brand-logo-concepts, agents-design-visual-identity, design-product-overview-builder"
+          "related_skills": "agents-design-visual-identity, design-product-overview-builder"
         }
       },
       "structure": {
@@ -3535,12 +3535,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "triggers": "cohesive image set, website imagery, image system, art direction, prompt pack, visual system, consistent generated images, isolated image generation, campaign image suite, hero image set, service page imagery, premium imagery, consulting-grade imagery, high-impact visuals, enterprise-grade art direction",
           "role": "art-director",
           "scope": "design",
           "output_format": "specification",
-          "related_skills": "design-visual-image-generator, nexus-brand-design-system, nexus-brand-design-ux"
+          "related_skills": "design-visual-image-generator"
         }
       },
       "structure": {
@@ -3688,12 +3688,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "2.0.0",
+          "version": "2.0.1",
           "triggers": "award-worthy design, make it unique, feels flat, looks AI-generated, standout landing page, impress top designers, high-impact homepage, expressive web design, conversion design, redesign homepage",
           "role": "principal-marketing-frontend-designer",
           "scope": "implementation",
           "output_format": "code",
-          "related_skills": "frontend-design, nexus-brand-design-system, vercel-react-best-practices, nexus-brand-strategist-conversion"
+          "related_skills": "design-ux-application"
         }
       },
       "structure": {
@@ -3703,7 +3703,7 @@
         "has_assets": true,
         "has_license_file": false,
         "file_count": 12,
-        "estimated_tokens": 1565,
+        "estimated_tokens": 1561,
         "complexity_class": "comprehensive",
         "skill_pattern": "A"
       },
@@ -3751,6 +3751,78 @@
       }
     },
     {
+      "name": "devops-deploy-site-readiness",
+      "disable_model_invocation": false,
+      "source_id": "source-1",
+      "path": "devops-deploy-site-readiness/SKILL.md",
+      "url": null,
+      "plugins": [
+        "devops"
+      ],
+      "frontmatter": {
+        "name": "devops-deploy-site-readiness",
+        "disable_model_invocation": false,
+        "description": "Review, fix, and verify a website''s production plumbing end to end — canonical www/apex host, redirects and DNS, robots.txt and sitemap.xml, favicons and social previews, analytics and consent, security headers, email DNS (SPF/DKIM/DMARC), and Search Console. Use when asked to \"make my site launch-ready\", \"do a go-live check\", or \"why is Search Console failing for my site\".",
+        "license": "MIT",
+        "compatibility": null,
+        "allowed_tools": null,
+        "metadata": {
+          "version": "1.0.0",
+          "triggers": "pre-launch website checklist, fix www vs apex redirect, sitemap couldn't fetch, favicon not showing in google, set up search console, add security headers, configure dmarc for my domain, audit site seo setup, wire analytics and cookie consent",
+          "role": "specialist",
+          "scope": "implementation",
+          "output_format": "report",
+          "related_skills": "marketing-seo-structured-data, marketing-seo-adsense-readiness, devops-security-audit-lead, marketing-seo-cro"
+        }
+      },
+      "structure": {
+        "has_scripts": true,
+        "has_references": true,
+        "has_agents": false,
+        "has_assets": false,
+        "has_license_file": false,
+        "file_count": 8,
+        "estimated_tokens": 2662,
+        "complexity_class": "comprehensive",
+        "skill_pattern": "B"
+      },
+      "evaluation": {
+        "usage_value": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "security_risk": {
+          "rating": "medium",
+          "findings": [
+            "References credentials/secrets",
+            "Makes outbound network calls"
+          ],
+          "rationale": "Evaluated from scanner signals."
+        },
+        "executability": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "invocability": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "over_specification_risk": {
+          "flagged": false,
+          "rationale": "Not evaluated"
+        },
+        "core_capabilities": "Review, fix, and verify a website''s production plumbing end to end — canonical www/apex host, redirects and DNS, robots.txt and sitemap.xml, favicons and social previews, analytics and consent, security headers, email DNS (SPF/DKIM/DMARC), and Search Console. Use when asked to \"make my site launch-ready\", \"do a go-live check\", or \"why is Search Console failing for my site\".",
+        "external_requirements_indicator": "unknown",
+        "external_requirements": [
+          "unknown"
+        ],
+        "script_languages": [
+          "python"
+        ],
+        "license": "MIT"
+      }
+    },
+    {
       "name": "devops-incident-responder",
       "disable_model_invocation": false,
       "source_id": "source-1",
@@ -3767,12 +3839,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "triggers": "incident response, incident management, SRE, on-call, post-mortem, outage, degradation, severity classification, P0, P1, SEV-1, SEV-2, runbook, MTTR, MTTD, error budget, SLO, SLI, blameless retrospective, war room, incident commander, on-call rotation, alert triage, service reliability",
           "role": "specialist",
           "scope": "implementation",
           "output_format": "document",
-          "related_skills": "tech-devops-pipeline-architect"
+          "related_skills": null
         }
       },
       "structure": {
@@ -3953,12 +4025,12 @@
         "compatibility": null,
         "allowed_tools": "Read, Grep, Glob, Bash, Write",
         "metadata": {
-          "version": "1.1.0",
+          "version": "1.1.1",
           "triggers": "security audit, SAST scan, secret scan, penetration test, cloud security review, infrastructure security audit, DevSecOps security review, vulnerability report",
           "role": "specialist",
           "scope": "review",
           "output_format": "report",
-          "related_skills": "devops-security-vulnerability-analyst, secure-code-guardian, code-reviewer, devops-infra-engineer, cloud-architect, kubernetes-specialist"
+          "related_skills": "devops-security-vulnerability-analyst, devops-infra-engineer"
         }
       },
       "structure": {
@@ -4237,12 +4309,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "triggers": "n8n, n8n workflow, n8n automation, build n8n flow, n8n JSON, workflow automation, no-code automation, webhook workflow, AI agent workflow, zapier alternative, make.com alternative, process automation, integration workflow, orchestration pipeline",
           "role": "n8n-workflow-architect",
           "scope": "design",
           "output_format": "specification",
-          "related_skills": "data-eng-pipeline-architect, tech-api, agents-skill-plugin-builder"
+          "related_skills": "data-eng-pipeline-architect, agents-skill-plugin-builder"
         }
       },
       "structure": {
@@ -4331,12 +4403,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "triggers": "create ADR, write ADR, architecture decision record, document architecture decision, ADR template, MADR, record technical decision, decision log, ADR lifecycle, ADR management, supersede ADR, deprecate decision, architecture governance",
           "role": "architect",
           "scope": "design",
           "output_format": "document",
-          "related_skills": "tech-arch-system-design, engineering-quality-tdd"
+          "related_skills": "engineering-arch-system-designer, engineering-quality-tdd"
         }
       },
       "structure": {
@@ -4495,12 +4567,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.2.0",
+          "version": "1.2.1",
           "triggers": "strangler fig migration, expand and contract schema change, reconcile migrated data, generate rollback runbook, plan database cutover, break up monolith incrementally, reduce legacy technical debt, characterize legacy behavior",
           "role": "specialist",
           "scope": "design-and-implementation",
           "output_format": "plan+code",
-          "related_skills": "tech-spec-miner, engineering-quality-tdd, devops-infra-engineer"
+          "related_skills": "engineering-quality-tdd, devops-infra-engineer"
         }
       },
       "structure": {
@@ -5338,12 +5410,12 @@
         "compatibility": "Requires gh CLI installed and authenticated via `gh auth login`. All GitHub API operations use gh — no browser or REST calls.",
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "triggers": "triage issues, review PRs, merge PRs, close stale, CI failure, prepare release, check dependabot, security alerts, github ops, manage contributors, stale issues, PR review",
           "role": "specialist",
           "scope": "operational",
           "output_format": "shell commands with explanations",
-          "related_skills": "git-workflow, engineering-quality-requesting-review"
+          "related_skills": "engineering-dev-git-workflow-design, engineering-quality-requesting-review"
         }
       },
       "structure": {
@@ -6024,12 +6096,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "triggers": "set up agent context repository, turn documents into agent context, ingest source material, query governed context, clean up knowledge base, resolve context contradictions, organize research for agents, maintain source-backed wiki",
           "role": "context curator",
           "scope": "system-design",
           "output_format": "repository",
-          "related_skills": "grill-with-docs, marketing-compliance-content-reviewer"
+          "related_skills": null
         }
       },
       "structure": {
@@ -6256,12 +6328,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "triggers": "compliance research, regulatory monitoring, federal and state compliance scan, standards register, compliance evidence library, regulatory watchlist, state DOI guidance, SEC advertising guidance",
           "role": "analyst",
           "scope": "analysis",
           "output_format": "report",
-          "related_skills": "legal-compliance-creative-review, marketing-brand-strategist, content-copy-clear-writing"
+          "related_skills": "marketing-brand-strategist, content-copy-clear-writing"
         }
       },
       "structure": {
@@ -6271,7 +6343,7 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 14,
-        "estimated_tokens": 2035,
+        "estimated_tokens": 2034,
         "complexity_class": "comprehensive",
         "skill_pattern": "A"
       },
@@ -8587,7 +8659,7 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.1.0",
+          "version": "1.1.1",
           "triggers": "feature definition, requirements gathering, requirements workshop, specification writing, user stories, EARS, acceptance criteria, implementation planning",
           "role": "specialist",
           "scope": "design",
@@ -9745,12 +9817,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "triggers": "competitive analysis, threat assessment, opportunity scoring, signal classification, strategic intelligence, competitor threat analysis, technology signal assessment, industry intelligence, strategic briefing",
           "role": "analyst",
           "scope": "analysis",
           "output_format": "report",
-          "related_skills": "research-market-researcher, research-analyst, research-ai-landscape-brief, marketing-intel-customer-segmentation, research-market-competitor-intel"
+          "related_skills": "research-market-researcher, research-analyst, research-ai-landscape-brief, marketing-customer-segmentation, research-market-competitor-intel"
         }
       },
       "structure": {
@@ -10008,12 +10080,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "triggers": "digital twin, advisor persona, mentor persona, simulate person, build persona, strategic advisor, decision advisor, AI mentor, review persona, think like, advise like, how would X advise, digital twin persona, personal advisor AI, replicate thinking, channel expert",
           "role": "persona-architect",
           "scope": "design",
           "output_format": "document",
-          "related_skills": "agents-design-persona-creator, research-market-analyst, productivity-personal-communication-style"
+          "related_skills": "agents-design-persona-creator, research-market-analyst"
         }
       },
       "structure": {
@@ -10115,7 +10187,7 @@
         "has_assets": true,
         "has_license_file": false,
         "file_count": 10,
-        "estimated_tokens": 1435,
+        "estimated_tokens": 1433,
         "complexity_class": "compact",
         "skill_pattern": "A"
       },
@@ -10445,12 +10517,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "triggers": "revops, revenue operations, lead scoring, lead routing, MQL, SQL, pipeline stages, deal desk, CRM automation, marketing to sales handoff, speed to lead, data hygiene, pipeline management, lead qualification, lifecycle stages, CRM workflows",
           "role": "revenue-operations-architect",
           "scope": "gtm",
           "output_format": "structured-documents",
-          "related_skills": "content-copy-email-sequences, data-analysis-business-performance, sales-pipeline"
+          "related_skills": "content-copy-email-sequences, data-analysis-business-performance"
         }
       },
       "structure": {
@@ -10819,12 +10891,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "triggers": "change management, organizational change, transformation, adoption, resistance, stakeholder engagement, change readiness, communication plan, training rollout, culture change, process change, technology change",
           "role": "strategist",
           "scope": "design",
           "output_format": "document",
-          "related_skills": "marketing-intel-customer-segmentation, marketing-campaign-go-to-market, people-comms-announce-organizational"
+          "related_skills": "marketing-customer-segmentation, marketing-campaign-go-to-market, people-comms-announce-organizational"
         }
       },
       "structure": {
@@ -11003,12 +11075,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "triggers": "I am stuck on, help me get unstuck, cannot get this to work, challenge my thinking, reframe this problem, work through a problem with me, keep hitting a wall, is this even feasible",
           "role": "expert",
           "scope": "analysis",
           "output_format": "document",
-          "related_skills": "strategy-change-management, product-management:product-brainstorming"
+          "related_skills": "strategy-change-management"
         }
       },
       "structure": {
@@ -11245,12 +11317,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "triggers": "ask one question, probe plan gaps, resolve design branch, test proposal dependency, challenge rollout choice, interrogate implementation plan, pressure-check architecture call, grill me",
           "role": "specialist",
           "scope": "design",
           "output_format": "document",
-          "related_skills": "strategy-critical-reasoning, strategy-decision-council, product-spec-brainstorming, grill-with-docs"
+          "related_skills": "strategy-critical-reasoning, strategy-decision-council, product-spec-brainstorming"
         }
       },
       "structure": {
@@ -11260,7 +11332,7 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 1,
-        "estimated_tokens": 157,
+        "estimated_tokens": 156,
         "complexity_class": "compact",
         "skill_pattern": "A"
       },

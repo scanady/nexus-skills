@@ -4,13 +4,13 @@ disable-model-invocation: false
 description: Create, manage, and maintain Architecture Decision Records (ADRs). Use when making significant architectural decisions, documenting technology choices, recording design trade-offs, onboarding engineers to historical decisions, or establishing ADR processes. Invoke for: ADR writing, ADR templates, MADR format, decision documentation, architecture decision record, technical decision log, ADR lifecycle, supersede decision, deprecation ADR, RFC-style decision.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: tech
   triggers: create ADR, write ADR, architecture decision record, document architecture decision, ADR template, MADR, record technical decision, decision log, ADR lifecycle, ADR management, supersede ADR, deprecate decision, architecture governance
   role: architect
   scope: design
   output-format: document
-  related-skills: tech-arch-system-design, engineering-quality-tdd
+  related-skills: engineering-arch-system-designer, engineering-quality-tdd
 ---
 
 # Architecture Decision Records

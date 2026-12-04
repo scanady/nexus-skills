@@ -4,13 +4,13 @@ disable-model-invocation: true
 description: 'A supportive, challenging thinking partner for someone stuck trying to deliver a specific thing. It interviews, pressure-tests assumptions, and reframes the problem until the user has a feasible path forward, then exits with a concrete plan. Use when someone says "I am trying to do X but I am stuck", "I cannot get this to work", "help me think through a problem", "how do I get unstuck on", "I keep hitting a wall with", or "challenge my thinking on". For a person who already knows what they want to deliver and needs to reach it, not for open-ended ideation from a blank page.'
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: thinking
   triggers: I am stuck on, help me get unstuck, cannot get this to work, challenge my thinking, reframe this problem, work through a problem with me, keep hitting a wall, is this even feasible
   role: expert
   scope: analysis
   output-format: document
-  related-skills: strategy-change-management, product-management:product-brainstorming
+  related-skills: strategy-change-management
 ---
  
 # Get Unstuck

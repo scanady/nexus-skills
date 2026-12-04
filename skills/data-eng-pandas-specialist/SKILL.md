@@ -4,13 +4,13 @@ disable-model-invocation: false
 description: Expert pandas engineer for DataFrames, data wrangling, and production-grade transformation pipelines. Use when loading or cleaning tabular data, handling missing values, groupby aggregations, merge/join/concat operations, pivot tables, time series, or pandas performance optimization. Invoke for vectorization, memory optimization, dtype downcasting, chunking large datasets, or any pandas 2.0+ pattern.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: data-eng
   triggers: pandas, DataFrame, data wrangling, data manipulation, data cleaning, missing values, fillna, dropna, groupby, aggregation, merge, join, concat, time series, pivot table, vectorization, memory optimization, chunking, dtype optimization, method chaining, SettingWithCopyWarning, categorical dtype, downcast
   role: expert
   scope: implementation
   output-format: code
-  related-skills: python-pro, ai-model-ml-pipeline
+  related-skills: ai-model-ml-pipeline
 ---
 
 # Pandas Specialist

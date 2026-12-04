@@ -5,7 +5,7 @@ description: Run broad security audit engagements across code, dependencies, sec
 license: MIT
 allowed-tools: Read, Grep, Glob, Bash, Write
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   domain: tech
   triggers: security audit, SAST scan, secret scan, penetration test, cloud security review, infrastructure security audit, DevSecOps security review, vulnerability report
   anti-triggers: OWASP 2025 analysis, exploitability-first code review, attack surface mapping only, auth bypass hunt, injection-focused review
@@ -13,7 +13,7 @@ metadata:
   scope: review
   output-format: report
   priority: specific
-  related-skills: devops-security-vulnerability-analyst, secure-code-guardian, code-reviewer, devops-infra-engineer, cloud-architect, kubernetes-specialist
+  related-skills: devops-security-vulnerability-analyst, devops-infra-engineer
 ---
 
 # Security Reviewer
