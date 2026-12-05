@@ -23,6 +23,12 @@ Verbs: [what create, archive, delete, remove, and close each mean here].
 |---|---|---|---|---|
 | | | | | |
 
+**Paths.** For each main outcome, the path through the views, so no view is a dead end:
+
+| Outcome | Starts at | Each view, and what it hands over to | Ends at | Steps that must keep their order, and why |
+|---|---|---|---|---|
+| | | | | |
+
 ## 3. The design
 
 The part no standard supplies. For each main view:

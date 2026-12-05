@@ -102,6 +102,8 @@ The row, a hover card, the panel, and the page are built from the same parts ove
 - The composer does not resize as it is typed in.
 - Other ways in: a forwarded email, a message in chat, an import with a mapping step and a preview.
 - Afterward the user stays where they were, with a link to the new item.
+- Each list adds from its own last row ("Add an account"), so the new item lands where it was asked for. Never a button above the list or in another panel.
+- After a removal, focus moves to the next item in the same list, or to its add row. Never to the top of the page.
 
 ## 8. Forms
 

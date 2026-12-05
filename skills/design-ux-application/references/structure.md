@@ -62,7 +62,7 @@ Use the same regions on every screen. People find things by position before they
 - **Two levels of navigation:** the sidebar, and one row of tabs in a page. A third bar is a sign that the structure should change.
 - **Tabs** are for sibling views of one thing. They keep their order and do not change with the data.
 - **Breadcrumbs** show position, not history. They earn their place when records nest or the path has three levels.
-- **A wizard** suits steps that truly depend on each other. Show the steps and allow going back.
+- **A wizard** suits steps that truly depend on each other. Show the steps and allow going back. Elsewhere, steer without locking: a hub that marks the next step, where every step has an address and can be skipped and returned to (C15).
 - **A test for depth:** describe how to reach the screen in one sentence. More than three "then"s is too deep.
 - **Draw the page map** before detailing any screen: every page as a tree, with its address, who sees it, and whether it opens as a page, a panel, or a dialog. Group by the user's jobs. A page nobody can name a job for is not needed. The template is in `assets/design-spec.md`.
 

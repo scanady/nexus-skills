@@ -28,7 +28,15 @@ A list of checks finds faults in what exists. It cannot tell you whether the pro
 
 **Meet it as a new user.** Open the product with nothing in it, or as close to that as can be arranged. The first run is where the promise is made, so it is never skipped. How long until the product shows something true and useful about this person's own situation? What did it ask for first, and did it need to?
 
-**Do the work the product exists for.** Not the commonest clicks: the job named in the promise, from start to finish, as the real user would. For a planning tool, make a decision and keep it. For a queue, clear a day's work. For each step, ask:
+**Do the work the product exists for.** Not the commonest clicks: the job named in the promise, from start to finish, as the real user would. For a planning tool, make a decision and keep it. For a queue, clear a day's work. Walk each of the top outcomes from a cold start, and on every screen answer the three questions a stuck user asks:
+
+| A stuck user asks | It shows |
+|---|---|
+| Where do I go next? | Whether the view hands over to the next one, or is a dead end |
+| What do I need to do next? | Whether the next step is visible, single, and one action away |
+| What does it take to reach the outcome I came for? | Whether the path to the outcome is visible from where I stand |
+
+A screen where any answer has to be hunted for is a finding (C12). So is the opposite: a step locked in an order the work does not need (C15). For each step, also ask:
 
 | Ask | It shows |
 |---|---|
@@ -55,6 +63,7 @@ The critique leads the report. It does not replace the checks. Go through `check
 - **Every Must that applies is checked,** and the report says how: probe, use, tool, or code.
 - **Record coverage as you go:** which screens, at which widths and themes, in which states.
 - **If time runs short, say what was cut.** Cut Defaults before Musts, and never cut the checks on the riskiest action.
+- **Every screen gets the same care.** The fifth screen is looked at as closely as the first. Open each screenshot and read it region by region (screen review step 9). The probe finds what can be measured. It cannot see a hover that hides its label, two blocks with no space between them, or an odd phrase.
 
 **Apply a check for its purpose, not its letter.** Each check exists to stop a harm: lost work, a person shut out, a person misled. Where the letter fails and the harm is absent (a native date field that shows the browser's own format, a small target in a dense desktop toolbar), say so in a line and move on. Where the letter passes and the harm is present, it is a finding.
 

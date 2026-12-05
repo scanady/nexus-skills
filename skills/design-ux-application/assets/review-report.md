@@ -35,6 +35,7 @@ Written before the checks were run.
 
 - **The first run:** [how long until the product showed something true and useful, and what it asked for first]
 - **Doing the work it exists for:** [what happened, step by step, in a few lines: where it led, where it left the user to work things out]
+- **Where the user gets stuck:** [each screen, on each top outcome, where "where do I go next", "what do I do next", or "what does it take to reach the outcome" had no visible answer; and each place it is more rigid than the work needs]
 - **Each main view against the promise:**
 
 | View | The question it answers | Serves the promise? | What it could lose |

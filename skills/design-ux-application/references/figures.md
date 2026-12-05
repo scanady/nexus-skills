@@ -83,6 +83,7 @@ A link is a promise that following it leads somewhere a person acts. Most counts
 
 - Each category keeps one color everywhere, and color is never the only difference between series.
 - A series that is zero throughout is not drawn.
+- **A chart earns its place by changing a decision (M1).** Say what the person would do differently after reading it. If nothing, cut it or draw something else. A chart people cannot read is usually showing the wrong thing, not drawn the wrong way.
 
 **Text for every picture.** A stepper, a trend line, a range bar, or a status dot is one Tab stop with a short text equivalent, shown on hover and on focus. One phrase is a tooltip. More is a small structured card of short rows, never the whole series. A picture with no data says so in words.
 
@@ -95,6 +96,7 @@ A link is a promise that following it leads somewhere a person acts. Most counts
 - **Say what the number cannot see.** A projection names what it leaves out.
 - **Small groups of people are never named.** A count below the smallest allowed group is left out, with one line saying so, and no total or "Other" row that would reveal it.
 - **Missing is not zero.**
+- **A chance is not a share (M8).** People read likelihood as a percentage: "needs last in 85% of market runs". A bare "85 of 100" or "85% safe" reads as 85 percent of the needs covered. Coverage (how much is funded) and chance (how likely) are two figures, each with its own label, never merged into one.
 
 ## 8. Fast first, then thorough
 

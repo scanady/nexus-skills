@@ -16,6 +16,7 @@ The rules are in `checks.md`, group C, and are cited by ID here. This file expla
 8. [Act where you look](#8-act-where-you-look)
 9. [Try it before you keep it](#9-try-it-before-you-keep-it)
 10. [The server says what is allowed](#10-the-server-says-what-is-allowed)
+11. [Never stuck](#11-never-stuck)
 
 ## 1. Design the process first
 
@@ -150,3 +151,16 @@ The interface shows and does nothing the server cannot.
 - The screen copies no rules. It does not decide who may do what, what stage a record is in, or what an action will cause. Copied rules drift, and then the screen offers what the server refuses.
 - A preview comes from the code that will act.
 - A sentence that explains, predicts, or recommends comes from the server, so every screen and channel says the same thing. The screen owns labels, counts, empty states, and formatting.
+
+## 11. Never stuck
+
+*Checks: C12 to C16.*
+
+The product should steer the work so the person thinks about the work, not the mechanics. Nobody should stop to wonder where to go next, what to do next, or what it takes to reach the outcome they came for. Steering is not a wizard. The product leads, and the person can still go anywhere.
+
+- **Draw each main outcome as a path** before any screen: where it starts, what each view hands over to, where it ends. A view that hands over to nothing is a dead end (C12).
+- **One next step, worked out once (C13).** The home, the work list, and the end of each finished step name the same next step. Two surfaces that disagree are worse than one that is silent.
+- **Finishing moves on (C14).** "Done · next: Update your balances" is one control. A separate "Next" or "Skip to" beside "Done" that leads to the same place makes the person wonder what the difference is. When the next step is chosen for them, the product says why.
+- **Every step has an address (C15),** can be left and returned to, and keeps its progress. An order is enforced only where a step depends on an earlier one, and then the product says what is missing.
+- **Selectors sit on their content (C16).** Tabs or a filter, then what they change. Anything placed between them reads as part of both.
+- **The work has an end.** When the last step is done, say so, show what was settled, and say when to come back.
