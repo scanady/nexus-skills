@@ -8,19 +8,23 @@ Each principle has a rule, the reason, what it tends to look like, a check, and 
 
 ## 1. Lead with the outcome and the next step
 
-**Rule.** A record that is in progress opens with what it is heading toward, where it is on the way, the one next step, and who or what each open piece of work waits on. A person's work is a list of things to decide, in their words.
+**Rule.** Nobody is ever left wondering where to go next, what to do next, or what it takes to reach the outcome they came for. From every view, the next step toward that outcome is visible and one action away. A record that is in progress opens with what it is heading toward, where it is on the way, the one next step, and who or what each open piece of work waits on. A person's work is a list of things to decide, in their words. The product steers without locking: it leads, and the person can still go anywhere.
 
-**Why.** Someone opening a record wants to know what to do about it. A page that opens with forty fields makes them work that out every time.
+**Why.** Someone opening a record or a view wants to know what to do about it. A page that opens with forty fields, or ends with no way on, makes them work that out every time, and the mechanics take attention from the work.
 
 **Looks like.**
 - The process is designed before the screens: the result, the path with no stops, and a reason for each step that needs a person.
+- Each main outcome is a path through the views, drawn before any screen: where it starts, what each view hands over to, and where it ends.
+- The next step is worked out once, and the home, the work list, and the end of every finished step show that same one.
+- Finishing a step and moving on is one control that names what comes next.
+- Every step has an address. A step can be skipped and returned to unless it truly depends on an earlier one.
 - The user does it themselves, then the system, then a helper. Staff handle the exception and the judgement.
 - One primary button in a record's header: the next step.
 - Every open piece of work names its actor: a person, automation, the customer, an outside system.
 
-**Check.** Open a record that is in progress. Without scrolling, can you say where it is heading, what happens next, and who has it?
+**Check.** Start cold and walk each main outcome. On every view, can you answer, without hunting: where do I go next, what do I do next, and what does it take to reach the outcome? Open a record that is in progress. Without scrolling, can you say where it is heading, what happens next, and who has it?
 
-**Limit.** A record that is only stored and looked up (a contact, a file) has no outcome to lead with. Do not invent one.
+**Limit.** A record that is only stored and looked up (a contact, a file) has no outcome to lead with. Do not invent one. Steering is not a wizard: lock an order only where the steps depend on each other.
 
 ## 2. One job per view, and nothing competing with it
 

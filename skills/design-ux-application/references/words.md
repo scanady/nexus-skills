@@ -62,6 +62,7 @@ Two cases, each with one job (J1, J2).
 
 - **One title per page,** the same word as the navigation item and the tab.
 - **A heading describes what is below,** in one to four words, and may name state and action together: "Ready to approve".
+- **A headline covers all of what is below it (J9),** not one part: no headline about one income source above a list of several. No parenthetical qualifiers in a headline or lead sentence: "(middle assumptions)", "(1 in 10)". Say the qualifier once where it is introduced, or leave it out.
 - **A dialog title names the task or asks the question.** Never "Confirm" or "Are you sure?".
 - **A button is verb plus noun,** says how many ("Delete 3 records"), and repeats the dialog's verb. Cancel is always "Cancel", except where the action itself is a cancellation: then the other button says what is kept ("Keep appointment").
 - **The same action has the same name** in the button, the menu, the command list, and the documentation.

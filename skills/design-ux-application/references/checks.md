@@ -10,7 +10,7 @@ Every statement here can be verified on a screen, in the code, or by a tool. Use
 
 | Level | Meaning | When it is not met |
 |---|---|---|
-| **Must** | Holds in every app. Breaking it loses work, shuts people out, or misleads them. There are 27. | A finding of P0 or P1. No departure without the owner's decision. |
+| **Must** | Holds in every app. Breaking it loses work, shuts people out, or misleads them. There are 29. | A finding of P0 or P1. No departure without the owner's decision. |
 | **Default** | The right answer unless the product gives a reason. | Fine, if the spec records the departure and its reason. Otherwise a finding of P2. |
 
 Anything not listed is **judgement**: layout, composition, which pattern serves a job, how the product expresses itself. That is the designer's contribution. The guides offer patterns for it. They do not decide it.
@@ -58,6 +58,11 @@ A check applies only where its subject exists. An app with no figures skips grou
 | C9 | No element carries more than one sentence, and no subtitle repeats its heading | Default | Look |
 | C10 | An empty section is not shown. A view with nothing to do says so once. | Default | Use |
 | C11 | A count of work is defined once: the navigation, the bell, and the list agree | Default | Use |
+| C12 | From every view, the user can see the next step toward their main outcome and reach it in one action. No view is a dead end. | Must | Use: walk each main outcome from a cold start |
+| C13 | The next step is worked out once: the home, the work list, and the end of each finished step show the same one | Default | Use |
+| C14 | Finishing a step and moving on is one control that names what comes next ("Done · next: Update balances"). No two controls on a view lead to the same place. | Default | Use |
+| C15 | Each step toward an outcome has an address and can be skipped or returned to. An order is enforced only where a step depends on an earlier one, and the product says why. | Default | Use |
+| C16 | Nothing sits between a selector (tabs, a segmented control, a filter) and the content it changes | Default | Look |
 
 ## D. Scrolling and containers
 
@@ -142,6 +147,7 @@ A check applies only where its subject exists. An app with no figures skips grou
 | J6 | No all-numeric date in text. One date format in a column. | Must | Look |
 | J7 | No system name, code, id, or field name appears as content, in a screen or a server message | Default | Look, Code |
 | J8 | Numbers in a table are right-aligned in tabular figures. Missing is a dash, not a zero. | Default | Look |
+| J9 | A headline or lead sentence describes all of what is below it, not one part, and carries no parenthetical qualifiers | Default | Look |
 
 ## K. Risk and history
 
@@ -176,6 +182,7 @@ A check applies only where its subject exists. An app with no figures skips grou
 | M5 | No grid of equal cards with nothing first. No chart and table of the same data both open. | Default | Look |
 | M6 | An estimate is not shown with more precision than it has. A stale figure is not shown as current. | Must | Look |
 | M7 | Every chart, stepper, and status dot has a text equivalent | Must | Use, by keyboard |
+| M8 | A chance is shown as a percentage, labeled so it cannot be read as a share or as coverage. A chance and a share are never one figure. | Must, where figures show a likelihood | Look |
 
 ## N. Small screens
 
@@ -232,6 +239,7 @@ Run this for every new or changed screen, in the running product, before handing
 6. Used at 200 percent zoom.
 7. Used with the keyboard alone.
 8. For a redesign: a parity table that lists every function and piece of content of the old screen, and says whether the new one keeps it or removes it. A removal is a decision someone made, never a side effect.
+9. Every screenshot looked at closely, region by region, with each screen getting the same attention as the first: hover and focus readable on every control, space between every pair of neighbors, rows aligned on shared columns, nothing tone on tone (a grey badge on a grey card), and every word read as the user would read it.
 
 ## The failures that actually happen
 

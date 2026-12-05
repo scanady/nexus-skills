@@ -149,6 +149,7 @@ AI works on the structure the product already has. It is not a separate place.
 - **Always a reason,** one click away, citing the user's own data or rules, with links to the sources.
 - **Mark what a machine made,** with an icon and a word, until a person accepts it. Tell what was heard from what was inferred.
 - **Suggest, do not fill.** Fill only where history supports it, mark it, and never replace what the user typed. Blank is better than wrong.
+- **A recommendation reads in one order:** the urgency and the action first ("Act now: raise saving"), then what was found, in the user's own figures, then why it matters, then the suggestion with how sure it is, then the choices with the suggested one marked, and last, folded, what would change it. The reason is never a small note under a heading.
 - **Let the user fix the source.** When the AI follows a policy, the user can read and edit it.
 - **A change is proposed, then approved.** Nothing is sent to another person without approval. A payment is prepared and stops at the review step.
 - **The customer chooses the level:** suggest, act on a defined subset, act alone. Offer more after suggestions are accepted unchanged, and less when they keep being corrected. The level changes only when the customer agrees.

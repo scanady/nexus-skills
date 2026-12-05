@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-04T22:28:33Z",
+  "generated_at": "2026-12-05T18:43:34Z",
   "sources": [
     {
       "id": "source-1",
@@ -3379,13 +3379,13 @@
       "frontmatter": {
         "name": "design-ux-application",
         "disable_model_invocation": false,
-        "description": "Design, review, and improve web applications: records that lead with their outcome and next step, one job per view, page map and navigation, settings, theming, naming, forms, states, risky actions, all against verifiable UX checks. Produces a design spec, a scored review, or the core screens in code. Use for \"design my app\", \"review my app\", \"plan the sitemap\", or \"declutter this dashboard\".",
+        "description": "Design, review, and improve web applications so users never get stuck: every view shows where to go next, what to do next, and the path to the outcome. Records that lead with their outcome and next step, one job per view, page map and navigation, settings, theming, naming, forms, states, risky actions, all against verifiable UX checks. Produces a design spec, a scored review, or the core screens in code. Use for \"design my app\", \"review my app\", \"how well does the app guide users\", \"plan the sitemap\", or \"declutter this dashboard\".",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
-          "triggers": "audit a web app's UX, design a dashboard, redesign our portal, validate this design, plan settings and profile pages, what should every app have, pick the right form control, add dark mode properly, check the app's accessibility, review an approval or payment flow",
+          "version": "1.1.0",
+          "triggers": "audit a web app's UX, how well does the app guide users, users get lost or stuck, what should the user do next, make the app frictionless, design a dashboard, redesign our portal, validate this design, plan settings and profile pages, what should every app have, pick the right form control, add dark mode properly, check the app's accessibility, review an approval or payment flow",
           "role": "specialist",
           "scope": "design",
           "output_format": "specification",
@@ -3399,7 +3399,7 @@
         "has_assets": true,
         "has_license_file": false,
         "file_count": 19,
-        "estimated_tokens": 3831,
+        "estimated_tokens": 3896,
         "complexity_class": "comprehensive",
         "skill_pattern": "B"
       },
