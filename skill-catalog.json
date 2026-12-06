@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-06T02:56:52Z",
+  "generated_at": "2026-12-06T02:58:40Z",
   "sources": [
     {
       "id": "source-1",
@@ -18,8 +18,8 @@
     "avg_executability": 1.81,
     "avg_invocability": 1.35,
     "security_risk_distribution": {
-      "low": 114,
-      "medium": 34,
+      "low": 113,
+      "medium": 35,
       "high": 3
     },
     "complexity_distribution": {
@@ -3384,12 +3384,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.1.0",
+          "version": "1.3.0",
           "triggers": "audit a web app's UX, how well does the app guide users, users get lost or stuck, what should the user do next, make the app frictionless, design a dashboard, redesign our portal, validate this design, plan settings and profile pages, what should every app have, pick the right form control, add dark mode properly, check the app's accessibility, review an approval or payment flow",
           "role": "specialist",
           "scope": "design",
           "output_format": "specification",
-          "related_skills": "design-research-ux-researcher, design-web-impactful"
+          "related_skills": "design-research-ux-researcher, design-web-impactful, marketing-seo-audit, marketing-seo-structured-data, devops-deploy-site-readiness"
         }
       },
       "structure": {
@@ -3398,8 +3398,8 @@
         "has_agents": false,
         "has_assets": true,
         "has_license_file": false,
-        "file_count": 19,
-        "estimated_tokens": 3896,
+        "file_count": 20,
+        "estimated_tokens": 4065,
         "complexity_class": "comprehensive",
         "skill_pattern": "B"
       },
@@ -3409,9 +3409,11 @@
           "rationale": "Not evaluated"
         },
         "security_risk": {
-          "rating": "low",
-          "findings": [],
-          "rationale": "No obvious credential handling or risky execution patterns detected."
+          "rating": "medium",
+          "findings": [
+            "References credentials/secrets"
+          ],
+          "rationale": "Evaluated from scanner signals."
         },
         "executability": {
           "score": 0,
