@@ -10,7 +10,7 @@ Every statement here can be verified on a screen, in the code, or by a tool. Use
 
 | Level | Meaning | When it is not met |
 |---|---|---|
-| **Must** | Holds in every app. Breaking it loses work, shuts people out, or misleads them. There are 29. | A finding of P0 or P1. No departure without the owner's decision. |
+| **Must** | Holds in every app. Breaking it loses work, shuts people out, or misleads them. There are 31. | A finding of P0 or P1. No departure without the owner's decision. |
 | **Default** | The right answer unless the product gives a reason. | Fine, if the spec records the departure and its reason. Otherwise a finding of P2. |
 
 Anything not listed is **judgement**: layout, composition, which pattern serves a job, how the product expresses itself. That is the designer's contribution. The guides offer patterns for it. They do not decide it.
@@ -209,6 +209,18 @@ A check applies only where its subject exists. An app with no figures skips grou
 | O9 | Motion stops when the device asks for less. Single-key shortcuts can be turned off. | Default | Use |
 | O10 | Pointer targets are 24 px or more. A drag has a click or key alternative. | Default | Probe `controls.smallerThan24px` |
 
+## P. Search engines and agents
+
+| ID | Check | Level | Verify |
+|---|---|---|---|
+| P1 | Every page behind sign-in, and every page reached by a personal link, is kept out of search: `noindex` by header or meta, and absent from `robots.txt` and any sitemap | Must | Probe `machines.keptOutOfSearch`, Code |
+| P2 | The spec lists the pages that open without signing in, and says for each whether search may index it | Default | Look |
+| P3 | A public page that may be indexed has its own title and description, a canonical address, a preview, and its main text in the first response | Default, where such a page exists | Probe `machines` |
+| P4 | A control's name contains its visible words, and its state (selected, expanded, busy, current page) is in the page as text or ARIA | Default | Probe `machines.nameLeavesOutVisibleLabel`, Use |
+| P5 | Every field declares what it holds: its `type`, an `autocomplete` token on personal data, and `inputmode` where the keyboard should change | Default | Probe `machines.personalFieldsWithoutAutocomplete` |
+| P6 | A commitment keeps its review step whoever or whatever is acting. No link, parameter, or automation path skips it. | Must | Code, Use |
+| P7 | The result of an action stays in the page as text long enough to be read, not only in a message that disappears | Default | Use |
+
 ## Checks a project should automate
 
 A check that runs by itself is kept. A check that needs eyes is skipped under pressure. Move as many as possible into the build.
@@ -224,6 +236,7 @@ A check that runs by itself is kept. A check that needs eyes is skipped under pr
 | The page probe on each core route, at each width and theme, with limits on its values | Nested scroll, sideways scroll, small targets, unnamed controls, mixed capitalization | A, D, J, N, O |
 | A speed check on the common interactions | A change that makes the product slower | G1 |
 | Screenshots of each core screen in each theme and state, compared with the last accepted set | A state nobody opened. A dark screen nobody looked at. | G5, I3 |
+| A test that requests each private route signed out and signed in, and fails unless the response carries `noindex` | A private page a crawler can index | P1 |
 
 Where a project already has a design system, its own lint and checklist come first. Run them before anything here.
 

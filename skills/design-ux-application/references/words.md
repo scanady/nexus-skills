@@ -48,8 +48,8 @@ The rules are in `checks.md`, group J, and are cited by ID here. This file expla
 
 Two cases, each with one job (J1, J2).
 
-- **Navigation labels are in Title Case:** sidebar items and navigation groups, the names of places. "Needs You", "Find a Request". Small words (a, an, the, of, for, to) stay lower case. A place then reads as a name.
-- **Everything else is in sentence case:** page titles, headings, tabs, buttons, menu items, column headers, labels, messages. "Find a request" as the heading of the page that the item "Find a Request" opens. Sentence case reads faster, needs no rule about small words, and lets real names stand out.
+- **Navigation labels are in Title Case:** sidebar items and navigation groups, the names of places. "Open Requests", "Find a Request". Small words (a, an, the, of, for, to) stay lower case. A place then reads as a name.
+- **Everything else is in sentence case:** page titles, headings, tabs, buttons, menu items, column headers, labels, messages. A button reads "Send invoice", "Sign up", "Try again", never "Send Invoice". "Find a request" is the heading of the page that the item "Find a Request" opens. Sentence case reads faster, needs no rule about small words, and lets real names stand out.
 - **Hold it.** A mix with no rule is the commonest sign of an app nobody edited. A product that already uses one case everywhere, consistently, keeps it and records that as its rule.
 - All capitals only for a very short label above a group, if the design system has that style.
 - Text the user typed is shown as typed.

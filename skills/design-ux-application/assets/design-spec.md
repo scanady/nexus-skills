@@ -72,18 +72,16 @@ Repeat for each view.
 
 **Page map**
 
-Every page, as a tree, three levels at most. Mark who sees each, and how it opens.
+Every page, as a tree, three levels at most. Mark who sees each, and how it opens. The tree below shows the format only: every name and address in square brackets is a placeholder. Name each place for this product, in its users' words.
 
 ```
-Product
-├── Needs You                 /                    all roles
-├── Requests                  /requests            handler, lead
-│   └── Request               /requests/:id        page, or panel beside the list
-│       ├── Evidence          /requests/:id/evidence
-│       └── History           /requests/:id/history
-├── Queues                    /queues              lead
-└── Settings                  /settings            admin
-    └── Deadlines             /settings/deadlines
+[Product]
+├── [Home]                    /                    [roles]
+├── [Main list]               /[things]            [roles]
+│   └── [Record]              /[things]/:id        page, or panel beside the list
+│       └── [Tab]             /[things]/:id/[tab]
+└── Settings                  /settings            [roles]
+    └── [Area]                /settings/[area]
 ```
 
 **Navigation and addresses**
@@ -92,7 +90,7 @@ Product
 |---|---|---|---|
 | | | | |
 
-**Actions.** Every action that changes something, once.
+**Actions.** Every action that changes something, once. Command and Key follow the fit: leave both columns out for a product with a handful of screens or one nobody works in all day.
 
 | Action | Control and where | Command | Key | Risk rung | Safety |
 |---|---|---|---|---|---|
@@ -113,6 +111,8 @@ The product's own answers:
 | Product name, as written | |
 | Each role lands on | |
 | Roles | |
+| Pages that open without signing in, and whether search may index each | |
+| How private pages are kept out of search | |
 | Capitalization | Title Case for navigation labels, sentence case for everything else |
 | Date format, in a field and in a sentence | |
 | Saving model for each surface | |

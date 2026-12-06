@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Orders · Parcelwise</title>
+<script>try{var t=localStorage.getItem('parcelwise.theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="orders">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="sidebar" id="sidebar"></aside>
+<main id="main" tabindex="-1">
+  <div class="page-head">
+    <h1>Orders</h1>
+    <button type="button" class="btn btn-icon" id="export-orders"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg></button>
+  </div>
+  <div class="toolbar">
+    <nav aria-label="Order status"><ul class="tabs" id="tabs"></ul></nav>
+    <form class="search" id="search-form" role="search">
+      <label class="visually-hidden" for="search">Search orders</label>
+      <input class="input" id="search" type="search" placeholder="Search by order, name or email" autocomplete="off">
+    </form>
+  </div>
+  <p class="visually-hidden" id="list-status" role="status"></p>
+  <div class="table-frame" id="frame" role="region" aria-label="Orders table" tabindex="0">
+    <table class="table" id="table">
+      <thead>
+        <tr>
+          <th class="check" scope="col"><input class="checkbox" type="checkbox" id="select-page" aria-label="Select all orders on this page"></th>
+          <th scope="col">Order</th>
+          <th scope="col">Customer</th>
+          <th scope="col">Placed</th>
+          <th scope="col" class="num">Items</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="num">Total</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="state" id="state" hidden></div>
+  </div>
+  <div class="pager" id="pager"></div>
+  <div class="bulk-bar" id="bulk-bar" role="region" aria-label="Bulk actions" hidden></div>
+</main>
+</div>
+<script src="js/fmt.js"></script>
+<script src="js/data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+<script src="js/orders.js"></script>
+</body>
+</html>

@@ -239,7 +239,38 @@
     };
   };
 
-  // 8. Latency: time from a key or click to the next frame, and to the last change the action caused.
+  // 8. Machines: what a search engine, or an agent acting for the user, meets on this page.
+  const machines = () => {
+    const meta = (attr, name) => document.querySelector(`meta[${attr}="${name}"]`)?.getAttribute('content') ?? null;
+    const fields = all('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),textarea').filter(shown);
+    const hint = el => `${el.name} ${el.id} ${accessibleName(el)} ${el.placeholder || ''}`;
+    // A field that holds personal data should carry the matching autocomplete token, so a browser or an agent can fill it.
+    const personal = /e-?mail|phone|\btel|first.?name|last.?name|full.?name|your name|address|street|city|post.?code|\bzip|country|password|card number/i;
+    const noToken = fields.filter(el => personal.test(hint(el)) && !el.getAttribute('autocomplete'));
+    const untyped = fields.filter(el => el.matches('input') && el.type === 'text' && !el.getAttribute('inputmode') && /e-?mail|phone|\btel|\burl|website|amount|quantity|price/i.test(hint(el)));
+    // A control whose spoken name leaves out its visible words cannot be found by the words on the screen.
+    // Only controls whose content is their label: a labelled region or field holds content, not a label.
+    const mismatched = all('a[href],button,summary,[role=button],[role=link],[role=tab],[role=menuitem]').filter(el => {
+      const label = (el.getAttribute('aria-label') || '').toLowerCase();
+      const seen = labelText(el).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 2);
+      return shown(el) && label && seen.length > 0 && !seen.some(w => label.includes(w));
+    });
+    const robots = meta('name', 'robots');
+    return {
+      robots,
+      keptOutOfSearch: /noindex/i.test(robots || ''),
+      description: meta('name', 'description'),
+      canonical: document.querySelector('link[rel=canonical]')?.getAttribute('href') ?? null,
+      preview: { title: meta('property', 'og:title'), description: meta('property', 'og:description'), image: meta('property', 'og:image') },
+      personalFieldsWithoutAutocomplete: { count: noToken.length, examples: sample(noToken.map(describe)) },
+      textFieldsThatCouldBeTyped: { count: untyped.length, examples: sample(untyped.map(describe)) },
+      nameLeavesOutVisibleLabel: { count: mismatched.length, examples: sample(mismatched.map(describe)) },
+      currentPageMarked: all('[aria-current]:not([aria-current=false])').length > 0,
+      note: 'A logged-in page should be kept out of search: a robots meta tag, or an X-Robots-Tag header, which this probe cannot see. A public page that may be indexed needs a description and a canonical address.',
+    };
+  };
+
+  // 9. Latency: time from a key or click to the next frame, and to the last change the action caused.
   const latency = {
     samples: [], lastMutation: 0, observer: null, handler: null,
     start() {
@@ -302,9 +333,9 @@
   const run = () => ({
     url: location.href,
     window: { width: innerWidth, height: innerHeight },
-    identity: identity(), theme: theme(), scrolling: scrolling(), controls: controls(), words: words(), structure: structure(), system: system(),
+    identity: identity(), theme: theme(), scrolling: scrolling(), controls: controls(), words: words(), structure: structure(), system: system(), machines: machines(),
   });
 
-  window.uxProbe = { run, identity, theme, scrolling, controls, words, structure, system, latency };
+  window.uxProbe = { run, identity, theme, scrolling, controls, words, structure, system, machines, latency };
   return 'uxProbe ready: uxProbe.run(), uxProbe.latency.start(), uxProbe.latency.report()';
 })();
