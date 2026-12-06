@@ -93,6 +93,7 @@ By group of checks. 0 missing or broken, 1 works against the user, 2 works with 
 | M. Figures | | |
 | N. Small screens | | |
 | O. Access | | |
+| P. Search engines and agents | | |
 
 ### Coverage
 
