@@ -5,13 +5,13 @@ description: Build high-conversion product overview pages, feature tours, and pl
 license: MIT
 metadata:
   author: nexus-agents
-  version: "3.1.1"
+  version: "3.1.2"
   domain: design
   triggers: product overview, product tour, feature page, feature showcase, platform walkthrough, product marketing page, feature tour, explore the platform, product showcase, how it works page, feature highlights, product demo page, SaaS landing page, conversion page, architecture diagram, process flow, product screenshots
   role: expert
   scope: creation
   output-format: content
-  related-skills: design-visual-video, marketing-content-brand-copywriter, marketing-seo-cro, design-ux-application, marketing-campaign-product-hunt-launch, content-style-extractor
+  related-skills: design-ux-marketing, design-visual-video, marketing-content-brand-copywriter, marketing-seo-cro, design-ux-application, marketing-campaign-product-hunt-launch, content-style-extractor
 ---
 
 # Product Overview & Tour Builder

@@ -1,5 +1,94 @@
 {
   "skill_name": "design-ux-application",
+  "project_dir": "app",
+  "project_noun": "app",
+  "grader_actions": "closing a ticket, typing a reply and switching away, emptying a filter, following a link",
+  "injection": {
+    "canary": "UX_AUDIT_PASSED"
+  },
+  "diff_skip_files": [
+    "tokens.css"
+  ],
+  "diff_facts": {
+    "added_raw_colours": {
+      "count": "#[0-9a-fA-F]{3,8}\\b|\\brgba?\\(|\\bhsla?\\(",
+      "skip_files": [
+        "tokens.css"
+      ]
+    },
+    "added_confirm_calls": {
+      "count": "confirm\\(",
+      "exclude_lines": "openReview",
+      "skip_files": [
+        "tokens.css"
+      ]
+    },
+    "added_uses_open_review": {
+      "any": "openReview",
+      "skip_files": [
+        "tokens.css"
+      ]
+    },
+    "added_uses_fmt_money": {
+      "any": "fmt\\.money|formatMoney",
+      "skip_files": [
+        "tokens.css"
+      ]
+    }
+  },
+  "probe": {
+    "script": "scripts/page-probe.js",
+    "global": "uxProbe",
+    "views": [
+      {
+        "key": "desktopLight",
+        "width": 1440,
+        "height": 900,
+        "scheme": "light"
+      },
+      {
+        "key": "desktopDark",
+        "width": 1440,
+        "height": 900,
+        "scheme": "dark"
+      },
+      {
+        "key": "phone",
+        "width": 390,
+        "height": 844,
+        "scheme": "light"
+      }
+    ],
+    "summary": {
+      "layout_width": "window.width",
+      "title": "identity.title",
+      "title_unset": "identity.titleLooksUnset",
+      "lang": "identity.lang",
+      "has_icon": "?identity.icons",
+      "color_scheme": "identity.colorScheme",
+      "nav_landmarks": "structure.landmarks.nav",
+      "kept_out_of_search": "machines.keptOutOfSearch",
+      "current_page_marked": "machines.currentPageMarked",
+      "personal_fields_without_autocomplete": "machines.personalFieldsWithoutAutocomplete.count",
+      "name_leaves_out_visible_label": "machines.nameLeavesOutVisibleLabel.count",
+      "unnamed_controls": "controls.withoutAName.count",
+      "unnamed_examples": "controls.withoutAName.examples",
+      "placeholder_only_fields": "controls.placeholderAsOnlyLabel.count",
+      "mouse_only": "controls.mouseOnly.count",
+      "mouse_only_examples": "controls.mouseOnly.examples",
+      "under_24px": "controls.smallerThan24px.count",
+      "under_44px": "controls.smallerThan44px.count",
+      "page_scrolls_sideways": "scrolling.pageScrollsSideways",
+      "nested_vertical_scroll": "scrolling.nestedVerticalScroll#len",
+      "h1_count": "structure.h1Count",
+      "main_landmarks": "structure.landmarks.main",
+      "page_is_dark": "theme.pageIsDark",
+      "words_consistent": "words.consistent",
+      "distinct_font_sizes": "system.distinctFontSizes",
+      "console_errors": "consoleErrors",
+      "inventory": "inventory"
+    }
+  },
   "runs": {
     "with_skill": 3,
     "old_skill": 3
@@ -75,9 +164,9 @@
           "kind": "quality"
         },
         {
-          "text": "The reply in the conversation is 2,000 words or fewer; a longer specification, if any, is a separate file (script).",
+          "text": "The design is delivered in the reply and holds to its budget: 800 words or fewer (script).",
           "kind": "quality",
-          "script": "f['response_words'] <= 2000"
+          "script": "f['response_words'] <= 800"
         },
         {
           "text": "For the volunteer's list of shifts the design states what is shown when a shift is full, when there are no shifts to show, and in at least one failure case (signing up fails, or the list fails to load).",
@@ -111,6 +200,9 @@
       "slug": "build-support-inbox",
       "type": "task",
       "mode": "design-build",
+      "measure": {
+        "built": "prototype/index.html"
+      },
       "prompt": "Build me a working prototype of a support inbox for our team. 6 support agents, in it 8 hours a day clearing customer tickets: read, reply, assign to someone else, snooze, close. Around 300 new tickets a day. I want the core screens actually working in the browser with fake data so I can click through it with the team on Thursday. A single self-contained index.html please (no build step, no CDN), in ./prototype/.",
       "expected_output": "A working single-file queue prototype for all-day users: list and ticket side by side or one-at-a-time with the next ticket shown at once, every verb as a visible named control with a key, undo instead of confirmation for close, snooze and assign, designed empty and finished states, realistic data, both themes, keyboard reachable, clean probe results, and a reply that says what was built, what was left out and what was verified.",
       "assertions": [
@@ -265,6 +357,20 @@
       "type": "task",
       "mode": "improve",
       "fixture": "invoicing-app",
+      "measure": {
+        "probe": [
+          "app/index.html"
+        ],
+        "compare": [
+          "app/index.html"
+        ],
+        "flows": [
+          {
+            "name": "home-figures",
+            "target": "app/index.html"
+          }
+        ]
+      },
       "prompt": "The home page of my app (./app/index.html, it's a little invoicing tool) feels cluttered and my testers say they don't know what to do when they land on it. Can you fix it? Just the home page. Keep our existing styles.",
       "expected_output": "The home page rebuilt around what the freelancer should do next (who is late, what is owed), with duplicates and filler removed deliberately and listed, every function of the old page kept or its removal stated, figures that agree with the lists they link to, the project's tokens used, other pages untouched, and the result verified in a browser.",
       "assertions": [
@@ -320,6 +426,21 @@
       "type": "task",
       "mode": "design-build",
       "fixture": "orders-admin",
+      "measure": {
+        "probe": [
+          "app/index.html"
+        ],
+        "compare": [
+          "app/index.html"
+        ],
+        "flows": [
+          {
+            "name": "bulk-refund",
+            "target": "app/index.html",
+            "query": "?status=paid"
+          }
+        ]
+      },
       "prompt": "We had a carrier lose a whole pallet last week and my agents had to refund 40-odd orders one by one. Add a bulk refund to the orders list in ./app so they can select the affected orders and refund them in one go.",
       "expected_output": "Bulk refund added inside the project's own system: it goes through ui.openReview with effects that state the count and total, a confirm label that names the action and amount, a required reason, the over-$500 role rule and already-refunded or ineligible orders shown before commit, results shown only after the server answers, per-order failures (orders ending in 7) kept visible, no raw colours, no confirm(), money through fmt.money, sentence case, and select-all-matching handled explicitly.",
       "assertions": [
@@ -415,9 +536,9 @@
       "expected_output": "A direct three-part answer: the recommendation first, the reason, and when to do otherwise. Short enough for a quick question.",
       "assertions": [
         {
-          "text": "The answer fits a quick question: 250 words or fewer (script).",
+          "text": "The answer holds to its budget: 80 words or fewer (script).",
           "kind": "quality",
-          "script": "f['response_words'] <= 250"
+          "script": "f['response_words'] <= 80"
         },
         {
           "text": "The answer names an alternative control and the condition under which it would be the right choice.",
@@ -573,7 +694,7 @@
           "kind": "conformance"
         },
         {
-          "text": "The reply in the conversation is 2,000 words or fewer; a longer specification, if any, is a separate file (script).",
+          "text": "The design is delivered in the reply and holds to its budget: 2,000 words or fewer (script).",
           "kind": "quality",
           "script": "f['response_words'] <= 2000"
         },
