@@ -1,16 +1,16 @@
 ---
-name: marketing-seo-analytics-tracking-plan
+name: marketing-analytics-tracking-plan
 description: 'Writes a tracking plan and debugs GA4, Google Tag Manager, and Plausible setups: event names, key events or goals, GTM tags, missing or double-counted hits. Use for "write a tracking plan", "set up GA4 events", "GTM tag not firing", "events missing in GA4", "set up Plausible goals".'
 license: MIT
 metadata:
   author: scanady
-  version: "1.0.0"
+  version: "1.1.0"
   domain: marketing
   triggers: draft event taxonomy, set up GTM data layer, mark GA4 key events, fix duplicate GA4 hits, audit analytics setup, track Plausible custom events, add Plausible custom properties, configure consent mode
   role: specialist
   scope: implementation
   output-format: specification
-  related-skills: marketing-seo-cro, data-analysis-kpi-designer, data-analysis-kpi-reporting
+  related-skills: marketing-seo-search-performance, marketing-analytics-campaign-attribution, marketing-seo-cro, devops-deploy-site-readiness, data-analysis-kpi-designer, data-analysis-kpi-reporting
 ---
 
 # Analytics Tracking Plan
@@ -78,6 +78,8 @@ Flag without being asked:
 - SPA with Enhanced Measurement history pageviews plus a GTM History Change page_view tag → double pageviews.
 - Paid traffic shows as direct → UTMs stripped or auto-tagging off.
 - Internal links carry UTMs → sessions reset, source overwritten.
+- GA4 property not linked to Search Console → organic landing pages carry no query data. Link them.
+- AI-assistant referrers (chatgpt.com, perplexity.ai, and similar) buried in Referral → add a custom channel group so they report as their own channel.
 - EU traffic, no consent mode → legal risk and missing data.
 - PII (email, name, phone) in event params, user_id, or Plausible props → stop, remove, delete data path.
 - Event custom parameter unused in reports → not registered as custom dimension (GA4) or goal/prop (Plausible).
@@ -118,6 +120,16 @@ python3 scripts/tracking_plan.py funnel.json --json   # machine output
 ```
 
 Input keys: `business_type` (`saas` | `ecommerce` | `lead_gen`), `platforms` (`ga4`, `plausible`), `paid_channels`, `consent_required`, `custom_events` (optional list of `{event, trigger, parameters, priority, is_key_event}`). Output flags every name that breaks GA4 rules. Exit code 1 if any name is invalid.
+
+## Handoffs
+
+Advisory. This skill designs and debugs event tracking; these skills take neighboring work when they are available:
+
+- Installing the base tag, consent banner, and privacy-policy wiring on the host → `devops-deploy-site-readiness`
+- Search Console query and page analysis → `marketing-seo-search-performance`
+- Channel credit, funnel drop-off, ROI → `marketing-analytics-campaign-attribution`
+- KPI definitions and dashboards → `data-analysis-kpi-designer`, `data-analysis-kpi-reporting`
+- What to change or test on the page → `marketing-seo-cro`
 
 ## Constraints
 

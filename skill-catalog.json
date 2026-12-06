@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-05T18:43:34Z",
+  "generated_at": "2026-12-06T02:56:52Z",
   "sources": [
     {
       "id": "source-1",
@@ -11,25 +11,25 @@
     }
   ],
   "summary": {
-    "total_skills": 145,
+    "total_skills": 151,
     "evaluated": 96,
     "parse_errors": 0,
-    "avg_usage_value": 2.65,
-    "avg_executability": 1.88,
-    "avg_invocability": 1.41,
+    "avg_usage_value": 2.54,
+    "avg_executability": 1.81,
+    "avg_invocability": 1.35,
     "security_risk_distribution": {
-      "low": 113,
-      "medium": 29,
+      "low": 114,
+      "medium": 34,
       "high": 3
     },
     "complexity_distribution": {
       "compact": 65,
-      "detailed": 35,
-      "comprehensive": 45
+      "detailed": 38,
+      "comprehensive": 48
     },
     "pattern_distribution": {
       "A": 118,
-      "B": 26,
+      "B": 32,
       "C": 1
     },
     "over_specification_flagged": 0
@@ -3767,12 +3767,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
-          "triggers": "pre-launch website checklist, fix www vs apex redirect, sitemap couldn't fetch, favicon not showing in google, set up search console, add security headers, configure dmarc for my domain, audit site seo setup, wire analytics and cookie consent",
+          "version": "1.1.0",
+          "triggers": "pre-launch website checklist, fix www vs apex redirect, sitemap couldn't fetch, favicon not showing in google, set up search console, add security headers, configure dmarc for my domain, wire analytics and cookie consent",
           "role": "specialist",
           "scope": "implementation",
           "output_format": "report",
-          "related_skills": "marketing-seo-structured-data, marketing-seo-adsense-readiness, devops-security-audit-lead, marketing-seo-cro"
+          "related_skills": "marketing-seo-audit, marketing-seo-structured-data, marketing-analytics-tracking-plan, marketing-seo-answer-engine, marketing-seo-adsense-readiness, devops-security-audit-lead, marketing-seo-cro"
         }
       },
       "structure": {
@@ -3782,7 +3782,7 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 8,
-        "estimated_tokens": 2662,
+        "estimated_tokens": 2667,
         "complexity_class": "comprehensive",
         "skill_pattern": "B"
       },
@@ -6425,7 +6425,7 @@
           "role": "analyst",
           "scope": "analysis",
           "output_format": "report",
-          "related_skills": "marketing-seo-analytics-tracking-plan, marketing-analytics-social-performance, data-analysis-kpi-reporting, data-analysis-statistical-methods"
+          "related_skills": "marketing-analytics-tracking-plan, marketing-analytics-social-performance, data-analysis-kpi-reporting, data-analysis-statistical-methods"
         }
       },
       "structure": {
@@ -6494,7 +6494,7 @@
           "role": "analyst",
           "scope": "analysis",
           "output_format": "report",
-          "related_skills": "data-analysis-statistical-methods, data-analysis-kpi-reporting, marketing-content-linkedin-writer, marketing-seo-analytics-tracking-plan"
+          "related_skills": "data-analysis-statistical-methods, data-analysis-kpi-reporting, marketing-content-linkedin-writer, marketing-analytics-tracking-plan"
         }
       },
       "structure": {
@@ -6531,6 +6531,75 @@
           "rationale": "Not evaluated"
         },
         "core_capabilities": "Stress-test your own social post data before you act on it: robust medians, a permutation null, multiple-comparisons correction, and power sizing for any platform''s export. Use when asked to \"analyze my post performance\", \"do videos really work better for me\", \"why did my reach drop\", \"is this pattern real\", or \"how many posts do I need to test this\". Own exports only.",
+        "external_requirements_indicator": "unknown",
+        "external_requirements": [
+          "unknown"
+        ],
+        "script_languages": [
+          "python"
+        ],
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "marketing-analytics-tracking-plan",
+      "disable_model_invocation": false,
+      "source_id": "source-1",
+      "path": "marketing-analytics-tracking-plan/SKILL.md",
+      "url": null,
+      "plugins": [
+        "marketing"
+      ],
+      "frontmatter": {
+        "name": "marketing-analytics-tracking-plan",
+        "disable_model_invocation": false,
+        "description": "Writes a tracking plan and debugs GA4, Google Tag Manager, and Plausible setups: event names, key events or goals, GTM tags, missing or double-counted hits. Use for \"write a tracking plan\", \"set up GA4 events\", \"GTM tag not firing\", \"events missing in GA4\", \"set up Plausible goals\".",
+        "license": "MIT",
+        "compatibility": null,
+        "allowed_tools": null,
+        "metadata": {
+          "version": "1.1.0",
+          "triggers": "draft event taxonomy, set up GTM data layer, mark GA4 key events, fix duplicate GA4 hits, audit analytics setup, track Plausible custom events, add Plausible custom properties, configure consent mode",
+          "role": "specialist",
+          "scope": "implementation",
+          "output_format": "specification",
+          "related_skills": "marketing-seo-search-performance, marketing-analytics-campaign-attribution, marketing-seo-cro, devops-deploy-site-readiness, data-analysis-kpi-designer, data-analysis-kpi-reporting"
+        }
+      },
+      "structure": {
+        "has_scripts": true,
+        "has_references": true,
+        "has_agents": false,
+        "has_assets": false,
+        "has_license_file": false,
+        "file_count": 7,
+        "estimated_tokens": 1428,
+        "complexity_class": "detailed",
+        "skill_pattern": "B"
+      },
+      "evaluation": {
+        "usage_value": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "security_risk": {
+          "rating": "low",
+          "findings": [],
+          "rationale": "No obvious credential handling or risky execution patterns detected."
+        },
+        "executability": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "invocability": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "over_specification_risk": {
+          "flagged": false,
+          "rationale": "Not evaluated"
+        },
+        "core_capabilities": "Writes a tracking plan and debugs GA4, Google Tag Manager, and Plausible setups: event names, key events or goals, GTM tags, missing or double-counted hits. Use for \"write a tracking plan\", \"set up GA4 events\", \"GTM tag not firing\", \"events missing in GA4\", \"set up Plausible goals\".",
         "external_requirements_indicator": "unknown",
         "external_requirements": [
           "unknown"
@@ -7372,6 +7441,78 @@
       }
     },
     {
+      "name": "marketing-content-seo-article",
+      "disable_model_invocation": false,
+      "source_id": "source-1",
+      "path": "marketing-content-seo-article/SKILL.md",
+      "url": null,
+      "plugins": [
+        "marketing"
+      ],
+      "frontmatter": {
+        "name": "marketing-content-seo-article",
+        "disable_model_invocation": false,
+        "description": "Builds one search-targeted article around one query: a SERP-intent brief, an evidence-led draft, an on-page pass, or a refresh of a decayed post, never ad or sales copy. Use when asked to \"write an SEO article\", \"SEO content brief\", \"optimize this post for\", \"refresh this old post\", or \"write a title tag and meta description for this page\".",
+        "license": "MIT",
+        "compatibility": null,
+        "allowed_tools": null,
+        "metadata": {
+          "version": "1.0.0",
+          "triggers": "do on-page SEO for this draft, write a brief for a writer, analyze the top results for a query, outline a post from search intent, tighten a draft before publishing, choose update merge or redirect for an old post, update a post that lost traffic, add internal links to an article, check an article before it goes live",
+          "role": "specialist",
+          "scope": "creation",
+          "output_format": "content",
+          "related_skills": "marketing-seo-keyword-strategy, marketing-content-brand-copywriter, content-copy-humanizer, marketing-seo-structured-data, marketing-seo-answer-engine, marketing-seo-search-performance"
+        }
+      },
+      "structure": {
+        "has_scripts": true,
+        "has_references": true,
+        "has_agents": false,
+        "has_assets": false,
+        "has_license_file": false,
+        "file_count": 7,
+        "estimated_tokens": 2213,
+        "complexity_class": "comprehensive",
+        "skill_pattern": "B"
+      },
+      "evaluation": {
+        "usage_value": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "security_risk": {
+          "rating": "medium",
+          "findings": [
+            "References credentials/secrets",
+            "Makes outbound network calls"
+          ],
+          "rationale": "Evaluated from scanner signals."
+        },
+        "executability": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "invocability": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "over_specification_risk": {
+          "flagged": false,
+          "rationale": "Not evaluated"
+        },
+        "core_capabilities": "Builds one search-targeted article around one query: a SERP-intent brief, an evidence-led draft, an on-page pass, or a refresh of a decayed post, never ad or sales copy. Use when asked to \"write an SEO article\", \"SEO content brief\", \"optimize this post for\", \"refresh this old post\", or \"write a title tag and meta description for this page\".",
+        "external_requirements_indicator": "unknown",
+        "external_requirements": [
+          "unknown"
+        ],
+        "script_languages": [
+          "python"
+        ],
+        "license": "MIT"
+      }
+    },
+    {
       "name": "marketing-content-viral-hook",
       "disable_model_invocation": false,
       "source_id": "source-1",
@@ -7661,27 +7802,27 @@
       "frontmatter": {
         "name": "marketing-seo-adsense-readiness",
         "disable_model_invocation": false,
-        "description": "Analyze websites and projects for Google AdSense compliance and readiness, in two modes - a source-code audit of a project, or a live-site review of a URL that mimics Google's approval process. Use when asked to check AdSense eligibility, audit a site for Google Ads, verify publisher policy compliance, prepare a site for monetization, fix AdSense policy violations, diagnose an AdSense rejection (especially \"low value content\"), or prepare a resubmission. Covers content quality, ad placement, privacy requirements, and technical standards.",
-        "license": null,
+        "description": "Review a site or project against Google AdSense approval criteria and return a likely-approve or likely-reject verdict with a ranked fix list and resubmission plan. Use when asked for \"AdSense approval\" help, a \"low value content\" rejection diagnosis, an \"ads.txt\" check, or whether a site is \"ready for AdSense\". Not for general SEO.",
+        "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": null,
-          "triggers": null,
-          "role": null,
-          "scope": null,
-          "output_format": null,
-          "related_skills": null
+          "version": "1.0.0",
+          "triggers": "check AdSense eligibility, diagnose a site rejection, audit ad placement against policy, review a privacy policy for ads, plan an AdSense resubmission, fix a publisher policy violation, assess content for monetization, check Better Ads compliance",
+          "role": "analyst",
+          "scope": "analysis",
+          "output_format": "report",
+          "related_skills": "marketing-seo-audit, devops-deploy-site-readiness, marketing-seo-programmatic, marketing-seo-structured-data"
         }
       },
       "structure": {
-        "has_scripts": false,
+        "has_scripts": true,
         "has_references": true,
         "has_agents": false,
         "has_assets": false,
         "has_license_file": false,
-        "file_count": 10,
-        "estimated_tokens": 2736,
+        "file_count": 14,
+        "estimated_tokens": 2917,
         "complexity_class": "comprehensive",
         "skill_pattern": "A"
       },
@@ -7705,7 +7846,7 @@
           "rating": "medium",
           "rationale": "Evaluated from scanner signals.",
           "findings": [
-            "References credentials/secrets"
+            "Makes outbound network calls"
           ],
           "sub_scores": {
             "data_privacy": 3,
@@ -7738,34 +7879,34 @@
           "none"
         ],
         "script_languages": [
-          "none"
+          "python"
         ],
-        "license": "unspecified"
+        "license": "MIT"
       }
     },
     {
-      "name": "marketing-seo-analytics-tracking-plan",
+      "name": "marketing-seo-answer-engine",
       "disable_model_invocation": false,
       "source_id": "source-1",
-      "path": "marketing-seo-analytics-tracking-plan/SKILL.md",
+      "path": "marketing-seo-answer-engine/SKILL.md",
       "url": null,
       "plugins": [
         "marketing"
       ],
       "frontmatter": {
-        "name": "marketing-seo-analytics-tracking-plan",
+        "name": "marketing-seo-answer-engine",
         "disable_model_invocation": false,
-        "description": "Writes a tracking plan and debugs GA4, Google Tag Manager, and Plausible setups: event names, key events or goals, GTM tags, missing or double-counted hits. Use for \"write a tracking plan\", \"set up GA4 events\", \"GTM tag not firing\", \"events missing in GA4\", \"set up Plausible goals\".",
+        "description": "Reviews whether AI assistants and AI search can fetch, parse, and quote a site, labelling every recommendation documented, observed, or speculation, with a crawler-policy check and a citation log. Use when asked to \"show up in ChatGPT\", \"get cited by AI\", \"allow or block GPTBot\", \"answer engine optimization\", or \"track AI referral traffic\".",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
           "version": "1.0.0",
-          "triggers": "draft event taxonomy, set up GTM data layer, mark GA4 key events, fix duplicate GA4 hits, audit analytics setup, track Plausible custom events, add Plausible custom properties, configure consent mode",
+          "triggers": "appear in AI Overviews, appear in Perplexity answers, check AI crawler access, restructure a page for AI answers, start a citation log, measure traffic from AI assistants, review my llms.txt, write answer-first blocks, do generative engine optimization",
           "role": "specialist",
-          "scope": "implementation",
-          "output_format": "specification",
-          "related_skills": "marketing-seo-cro, data-analysis-kpi-designer, data-analysis-kpi-reporting"
+          "scope": "analysis",
+          "output_format": "report",
+          "related_skills": "marketing-seo-audit, marketing-seo-structured-data, marketing-content-seo-article, marketing-analytics-tracking-plan, devops-deploy-site-readiness, marketing-seo-search-performance"
         }
       },
       "structure": {
@@ -7774,8 +7915,8 @@
         "has_agents": false,
         "has_assets": false,
         "has_license_file": false,
-        "file_count": 7,
-        "estimated_tokens": 1413,
+        "file_count": 8,
+        "estimated_tokens": 1853,
         "complexity_class": "detailed",
         "skill_pattern": "B"
       },
@@ -7785,9 +7926,11 @@
           "rationale": "Not evaluated"
         },
         "security_risk": {
-          "rating": "low",
-          "findings": [],
-          "rationale": "No obvious credential handling or risky execution patterns detected."
+          "rating": "medium",
+          "findings": [
+            "Makes outbound network calls"
+          ],
+          "rationale": "Evaluated from scanner signals."
         },
         "executability": {
           "score": 0,
@@ -7801,7 +7944,7 @@
           "flagged": false,
           "rationale": "Not evaluated"
         },
-        "core_capabilities": "Writes a tracking plan and debugs GA4, Google Tag Manager, and Plausible setups: event names, key events or goals, GTM tags, missing or double-counted hits. Use for \"write a tracking plan\", \"set up GA4 events\", \"GTM tag not firing\", \"events missing in GA4\", \"set up Plausible goals\".",
+        "core_capabilities": "Reviews whether AI assistants and AI search can fetch, parse, and quote a site, labelling every recommendation documented, observed, or speculation, with a crawler-policy check and a citation log. Use when asked to \"show up in ChatGPT\", \"get cited by AI\", \"allow or block GPTBot\", \"answer engine optimization\", or \"track AI referral traffic\".",
         "external_requirements_indicator": "unknown",
         "external_requirements": [
           "unknown"
@@ -7829,12 +7972,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
-          "triggers": "score my site's SEO health, check my sitemap, fix my internal linking, diagnose an organic traffic drop, plan a site restructure, review title tags and meta descriptions, triage Core Web Vitals, run a pre-migration SEO check",
+          "version": "1.1.0",
+          "triggers": "score my site's SEO health, check my sitemap, fix my internal linking, find why pages are not indexed, plan a site restructure, review title tags and meta descriptions, triage Core Web Vitals, run a pre-migration SEO check",
           "role": "analyst",
           "scope": "analysis",
           "output_format": "report",
-          "related_skills": "marketing-seo-structured-data, marketing-seo-cro, marketing-seo-adsense-readiness"
+          "related_skills": "marketing-seo-search-performance, marketing-seo-keyword-strategy, marketing-content-seo-article, marketing-seo-structured-data, marketing-seo-link-building, marketing-seo-answer-engine, devops-deploy-site-readiness"
         }
       },
       "structure": {
@@ -7844,7 +7987,7 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 11,
-        "estimated_tokens": 1751,
+        "estimated_tokens": 1769,
         "complexity_class": "detailed",
         "skill_pattern": "B"
       },
@@ -7895,17 +8038,17 @@
       "frontmatter": {
         "name": "marketing-seo-cro",
         "disable_model_invocation": false,
-        "description": "Analyzes landing pages and provides detailed CRO (Conversion Rate Optimization) recommendations. Use when user provides a landing page URL or HTML/CSS code and needs optimization advice to maximize conversions, signups, or sales. Extracts page elements, audits against proven CRO principles, and delivers actionable recommendations in report format.",
-        "license": null,
+        "description": "Audit one landing page against 13 conversion principles and return ranked findings, before/after copy, and a testing roadmap of hypotheses, with no invented lift numbers. Use when asked for a \"CRO audit\", \"why isn''t my landing page converting\", \"improve signup rate\", or to \"review my landing page\". Not for rankings.",
+        "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": null,
-          "triggers": null,
-          "role": null,
-          "scope": null,
-          "output_format": null,
-          "related_skills": null
+          "version": "1.0.0",
+          "triggers": "fix a weak headline, rewrite my call to action, find friction in my signup page, compare my page to category patterns, prioritize conversion tests, check trust signals on my page, audit above the fold, turn visitors into trials",
+          "role": "analyst",
+          "scope": "analysis",
+          "output_format": "report",
+          "related_skills": "marketing-analytics-tracking-plan, marketing-content-brand-copywriter, data-analysis-statistical-methods, marketing-seo-audit"
         }
       },
       "structure": {
@@ -7915,7 +8058,7 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 5,
-        "estimated_tokens": 1768,
+        "estimated_tokens": 1647,
         "complexity_class": "comprehensive",
         "skill_pattern": "A"
       },
@@ -7972,7 +8115,287 @@
         "script_languages": [
           "none"
         ],
-        "license": "unspecified"
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "marketing-seo-keyword-strategy",
+      "disable_model_invocation": false,
+      "source_id": "source-1",
+      "path": "marketing-seo-keyword-strategy/SKILL.md",
+      "url": null,
+      "plugins": [
+        "marketing"
+      ],
+      "frontmatter": {
+        "name": "marketing-seo-keyword-strategy",
+        "disable_model_invocation": false,
+        "description": "Decides which queries a site should target and which URL owns each, producing a labeled keyword set, clusters, a keyword-to-URL map, conflicts, gaps, and an ordered backlog. Use when asked for \"keyword research\", \"what keywords should I target\", \"build a keyword map\", \"topic clusters\", or \"which page should rank for\" a query. Not for writing the page.",
+        "license": "MIT",
+        "compatibility": null,
+        "allowed_tools": null,
+        "metadata": {
+          "version": "1.0.0",
+          "triggers": "label keywords by search intent, group an Ahrefs or Semrush export, turn Keyword Planner data into a plan, find topics from my Search Console export, compare my keywords to a competitor's, plan content pillars, build a topic backlog, choose a primary keyword for each page",
+          "role": "analyst",
+          "scope": "analysis",
+          "output_format": "report",
+          "related_skills": "marketing-content-seo-article, marketing-seo-audit, marketing-seo-programmatic, marketing-seo-search-performance"
+        }
+      },
+      "structure": {
+        "has_scripts": true,
+        "has_references": true,
+        "has_agents": false,
+        "has_assets": false,
+        "has_license_file": false,
+        "file_count": 9,
+        "estimated_tokens": 1748,
+        "complexity_class": "detailed",
+        "skill_pattern": "B"
+      },
+      "evaluation": {
+        "usage_value": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "security_risk": {
+          "rating": "medium",
+          "findings": [
+            "Makes outbound network calls"
+          ],
+          "rationale": "Evaluated from scanner signals."
+        },
+        "executability": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "invocability": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "over_specification_risk": {
+          "flagged": false,
+          "rationale": "Not evaluated"
+        },
+        "core_capabilities": "Decides which queries a site should target and which URL owns each, producing a labeled keyword set, clusters, a keyword-to-URL map, conflicts, gaps, and an ordered backlog. Use when asked for \"keyword research\", \"what keywords should I target\", \"build a keyword map\", \"topic clusters\", or \"which page should rank for\" a query. Not for writing the page.",
+        "external_requirements_indicator": "unknown",
+        "external_requirements": [
+          "unknown"
+        ],
+        "script_languages": [
+          "python"
+        ],
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "marketing-seo-link-building",
+      "disable_model_invocation": false,
+      "source_id": "source-1",
+      "path": "marketing-seo-link-building/SKILL.md",
+      "url": null,
+      "plugins": [
+        "marketing"
+      ],
+      "frontmatter": {
+        "name": "marketing-seo-link-building",
+        "disable_model_invocation": false,
+        "description": "Reads backlink exports and returns a profile review, link gap, campaign plan, or cleanup verdict, using only link tactics that fit Google''s link policies. Use when asked to \"build backlinks\", \"analyze my backlink profile\", \"show my link gap\", \"digital PR for links\", \"should I disavow\", or \"find a linkable asset\". Not for writing outreach emails.",
+        "license": "MIT",
+        "compatibility": null,
+        "allowed_tools": null,
+        "metadata": {
+          "version": "1.0.0",
+          "triggers": "review referring domains, compare competitor backlinks, find link prospects, reclaim lost backlinks, plan a link campaign, judge toxic links, earn links for my tool, check for unnatural links",
+          "role": "analyst",
+          "scope": "analysis",
+          "output_format": "report",
+          "related_skills": "marketing-seo-audit, marketing-content-seo-article, sales-outreach-specialist, research-market-competitor-intel, marketing-seo-search-performance"
+        }
+      },
+      "structure": {
+        "has_scripts": true,
+        "has_references": true,
+        "has_agents": false,
+        "has_assets": false,
+        "has_license_file": false,
+        "file_count": 9,
+        "estimated_tokens": 2150,
+        "complexity_class": "comprehensive",
+        "skill_pattern": "B"
+      },
+      "evaluation": {
+        "usage_value": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "security_risk": {
+          "rating": "medium",
+          "findings": [
+            "Makes outbound network calls"
+          ],
+          "rationale": "Evaluated from scanner signals."
+        },
+        "executability": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "invocability": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "over_specification_risk": {
+          "flagged": false,
+          "rationale": "Not evaluated"
+        },
+        "core_capabilities": "Reads backlink exports and returns a profile review, link gap, campaign plan, or cleanup verdict, using only link tactics that fit Google''s link policies. Use when asked to \"build backlinks\", \"analyze my backlink profile\", \"show my link gap\", \"digital PR for links\", \"should I disavow\", or \"find a linkable asset\". Not for writing outreach emails.",
+        "external_requirements_indicator": "unknown",
+        "external_requirements": [
+          "unknown"
+        ],
+        "script_languages": [
+          "python"
+        ],
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "marketing-seo-programmatic",
+      "disable_model_invocation": false,
+      "source_id": "source-1",
+      "path": "marketing-seo-programmatic/SKILL.md",
+      "url": null,
+      "plugins": [
+        "marketing"
+      ],
+      "frontmatter": {
+        "name": "marketing-seo-programmatic",
+        "disable_model_invocation": false,
+        "description": "Decides whether a set of template pages built from a dataset deserves to exist, then specifies the template, URL pattern, per-row publish gates, and a staged indexing rollout. Use when asked for \"programmatic SEO\", \"generate pages from a database\", \"template pages at scale\", \"location pages\", or \"avoid thin content at scale\". Not for keyword research or JSON-LD.",
+        "license": "MIT",
+        "compatibility": null,
+        "allowed_tools": null,
+        "metadata": {
+          "version": "1.0.0",
+          "triggers": "build entity pages from a dataset, plan integration pages, decide if a page set is worth building, design a page template spec, stage indexing of new pages, check a CSV before publishing pages, rescue a thin database site, plan a directory site",
+          "role": "architect",
+          "scope": "design",
+          "output_format": "specification",
+          "related_skills": "marketing-seo-keyword-strategy, marketing-seo-structured-data, marketing-seo-adsense-readiness, marketing-seo-search-performance, marketing-seo-audit, engineering-dev-data-scraper"
+        }
+      },
+      "structure": {
+        "has_scripts": true,
+        "has_references": true,
+        "has_agents": false,
+        "has_assets": false,
+        "has_license_file": false,
+        "file_count": 10,
+        "estimated_tokens": 1966,
+        "complexity_class": "detailed",
+        "skill_pattern": "B"
+      },
+      "evaluation": {
+        "usage_value": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "security_risk": {
+          "rating": "low",
+          "findings": [],
+          "rationale": "No obvious credential handling or risky execution patterns detected."
+        },
+        "executability": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "invocability": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "over_specification_risk": {
+          "flagged": false,
+          "rationale": "Not evaluated"
+        },
+        "core_capabilities": "Decides whether a set of template pages built from a dataset deserves to exist, then specifies the template, URL pattern, per-row publish gates, and a staged indexing rollout. Use when asked for \"programmatic SEO\", \"generate pages from a database\", \"template pages at scale\", \"location pages\", or \"avoid thin content at scale\". Not for keyword research or JSON-LD.",
+        "external_requirements_indicator": "unknown",
+        "external_requirements": [
+          "unknown"
+        ],
+        "script_languages": [
+          "python"
+        ],
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "marketing-seo-search-performance",
+      "disable_model_invocation": false,
+      "source_id": "source-1",
+      "path": "marketing-seo-search-performance/SKILL.md",
+      "url": null,
+      "plugins": [
+        "marketing"
+      ],
+      "frontmatter": {
+        "name": "marketing-seo-search-performance",
+        "disable_model_invocation": false,
+        "description": "Reads Search Console and Bing Webmaster exports and reports where the next clicks are, what moved between two periods, and a monthly KPI set, with click upside estimated from the site''s own CTR curve. Use when asked to \"analyze my Search Console data\", \"striking distance keywords\", \"low CTR pages\", \"which pages are losing traffic\", \"monthly SEO report\", or \"clicks dropped in Search Console\".",
+        "license": "MIT",
+        "compatibility": null,
+        "allowed_tools": null,
+        "metadata": {
+          "version": "1.0.0",
+          "triggers": "compare two Search Console periods, find decaying pages, split brand and non-brand clicks, find cannibalized queries, build an SEO KPI scorecard, scope a traffic drop by page and device, analyze Bing Webmaster data, pull Search Console data from the API",
+          "role": "analyst",
+          "scope": "analysis",
+          "output_format": "report",
+          "related_skills": "marketing-seo-audit, marketing-content-seo-article, marketing-seo-keyword-strategy, marketing-analytics-tracking-plan, marketing-analytics-campaign-attribution, data-analysis-kpi-reporting"
+        }
+      },
+      "structure": {
+        "has_scripts": true,
+        "has_references": true,
+        "has_agents": false,
+        "has_assets": false,
+        "has_license_file": false,
+        "file_count": 7,
+        "estimated_tokens": 2278,
+        "complexity_class": "comprehensive",
+        "skill_pattern": "B"
+      },
+      "evaluation": {
+        "usage_value": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "security_risk": {
+          "rating": "low",
+          "findings": [],
+          "rationale": "No obvious credential handling or risky execution patterns detected."
+        },
+        "executability": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "invocability": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "over_specification_risk": {
+          "flagged": false,
+          "rationale": "Not evaluated"
+        },
+        "core_capabilities": "Reads Search Console and Bing Webmaster exports and reports where the next clicks are, what moved between two periods, and a monthly KPI set, with click upside estimated from the site''s own CTR curve. Use when asked to \"analyze my Search Console data\", \"striking distance keywords\", \"low CTR pages\", \"which pages are losing traffic\", \"monthly SEO report\", or \"clicks dropped in Search Console\".",
+        "external_requirements_indicator": "unknown",
+        "external_requirements": [
+          "unknown"
+        ],
+        "script_languages": [
+          "python"
+        ],
+        "license": "MIT"
       }
     },
     {
@@ -7987,27 +8410,27 @@
       "frontmatter": {
         "name": "marketing-seo-structured-data",
         "disable_model_invocation": false,
-        "description": "Audit, generate, and validate schema.org structured data (JSON-LD) and Google Search \"Appearance\" signals to make a site or page eligible for richer search results. Use when the user wants rich results / rich snippets, schema markup, JSON-LD, structured data, \"how do I get stars/breadcrumbs/sitelinks in Google\", a knowledge panel, a favicon or sitename in search, better title links or meta-description snippets, or markup for a specific entity: Article, Product, Review, Organization, Local business, Profile page (author/about/bio pages like a personal site), Person, Event, Job posting, Recipe, Video, Breadcrumb, FAQ/Q&A, Course, Dataset, Software app, Movie, and other Google-supported types. Also for \"why isn''t my structured data showing\", validating existing markup, or planning which structured data a page should have.",
+        "description": "Write, audit, and validate schema.org JSON-LD, with an offline property checker that flags missing required fields and rich results Google has retired. Use when asked for \"schema markup\", \"JSON-LD\", \"rich results\", \"review stars in Google\", \"site name in Google\", or \"why isn''t my structured data showing\". Not for AI citations.",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
-          "triggers": "structured data, schema markup, JSON-LD, rich results, rich snippets, schema.org, google search appearance, rich result test, breadcrumb markup, product schema, article schema, organization schema, local business schema, profile page schema, person schema, event schema, job posting schema, recipe schema, video schema, faq schema, review stars, sitelinks, favicon, sitename, knowledge panel, meta description, title link, why isn't my structured data showing, validate schema",
-          "role": "seo-engineer",
-          "scope": "audit-generate-validate",
-          "output_format": "report+code",
-          "related_skills": "marketing-seo-cro, content-meta-design, marketing-seo-adsense-readiness, engineering-dev-data-scraper"
+          "version": "2.0.0",
+          "triggers": "generate markup for a page, fix a structured data error, validate markup before launch, add breadcrumb markup, mark up an author page, add product price and availability markup, mark up an event or job posting, check whether a type still earns a rich result, extract the JSON-LD from a page",
+          "role": "specialist",
+          "scope": "implementation",
+          "output_format": "code",
+          "related_skills": "marketing-seo-audit, devops-deploy-site-readiness, marketing-seo-answer-engine, marketing-content-seo-article, marketing-seo-programmatic, marketing-seo-search-performance"
         }
       },
       "structure": {
-        "has_scripts": false,
+        "has_scripts": true,
         "has_references": true,
         "has_agents": false,
         "has_assets": false,
         "has_license_file": false,
-        "file_count": 8,
-        "estimated_tokens": 1043,
+        "file_count": 10,
+        "estimated_tokens": 2250,
         "complexity_class": "detailed",
         "skill_pattern": "A"
       },
@@ -8017,9 +8440,11 @@
           "rationale": "Not evaluated"
         },
         "security_risk": {
-          "rating": "low",
-          "rationale": "No obvious credential handling or risky execution patterns detected.",
-          "findings": []
+          "rating": "medium",
+          "rationale": "Evaluated from scanner signals.",
+          "findings": [
+            "Makes outbound network calls"
+          ]
         },
         "executability": {
           "score": 0,
@@ -8039,7 +8464,7 @@
           "unknown"
         ],
         "script_languages": [
-          "none"
+          "python"
         ],
         "license": "MIT"
       }

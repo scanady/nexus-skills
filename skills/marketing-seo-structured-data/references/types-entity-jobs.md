@@ -1,114 +1,104 @@
-# Type Reference — Entity, Local & Jobs
+# Type Reference: Entity, Local and Jobs
 
-Organization, Local business, **Profile page / Person**, Event, Job posting, Employer aggregate rating, Estimated salary.
-Format: what it does · Google doc · required · recommended · JSON-LD · pitfalls. **Verify required properties against the linked Google doc before finalizing.**
+Organization, Local business, Profile page and Person, Event, Job posting, Employer aggregate rating. Properties verified against each Google feature page in December 2026; re-check the linked page before you call markup complete.
 
----
+Estimated salary (`Occupation`) was retired in Sept 2025; see `structured-data-guidelines.md`. For a real posting, put the pay in `JobPosting.baseSalary`.
+
+Docs root: `https://developers.google.com/search/docs/appearance/structured-data/<page>`
 
 ## Organization (`Organization`)
-Establishes your entity for Google (feeds sitename, and merchant/knowledge-panel signals). Put it on the **home page / about page**.
-Doc: https://developers.google.com/search/docs/appearance/structured-data/organization
-- **Use the most specific subtype** where it fits (`OnlineStore`, `NewsMediaOrganization`, `Corporation`).
-- **Required:** `name` (and Google recommends the block live at the site root/home page).
-- **Recommended (rich, entity-strengthening):** `url`, `logo` (`ImageObject`; used for logo in Search/knowledge panels — square/standard, crawlable), `image`, `sameAs[]` (official social/Wikipedia/Wikidata URLs — key for entity reconciliation), `contactPoint` (`ContactPoint` with `telephone`, `contactType`), `address` (`PostalAddress`), `email`, `telephone`, `foundingDate`, `founder`, `taxID`/`vatID`/`duns`/`iso6523Code`, `numberOfEmployees`, `brand`.
+
+Page: `organization`. Tells Google who you are. Feeds the logo, knowledge panel details, and attribution. Put it on the home page or an about page. The **site name** is a separate `WebSite` signal; see `search-appearance-features.md`.
+
+- **Required:** none. Google lists only recommended properties.
+- **Recommended:** `name`, `url`, `logo` (crawlable `ImageObject` or URL), `sameAs` (official profiles, Wikipedia, Wikidata), `address` (`PostalAddress`), `contactPoint` (`telephone`, `email`), `description`, `alternateName`, `legalName`, `foundingDate`, identifiers (`taxID`, `vatID`, `duns`, `leiCode`, `iso6523Code`, `naics`, `globalLocationNumber`), `numberOfEmployees`.
+- Sellers can nest `hasMerchantReturnPolicy`, `hasShippingService`, and `hasMemberProgram`. See `types-commerce.md`.
+- Use the most specific subtype (`OnlineStore`, `NewsMediaOrganization`, `Corporation`). Give it an `@id` so `Article.publisher`, `Product.brand`, `WebSite.publisher`, and `ProfilePage` can point to one entity.
+
 ```html
 <script type="application/ld+json">
-{ "@context":"https://schema.org","@type":"Organization","@id":"https://example.com/#org",
-  "name":"Example Company","url":"https://example.com/",
-  "logo":{"@type":"ImageObject","url":"https://example.com/logo.png"},
-  "sameAs":["https://www.linkedin.com/company/example","https://x.com/example","https://www.wikidata.org/wiki/Q000"],
-  "contactPoint":{"@type":"ContactPoint","telephone":"+1-555-0100","contactType":"customer support"} }
+{ "@context": "https://schema.org", "@type": "Organization", "@id": "https://example.com/#org",
+  "name": "Example Company", "url": "https://example.com/",
+  "logo": "https://example.com/logo.png",
+  "sameAs": ["https://www.linkedin.com/company/example", "https://www.wikidata.org/wiki/Q000"],
+  "contactPoint": { "@type": "ContactPoint", "telephone": "+1-555-0100", "contactType": "customer support" } }
 </script>
 ```
-- Give it an `@id` so `Article.publisher`, `Product.brand`, `WebSite.publisher`, and Profile pages can reference it.
-- **Pitfalls:** non-crawlable logo; `sameAs` to unofficial profiles; putting it only on inner pages.
 
----
+Pitfalls: a logo blocked from crawling; `sameAs` pointing at unofficial profiles; several competing `Organization` blocks for one entity.
 
 ## Local business (`LocalBusiness`)
-Local rich treatment for physical businesses (hours, area, ratings). Best paired with a **Google Business Profile** (the biggest local-visibility lever).
-Doc: https://developers.google.com/search/docs/appearance/structured-data/local-business
-- **Use the most specific subtype:** `Restaurant`, `Dentist`, `Store`, `Hotel, etc.`
-- **Required:** `name`, `address` (`PostalAddress`: `streetAddress`, `addressLocality`, `addressRegion`, `postalCode`, `addressCountry`). For departments/multiple locations, model each.
-- **Recommended:** `image`, `telephone`, `priceRange`, `geo` (`GeoCoordinates` `latitude`/`longitude`), `url`, `openingHoursSpecification` (`dayOfWeek`, `opens`, `closes`), `menu`/`hasMenu` (food), `servesCuisine`, `acceptsReservations`, `department`, `sameAs`, `aggregateRating`/`review` (genuine, visible), `areaServed`.
+
+Page: `local-business`. Business details in the knowledge panel and local results. A Google Business Profile is the larger local lever; keep name, address, and phone identical across both.
+
+- **Required:** `name`, `address` (`PostalAddress`; fill every sub-property you have: `streetAddress`, `addressLocality`, `addressRegion`, `postalCode`, `addressCountry` as a two-letter code).
+- **Recommended:** `url` (this location's page), `telephone` (with country code), `geo` (`latitude` and `longitude` to at least 5 decimals), `openingHoursSpecification` (`dayOfWeek`, `opens`, `closes`; `validFrom` and `validThrough` for seasonal closures), `priceRange`, `menu` (URL) and `servesCuisine` for food businesses, `department` for a department with different hours.
+- `aggregateRating` and `review` are recommended **only** for sites that collect reviews about other businesses. A business must not mark up reviews of itself on its own site.
+- The restaurant carousel is limited access; do not promise it.
+- Use the most specific subtype (`Restaurant`, `Dentist`, `Store`, `Hotel`).
+
+Pitfalls: inconsistent name, address, phone; missing `addressCountry`; hours that differ from the page.
+
+## Profile page and Person (`ProfilePage` + `Person`)
+
+Page: `profile-page`. For a page about **one person or organization** tied to the site: author bios, an "About me" page, creator profiles, forum user pages. It helps Google attribute content to creators and supports features such as Discussions and Forums.
+
+- **Required:** `ProfilePage.mainEntity` = `Person` or `Organization` with `name`. A handle in `alternateName` satisfies it if no real name is shown.
+- **Recommended on `ProfilePage`:** `dateCreated`, `dateModified` (ISO 8601).
+- **Recommended on the entity:** `alternateName`, `description` (byline or credentials), `identifier`, `image` (crawlable, at least 50,000 pixels), `sameAs` (other official profiles and home pages), `interactionStatistic` (statistics about the person, such as followers), `agentInteractionStatistic` (the person's own activity). Add `jobTitle`, `worksFor` (an `Organization` by `@id`), `url`, `knowsAbout` where the page shows them.
+- Valid: author pages, "About me" and portfolio pages, user profiles, staff pages. Invalid: a store home page with mixed content, or a page about an unaffiliated entity.
+- Other features link to it: `Article.author.url`, `Recipe.author`, `DiscussionForumPosting.author.url`, `QAPage` authors.
+
 ```html
 <script type="application/ld+json">
-{ "@context":"https://schema.org","@type":"Restaurant",
-  "name":"PLACEHOLDER","image":["https://example.com/store.jpg"],
-  "address":{"@type":"PostalAddress","streetAddress":"123 Main St","addressLocality":"Austin","addressRegion":"TX","postalCode":"78701","addressCountry":"US"},
-  "telephone":"+1-555-0100","priceRange":"$$","servesCuisine":"Mexican",
-  "geo":{"@type":"GeoCoordinates","latitude":30.2672,"longitude":-97.7431},
-  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"11:00","closes":"22:00"}],
-  "url":"https://example.com" }
+{ "@context": "https://schema.org", "@type": "ProfilePage",
+  "dateCreated": "2024-01-10T00:00:00+00:00", "dateModified": "2026-07-15T00:00:00+00:00",
+  "mainEntity": { "@type": "Person", "name": "PLACEHOLDER Full Name", "alternateName": "PLACEHOLDER handle",
+    "description": "PLACEHOLDER byline", "image": "https://example.com/photo.jpg",
+    "sameAs": ["https://github.com/PLACEHOLDER", "https://www.linkedin.com/in/PLACEHOLDER"] } }
 </script>
 ```
-- **Pitfalls:** inconsistent NAP (name/address/phone) vs. Google Business Profile & the web; fabricated reviews; missing `addressCountry`.
 
----
-
-## Profile page / Person (`ProfilePage` + `Person`)  ★ author, about, bio, creator pages
-For a page **about a single person or organization** — author bios, "About me", creator profiles, forum user profiles, team/employee pages (e.g. a personal site or portfolio). Enables author/creator attribution and profile treatment.
-Doc: https://developers.google.com/search/docs/appearance/structured-data/profile-page
-- **Required:** `ProfilePage` with `mainEntity` (`Person` **or** `Organization`) → **`name`** (real name preferred; if unavailable, `alternateName`, e.g. a handle, can satisfy it).
-- **Recommended:** `dateCreated`, `dateModified` (ISO 8601), `alternateName` (handle), `description` (byline/credentials), `identifier`, `image` (crawlable, high-res, ≥ ~50k px; multiple aspect ratios help), `interactionStatistic` (`InteractionCounter` — followers etc.), `agentInteractionStatistic` (the person's own activity), `sameAs[]` (their other official profiles/homepage), plus `Person` details: `jobTitle`, `worksFor` (→ `Organization` `@id`), `url`, `knowsAbout`, `award`, `alumniOf`, `address`.
-```html
-<script type="application/ld+json">
-{ "@context":"https://schema.org","@type":"ProfilePage",
-  "dateCreated":"2024-01-10T00:00:00+00:00","dateModified":"2026-07-15T00:00:00+00:00",
-  "mainEntity":{
-    "@type":"Person","name":"PLACEHOLDER Full Name","alternateName":"PLACEHOLDER handle",
-    "description":"PLACEHOLDER byline / credentials",
-    "image":"https://example.com/photo.jpg","url":"https://example.com/",
-    "jobTitle":"PLACEHOLDER","worksFor":{"@type":"Organization","name":"PLACEHOLDER"},
-    "sameAs":["https://www.linkedin.com/in/PLACEHOLDER","https://x.com/PLACEHOLDER","https://github.com/PLACEHOLDER"],
-    "interactionStatistic":{"@type":"InteractionCounter","interactionType":"https://schema.org/FollowAction","userInteractionCount":1200} } }
-</script>
-```
-- **Valid uses:** author pages on a publication, "About me"/portfolio pages, forum/social user profiles, employee pages. **Invalid:** a store home page with mixed content, or a page about an org not affiliated with the site.
-- **Entity tip:** rich `sameAs` links (LinkedIn, Wikidata, Wikipedia, X, GitHub) are the strongest signal to reconcile the person into Google's Knowledge Graph. Reference the employer `Organization` by `@id`.
-- **Pitfalls:** the page isn't actually focused on one entity; profile image not crawlable; no `name`/`alternateName`.
-
----
+Pitfalls: a page that is not focused on one entity; a profile image blocked from crawling; no `name` or `alternateName`.
 
 ## Event (`Event`)
-Event rich result (date, venue, tickets) in Search and event surfaces.
-Doc: https://developers.google.com/search/docs/appearance/structured-data/event
-- **Required:** `name`, `startDate` (ISO 8601 with timezone), `location` — a `Place` (with nested `PostalAddress`) for physical events, or a `VirtualLocation` (with `url`) for online events.
-- **Recommended:** `endDate`, `eventStatus` (`EventScheduled`/`Cancelled`/`Postponed`/`Rescheduled` — mark changes), `eventAttendanceMode` (`Offline`/`Online`/`Mixed`), `image`, `description`, `offers` (`Offer`: `url`, `price`, `priceCurrency`, `availability`, `validFrom`), `performer`, `organizer`.
+
+Page: `event`. The event experience on Google.
+
+- **Eligibility (June 2025):** events must be **held at a physical location** and **bookable by the general public**. Online-only events, membership-only events, and invitation-only events are ineligible. The online-event properties were removed.
+- **Required:** `name` (the event title, not the venue), `startDate` (ISO 8601 with timezone; keep it even if the status changes), `location` as `Place` with `address` (`PostalAddress`, full street address). Add `location.name` for the venue.
+- **Recommended:** `description`, `endDate`, `eventStatus` (`EventScheduled`, `EventCancelled`, `EventPostponed`, `EventRescheduled`; on a change update the status and keep `startDate` and `location`; for a reschedule add `previousStartDate`), `image`, `offers` (`url` to a page where anyone can buy a ticket, `price`, `priceCurrency`, `availability`, `validFrom`), `organizer`, `performer`.
+
 ```html
 <script type="application/ld+json">
-{ "@context":"https://schema.org","@type":"Event",
-  "name":"PLACEHOLDER Event","startDate":"2026-09-01T19:00:00-05:00","endDate":"2026-09-01T22:00:00-05:00",
-  "eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
-  "location":{"@type":"Place","name":"PLACEHOLDER Venue","address":{"@type":"PostalAddress","streetAddress":"1 Venue Rd","addressLocality":"Austin","addressRegion":"TX","postalCode":"78701","addressCountry":"US"}},
-  "image":["https://example.com/event.jpg"],
-  "offers":{"@type":"Offer","url":"https://example.com/tickets","price":"25","priceCurrency":"USD","availability":"https://schema.org/InStock","validFrom":"2026-06-01T00:00:00-05:00"} }
+{ "@context": "https://schema.org", "@type": "Event",
+  "name": "PLACEHOLDER Event", "startDate": "2026-09-01T19:00:00-05:00", "endDate": "2026-09-01T22:00:00-05:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "location": { "@type": "Place", "name": "PLACEHOLDER Venue",
+    "address": { "@type": "PostalAddress", "streetAddress": "1 Venue Rd", "addressLocality": "Austin",
+      "addressRegion": "TX", "postalCode": "78701", "addressCountry": "US" } },
+  "image": ["https://example.com/event.jpg"],
+  "offers": { "@type": "Offer", "url": "https://example.com/tickets", "price": 25, "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock", "validFrom": "2026-06-01T00:00:00-05:00" } }
 </script>
 ```
-- **Pitfalls:** using `Event` for non-events (broadcasts, coupons, sales — a relevance violation); `startDate` without timezone; not updating `eventStatus` for cancellations.
 
----
+Pitfalls: broadcasts, coupons, or sales marked as events; `startDate` as `07/15/2026`; a venue name in `name`; leaving an expired event live.
 
 ## Job posting (`JobPosting`)
-Eligibility for the Google **Jobs** experience. Also submit via a job sitemap / indexing where applicable.
-Doc: https://developers.google.com/search/docs/appearance/structured-data/job-posting
-- **Required:** `title`, `description` (full HTML description), `datePosted` (ISO 8601), `hiringOrganization` (`Organization` `name`, `sameAs`, `logo`), `jobLocation` (`Place` → `PostalAddress`) — or `jobLocationType: "TELECOMMUTE"` + `applicantLocationRequirements` for remote.
-- **Recommended:** `validThrough`, `employmentType` (enum: `FULL_TIME`, `PART_TIME`, `CONTRACTOR`, `TEMPORARY`, `INTERN`, `VOLUNTEER`, `PER_DIEM`, `OTHER`), `baseSalary` (`MonetaryAmount` → `QuantitativeValue` `value`/`minValue`/`maxValue`, `unitText`), `identifier`, `jobBenefits`, `industry`, `directApply`.
-- **Rules:** remove or set `validThrough` on expired postings (don't leave stale jobs live); one posting per page.
-- **Pitfalls:** missing `datePosted`/`hiringOrganization`; salary not as `MonetaryAmount`; expired jobs still marked up.
 
----
+Page: `job-posting`. The Google job search experience; only available in listed regions, so check the page's region list. Follow the job posting content policies.
+
+- **Required:** `title` (the job title, not the posting headline), `description` (full HTML description), `datePosted`, `hiringOrganization` (`name`; add `sameAs` and `logo`), and a location: `jobLocation` (`Place` with `address`; `addressCountry` required) for any physical site.
+- **Remote work:** set `jobLocationType: "TELECOMMUTE"` and `applicantLocationRequirements`. A job that is remote only needs no `jobLocation`; one that can be done on site or at home uses both.
+- **Recommended:** `validThrough` (required if the job has an expiry), `employmentType` (`FULL_TIME`, `PART_TIME`, `CONTRACTOR`, `TEMPORARY`, `INTERN`, `VOLUNTEER`, `PER_DIEM`, `OTHER`; case-sensitive; repeatable), `baseSalary` (`MonetaryAmount` with `currency` and `QuantitativeValue`; the real pay, not an estimate), `identifier`, `directApply`, `educationRequirements` and `experienceRequirements` (beta).
+- One posting per page. Take expired postings down or update them.
+
+Pitfalls: `employmentType` in the wrong case; salary as plain text; the posting page is not the page where people apply.
 
 ## Employer aggregate rating (`EmployerAggregateRating`)
-Adds an employer rating to the Google Jobs experience (for sites that rate employers).
-Doc: https://developers.google.com/search/docs/appearance/structured-data/employer-rating
-- **Required:** `EmployerAggregateRating` with `itemReviewed` (`Organization`), `ratingValue`, and `ratingCount` or `reviewCount` (`bestRating`/`worstRating` if scale ≠ 5).
-- **Pitfalls:** self-rating your own company; ratings not backed by real reviews on the page.
 
----
+Page: `employer-rating`. For sites that rate employers; shows in the job search experience.
 
-## Estimated salary (`Occupation` / `MonetaryAmountDistribution`)
-Salary-estimate rich result for sites that publish salary data by occupation/region.
-Doc: https://developers.google.com/search/docs/appearance/structured-data/estimated-salary
-- **Required:** `Occupation` (or `OccupationAggregationByEmployer`) with `name`, `occupationLocation`, and `estimatedSalary` → `MonetaryAmountDistribution` (`currency`, `duration`, `percentile10`…`percentile90`, `median`). Verify current shape in the doc.
-- **Pitfalls:** applying to a single job (use `JobPosting.baseSalary`); missing distribution/location.
+- **Required:** `itemReviewed` (`Organization`), `ratingValue`, and one of `ratingCount` or `reviewCount`. **Recommended:** `bestRating`, `worstRating`.
+- Pitfalls: an employer rating its own company; ratings with no real reviews behind them.

@@ -10,7 +10,7 @@ metadata:
   role: analyst
   scope: analysis
   output-format: report
-  related-skills: data-analysis-statistical-methods, data-analysis-kpi-reporting, marketing-content-linkedin-writer, marketing-seo-analytics-tracking-plan
+  related-skills: data-analysis-statistical-methods, data-analysis-kpi-reporting, marketing-content-linkedin-writer, marketing-analytics-tracking-plan
 ---
 
 # Social Performance Analytics

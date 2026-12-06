@@ -1,6 +1,6 @@
 # Google Publisher Policies Reference
 
-Complete reference for AdSense program policies. Publishers must comply with all policies to monetize content with Google ads.
+Summary of Google Publisher Policies and the AdSense Program Policies, read against Google's pages in December 2026 (Program Policies page shows "last updated August 4, 2026"). Policy wording changes and Google holds publishers responsible for staying current; re-check the pages in `sources.md` before you cite a rule. Google is moving the policies into the Publisher Policies Help Center.
 
 ## Content Policies
 
@@ -28,7 +28,7 @@ Complete reference for AdSense program policies. Publishers must comply with all
 - Misleading representation of publisher, content, or purpose
 - False affiliation or endorsement claims
 - Unreliable health claims contradicting scientific consensus
-- Climate change denial
+- Contradicting authoritative scientific consensus on climate change
 - Deceptive practices (phishing, "get rich quick" schemes)
 - Manipulated media on political/social issues
 
@@ -137,7 +137,7 @@ Cannot target based on gender, age, parental status, marital status, or ZIP code
 - Cannot set cookies on Google domains
 - Cannot pass personally identifiable information to Google
 - Cannot merge PII with non-PII without opt-in consent
-- Must comply with EU user consent policy
+- Must comply with the EU user consent policy. For ads served to users in the EEA and UK (since 16 January 2024) and Switzerland (since 31 July 2024), personalized ads require a Google-certified consent management platform that integrates with the IAB TCF. Traffic from a non-certified platform may be eligible only for non-personalized or limited ads. Verify the current rule at the consent requirements page in `sources.md`.
 - Must disclose and get consent for precise location data collection
 
 ### COPPA Compliance
@@ -181,6 +181,19 @@ For sites/apps covered by COPPA:
 Cannot serve restricted entities or individuals under trade sanctions.
 
 ---
+
+## AdSense Program Policies (beyond the Publisher Policies)
+
+Read on the Program Policies page; these are the ones that most often decide a review:
+- **Invalid clicks and impressions:** never click your own ads or inflate counts, by any method.
+- **Encouraging clicks:** no "click the ads" or "support us" language, no arrows or graphics pointing at ads, no compensation for views, no misleading labels above ad units (use "Advertisements" or "Sponsored Links"), no ads made indistinguishable from content.
+- **Traffic sources:** no paid-to-click or click-exchange traffic, no unsolicited mass email promotion, no ads shown through software such as toolbars.
+- **Ad placement:** no ads in pop-ups or pop-unders, emails, or software; none on non-content pages, on pages made only to show ads, or on pages that frame others' content without permission.
+- **Site behavior:** no deceptive navigation, unwanted redirects, forced downloads, or malware.
+
+## Publisher Restrictions
+
+Separate from the policies above. Restricted content may still carry AdSense code, but fewer ad sources can bid on it, sometimes none, so expect less advertising. Restricted areas include sexual content, shocking content, explosives, guns and weapons, tobacco, recreational drugs, alcohol sale or misuse, online gambling (with country exclusions), prescription drugs, and unapproved pharmaceuticals and supplements. Read the current list on the Publisher Restrictions page.
 
 ## Policy Enforcement
 

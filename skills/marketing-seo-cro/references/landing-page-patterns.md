@@ -1,6 +1,8 @@
 # High-Converting Landing Page Patterns
 
-Real patterns extracted from top-performing landing pages across categories. Use these as benchmarks and inspiration.
+Patterns observed on well-known landing pages across categories. Use them as inspiration for hypotheses, not as proof of what converts.
+
+Figures quoted below are the vendors' own marketing claims, captured from their public pages. They are illustrative, unverified, and may have changed; re-check the live page before citing any. They show the pattern (quantified proof), not a benchmark to copy or a result to expect.
 
 ---
 
@@ -158,7 +160,7 @@ FRICTION REDUCTION:
 **What works:**
 - Dynamic headline rotation creates engagement
 - Massive social proof: "$1,000,000,000,000 in sales on Shopify"
-- Conversion claim: "Shopify Checkout converts 15% higher"
+- Conversion claim (vendor's own, unverified): "Shopify Checkout converts higher"
 - Scale range: solo sellers to enterprise (Mattel, Gymshark)
 - Capital offering addresses cash flow objection
 
@@ -312,7 +314,7 @@ Based on patterns from all analyzed pages:
 
 ## Section Sequence Template
 
-Based on highest-converting patterns:
+Based on recurring patterns on well-known pages (not measured conversion data):
 
 ```
 1. HERO

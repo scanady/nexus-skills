@@ -1,6 +1,8 @@
 # CRO Principles Reference
 
-13 non-negotiable principles for high-converting landing pages. Each principle includes detection criteria and fix patterns.
+13 working principles for landing-page conversion. They are heuristics to test, not proven laws. Each principle includes detection criteria and fix patterns.
+
+Numbers in example copy are placeholders. Use a figure on a real page only when the owner can substantiate it.
 
 ---
 
@@ -48,7 +50,7 @@ High-converting pages sell one outcome, not many features.
 ### Fix Pattern
 ```
 BEFORE: "Project management, time tracking, invoicing, team chat, and file storage"
-AFTER: "Ship projects 2x faster. Everything else is built around that."
+AFTER: "Ship projects faster. Everything else is built around that." (illustrative; use a figure only if you can measure it)
 ```
 
 **Rule:** Identify the single strongest desire and anchor all copy to it.
@@ -215,7 +217,7 @@ Psychology applied responsibly. No gimmicks.
 ### Effective Triggers
 | Trigger | Why It Works | Example |
 |---------|--------------|---------|
-| Loss aversion | Losses hurt 2x more than gains feel good | "Stop losing 3 hours/day to email" |
+| Loss aversion | Losses tend to weigh more than equal gains | "Stop losing 3 hours/day to email" |
 | Specificity | Specific = believable | "Save 3.4 hours per week" not "Save time" |
 | Social proof | We follow others' behavior | "47,293 teams switched this month" |
 | Scarcity (real) | Limited = valuable | "12 spots left in March cohort" |
@@ -232,7 +234,7 @@ GAIN FRAMING: "Get more done"
 LOSS FRAMING: "Stop wasting 2 hours every day on tasks AI can do"
 
 GENERIC: "Increase productivity"
-SPECIFIC: "Teams using [Product] complete sprints 37% faster"
+SPECIFIC: "Teams using [Product] complete sprints N% faster" (N = a figure you measured; never invent one)
 ```
 
 **Rule:** Prefer concrete, loss-framed, and specific language.
@@ -383,13 +385,13 @@ CRO is empirical, not aesthetic.
 ### Framing Pattern
 ```
 ABSOLUTE: "This headline will convert better"
-HYPOTHESIS: "Test this headline against current. Expected: 15-20% lift based on clarity improvement"
+HYPOTHESIS: "Test this headline against current. Expected direction: up, because the current headline buries the outcome. Size the effect only from test data."
 
 ABSOLUTE: "Remove this section"
 HYPOTHESIS: "This section may cause friction. Test removal against control"
 ```
 
-**Rule:** Frame changes as testable hypotheses. Provide expected impact and reasoning.
+**Rule:** Frame changes as testable hypotheses. Give the expected direction and the reasoning, never a made-up percentage lift.
 
 ---
 

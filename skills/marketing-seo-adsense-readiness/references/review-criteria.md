@@ -1,6 +1,6 @@
-# AdSense Review Criteria — Complete Scored Checklist
+# AdSense Review Criteria: Reviewer-Judgment Rubric
 
-This is the complete set of criteria used to evaluate a site for Google AdSense approval. Each criterion maps to official Google documentation.
+A rubric for judging a site against Google AdSense approval standards. Each criterion maps to Google documentation or is labeled as a heuristic or supporting signal. The 0-10 ratings are the reviewer's judgment with evidence, not a Google score; tag each `verified`, `inferred`, or `assumed`. Shared definitions (site type, volume heuristics, publication pattern, E-E-A-T, policy checklists) live in `shared-checks.md`; this file only rates them.
 
 ---
 
@@ -9,8 +9,8 @@ This is the complete set of criteria used to evaluate a site for Google AdSense 
 This is the single most important category. "Low value content" is the #1 rejection reason.
 
 ### 1.1 Sufficient Content Volume
-- **Minimum pages:** Site should have at least 15-30 pages with substantive content
-- **Per-page minimum:** Each content page should have 300-500+ words of original text
+- **Minimum pages:** a new site usually needs about 15-30 pages with substantive content (community heuristic, not a Google rule)
+- **Per-page minimum:** about 300-500+ words of original text per content page (community heuristic; value matters more than length)
 - **Complete content:** All pages must be fully built — no "coming soon" or placeholders
 - **Scoring:**
   - 10: 30+ pages of rich (600+ word) content
@@ -19,10 +19,11 @@ This is the single most important category. "Low value content" is the #1 reject
   - 4: 10-15 pages, some thin
   - 2: Fewer than 10 content pages
   - 0: Fewer than 5 pages or mostly thin/empty content
+  - These page and word tiers are heuristics, not Google thresholds. Rate value first; use the tiers to break ties.
 
 ### 1.2 Content Originality
 - Content must be original — not copied, scraped, or syndicated from other sites
-- Must not be auto-generated or AI-generated without substantial human editorial input
+- Must not be mass-produced, auto-generated or AI-generated content published without substantial human editorial value (Google's spam policy on scaled content targets low-value mass production, whatever the tool)
 - Must not be spun/rewritten versions of existing content
 - Must add unique value beyond what's available on similar sites
 - **Scoring:**
@@ -69,11 +70,11 @@ This is the single most important category. "Low value content" is the #1 reject
   - 4: Content appears dated, last update months ago
   - 2: Content appears stale, possibly abandoned
   - 0: No dates visible, appears unmaintained
-- **WARN flag — Burst Publication Pattern:** Even if content is recent, flag a `WARN` if all of the following are true: all or most posts were published within a 2-week window AND posts are attributed to a generic/anonymous byline AND posts are approximately uniform in length. Recency does not offset the AI-batch-content signal. Burst-published content is evaluated as a freshness AND authenticity risk regardless of how recent the publication date is. Score this criterion no higher than 4 when the burst pattern is present.
+- **WARN flag: `WARN: Publication Pattern Risk`.** Rule and thresholds: `shared-checks.md` section 3. Recency does not offset the pattern. When it fires, score this criterion no higher than 4. These thresholds are heuristics, tagged `inferred`.
 
 ### 1.6 Text-to-Visual Ratio
 - Is there enough text content relative to images/video/other media?
-- Sites that are primarily images, video, or Flash without substantial text will fail
+- Sites that are primarily images or video without substantial text will fail
 - Text must be in complete sentences and paragraphs, not just headlines/captions
 - **Scoring:**
   - 10: Rich text content supplemented by relevant visuals
@@ -124,10 +125,10 @@ This is the single most important category. "Low value content" is the #1 reject
 - Do pages load within a reasonable time?
 - Are there large blocking resources?
 - **Scoring:**
-  - 10: Fast loading (< 2 seconds)
-  - 7: Acceptable loading (2-4 seconds)
-  - 4: Slow loading (4-6 seconds)
-  - 2: Very slow (6+ seconds)
+  - 10: Fast loading (heuristic: under about 2 seconds)
+  - 7: Acceptable loading (about 2-4 seconds)
+  - 4: Slow loading (about 4-6 seconds)
+  - 2: Very slow (about 6+ seconds)
   - 0: Pages fail to load or time out
 
 ### 2.5 No Broken Links
@@ -210,14 +211,14 @@ This is the single most important category. "Low value content" is the #1 reject
 - **Score:** PASS (10) or FAIL (0)
 
 ### 4.2 ads.txt
-- Does `/ads.txt` exist?
+- Does `/ads.txt` exist? (Google recommends it; it is not mandatory.)
 - Is it properly formatted?
 - Does it include the correct Google publisher ID?
 - Returns HTTP 200 with text/plain content type?
 - **Scoring:**
   - 10: Valid ads.txt with correct Google entry
-  - 5: ads.txt exists but has issues
-  - 0: No ads.txt or inaccessible
+  - 5: Missing (WARN, not a FAIL), or exists with format issues
+  - 2: Present but does not list the publisher as authorized (a policy problem)
 
 ### 4.3 Privacy Policy
 - Does a privacy policy page exist?
@@ -227,6 +228,7 @@ This is the single most important category. "Low value content" is the #1 reject
   - Third-party ad serving (Google)?
   - How data is collected and used?
   - Opt-out information?
+  - For EEA, UK, and Swiss visitors: a Google-certified, TCF-integrated consent platform in place for personalized ads (`assumed` unless the banner is observed)
 - **Scoring:**
   - 10: Complete privacy policy with all required disclosures
   - 7: Privacy policy exists with most disclosures
@@ -234,21 +236,21 @@ This is the single most important category. "Low value content" is the #1 reject
   - 2: Privacy policy exists but is inadequate
   - 0: No privacy policy
 
-### 4.4 Terms of Service
+### 4.4 Terms of Service (trust signal)
 - Does a Terms of Service page exist?
-- **Score:** 10 (exists and complete), 5 (exists but thin), 0 (missing)
+- **Score:** 10 (exists and complete), 5 (exists but thin), 0 (missing). A trust heuristic; Google does not list it as a requirement.
 
-### 4.5 Sitemap
+### 4.5 Sitemap (supporting signal)
 - Does `/sitemap.xml` exist?
 - Is it properly formatted?
 - Does it list all important pages?
-- **Score:** 10 (valid sitemap), 5 (exists but issues), 0 (missing)
+- **Score:** 10 (valid sitemap), 5 (exists but issues), 0 (missing). Not a documented AdSense requirement.
 
-### 4.6 Robots.txt
+### 4.6 Robots.txt (supporting signal)
 - Does `/robots.txt` exist?
 - Is it blocking important content from crawlers?
 - Does it allow Googlebot access?
-- **Score:** 10 (proper robots.txt), 5 (exists, minor issues), 0 (blocking content)
+- **Score:** 10 (proper robots.txt), 5 (exists, minor issues), 0 (blocking content). Not a documented AdSense requirement.
 
 ---
 
@@ -278,9 +280,10 @@ This is the single most important category. "Low value content" is the #1 reject
 
 ---
 
-## Category 6: Search Engine Readiness (Weight: MEDIUM-LOW)
+## Category 6: Search Engine Readiness (Weight: MEDIUM-LOW; supporting, not a documented AdSense criterion)
 
-### 6.1 SEO Fundamentals
+### 6.1 SEO Fundamentals (supporting signal)
+Not an AdSense criterion. Rate it only as a hint of site care, and hand title, meta, and heading audits to `marketing-seo-audit`.
 - Pages have proper title tags
 - Pages have meta descriptions
 - Content uses proper heading hierarchy (H1, H2, H3)
@@ -292,7 +295,8 @@ This is the single most important category. "Low value content" is the #1 reject
   - 2: Poor — most pages have SEO issues
   - 0: No SEO fundamentals
 
-### 6.2 Indexability
+### 6.2 Indexability (supporting signal)
+Indexing is not a documented AdSense requirement; crawl and indexation depth belongs to `marketing-seo-audit`.
 - Pages are not blocked from indexing (no noindex on content pages)
 - Site is likely indexed by Google
 - **Score:** PASS (10) or FAIL (0)
@@ -312,16 +316,18 @@ This is the single most important category. "Low value content" is the #1 reject
 
 ### Verdict Thresholds (Normalized to Category Scores)
 
-**APPROVE (Likely to Pass):**
+**LIKELY APPROVE:**
 - Content Quality: No criterion below 6/10 AND average ≥ 7/10
 - All other categories: No FAIL scores, average ≥ 6/10
 - No critical issues
 
-**LIKELY REJECT (Borderline):**
+**BORDERLINE:**
 - Content Quality: 1-2 criteria at 4-5/10 OR average 5-6/10
 - Other categories mostly passing but with some warnings
 
-**REJECT (Will Not Pass):**
+**LIKELY REJECT:**
 - Content Quality: Any criterion at 0-3/10 OR average below 5/10
 - OR any critical technical/policy failure
 - OR any prohibited content found
+
+These thresholds are a reviewer's triage rule, not a Google decision. State the confidence with the verdict.

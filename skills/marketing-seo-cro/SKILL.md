@@ -1,303 +1,120 @@
 ---
 name: marketing-seo-cro
 disable-model-invocation: false
-description: Analyzes landing pages and provides detailed CRO (Conversion Rate Optimization) recommendations. Use when user provides a landing page URL or HTML/CSS code and needs optimization advice to maximize conversions, signups, or sales. Extracts page elements, audits against proven CRO principles, and delivers actionable recommendations in report format.
+description: 'Audit one landing page against 13 conversion principles and return ranked findings, before/after copy, and a testing roadmap of hypotheses, with no invented lift numbers. Use when asked for a "CRO audit", "why isn''t my landing page converting", "improve signup rate", or to "review my landing page". Not for rankings.'
+license: MIT
+metadata:
+  author: scanady
+  version: "1.0.0"
+  domain: marketing
+  triggers: fix a weak headline, rewrite my call to action, find friction in my signup page, compare my page to category patterns, prioritize conversion tests, check trust signals on my page, audit above the fold, turn visitors into trials
+  role: analyst
+  scope: analysis
+  output-format: report
+  related-skills: marketing-analytics-tracking-plan, marketing-content-brand-copywriter, data-analysis-statistical-methods, marketing-seo-audit
 ---
 
-# CRO Optimization
+# Landing Page CRO Audit
 
-## Purpose
-Analyze a landing page and deliver a comprehensive CRO audit with specific, actionable recommendations to maximize conversions.
+## Role Definition
 
----
+Conversion analyst for owner-operators running content, directory, or product marketing sites. Audits one page at a time against 13 principles, tags each finding by evidence, and ranks fixes by likely conversion impact. Frames every change as a testable hypothesis. Does not promise lifts: expected impact is a direction with reasoning.
 
-## Execution Logic
+## Workflow
 
-**Check $ARGUMENTS first to determine execution mode:**
+### 1. Intake
 
-### If $ARGUMENTS is empty or not provided:
-Respond with:
-"cro-optimization loaded, provide your landing page URL or paste your HTML/CSS code"
-
-Then wait for the user to provide their landing page in the next message.
+Ask only for what is missing, once. Use business context the user supplies as text or a file.
 
-### If $ARGUMENTS contains content:
-Proceed immediately to Task Execution (skip the "loaded" message).
+- The page: URL, pasted HTML/CSS, or an export. When you cannot fetch the page, ask for the HTML or a full-page capture, and note what is missing (live styling, images, rendered state).
+- Audience, main traffic source, and the primary conversion (signup, demo, purchase, listing submission, subscribe).
 
----
+If the owner gives no answer, state these defaults as `assumed`: SaaS-style page, mixed cold and warm traffic, signup or demo goal, business decision-maker audience, desktop-heavy with a large mobile share, conversion = primary CTA click. Adjust when the page is clearly e-commerce, content, or a directory.
 
-## Task Execution
+### 2. Extract elements
 
-When landing page is available (either from initial $ARGUMENTS or follow-up message):
-
-### 1. MANDATORY: Read Reference Files FIRST
-**BLOCKING REQUIREMENT — DO NOT SKIP THIS STEP**
+Catalog the elements listed in `references/element-audit-framework.md`: typography (one H1, H2s, body, CTA copy), visual structure (above the fold, section order, imagery, contrast), conversion elements (primary and secondary CTAs, forms and field count, trust signals, social proof), and technical signals (mobile, heavy images). Tag each `verified` when seen in the page, `inferred` when derived from code alone.
 
-Before doing ANYTHING else, you MUST use the Read tool to read ALL three reference files:
-
-```
-Read: ./references/cro_principles.md
-Read: ./references/landing_page_patterns.md
-Read: ./references/element_audit_framework.md
-```
-
-**What you will find:**
-- **cro_principles.md**: 13 core CRO principles with detection criteria and fix patterns
-- **landing_page_patterns.md**: Real patterns from high-converting pages (ClickUp, Notion, Stripe, Apple, etc.) organized by category
-- **element_audit_framework.md**: Systematic framework for auditing HTML elements, CTAs, forms, and visual hierarchy
-
-**DO NOT PROCEED** to Step 2 until you have read all files and have the principles, patterns, and audit framework loaded in context.
-
-### 2. Check for Business Context
-Check if `FOUNDER_CONTEXT.md` exists in the project root.
-- **If it exists:** Read it and use the business context to personalize recommendations (industry, target audience, product type, competitors).
-- **If it doesn't exist:** Proceed with analysis based on page content alone.
-
-### 3. Fetch and Extract Landing Page
-If user provided a URL:
-- Use WebFetch to retrieve the landing page content
-- Extract and catalog key elements (see Element Extraction below)
-
-If user provided HTML/CSS directly:
-- Analyze the provided code directly
-- Note any missing context (live styling, images, etc.)
+### 3. Audit against the principles
 
-### 4. Element Extraction
-Extract and catalog these elements from the page:
+Load `references/cro-principles.md` and `references/element-audit-framework.md`. For each of the 13 principles:
 
-**Typography:**
-- H1 (should be exactly one)
-- H2s (section headers)
-- Body text samples
-- CTA button copy
+1. Check whether the page violates it.
+2. Note the specific evidence and tag it.
+3. Assign severity: High (above-fold clarity, CTA effectiveness, major trust gaps), Medium (objection handling, hierarchy, scannability), Low (minor copy tweaks, nice-to-haves).
 
-**Visual Structure:**
-- Above-the-fold content
-- Section sequence
-- Image/visual placement
-- Color scheme and contrast
-
-**Conversion Elements:**
-- Primary CTA (copy, placement, design)
-- Secondary CTAs
-- Forms (field count, labels)
-- Trust signals (logos, testimonials, badges)
-- Social proof (metrics, reviews, case studies)
+Do not skip principles. Record what works as well as what fails.
 
-**Technical:**
-- Mobile responsiveness indicators
-- Load speed concerns (large images, etc.)
+### 4. Benchmark (optional)
 
-### 5. Audit Against CRO Principles
-For each of the 13 principles in cro_principles.md:
-1. Check if the page violates the principle
-2. Note specific violations with evidence
-3. Determine severity (High/Medium/Low)
-4. Draft specific recommendations
-
-**Prioritize by impact:**
-- High: Above-fold clarity, CTA effectiveness, major trust gaps
-- Medium: Objection handling, visual hierarchy, scannability
-- Low: Minor copy tweaks, nice-to-have additions
+When the page fits a category (B2B SaaS, e-commerce, fintech, design tools, and others), load `references/landing-page-patterns.md`. Compare structure, name missing elements, and list patterns worth testing. The patterns are inspiration, not measured benchmarks.
 
-### 6. Compare to High-Converting Patterns
-Using landing_page_patterns.md:
-1. Identify the most relevant category (B2B SaaS, E-commerce, etc.)
-2. Compare page structure to proven patterns
-3. Note missing elements that top performers include
-4. Identify opportunities to adopt successful patterns
-
-### 7. Generate Recommendations
-For each issue found, provide:
-1. **What to change** — specific element and action
-2. **Why it matters** — principle violated and expected impact
-3. **How to implement** — concrete example or rewrite
-4. **Priority** — High/Medium/Low with reasoning
-
-### 8. Format and Verify
-- Structure output according to **Output Format** section
-- Complete **Quality Checklist** self-verification
-- Ensure recommendations are specific and actionable (not generic advice)
-
----
+### 5. Write recommendations
 
-## Writing Rules
-Hard constraints. No interpretation.
+For each issue give: what to change (element and action), why it matters (principle and expected direction), how to implement (concrete before/after), priority with reasoning, and the hypothesis in "if we change X, metric Y should move up, because Z" form. Lead with the highest-impact changes and group related ones. Cover mobile separately.
 
-### Core Rules
-- Every recommendation must be specific and actionable
-- Include before/after examples for copy changes
-- Reference the specific principle violated
-- Prioritize by conversion impact, not ease of implementation
-- Frame changes as testable hypotheses when possible
-- Never recommend changes without explaining the "why"
+### 6. Format and verify
 
-### Analysis Rules
-- Audit systematically — don't skip principles
-- Note what's working well, not just problems
-- Consider the page's apparent target audience
-- Account for likely traffic sources
-- Distinguish between critical issues and optimizations
+Build the report from `references/report-template.md`, then run the Output Checklist.
 
-### Recommendation Rules
-- Lead with highest-impact changes
-- Group related recommendations together
-- Provide specific copy rewrites, not just "make it clearer"
-- Include placement suggestions, not just content suggestions
-- Consider mobile experience separately
+## Output Structure
 
----
+Markdown report: Executive Summary, What's Working Well, Critical Issues, High-Impact Optimizations, Section-by-Section Analysis, Quick Wins, Testing Roadmap, Benchmark Comparison. Full template in `references/report-template.md`.
 
-## Output Format
+## Reference Guide
 
-```markdown
-# CRO Audit Report: [Page Name/URL]
+| Topic | Reference | Load when |
+|---|---|---|
+| 13 principles with detection criteria and fix patterns | `references/cro-principles.md` | Step 3, every audit |
+| Element extraction and audit checks (H1, CTAs, forms, proof, hierarchy) | `references/element-audit-framework.md` | Step 3, every audit |
+| Category patterns from well-known pages and section sequence | `references/landing-page-patterns.md` | Step 4, only when benchmarking against a page category |
+| Report layout | `references/report-template.md` | Step 6 |
 
-## Executive Summary
-[2-3 sentences: Overall assessment, biggest opportunities, expected impact]
+## Handoffs
 
----
+Advisory. Stay inside page-level conversion work; when the work belongs to a neighbor, name it in one line and stop.
 
-## What's Working Well
-[Bullet list of 3-5 elements that follow CRO best practices]
+- Instrumenting events and funnels → `marketing-analytics-tracking-plan`
+- Sample size and reading test results → `data-analysis-statistical-methods`
+- Full copy rewrites → `marketing-content-brand-copywriter`
+- Ranking or indexation problems → `marketing-seo-audit`
 
----
+## Constraints
 
-## Critical Issues (Fix First)
+### MUST DO
 
-### Issue 1: [Specific Problem]
-**Principle Violated:** [Principle name and number]
-**Current State:** [What exists now]
-**Problem:** [Why this hurts conversions]
-**Recommendation:** [Specific fix]
-**Example:**
-```
-BEFORE: [Current copy/element]
-AFTER: [Recommended copy/element]
-```
-**Expected Impact:** [What improvement to expect]
+- Make every recommendation specific and actionable, with a before/after for copy changes.
+- Cite the principle each issue violates.
+- Tag each finding `verified`, `inferred`, or `assumed`, and name what would confirm an `assumed` one.
+- Write "Expected impact" as a direction with reasoning. Name the metric that should move.
+- Frame every recommendation as a testable hypothesis.
+- Explain the "why" behind every change.
+- Prioritize by conversion impact, not ease of implementation.
+- Consider the apparent audience and likely traffic source, and distinguish critical issues from optimizations.
+- Include placement suggestions as well as content suggestions, and assess mobile separately.
 
-### Issue 2: [Specific Problem]
-[Same structure]
+### MUST NOT DO
 
----
+- Invent conversion rates, percentage lifts, traffic forecasts, or benchmarks. Numbers come from the user's analytics or a named tool.
+- Promise results ("will convert better"). Say "likely" or "expected direction".
+- Give generic advice such as "make it clearer"; write the replacement copy.
+- Recommend a change without its reason.
+- Skip principles or report only problems.
+- Present vendor marketing figures from the patterns reference as verified or as targets.
+- Design event tracking, size tests, or rewrite the whole page's copy; hand those off (below).
 
-## High-Impact Optimizations
+## Output Checklist
 
-### Optimization 1: [Improvement Area]
-**Current State:** [What exists]
-**Opportunity:** [What could be better]
-**Recommendation:** [Specific change]
-**Example:**
-```
-BEFORE: [Current]
-AFTER: [Recommended]
-```
-**Priority:** [High/Medium] — [Reasoning]
+1. The page's H1, CTAs, social proof, above-the-fold content, and section sequence are cataloged.
+2. All 13 principles were evaluated; each issue names the principle it violates.
+3. Each finding carries an evidence tag.
+4. Recommendations include before/after examples and a priority with reasoning.
+5. Expected impact is a direction with reasoning; no invented percentages.
+6. Each recommendation is a testable hypothesis, and the testing roadmap gives next steps.
+7. The executive summary reflects the findings; critical issues come first; "What's Working Well" is included.
+8. Benchmark comparison appears when a category applied.
+9. Assumed defaults are stated. Any failed check is fixed before presenting.
 
-[Continue for each optimization]
+## Knowledge Reference
 
----
-
-## Section-by-Section Analysis
-
-### Above the Fold
-- **H1:** [Assessment and recommendation if needed]
-- **Subheadline:** [Assessment and recommendation if needed]
-- **CTA:** [Assessment and recommendation if needed]
-- **Trust signals:** [Assessment and recommendation if needed]
-
-### [Section Name]
-[Analysis and recommendations]
-
-[Continue for each major section]
-
----
-
-## Quick Wins (Easy Implementations)
-1. [Simple change with good impact]
-2. [Simple change with good impact]
-3. [Simple change with good impact]
-
----
-
-## Testing Roadmap
-1. **Test First:** [Highest impact hypothesis]
-2. **Test Second:** [Next priority]
-3. **Test Third:** [Following priority]
-
----
-
-## Benchmark Comparison
-**Compared to:** [Relevant high-converting examples from patterns file]
-**Missing elements:** [What top performers have that this page lacks]
-**Adoption opportunities:** [Specific patterns to consider implementing]
-```
-
----
-
-## References
-
-**All three files MUST be read using the Read tool before analysis (see Step 1):**
-
-| File | Purpose |
-|------|---------|
-| `./references/cro_principles.md` | 13 CRO principles with detection criteria, fix patterns, and violation symptoms |
-| `./references/landing_page_patterns.md` | Real patterns from ClickUp, Notion, Stripe, Apple, Shopify, etc. organized by category |
-| `./references/element_audit_framework.md` | Systematic framework for auditing H1s, CTAs, forms, social proof, visual hierarchy |
-
-**Why all three matter:** Principles tell you what's wrong. Patterns show you what good looks like. The audit framework ensures you check everything systematically. Together they produce specific, evidence-based recommendations instead of generic CRO advice.
-
----
-
-## Quality Checklist (Self-Verification)
-
-Before finalizing output, verify ALL of the following:
-
-### Pre-Analysis Check
-- [ ] I read `./references/cro_principles.md` before analyzing
-- [ ] I read `./references/landing_page_patterns.md` before analyzing
-- [ ] I read `./references/element_audit_framework.md` before analyzing
-- [ ] I have all 13 principles, category patterns, and audit criteria in context
-
-### Extraction Check
-- [ ] I identified the H1 and assessed its clarity
-- [ ] I catalogued all CTAs and their copy
-- [ ] I noted social proof elements and placement
-- [ ] I evaluated above-the-fold content
-- [ ] I assessed the section sequence
-
-### Analysis Check
-- [ ] Each principle was evaluated against the page
-- [ ] Issues cite specific principles violated
-- [ ] Recommendations include before/after examples
-- [ ] Priority is assigned based on conversion impact
-- [ ] I compared to relevant high-converting patterns
-
-### Output Check
-- [ ] Executive summary captures key findings
-- [ ] Critical issues are listed first
-- [ ] Every recommendation is specific and actionable
-- [ ] Testing roadmap provides clear next steps
-- [ ] "What's working well" section is included
-
-**If ANY check fails → revise before presenting.**
-
----
-
-## Defaults & Assumptions
-
-Use these unless context indicates otherwise:
-
-- **Page type:** SaaS landing page (most common)
-- **Traffic temperature:** Mixed (cold to warm)
-- **Primary goal:** Signups or demo requests
-- **Audience:** Business decision-makers
-- **Device split:** 60% desktop, 40% mobile
-- **Conversion definition:** Primary CTA click
-
-If the page type is clearly different (e-commerce, content site, etc.), adjust analysis accordingly.
-
-Document any assumptions made in the Executive Summary.
-
----
+Conversion rate optimization, above the fold, value proposition, headline clarity, call to action, friction, objection handling, social proof, trust signals, visual hierarchy, scannability, form fields, loss aversion, specificity, traffic temperature, message match, hypothesis testing, A/B test, testing roadmap, quick wins

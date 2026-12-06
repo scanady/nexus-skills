@@ -11,7 +11,7 @@ Layers run in this order. A failure in an earlier layer makes later layers moot:
 | 5 | Content quality | Does the page deserve to rank? | `content` |
 | 6 | Structured data and AI readiness | Can machines read it cleanly? | `schema`, `ai_readiness` |
 
-Authority and backlinks: audit only with a backlink tool. Without one, mark the layer "not assessed". Never guess link profiles.
+Authority and backlinks: audit only with a backlink tool. Without one, mark the layer "not assessed". Never guess link profiles. With an export, `marketing-seo-link-building` reads it.
 
 ## 1. Crawl and indexation
 
@@ -82,7 +82,7 @@ Run `scripts/seo_page_checker.py` on each key template, not on every page. Sampl
 ## 6. Structured data and AI readiness
 
 - Structured data: `structured-data-checks.md`. To generate or fix markup, hand off to `marketing-seo-structured-data`.
-- AI readiness (light-touch): answer-first openings under each H2, clear entity names, quotable facts with sources, author and date visible. Score only as `low` or `medium` severity.
+- AI readiness (light-touch): answer-first openings under each H2, clear entity names, quotable facts with sources, author and date visible. Score only as `low` or `medium` severity. Deeper work on AI citations: `marketing-seo-answer-engine`.
 
 ## Typical faults by site type
 

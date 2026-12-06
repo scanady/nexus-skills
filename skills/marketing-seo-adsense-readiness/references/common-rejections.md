@@ -1,20 +1,20 @@
 # Common AdSense Rejections — Causes and Fixes
 
-Complete reference of all common reasons Google rejects AdSense applications, ordered by frequency. Each includes what Google sees, why it's a problem, and specific steps to fix it.
+Common reasons AdSense rejects applications, ordered by reported frequency (Google publishes no frequency ranking). Reasons 2-5, 7, and 8 follow Google's "Your AdSense account wasn't approved" page, re-read in December 2026; the AdSense Policy Center and the rejection email give the actual reason for your site. Counts and word thresholds below are community heuristics. Each entry says what a reviewer sees, why it matters, and the fix.
 
 ---
 
 ## 1. Low Value Content (Most Common)
 
-**What Google's email says:**
+**Wording commonly reported in the email:**
 > "Your site does not yet meet the criteria of use in the Google publisher network."
 
 **What it means:**
 Google reviewed your entire site and determined it doesn't provide enough original, high-quality content to justify showing ads to users.
 
 **Common triggers:**
-- Too few pages with substantive content (< 15 pages)
-- Short page content (< 300 words per page)
+- Too few pages with substantive content (heuristic: under about 15)
+- Short page content (heuristic: under about 300 words per page)
 - Generic, templated, or AI-generated content
 - No clear niche or topic focus
 - Content that doesn't demonstrate expertise
@@ -22,10 +22,10 @@ Google reviewed your entire site and determined it doesn't provide enough origin
 
 **How to fix:**
 1. See `low-value-content-signals.md` for detailed guidance
-2. Add at least 15-20 pages of 500+ word original content
+2. Build up the original content (heuristic: about 15-20 pages of 500+ words)
 3. Focus on a clear niche with demonstrated expertise
 4. Remove placeholder or thin pages
-5. Wait 2-4 weeks for Google to recrawl before resubmitting
+5. Request review from the AdSense Sites page once the fixes are live; a wait of about 2-4 weeks for recrawl is a heuristic, not a Google rule
 
 **Relevant policies:**
 - https://support.google.com/adsense/answer/10015918
@@ -45,11 +45,11 @@ A more severe version of "low value content" — the site literally doesn't have
 - Site is primarily images or video with minimal text
 - Pages have only headlines without body text
 - Site still has "coming soon" or template pages
-- Very few pages exist (< 5-10)
+- Very few pages exist (heuristic: under about 5-10)
 - Ad code placed on test/empty pages
 
 **How to fix:**
-1. Ensure every page has substantial text (300+ words minimum)
+1. Ensure every page has substantial text (heuristic: about 300+ words)
 2. Content must be complete sentences and paragraphs, not just headlines
 3. Remove all "coming soon" and placeholder content
 4. Don't place ad code on test/empty pages
@@ -206,42 +206,37 @@ An AdSense account already exists with your information.
 
 ---
 
-## 9. Restricted / Sensitive Category — Low Fill or Rejection Despite Good Content
+## 9. Restricted Category: Approved but Low Fill
 
-**What Google's (or a partner network's) review shows:**
-Site may pass content quality review and receive AdSense approval, but then generate near-zero ad fill, extremely low RPM, or in some regions a rejection notice citing category-level policy restrictions.
+**What happens:**
+The site passes review, or gets only a restriction notice, but earns almost nothing. Google Publisher Restrictions label some content so that fewer ad sources can bid on it, sometimes none. Google's own wording: restricted content "will likely receive less advertising than other, nonrestricted content."
 
-**What it means:**
-Sites in alcohol, gambling, dating, pharmaceutical, and related niches fall under Google's "sensitive categories." AdSense may technically serve ads on these sites, but most advertisers opt out of sensitive categories by default. If the publisher has not adjusted their Blocking Controls to permit sensitive category ads, fill rates can collapse to near-zero even after a successful approval — a monetization failure that happens post-approval and is often misattributed to site quality.
+**Restricted areas (read the current list on the Publisher Restrictions page):** sexual content, shocking content, explosives, guns and weapons, tobacco, recreational drugs, alcohol sale or misuse, online gambling (excluded in a list of countries), prescription drugs, unapproved pharmaceuticals and supplements. Content about these topics is not automatically restricted; content that sells, promotes, or enables them can be.
 
-**Common triggers:**
-- Alcohol review, recipe, or spirits education site: approved but impressions not monetizing
-- Gambling tips, casino review, or sports betting site: approved but RPMs extremely low
-- Dating advice or relationship content site: minimal ad fill despite good traffic
-- Pharmaceutical information, supplement, or health-adjacent site: low fill or category rejection
-- Any niche site that never configured Blocking Controls after receiving AdSense approval
+**How to diagnose:**
+1. Compare the site's content with the current restriction wording. `inferred` until you read the Policy Center.
+2. In AdSense, review Brand safety > Blocking controls and remove blocks you set on categories your niche depends on. Blocking Controls only remove ads; they cannot add advertisers.
+3. Check the Policy Center for restriction or policy notices.
 
 **How to fix:**
-1. In your AdSense account, go to **Brand Safety > Blocking Controls > Sensitive Categories**
-2. Review which sensitive categories map to your site's niche and adjust opt-in settings accordingly
-3. If your niche is primarily alcohol, food, or beverage content, consider supplementing AdSense with **GourmetAds** or (once traffic thresholds are met) **Mediavine**, both of which are better optimized for food and drink content
-4. For gambling or betting content, explore niche-specific networks (e.g., **Catfish Ads**) appropriate for your jurisdiction
-5. Ensure your privacy policy explicitly addresses the sensitive category where required (e.g., age-gating disclosure language for alcohol content)
-6. If operating in a jurisdiction where the category is prohibited by AdSense entirely, note that no Blocking Controls adjustment will resolve category-level rejection — an alternative network is the only path
+- Where the content itself falls under a restriction, edit the content, or accept low fill and plan other revenue (`assumed`).
+- Where the restriction does not match the content, appeal through the Policy Center.
+- If you consider another ad network, check its current content and traffic rules from its own documentation; this skill does not recommend one.
+- Where required, put age-gating or responsible-use language in the privacy policy and on the page.
 
 **Relevant policy:**
-- https://support.google.com/adsense/answer/10015918
-- https://support.google.com/adsense/answer/9713
+- https://support.google.com/adsense/answer/10437795 (Publisher Restrictions)
+- https://support.google.com/adsense/answer/164131 (Blocking Controls)
 
 ---
 
 ## Meta-Issue: Repeated Rejections
 
-**Problem:** Each rejection and resubmission without substantial changes can make future approvals harder. Google may throttle review frequency for sites that keep resubmitting without fixing issues.
+**Problem:** Resubmitting without substantial changes wastes a review cycle. Reports suggest repeated rejections can slow later reviews; Google does not document this (`assumed`).
 
 **How to handle:**
 1. After a rejection, make SUBSTANTIAL changes — not minor tweaks
-2. Wait at least 2-4 weeks between resubmissions
+2. Leave time for recrawl between resubmissions (heuristic: about 2-4 weeks)
 3. Document all changes made since last rejection
 4. Don't resubmit until you've addressed every point in the rejection notice
 5. Consider having someone else review your site objectively before resubmitting
@@ -252,7 +247,7 @@ Sites in alcohol, gambling, dating, pharmaceutical, and related niches fall unde
 
 Before submitting or resubmitting to AdSense, verify:
 
-- [ ] Site has 15+ pages of substantial (300-500+ word) original content
+- [ ] Site has substantial original content (heuristic: 15+ pages of 300-500+ words)
 - [ ] Content demonstrates expertise and provides genuine value
 - [ ] Clear niche/topic focus throughout the site
 - [ ] No placeholder, "coming soon," or under-construction pages
@@ -260,12 +255,13 @@ Before submitting or resubmitting to AdSense, verify:
 - [ ] About page with real identity/credentials
 - [ ] Contact page with real contact method
 - [ ] Privacy policy that mentions third-party ads, cookies, and Google
-- [ ] Terms of service page
-- [ ] ads.txt file at domain root with correct publisher ID
+- [ ] Terms of service page (trust signal, not a documented requirement)
+- [ ] ads.txt file at domain root with correct publisher ID (recommended, not mandatory)
+- [ ] Consent platform for EEA, UK, and Swiss visitors if personalized ads are in scope
 - [ ] HTTPS enabled with valid certificate
 - [ ] Mobile-responsive design
 - [ ] No broken links
 - [ ] No prohibited content
 - [ ] No copied or scraped content
-- [ ] Content updated within last 30 days
-- [ ] Site is at least 3+ months old (newer sites face more scrutiny)
+- [ ] Content updated recently (heuristic: within about 30 days)
+- [ ] Site age: Google publishes no minimum; a very new site draws more scrutiny (`assumed`)

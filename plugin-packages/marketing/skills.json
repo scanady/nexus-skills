@@ -2,6 +2,7 @@
   "skills": [
     "marketing-analytics-campaign-attribution",
     "marketing-analytics-social-performance",
+    "marketing-analytics-tracking-plan",
     "marketing-brand-strategist",
     "marketing-campaign-go-to-market",
     "marketing-campaign-ideas",
@@ -11,13 +12,18 @@
     "marketing-content-engine",
     "marketing-content-lead-magnet",
     "marketing-content-linkedin-writer",
+    "marketing-content-seo-article",
     "marketing-content-viral-hook",
     "marketing-content-x-thread-builder",
     "marketing-customer-segmentation",
     "marketing-seo-adsense-readiness",
-    "marketing-seo-analytics-tracking-plan",
+    "marketing-seo-answer-engine",
     "marketing-seo-audit",
     "marketing-seo-cro",
+    "marketing-seo-keyword-strategy",
+    "marketing-seo-link-building",
+    "marketing-seo-programmatic",
+    "marketing-seo-search-performance",
     "marketing-seo-structured-data"
   ]
 }
