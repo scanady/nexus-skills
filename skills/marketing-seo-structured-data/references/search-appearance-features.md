@@ -1,79 +1,72 @@
-# Search Appearance Features (non-structured-data)
+# Search Appearance Features Around Markup
 
-How Google builds the parts of a result that structured data doesn't control: the **title link**, the **snippet**, the **favicon**, the **sitename**, and **sitelinks**. These are foundational — get them right before or alongside rich-result markup.
-Canonical: https://developers.google.com/search/docs/appearance (Appearance section index).
+How Google builds the parts of a result. Site name, breadcrumbs, and sitelinks context are in scope for this skill. Title links, snippets, and favicons are context only: each section ends with the skill that owns the work.
 
-## Title link (the blue clickable headline)
+Verified against Google Search Central in December 2026. Google edits these pages often (the favicon page was updated Aug 2026, the snippet page April 2026). Re-check before you quote a limit.
 
-Google generates the title link mostly from your `<title>`, but may rewrite it using on-page `<h1>`/headings, anchor text, or other content if your title is poor.
-Give Google a good title:
-- One clear, descriptive, unique `<title>` per page. Front-load the primary topic; include the brand where useful.
-- Avoid boilerplate ("Home", "Untitled"), keyword stuffing, and identical titles across pages.
-- Keep it reasonably concise; long titles get truncated in the SERP.
-- Match the visible `<h1>` intent — big mismatches invite a rewrite.
-Doc: https://developers.google.com/search/docs/appearance/title-link
+Docs root: `https://developers.google.com/search/docs/appearance/<page>`
 
-## Snippet (the description text under the title)
+## Site name (in scope)
 
-Google generates snippets dynamically — usually from page content, sometimes from the `<meta name="description">`. You influence but don't fully control it.
-- Write a unique, accurate **meta description** per page (~1 concise sentence or two) summarizing that page. It's a *hint*, not a guarantee.
-- Ensure the answer/value is in real, crawlable page text — Google often pulls the most relevant passage.
-- Control snippet length/preview with robots meta tags if needed: `max-snippet`, `nosnippet`, `data-nosnippet`, `max-image-preview`.
-- Don't stuff keywords; don't duplicate the same description sitewide.
-Doc: https://developers.google.com/search/docs/appearance/snippet
+Page: `site-names`. The name shown above the title link, chosen for the whole site.
 
-## Favicon (the little icon next to your result on mobile)
+- Generated automatically from the **home page** and references to it. You indicate a preference; you cannot force it.
+- Add `WebSite` markup to the home page, the domain or subdomain root only (`https://example.com/`, not `/de/index.html`).
+- **Required:** `name`, `url` (the canonical home page). **Recommended:** `alternateName` (acronym or shorter form; several allowed, preferred first).
+- Google also reads `og:site_name`, `<title>`, headings, and other home page text. Use the same name everywhere.
+- One name per site, where a site is a domain or subdomain. Subdirectories get no separate name.
+- Choose a concise, recognizable, non-generic name. If Google picks something else, add alternates, and as a last resort set the lowercase domain as the name.
 
-To be eligible to show a favicon in Search:
-- Provide a favicon referenced in the `<head>` of your **home page** with `<link rel="icon" href="…">` (or `shortcut icon`, `apple-touch-icon`). Google looks for it at the site root too.
-- The favicon file and the home page must be **crawlable** (not robots.txt-blocked).
-- Use a **square** image, a multiple of 48px (e.g. 48×48, 96×96, 144×144); it's rescaled to 48×48. Minimum viable is 8×8 but 48px-multiples are recommended.
-- Supported formats include ICO, PNG, SVG, etc.
-- Keep the icon **stable** and representative of the brand; it must not be inappropriate (e.g. a swastika) or Google won't show it.
-- Use a valid `rel` and a `sizes` attribute when providing multiple.
-Doc: https://developers.google.com/search/docs/appearance/favicon-in-search
-
-## Sitename (the site's name shown above the title link)
-
-Google chooses a sitename for the whole domain from several signals. To influence it:
-- Add **`WebSite` structured data** on the home page with a `name` (and optional `alternateName` for a shorter form):
 ```html
 <script type="application/ld+json">
-{ "@context":"https://schema.org", "@type":"WebSite",
-  "name":"Example Company", "alternateName":"EC", "url":"https://example.com/" }
+{ "@context": "https://schema.org", "@type": "WebSite",
+  "name": "Example", "alternateName": ["EX", "Example Co"], "url": "https://example.com/" }
 </script>
 ```
-- Reinforce with `og:site_name`, a consistent `<title>` suffix, `<h1>`, and the same name used consistently across the site.
-- Sitename is chosen at the **domain** level (and for some subdomains). Use a real, consistent name; avoid frequent changes.
-Doc: https://developers.google.com/search/docs/appearance/site-names
 
-## Sitelinks (the extra sub-links under a result)
+The sitelinks search box (`SearchAction` on `WebSite`) was removed in Nov 2024. `SearchAction` is harmless and earns nothing.
 
-- **Fully automated** — you cannot mark up or request sitelinks. Google generates them from site structure.
-- Help Google by using a clear, logical site hierarchy, descriptive internal link/anchor text, unique titles, and a `BreadcrumbList` (see `types-content.md`).
-- The old **Sitelinks search box** rich result was removed (2024) — don't promise it.
-Doc: https://developers.google.com/search/docs/appearance/sitelinks
+## Breadcrumbs (in scope)
 
-## Breadcrumbs (display)
+Markup: `BreadcrumbList` (see `types-content.md`). Shown in **desktop** results only since Jan 2025. The trail must match the visible trail and the site hierarchy. A clean hierarchy also helps sitelinks.
 
-The breadcrumb trail shown in a result is driven by `BreadcrumbList` structured data — see `types-content.md` for the markup. It replaces the URL path in the result with a readable hierarchy.
+## Sitelinks (in scope as context)
 
-## Images & videos in Search
+Page: `sitelinks`. Fully automated. You cannot mark them up or request them. Support them with a logical hierarchy, descriptive internal anchors, unique titles, and breadcrumbs. Hand internal-link and URL-structure work to `marketing-seo-audit`.
 
-- **Images:** serve high-quality, crawlable images; use descriptive `alt`, a stable URL, and a good filename; add an image sitemap for large sites. `ImageObject`/`license` metadata can add licensable badges (see `types-media.md`).
-- **Videos:** `VideoObject` markup + a video sitemap make videos eligible for video rich results, key moments, and thumbnails (see `types-media.md`).
-Docs: https://developers.google.com/search/docs/appearance/google-images · https://developers.google.com/search/docs/appearance/video
+## Title link (context only)
 
-## Other appearance surfaces (context)
+Page: `title-link`. Built mostly from `<title>`, but Google also draws on the main visible title, headings, `og:title`, anchor text, and `WebSite` data, and rewrites weak titles. Give every page a unique, concise, descriptive `<title>`; avoid boilerplate and stuffing; make the main title obvious on the page.
+Handoff: auditing titles across templates belongs to `marketing-seo-audit`; writing one page's title to `marketing-content-seo-article`.
 
-- **Knowledge panel / entity:** driven by Google's Knowledge Graph, not directly by your markup. You influence your *entity* via Organization/Person markup, `sameAs` links, Wikidata/Wikipedia presence, and Google Business Profile. You can't "add" a knowledge panel with schema alone.
-- **Featured snippet:** algorithmically selected from well-structured, directly-answering page content; not a markup feature.
-- **Attribution / authorship:** use clear bylines, `Article` `author`, and a Profile page for the author (see `types-entity-jobs.md`).
+## Snippet and meta description (context only)
 
-## Checklist for the appearance foundation
-- [ ] Unique, descriptive `<title>` and `<meta name="description">` per page.
-- [ ] Crawlable square favicon (48px multiple) linked from the home page `<head>`.
-- [ ] `WebSite` markup + consistent naming for a stable sitename.
-- [ ] Logical hierarchy + `BreadcrumbList` for breadcrumbs and better sitelinks.
-- [ ] High-quality crawlable images (and video markup where relevant).
-- [ ] Nothing blocked by robots.txt / noindex that you want to appear.
+Page: `snippet`. The snippet comes from page content or, sometimes, the meta description. The tag is a hint, not a control. Unique, accurate descriptions per page help. `nosnippet`, `max-snippet`, `data-nosnippet`, and `max-image-preview` limit previews. Google documents "read more" deep links; the content must be visible on load and not hidden in tabs or toggles.
+Handoff: description audits to `marketing-seo-audit`; writing for a page to `marketing-content-seo-article`.
+
+## Favicon (context only)
+
+Page: `favicon-in-search`. Eligibility, not a guarantee.
+- Link it from the **home page** `<head>` with `rel="icon"`, `shortcut icon`, `apple-touch-icon`, or `apple-touch-icon-precomposed`. One favicon per hostname.
+- Googlebot must crawl the home page; Googlebot-Image must crawl the icon file. The file may live on a CDN.
+- Square (1:1), at least 8x8 px; larger than 48x48 px recommended. Supported formats: BMP, GIF, ICO, PNG, JPEG, PPM, TIFF (SVG is not on the list). Keep the URL stable.
+Handoff: serving and verifying the icon files belongs to `devops-deploy-site-readiness`.
+
+## Images and video (in scope as context)
+
+- Images: crawlable, high quality, descriptive `alt`, stable URLs. `ImageObject` license metadata adds the Licensable badge (see `types-media.md`).
+- Video: `VideoObject` plus a video sitemap for key moments and the LIVE badge (see `types-media.md`).
+
+## Surfaces markup does not control
+
+- **Knowledge panel:** built from Google's knowledge graph. `Organization` or `Person` markup with `sameAs`, Wikidata, and a Business Profile support the entity; nothing guarantees a panel.
+- **Featured snippets and AI features:** chosen from the page's visible content. Google's guidance says no special schema is needed for AI features. See `marketing-seo-answer-engine`.
+- **Favorites (formerly preferred sources):** a separate Google feature with its own button markup; not structured data.
+
+## Foundation checklist
+
+- [ ] `WebSite` on the home page with `name`, `url`, optional `alternateName`.
+- [ ] `Organization` on the home or about page with logo and `sameAs`.
+- [ ] `BreadcrumbList` on nested pages, matching the visible trail.
+- [ ] Nothing you want shown is blocked by `robots.txt` or `noindex`.
+- [ ] Hand off: titles and descriptions to `marketing-seo-audit`, icons to `devops-deploy-site-readiness`.

@@ -1,6 +1,6 @@
 # Privacy Policy Requirements for AdSense
 
-Publishers must have a privacy policy that meets Google's requirements. This reference covers required disclosures and provides a template section for AdSense compliance.
+Publishers must have a privacy policy that meets Google's requirements. This reference covers required disclosures and provides a template section for AdSense compliance. Disclosure wording follows Google's privacy disclosures policy (read in December 2026); re-check it, and have a lawyer confirm legal text for your jurisdictions. Serving the page and wiring consent is `devops-deploy-site-readiness` work.
 
 ## Required Disclosures
 
@@ -53,7 +53,7 @@ Third-party vendors, including Google, use cookies to serve ads based on your pr
 
 **Opting Out of Personalized Advertising**
 
-You may opt out of personalized advertising by visiting [Google Ads Settings](https://www.google.com/settings/ads). Alternatively, you can opt out of third-party vendor's use of cookies for personalized advertising by visiting [www.aboutads.info](http://www.aboutads.info/choices/).
+You may opt out of personalized advertising by visiting [Google Ads Settings](https://adssettings.google.com). Alternatively, you can opt out of third-party vendor's use of cookies for personalized advertising by visiting [www.aboutads.info](http://www.aboutads.info/choices/).
 
 **How Google Uses Data**
 
@@ -63,14 +63,14 @@ To learn more about how Google collects and uses data when you use our website, 
 
 ## Additional Requirements by Region
 
-### EU/EEA/UK (GDPR)
-- Obtain consent before setting non-essential cookies
-- Cookie consent banner required
+### EU/EEA/UK (GDPR) and Switzerland
+- Obtain consent before setting non-essential cookies, where the law requires it
+- Google requires a Google-certified consent management platform that integrates with the IAB TCF to serve personalized ads to users in the EEA and UK (since 16 January 2024) and Switzerland (since 31 July 2024). Traffic from a non-certified platform may be eligible only for non-personalized or limited ads. Verify the current rule at the consent requirements page in `sources.md`; Google's TCF integration page also announces TCF version migrations
 - Right to access, correct, delete personal data
 - Data processing lawful basis disclosure
 
-### California (CCPA)
-- "Do Not Sell My Personal Information" link (if applicable)
+### California and other US state privacy laws
+- An opt-out link for sale or sharing of personal information, if the law applies to you (check current requirements; Google also offers US state privacy messaging in AdSense)
 - Disclosure of categories of personal information collected
 - Right to know and delete personal information
 

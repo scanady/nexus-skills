@@ -1,187 +1,79 @@
 # Better Ads Standards Reference
 
-Google requires publishers to conform to the Better Ads Standards established by the Coalition for Better Ads. Violations can result in ads being filtered or accounts being penalized.
+Google Publisher Policies require Google-served ads to sit on screens that conform to the Better Ads Standards from the Coalition for Better Ads. The Coalition says its research drew on more than 150,000 consumers. Verified against betterads.org in December 2026; the Coalition can revise the list, so re-check `https://www.betterads.org/standards/` before you cite it. This file covers the desktop and mobile web standards, the ones that apply to a site; the Coalition also publishes short-form video and mobile app standards.
 
-## Overview
+## Desktop web experiences to avoid
 
-The Better Ads Standards identify ad experiences that fall beneath a threshold of consumer acceptability. These standards are based on research involving over 66,000 consumers.
+| Experience | What it is |
+|---|---|
+| Pop-up ads | Ads that block the main content, usually after load; the user must dismiss them |
+| Auto-playing video ads with sound | Video ad that plays with sound on without a user action |
+| Prestitial ads with countdown | Full-page ad before content, with a countdown before the user can dismiss |
+| Large sticky ads | Fixed-position ads that take up too much of the screen |
+| Ad density higher than 50% | Ads fill more than half of the main content's vertical height |
+| Ad density higher than 30% with a sticky video ad | Combination of a dense page and a sticky video ad |
 
-## Desktop Web Ad Experiences to Avoid
+## Mobile web experiences to avoid
 
-### 1. Pop-up Ads
-- Ads that block the main content
-- Appear after content begins loading
-- Must be dismissed to access content
+| Experience | What it is |
+|---|---|
+| Pop-up ads | Same as desktop |
+| Prestitial ads | Full-page ad before content, with or without countdown |
+| Ad density higher than 30% | Ads fill more than 30% of the content's vertical height |
+| Flashing animated ads | Rapidly flashing or strobing animation |
+| Auto-playing video ads with sound | Same as desktop |
+| Postitial ads with countdown | Full-page ad after the user acts, with a countdown before continuing |
+| Full-screen scrollover ads | Ads that cover the screen as the user scrolls |
+| Large sticky ads | Sticky ads taking up too much of the screen |
+| Sticky, pop-out video ads | Video that turns sticky or pops out of its inline position |
+| Sticky video ad with a large inline ad | Persistent sticky video plus a large inline ad |
 
-**Exception:** Cookie consent and age verification are allowed.
+The Coalition's own pages define the thresholds and any exemptions (for example for consent or age-verification notices). Read them before you flag a borderline case.
 
-### 2. Auto-playing Video Ads with Sound
-- Video ads that play automatically with sound on
-- User must take action to mute or stop
+## Compliance checklist
 
-**Allowed:** Auto-play video without sound is acceptable.
+- [ ] No pop-up or on-load modal ads
+- [ ] No prestitial or postitial full-page ads
+- [ ] No video ad that autoplays with sound
+- [ ] Ad density within the limits above, measured on the main content area
+- [ ] No flashing or strobing ad animation on mobile
+- [ ] No full-screen scrollover ads on mobile
+- [ ] Sticky ads and sticky video follow the Coalition's size and combination rules
 
-### 3. Prestitial Ads with Countdown
-- Full-page ads that appear before content loads
-- Display a countdown timer before dismissal
+## Testing
 
-**Allowed:** Prestitials that can be dismissed immediately.
+- Google's Ad Experience Report (Search Console property required) lists failing experiences and supports a re-review request. Availability and the Chrome ad-filtering behavior tied to it can change; check the current Google help page before you advise on it.
+- Manual: load desktop and mobile layouts, walk every ad placement, measure sticky heights and ad density, and check video behavior and load-time pop-ups.
 
-### 4. Large Sticky Ads
-- Sticky ads that take up more than 30% of the screen
-- Fixed position ads that are too prominent
+## Code patterns to look for
 
-### 5. Ad Density Higher Than 30%
-- Pages where ads make up more than 30% of vertical height
-- Applies to the main content area
-
-### 6. Flashing Animated Ads
-- Ads with rapidly flashing/animated backgrounds
-- Strobing effects that distract from content
-
-## Mobile Web Ad Experiences to Avoid
-
-### 1. Pop-up Ads
-- Same as desktop - blocks main content
-- Especially problematic on smaller screens
-
-### 2. Prestitial Ads
-- Full-page ads before content loads
-- With or without countdown timers
-
-### 3. Ad Density Higher Than 30%
-- Same as desktop
-- Even more impactful on mobile screens
-
-### 4. Flashing Animated Ads
-- Same as desktop
-- More distracting on handheld devices
-
-### 5. Auto-playing Video Ads with Sound
-- Same as desktop
-- Particularly disruptive on mobile
-
-### 6. Postitial Ads with Countdown
-- Full-page ads that appear AFTER content
-- Usually when navigating between pages
-- Display countdown before allowing continuation
-
-### 7. Full-screen Scrollover Ads
-- Ads that cover content as user scrolls
-- Require scrolling past them to access content
-
-### 8. Large Sticky Ads
-- Sticky ads taking more than 30% of screen
-- More restrictive on mobile due to screen size
-
-## Compliance Checklist
-
-### Desktop
-- [ ] No pop-up ads blocking content
-- [ ] Video ads don't auto-play with sound
-- [ ] No prestitial countdown timers
-- [ ] Sticky ads ≤30% of screen height
-- [ ] Ad density ≤30% of page height
-- [ ] No flashing/strobing animated ads
-
-### Mobile
-- [ ] No pop-up ads
-- [ ] No prestitial ads (any type)
-- [ ] Ad density ≤30%
-- [ ] No flashing animations
-- [ ] No auto-playing video with sound
-- [ ] No postitial countdown ads
-- [ ] No full-screen scrollover ads
-- [ ] Sticky ads ≤30% of screen height
-
-## Testing Your Site
-
-### Chrome's Ad Experience Report
-1. Register site in Google Search Console
-2. Access Ad Experience Report
-3. Review any flagged ad experiences
-
-### Manual Review
-1. Visit your site on desktop and mobile
-2. Check each ad placement
-3. Measure sticky ad heights
-4. Calculate ad density
-5. Test video ad behavior
-6. Check for pop-ups on page load
-
-## Common Violations in Code
-
-### Pop-up Patterns to Remove
 ```javascript
-// Avoid: Modal dialogs triggered on page load
-window.onload = function() {
-  showAdModal(); // Violation
-}
-
-// Avoid: Timed pop-ups
-setTimeout(showAdPopup, 5000); // Violation
+// Violation: ad modal on page load, or a timed ad pop-up
+window.onload = () => showAdModal();
+setTimeout(showAdPopup, 5000);
 ```
 
-### Auto-play Video Issues
 ```html
-<!-- Violation: Auto-plays with sound -->
-<video autoplay>
-  
-</video>
-
-<!-- Allowed: Auto-plays muted -->
-<video autoplay muted>
-  
-</video>
+<!-- Violation: autoplay with sound.  Allowed pattern: autoplay muted. -->
+<video autoplay></video>
+<video autoplay muted></video>
 ```
 
-### Sticky Ad Size Check
 ```css
-/* Violation: Sticky ad > 30% viewport height */
-.sticky-ad {
-  position: fixed;
-  bottom: 0;
-  height: 40vh; /* Too large */
-}
-
-/* Compliant: Sticky ad ≤ 30% */
-.sticky-ad {
-  position: fixed;
-  bottom: 0;
-  height: 90px; /* Fixed small size */
-}
+/* Check sticky ad size against the Coalition's definition of "large" */
+.sticky-ad { position: fixed; bottom: 0; height: 90px; }
 ```
 
-## Remediation Steps
+## Remediation
 
-### For Pop-ups
-1. Remove on-load pop-up ad code
-2. Convert to in-content ad placements
-3. Use less intrusive ad formats
-
-### For Prestitials
-1. Remove prestitial ad code entirely
-2. Consider in-content placements instead
-3. If needed, ensure immediate dismissal option
-
-### For Video Ads
-1. Add `muted` attribute to autoplay videos
-2. Or remove `autoplay` attribute
-3. Let user initiate video playback
-
-### For High Ad Density
-1. Remove some ad units
-2. Add more content between ads
-3. Reduce ad sizes
-4. Prioritize content visibility
-
-### For Large Sticky Ads
-1. Reduce sticky ad height
-2. Convert to smaller format
-3. Move to in-content placement
+- **Pop-ups:** remove on-load ad pop-ups; use in-content placements.
+- **Prestitial and postitial ads:** remove them, or serve in-content units.
+- **Video ads:** add `muted` or remove `autoplay`; let the user start playback.
+- **High ad density:** remove ad units, add content between ads, reduce sizes.
+- **Large sticky ads:** reduce height or move the unit into the content flow.
 
 ## Resources
 
 - [Coalition for Better Ads](https://www.betterads.org/)
 - [Better Ads Standards](https://www.betterads.org/standards/)
-- [Google Ad Experience Report](https://www.google.com/webmasters/tools/ad-experience-unverified)
+- [Ad Experience Report](https://www.google.com/webmasters/tools/ad-experience-unverified)

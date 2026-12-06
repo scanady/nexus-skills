@@ -10,7 +10,7 @@ metadata:
   role: analyst
   scope: analysis
   output-format: report
-  related-skills: marketing-seo-analytics-tracking-plan, marketing-analytics-social-performance, data-analysis-kpi-reporting, data-analysis-statistical-methods
+  related-skills: marketing-analytics-tracking-plan, marketing-analytics-social-performance, data-analysis-kpi-reporting, data-analysis-statistical-methods
 ---
 
 # Campaign Attribution Analytics

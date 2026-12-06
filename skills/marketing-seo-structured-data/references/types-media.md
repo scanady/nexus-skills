@@ -1,89 +1,70 @@
-# Type Reference — Media, Recipes & Data
+# Type Reference: Media, Recipes and Data
 
-Video, Image metadata, Recipe, Movie, Book, Math solver, Practice problems, Dataset, Learning video.
-Format: what it does · Google doc · required · recommended · JSON-LD · pitfalls. **Verify required properties against the linked Google doc before finalizing.**
+Video, Image metadata, Recipe, Movie, Math solver, Dataset. Properties verified against each Google feature page in December 2026; re-check the linked page before you call markup complete.
 
----
+Retired or reduced types that used to sit here (Learning video, Practice problems, Book actions) are in `structured-data-guidelines.md`.
+
+Docs root: `https://developers.google.com/search/docs/appearance/structured-data/<page>`
 
 ## Video (`VideoObject`)
-Makes videos eligible for video rich results, thumbnails, key moments (chapters), live badge, and Video mode.
-Doc: https://developers.google.com/search/docs/appearance/structured-data/video
-- **Required:** `name`, `description`, `thumbnailUrl` (crawlable; 60×30px min, 16:9 preferred), `uploadDate` (ISO 8601).
-- **Recommended:** `contentUrl` and/or `embedUrl`, `duration` (ISO 8601, e.g. `PT2M30S`), `expires` (only if it expires), `hasPart`/`Clip` for **key moments** (with `startOffset`, `url#t=`), `regionsAllowed`, `interactionStatistic` (views), `publication` + `BroadcastEvent` for **LIVE** badge.
+
+Page: `video`. Video rich results, thumbnails, key moments, the LIVE badge.
+
+- **Required:** `name`, `thumbnailUrl` (crawlable, one per aspect ratio is fine), `uploadDate` (ISO 8601).
+- **Recommended:** `description` (it moved from required to recommended in 2023), `contentUrl` (preferred; the actual file) and/or `embedUrl`, `duration` (ISO 8601, `PT2M30S`), `expires` (only if the video expires), `regionsAllowed` or `ineligibleRegion`, `interactionStatistic`, `creator` or `author` (added Sept 2026).
+- **Key moments:** nest `Clip` items in `hasPart` (`name`, `startOffset`, `url` to the same page with the time; optional `endOffset`), or add a `SeekToAction`.
+- **LIVE badge:** `publication` as `BroadcastEvent` with `isLiveBroadcast`, `startDate`, `endDate`.
+- A video sitemap helps large libraries find every video.
+
 ```html
 <script type="application/ld+json">
-{ "@context":"https://schema.org","@type":"VideoObject",
-  "name":"PLACEHOLDER title","description":"PLACEHOLDER description",
-  "thumbnailUrl":["https://example.com/thumb.jpg"],
-  "uploadDate":"2026-07-15T08:00:00-05:00","duration":"PT2M30S",
-  "contentUrl":"https://example.com/video.mp4","embedUrl":"https://example.com/embed/123" }
+{ "@context": "https://schema.org", "@type": "VideoObject",
+  "name": "PLACEHOLDER title", "description": "PLACEHOLDER description",
+  "thumbnailUrl": ["https://example.com/thumb-16x9.jpg"],
+  "uploadDate": "2026-07-15T08:00:00-05:00", "duration": "PT2M30S",
+  "contentUrl": "https://example.com/video.mp4" }
 </script>
 ```
-- Also submit a **video sitemap** for large libraries.
-- **Pitfalls:** non-crawlable thumbnail; missing `uploadDate`; key-moment offsets not matching the video.
 
----
+Pitfalls: a thumbnail that is blocked from crawling; clip offsets that do not match the video; one title and description reused across many videos.
 
-## Image metadata / licensable images (`ImageObject` + `license`)
-Adds a licensable badge and license details to images in Google Images.
-Doc: https://developers.google.com/search/docs/appearance/structured-data/image-license-metadata
-- **Required (for the badge):** `contentUrl` (or be the image), plus **either** `license` (URL to license terms) **or** `acquireLicensePage` (URL where a license can be acquired) — Google recommends **both**; the badge needs `acquireLicensePage`.
-- Can also be expressed via **IPTC photo metadata** embedded in the image file.
-- **Pitfalls:** pointing `license`/`acquireLicensePage` at non-relevant pages; image not crawlable.
+## Image metadata (`ImageObject`)
 
----
+Page: `image-license-metadata`. Adds the **Licensable** badge and credit detail in Google Images. Add the markup (or IPTC metadata in the file) on every page where the image appears.
+
+- **Required:** `contentUrl` (the image file), plus one of `creator`, `creditText`, `copyrightNotice`, `license`.
+- **Recommended:** `license` (a URL to the license terms) and `acquireLicensePage` (a URL where someone can get a license). Use both for the badge.
+- **Pitfalls:** pointing the license URLs at unrelated pages; uncrawlable image files.
 
 ## Recipe (`Recipe`)
-Recipe rich result (image, rating, cook time), plus eligibility for host carousels and guided cooking surfaces.
-Doc: https://developers.google.com/search/docs/appearance/structured-data/recipe
-- **Required:** `name`, `image` (multiple high-res).
-- **Recommended (strongly — needed for the rich features):** `recipeIngredient[]`, `recipeInstructions` (`HowToStep`s), `author`, `datePublished`, `description`, `prepTime`/`cookTime`/`totalTime` (ISO 8601 durations), `recipeYield`, `nutrition` (`calories`), `recipeCategory`, `recipeCuisine`, `keywords`, `video` (`VideoObject`), `aggregateRating` + `review` (genuine only).
-- **Carousel:** wrap multiple `Recipe`s in `ItemList`.
-- **Pitfalls:** fabricated ratings; instructions not present on page; durations not ISO 8601 (`PT30M`).
 
----
+Page: `recipe`. Recipe rich result and host carousel eligibility.
+
+- **Required:** `name`, `image` (several crawlable images).
+- **Recommended:** `recipeIngredient`, `recipeInstructions` (`HowToStep` or `HowToSection`; each step needs `text`), `author`, `datePublished`, `description`, `prepTime`, `cookTime`, `totalTime` (exact ISO 8601 durations such as `PT30M`; ranges are not supported), `recipeYield`, `recipeCategory`, `recipeCuisine`, `keywords`, `nutrition.calories`, `video`, `aggregateRating` (real ratings only).
+- The `image` property does not choose the text-result image; it feeds the recipe rich result only.
+- Carousel: wrap several recipes in an `ItemList`. See `types-content.md`.
+- Guided recipes were removed in 2024. Do not mention them.
+
+Pitfalls: invented ratings; instructions that are not on the page; a woodworking or craft guide marked as a recipe.
 
 ## Movie (`Movie`)
-Movie carousel / movie info panels for film catalog pages.
-Doc: https://developers.google.com/search/docs/appearance/structured-data/movie
-- **Required:** `name`, `image`.
-- **Recommended:** `dateCreated`/`datePublished`, `director` (`Person`), `aggregateRating`, `review`.
-- Usually delivered as a **carousel** (`ItemList` of `Movie`).
 
----
+Page: `movie`. A movie carousel for list pages ("best movies of 2026"), **mobile only**.
 
-## Book (`Book` actions)
-Book knowledge-panel actions (find/buy/borrow). Requires an **onboarding process with Google** and a data feed — not purely on-page markup.
-Doc: https://developers.google.com/search/docs/appearance/structured-data/book
-- Uses `Book` / `Book` `Volume` with `workExample`, `bookFormat`, `isbn`, `potentialAction` (`ReadAction`).
-- **Flag to the user:** this feature needs Google onboarding + feed submission, not just page markup.
+- **Required:** `name`, `image`. **Recommended:** `dateCreated`, `director` (`Person`), `aggregateRating`, `review`.
+- Deliver as an `ItemList` of `Movie` items from one site.
 
----
+## Math solver (`MathSolver`) (gated)
 
-## Math solver (`MathSolver`)
-For sites that solve math problems; shows solvers for supported problem types.
-Doc: https://developers.google.com/search/docs/appearance/structured-data/math-solvers
-- **Required:** `MathSolver` with `mathExpression`-capable `potentialAction` (`SolveMathAction`) and `usageInfo`. Verify current shape in the doc. **Eligibility is limited** to qualifying math-solver sites.
+Page: `math-solvers`. Limited to qualifying math-solver sites. Check the page's eligibility notes before investing.
 
----
+- **Required:** `url`, `usageInfo` (privacy policy URL), `potentialAction` as `SolveMathAction` with `target` and `mathExpression-input`, and `learningResourceType: "Math Solver"` on the `LearningResource`.
+- **Recommended:** `inLanguage`, `assesses` (problem types from Google's list), `potentialAction.eduQuestionType`.
 
-## Practice problems (`Quiz` / `LearningResource`)
-Practice-problem rich result for education content (STEM problems with solutions).
-Doc: https://developers.google.com/search/docs/appearance/structured-data/practice-problems
-- **Required:** `Quiz`/`Question` typed as `LearningResource` with `assesses` (skill), `educationalAlignment`, `acceptedAnswer`, `hasPart` questions. Verify against the doc; overlaps with Education Q&A (`types-content.md`).
+## Dataset (`Dataset`) (reduced)
 
----
+Page: `dataset`. Google clarified in Nov 2025 that this markup feeds **Dataset Search**, not Google Search results. Keep it for researchers who use Dataset Search; do not promise a web rich result.
 
-## Dataset (`Dataset`)
-Makes datasets discoverable in **Google Dataset Search** (not a classic web rich result).
-Doc: https://developers.google.com/search/docs/appearance/structured-data/dataset
-- **Required:** `name`, `description`.
-- **Recommended:** `creator`, `citation`, `identifier` (DOI), `license`, `distribution` (`DataDownload` with `contentUrl`, `encodingFormat`), `temporalCoverage`, `spatialCoverage`, `variableMeasured`, `sameAs`.
-- **Pitfalls:** treating it as a web rich result — it feeds Dataset Search; thin `description`.
-
----
-
-## Learning video (`LearningVideo` / `Clip` + educational)
-Educational video enrichment (concepts, key moments for learning).
-Doc: https://developers.google.com/search/docs/appearance/structured-data/learning-video
-- Builds on `VideoObject` (see Video) with education-specific properties (`learningResourceType`, `educationalLevel`, `hasPart` clips for concepts). Verify current requirements in the doc.
+- **Required:** `name` (unique, descriptive), `description` (50 to 5,000 characters).
+- **Recommended:** `creator`, `license`, `distribution` (`DataDownload` with `contentUrl`, `encodingFormat`), `identifier` (DOI), `keywords`, `temporalCoverage`, `spatialCoverage`, `variableMeasured`, `isAccessibleForFree`, `url`, `sameAs`, `citation`, `version`.

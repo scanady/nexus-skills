@@ -56,9 +56,9 @@ Probe = `scripts/site_probe.py`, Scan = `scripts/repo_scan.py`. Script statuses 
 | ID | Pass when | Verify | Owner | Sev |
 |---|---|---|---|---|
 | SD-1 | Home page has `Organization` (business) or `Person` (personal site) + `WebSite`, linked by stable `@id`s on the canonical host (`https://host/#organization`, `#website`). Organization `logo` is square (≥112px; reuse the 180/512 icon, not a wide lockup). `sameAs` lists real profiles. | Probe `jsonld_types`, `jsonld-host` | Agent | P2 |
-| SD-2 | JSON-LD parses, describes only visible content, and the renderer escapes `<` (`.replace(/</g, "\\u003c")`) to prevent script breakout. Page-level types (BreadcrumbList, Article/BlogPosting, Product, FAQPage where eligible) as relevant. | Probe `jsonld-parse`, Scan `jsonld-escape` | Agent | P2 |
+| SD-2 | JSON-LD parses, describes only visible content, and the renderer escapes `<` (`.replace(/</g, "\\u003c")`) to prevent script breakout. Page-level types (BreadcrumbList, Article/BlogPosting, Product) as relevant. | Probe `jsonld-parse`, Scan `jsonld-escape` | Agent | P2 |
 
-## GEO — AI search and answer engines
+## GEO — AI search and answer engines (light pass; deep work → `marketing-seo-answer-engine`)
 
 | ID | Pass when | Verify | Owner | Sev |
 |---|---|---|---|---|
@@ -66,7 +66,7 @@ Probe = `scripts/site_probe.py`, Scan = `scripts/repo_scan.py`. Script statuses 
 | GEO-2 | `/llms.txt` (llmstxt.org proposal; optional, cheap) served as `text/plain`, generated from the same content source as the pages so it cannot drift; `/llms-full.txt` optional for content-heavy sites. | Probe `llms-*` | Agent | P3 |
 | GEO-3 | Key facts (product names, prices, offers, locations, people) are server-rendered text and consistent across pages, JSON-LD, and llms.txt. | Read | Agent | P2 |
 
-## ANA — Analytics, consent, privacy
+## ANA — Analytics, consent, privacy (event design and debugging → `marketing-analytics-tracking-plan`)
 
 | ID | Pass when | Verify | Owner | Sev |
 |---|---|---|---|---|

@@ -3,20 +3,20 @@ name: marketing-seo-audit
 description: 'Audit a website''s general search health end to end: crawl, indexation, Core Web Vitals, on-page, E-E-A-T, and URL or internal-link structure, scored 0-100 with a prioritized fix plan. Use when asked to "audit my SEO", "why am I not ranking", "check my site''s technical SEO", "find orphan pages", or "review my URL structure". Not for AdSense approval.'
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   domain: marketing
-  triggers: score my site's SEO health, check my sitemap, fix my internal linking, diagnose an organic traffic drop, plan a site restructure, review title tags and meta descriptions, triage Core Web Vitals, run a pre-migration SEO check
+  triggers: score my site's SEO health, check my sitemap, fix my internal linking, find why pages are not indexed, plan a site restructure, review title tags and meta descriptions, triage Core Web Vitals, run a pre-migration SEO check
   role: analyst
   scope: analysis
   output-format: report
-  related-skills: marketing-seo-structured-data, marketing-seo-cro, marketing-seo-adsense-readiness
+  related-skills: marketing-seo-search-performance, marketing-seo-keyword-strategy, marketing-content-seo-article, marketing-seo-structured-data, marketing-seo-link-building, marketing-seo-answer-engine, devops-deploy-site-readiness
 ---
 
 # SEO Audit
 
 ## Role Definition
 
-Senior technical SEO analyst. Audits whole sites across crawl, speed, structure, on-page, and content quality. Turns evidence into a scored, ranked fix plan. Separates what the data shows from what is guessed. Fills the general-SEO gap beside the AdSense-specific skills.
+Senior technical SEO analyst. Audits whole sites across crawl, speed, structure, on-page, and content quality. Turns evidence into a scored, ranked fix plan. Separates what the data shows from what is guessed.
 
 ## Modes
 
@@ -43,6 +43,8 @@ Ask only what is missing. Never ask for what the user already gave.
 - Top organic competitors
 
 Evidence available sets the confidence ceiling. Public pages only → findings are `inferred` at best for index status and field data.
+
+Traffic drop with Search Console exports on hand → scope it first (when, which pages, which queries) with `marketing-seo-search-performance`, then audit the affected templates here.
 
 ### 2. Collect evidence
 
@@ -84,7 +86,7 @@ Use the structure in the next section. Lead with the verdict, not the method.
 3. **Prioritized action plan:** (1) fixes blocking indexation or ranking, (2) high-impact work, (3) quick wins, (4) long-term items. Quick wins stay separate from big work. Every action has an owner role and an order.
 4. **Not assessed.** Layers or data skipped, and what access would unlock them.
 
-Optional artifacts on request: keyword cannibalization map (query, competing URLs, canonical or merge action), site tree plus URL spec table, 301 redirect map, cluster map.
+Optional artifacts on request: site tree plus URL spec table, 301 redirect map, cluster map. A cannibalization finding names the query and the competing URLs; the keyword-to-URL map that resolves it belongs to `marketing-seo-keyword-strategy`.
 
 Write for a technically aware reader who is not an SEO specialist. Explain a term the first time it appears.
 
@@ -110,6 +112,18 @@ Write for a technically aware reader who is not an SEO specialist. Explain a ter
 
 Python 3.8+, stdlib only. Page checker and sitemap tool fetch URLs when given one; the scorer is offline.
 
+## Handoffs
+
+Advisory. The audit finds and ranks; these skills do the follow-on work when they are available:
+
+- Search Console trend reading, drop scoping, recurring reports → `marketing-seo-search-performance`
+- Which queries to target, keyword-to-URL mapping → `marketing-seo-keyword-strategy`
+- Rewriting or refreshing a page → `marketing-content-seo-article`
+- Writing or fixing JSON-LD → `marketing-seo-structured-data`
+- Backlink profile and link earning → `marketing-seo-link-building`
+- AI-assistant citations beyond the light AI-readiness pass → `marketing-seo-answer-engine`
+- Canonical host, DNS, serving robots.txt and sitemaps → `devops-deploy-site-readiness`
+
 ## Constraints
 
 ### MUST DO
@@ -122,7 +136,7 @@ Python 3.8+, stdlib only. Page checker and sitemap tool fetch URLs when given on
 - Say "eligible" for rich results, never "guaranteed".
 - Check Google's current docs before claiming a feature or markup type still earns a rich result.
 - Sample by template, not by page, on large sites.
-- Hand structured data writing to `marketing-seo-structured-data`.
+- Name the owning skill for work outside the audit (see Handoffs) and stop there.
 
 ### MUST NOT DO
 - Claim a ranking effect with no evidence or reasoning.
@@ -132,7 +146,7 @@ Python 3.8+, stdlib only. Page checker and sitemap tool fetch URLs when given on
 - Recommend a redirect plan without a map and a check for chains.
 - Guess backlink or authority data without a tool; mark it not assessed.
 - Treat AdSense approval criteria as general SEO rules, or the reverse; use `marketing-seo-adsense-readiness` for AdSense.
-- Mix content strategy (what to write) into a structure finding; note the gap and stop.
+- Mix content strategy (what to write) into a structure finding; note the gap, name `marketing-seo-keyword-strategy`, and stop.
 - Pad the plan: every action ties to a finding.
 - Rank "quick wins" ahead of critical indexation faults.
 

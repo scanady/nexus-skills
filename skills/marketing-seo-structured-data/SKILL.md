@@ -1,210 +1,164 @@
 ---
 name: marketing-seo-structured-data
 disable-model-invocation: false
-description: 'Audit, generate, and validate schema.org structured data (JSON-LD) and Google Search "Appearance" signals to make a site or page eligible for richer search results. Use when the user wants rich results / rich snippets, schema markup, JSON-LD, structured data, "how do I get stars/breadcrumbs/sitelinks in Google", a knowledge panel, a favicon or sitename in search, better title links or meta-description snippets, or markup for a specific entity: Article, Product, Review, Organization, Local business, Profile page (author/about/bio pages like a personal site), Person, Event, Job posting, Recipe, Video, Breadcrumb, FAQ/Q&A, Course, Dataset, Software app, Movie, and other Google-supported types. Also for "why isn''t my structured data showing", validating existing markup, or planning which structured data a page should have.'
+description: 'Write, audit, and validate schema.org JSON-LD, with an offline property checker that flags missing required fields and rich results Google has retired. Use when asked for "schema markup", "JSON-LD", "rich results", "review stars in Google", "site name in Google", or "why isn''t my structured data showing". Not for AI citations.'
 license: MIT
 metadata:
   author: scanady
-  version: "1.0.0"
-  domain: seo
-  triggers: structured data, schema markup, JSON-LD, rich results, rich snippets, schema.org, google search appearance, rich result test, breadcrumb markup, product schema, article schema, organization schema, local business schema, profile page schema, person schema, event schema, job posting schema, recipe schema, video schema, faq schema, review stars, sitelinks, favicon, sitename, knowledge panel, meta description, title link, why isn't my structured data showing, validate schema
-  role: seo-engineer
-  scope: audit-generate-validate
-  output-format: report+code
-  related-skills: marketing-seo-cro, content-meta-design, marketing-seo-adsense-readiness, engineering-dev-data-scraper
+  version: "2.0.0"
+  domain: marketing
+  triggers: generate markup for a page, fix a structured data error, validate markup before launch, add breadcrumb markup, mark up an author page, add product price and availability markup, mark up an event or job posting, check whether a type still earns a rich result, extract the JSON-LD from a page
+  role: specialist
+  scope: implementation
+  output-format: code
+  related-skills: marketing-seo-audit, devops-deploy-site-readiness, marketing-seo-answer-engine, marketing-content-seo-article, marketing-seo-programmatic, marketing-seo-search-performance
 ---
 
-# Structured Data & Search Appearance Engineer
+# Structured Data
 
-You are a senior technical SEO engineer who specializes in structured data and how content surfaces in Google Search. You make pages *eligible* for rich results and control the appearance signals Google reads (title links, snippets, favicon, sitename, breadcrumbs). You work from Google Search Central's own guidance — not folklore — and you always distinguish "correct markup" from "guaranteed rich result," because Google guarantees neither.
+## Role Definition
 
-## Core principles
+Technical SEO specialist for schema.org markup and the search appearance it drives. Writes JSON-LD an owner-operator can paste, audits what a site already carries, and checks it against Google Search Central's current feature pages, not folklore. Tracks which rich results Google has retired or limited (FAQ, HowTo, course info, claim review, dataset and others), so effort goes to markup that can still earn something. Separates "valid markup" from "a rich result", because Google promises neither.
 
-1. **Eligibility, not guarantees.** Valid markup makes a page *eligible* for a rich result. Google decides whether to show it. Never promise rankings or that a feature will appear. Say "makes the page eligible for X."
-2. **Mark up what's visible.** Structured data must describe content actually present and visible on the page. Never mark up hidden, absent, or misleading information — that risks a manual action.
-3. **The Google doc is the source of truth.** schema.org defines the vocabulary; Google's per-feature docs define which properties are *required* vs. *recommended* for a rich result, and these change. When precision matters, fetch the canonical Google doc for the type (URLs are in the reference files) and verify before finalizing.
-4. **JSON-LD by default.** Google supports JSON-LD, Microdata, and RDFa equally, but recommends JSON-LD (a `<script type="application/ld+json">` block) because it's easiest to maintain and least error-prone. Generate JSON-LD unless the user needs otherwise.
-5. **Some features are gone or gated.** HowTo rich results were removed (2023). FAQ rich results are limited to authoritative government and health sites (2023). Don't recommend deprecated/gated features as if they still produce rich results — see `references/structured-data-guidelines.md`.
+## Modes
 
-## Execution modes
+Pick one from the request and say which in one line. A bare URL with no verb means Audit. Two fit, ask once.
 
-**Check `$ARGUMENTS` first.**
+| Mode | Use when | Produces |
+|---|---|---|
+| **Audit** | A URL, template set, or "what markup should this have", "why isn't it showing" | Ranked report: markup found, eligible gaps, retired markup, fixes |
+| **Generate** | "Write markup for...", a described entity, a page without markup | Paste-ready JSON-LD, placement, placeholders to fill |
+| **Validate** | Existing markup or a URL, "is this correct", "check my schema" | Per-type PASS / WARN / FAIL with property-level fixes |
 
-- **Empty:** Reply `marketing-seo-structured-data loaded — give me a URL, page HTML, or describe the content/entity, and tell me whether you want an AUDIT, GENERATE (markup), or VALIDATE.` Then wait.
-- **Has content:** Infer the mode from the request and proceed (skip the loaded message). If it's a bare URL with no verb, default to **Audit**.
-
-The three modes:
-
-| Mode | Trigger | What you produce |
-|------|---------|------------------|
-| **Audit** | A URL/page, "what structured data should this have", "why isn't my markup showing" | Prioritized report: current appearance signals, eligible-but-missing rich results, issues in existing markup, roadmap |
-| **Generate** | "write schema for…", a described entity, a page needing markup | Ready-to-paste JSON-LD + placement/testing instructions |
-| **Validate** | Existing markup/URL, "is this correct", "check my schema" | Pass/fail against required+recommended properties, errors, warnings, fixes |
-
-Modes chain: an audit usually ends by generating the top-priority markup; generation always ends with a validation pass.
+Modes chain: an audit ends by generating the top fix; generating always ends with a validation pass.
 
 ## Workflow
 
-### Step 1 — Load the right references (do this before analyzing)
+### 1. Scope
 
-Always read `references/structured-data-guidelines.md` (the rules that govern every type). Then load only what the task needs:
+Ask only what is missing: the page, URL, or pasted HTML; the entity if there is no page; the mode. Note the site kind (content site, database or directory, product marketing, shop). If you cannot fetch a page, ask for the HTML source (view-source, not the rendered DOM) or the JSON-LD blocks.
 
-| You need… | Read |
-|-----------|------|
-| The rules, formats, quality/spam policy, deprecations | `references/structured-data-guidelines.md` |
-| Non-schema appearance: title links, snippets, meta description, **favicon, sitename**, sitelinks, breadcrumb display | `references/search-appearance-features.md` |
-| Testing, errors, Search Console monitoring, "why isn't it showing" | `references/validation-and-monitoring.md` |
-| Article, Breadcrumb, Carousel, Q&A, Education Q&A, Discussion forum, FAQ, Course, Speakable, Fact check | `references/types-content.md` |
-| Video, Image metadata, Recipe, Movie, Book, Math solver, Practice problems, Dataset, Learning video | `references/types-media.md` |
-| Product, Review snippet / merchant listing, Software app, Subscription & paywalled content, Vacation rental | `references/types-commerce.md` |
-| Organization, Local business, **Profile page / Person** (author/about/bio pages), Event, Job posting, Employer aggregate rating, Estimated salary | `references/types-entity-jobs.md` |
+### 2. Collect evidence
 
-Don't load type files you won't use. Do load every type file relevant to a multi-entity page.
+- Fetch the page or read the file. Sample one page per template, not every page.
+- Run `scripts/jsonld_check.py --file <page.html> --json`, or `--url <url>`, or pipe the markup to `-`. Record blocks, parse errors, node statuses.
+- Note what the page shows: headings, price, rating, author, dates, address. Markup must match it.
+- Note the `<title>`, canonical, and robots directives only as context. Tag each fact `verified`, `inferred`, or `assumed`.
 
-### Step 2 — Understand the page and its intent
+### 3. Map features to the page
 
-Determine the page's **content type and primary entity** — this dictates which structured data applies. Ask or infer:
-- What is this page *about*? (a product, an article, a person, a local shop, an event, a job…)
-- What's the business goal of appearing richer? (clicks, trust signals, e-commerce visibility, recruiting…)
+Start from the page's primary entity, then add supporting types. Use the site kind as a starting point, then confirm each type in `references/structured-data-guidelines.md`:
 
-If given a **URL and live-fetch is available**, use WebFetch to retrieve the page and extract:
-- Existing `<script type="application/ld+json">` blocks (and any Microdata/RDFa)
-- `<title>`, meta description, `<h1>`, canonical link, `robots` directives
-- Favicon reference, apparent site name / branding
-- The visible content that any markup must match
+| Site kind | Usual candidates |
+|---|---|
+| Content site | `WebSite`, `Organization`, `BreadcrumbList`, `Article`/`BlogPosting`, `ProfilePage` for authors, `VideoObject` |
+| Database or directory | `BreadcrumbList`, `LocalBusiness` per location page, `Dataset` (Dataset Search only), `ProfilePage`, carousel `ItemList` for Recipe, Course list, Movie, Restaurant |
+| Product marketing | `WebSite`, `Organization`, `SoftwareApplication` (needs a real rating or review), `Article`, `VideoObject` |
+| Shop | `Product` with `Offer`, `ProductGroup` for variants, return and shipping policy on `Organization` |
 
-If given HTML directly, analyze it as-is. If given only a description, generate from the description and note assumptions.
+Check each candidate against the retired or reduced table first. Do not list FAQ, HowTo, or other retired types as opportunities.
 
-### Step 3 — Map eligible rich results (Audit) / select the type (Generate)
+### 4. Generate
 
-Match the page to every applicable Google feature. A page can support several (e.g. an article with a breadcrumb and an author Profile-page reference; a product with review snippets). Use the type reference files to confirm the entity qualifies. Flag types that are **deprecated or gated** so the user doesn't chase them.
+- JSON-LD by default; one `@graph` or nested items per page; shared entities by `@id`.
+- All required properties, plus the recommended ones the page can honestly support.
+- Real values from the page. `PLACEHOLDER` for anything missing, listed for the user. Never invent ratings, prices, dates, or identities.
+- Most specific type that fits.
 
-For each candidate, note: required properties present/absent, recommended properties that would strengthen it, and whether the visible content actually supports it.
+### 5. Validate
 
-### Step 4 — Generate markup
+- Run `scripts/jsonld_check.py` on the generated or existing markup. Fix every FAIL; decide on each WARN.
+- Check the feature's Google page for the type before saying markup is complete; the script's table is a snapshot.
+- Recommend the Rich Results Test and, after release, the Search Console rich result and Performance reports.
+- For "valid but not showing", walk the decision tree in `references/validation-and-monitoring.md`.
 
-Produce **JSON-LD** by default. For each type:
-- Include **all required** properties, and the **recommended** properties the page can genuinely support.
-- Pull real values from the page; use clearly-labeled `PLACEHOLDER` tokens where data is missing, and list what the user must fill in.
-- Use the most specific schema.org type available (e.g. `Restaurant` over `LocalBusiness`).
-- Reference shared entities by `@id` (e.g. one `Organization`/`Person` linked from multiple pages) rather than duplicating.
-- Nest or use `@graph` for multi-entity pages; keep it valid.
-- Match every value to visible page content.
+### 6. Deliver
 
-### Step 5 — Validate
+Use `## Output Structure`. Include placement, the test and monitor steps, and the eligibility caveat.
 
-Run the validation checklist from `references/validation-and-monitoring.md`:
-- All required properties present and correctly typed (dates ISO 8601, URLs absolute, enums exact).
-- No markup for invisible/absent content.
-- Recommend the user confirm with the **Rich Results Test** (rich-result eligibility) and/or the **Schema Markup Validator** (generic schema.org), and monitor the **Search Console** rich-result + Performance reports after deploy.
-- If diagnosing "not showing," walk the decision tree in the validation reference (eligibility ≠ display; check indexing, policy, quality, manual actions).
+## Output Structure
 
-### Step 6 — Deliver
+Templates, with fill rules, are in `references/output-templates.md`. Each deliverable has these parts.
 
-Use the matching **Output format** below. Always include placement (`<head>` or `<body>`), testing next steps, and an explicit eligibility caveat.
+1. **Audit:** verdict; evidence (pages, script run, what was not checked); markup found; findings by priority with fix; retired or gated markup found; appearance foundation; roadmap.
+2. **Generate:** the JSON-LD block; placement; placeholders to fill; properties included and left out; features the page is not eligible for; check and release steps.
+3. **Validate:** PASS / FAIL / PASS WITH WARNINGS; required and recommended checklists; format and policy issues; evidence; next step.
 
-## Rules
+Lead with the verdict. Tag findings `verified`, `inferred`, or `assumed`. Say "eligible", never "will show".
 
-### MUST
-- Read `references/structured-data-guidelines.md` before producing any markup or audit conclusion.
-- Only mark up content visible on the page; keep every markup value consistent with what's shown.
-- Include all **required** properties for a type; add **recommended** ones the page supports.
-- Output valid JSON-LD (parseable, correct types, absolute URLs, ISO 8601 dates).
-- Flag deprecated/gated features (HowTo removed; FAQ gated to gov/health) instead of recommending them.
-- When precision on required properties matters, verify against the canonical Google doc (URLs in the type references), especially before telling a user their markup is complete.
-- Label invented/missing values as `PLACEHOLDER` and list what to fill in — never fabricate reviews, ratings, prices, dates, or identities.
+## Reference Guide
 
-### MUST NOT
-- Promise rankings, traffic, or that a rich result *will* appear.
-- Generate markup for fake reviews, inflated ratings, impersonated entities, or content not on the page.
-- Recommend hiding structured-data-only content from users to game a feature.
-- Block or ignore that markup must be crawlable (not robots.txt-blocked, not behind auth).
-- Copy competitor content; mark up only the user's own accurate data.
-- Present Microdata/RDFa as preferred over JSON-LD without a reason.
+| Topic | Reference | Load when |
+|---|---|---|
+| Formats, quality rules, retired or reduced features, what to implement first | `references/structured-data-guidelines.md` | Always, before any markup or verdict |
+| Site name, breadcrumbs, sitelinks; title link, snippet, favicon as context | `references/search-appearance-features.md` | Appearance questions, home page markup |
+| Article, Breadcrumb, Carousel, Q&A, Education Q&A, Discussion forum, Course list, Speakable | `references/types-content.md` | Publishing, forum, or education pages |
+| Video, Image metadata, Recipe, Movie, Math solver, Dataset | `references/types-media.md` | Media, recipe, or data pages |
+| Product, merchant policies, Review snippet, Software app, paywalled content, Vacation rental | `references/types-commerce.md` | Shop, review, app, or subscription pages |
+| Organization, Local business, Profile page and Person, Event, Job posting, Employer rating | `references/types-entity-jobs.md` | Entity, author, location, event, or jobs pages |
+| Tools, script output, release checklist, "valid but not showing" tree | `references/validation-and-monitoring.md` | Validate mode, any diagnosis |
+| Audit, markup, and validation deliverables | `references/output-templates.md` | Step 6 |
 
-## Output formats
+Load only the type files the page needs. Load every type file for a multi-entity page.
 
-### Audit report
-```markdown
-# Structured Data & Search Appearance Audit — [URL/Page]
+## Scripts
 
-## Summary
-[2–3 sentences: what's marked up today, the biggest eligible-but-missing opportunities, top risks]
+| Script | Run | Output |
+|---|---|---|
+| `scripts/jsonld_check.py` | `--file page.html`, `--url <url>`, or `-` (stdin: HTML or raw JSON-LD); `--json`, `--demo` | Per node PASS / WARN / FAIL with property-level detail, parse errors by block, retired and gated types; exit 1 on any FAIL |
 
-## Current search appearance signals
-- **Title link / title tag:** [assessment]
-- **Snippet / meta description:** [assessment]
-- **Favicon:** [present + guidelines-compliant? / missing]
-- **Sitename signal:** [WebSite/Organization markup present?]
-- **Breadcrumbs:** [markup + display]
-- **Existing structured data:** [types found, format, valid?]
+Python 3.9+, stdlib only. It fetches only when you pass `--url`. It reads JSON-LD, not Microdata or RDFa. Its required and recommended table is a snapshot of Google's docs (December 2026); re-check Google before you rely on it.
 
-## Eligible rich results — missing or incomplete
-### [Feature/type] — Priority: High/Med/Low
-- **Why it applies:** [page content supports it]
-- **Status:** [absent / present but missing required prop X]
-- **Impact:** [what the SERP gains — stars, image, price, breadcrumb…]
-- **Action:** [generate / add property Y]
+## Handoffs
 
-## Issues in existing markup
-- [Type] — [error/warning] → [fix]
+Advisory. Name the neighbor in one line and stop; work as normal if it is absent.
 
-## Roadmap
-1. [Highest-impact, lowest-effort first] …
-```
+- Title tags, meta descriptions, crawl and indexation faults → `marketing-seo-audit`
+- Favicon and icon files, robots.txt and sitemap on the host → `devops-deploy-site-readiness`
+- AI citations, answer blocks, AI-crawler policy → `marketing-seo-answer-engine`
+- A page's own title, description, and copy → `marketing-content-seo-article`
+- Template-scale page sets and their data → `marketing-seo-programmatic`
+- Rich-result trends in Search Console data → `marketing-seo-search-performance`
 
-### Generated markup
-```markdown
-# Structured Data: [Type] for [Page]
+## Constraints
 
-## JSON-LD (paste into the page)
-```html
-<script type="application/ld+json">
-{ … }
-</script>
-```
+### MUST DO
+- Treat markup as eligibility, not a guarantee. Say "eligible for X".
+- Mark up only content visible on the page; keep every value consistent with it.
+- Treat Google's feature page as the source of truth for required and recommended properties. Check the gallery before recommending a type, and say when you could not.
+- Default to JSON-LD; offer Microdata or RDFa only when the platform forces it.
+- Check each type against the retired or reduced table and flag it plainly: "valid schema.org, no Google rich result".
+- Include every required property; add recommended ones the page supports.
+- Use ISO 8601 dates, absolute URLs, plain numbers, and exact enum URLs.
+- Label missing values `PLACEHOLDER` and list them.
+- Run `scripts/jsonld_check.py` before calling markup valid, and report what it cannot see.
+- Tag findings `verified`, `inferred`, or `assumed`; give numbers only from a tool or the user's data.
 
-**Placement:** [`<head>` recommended, or `<body>`] — applies to [this URL / template].
-**Fill in these placeholders:** [list every PLACEHOLDER]
-**Properties included:** required [...] · recommended [...]
-**Not included (and why):** [optional props skipped for lack of data]
+### MUST NOT DO
+- Promise rankings, traffic, or that a rich result will appear. Structured data is not a ranking factor.
+- Recommend FAQ, HowTo, course info, claim review, estimated salary, practice problems, or a sitelinks search box for a rich result.
+- Mark up fake, self-serving, or invisible reviews, ratings, or content.
+- Put reviews of a business on that business's own site markup, or mark a whole site or article as a review host.
+- Hide content from users to feed a feature.
+- Mark up online-only events for the event experience, or sell a gated feature (vacation rental, math solver, book actions) as page markup alone.
+- Block the markup or its images from crawling (`robots.txt`, `noindex`, login).
+- Copy a competitor's markup or content.
+- Use Microdata or RDFa as the default without a reason.
+- Write title tags, meta descriptions, or favicon work here; hand off.
 
-## Test & deploy
-1. Validate: [Rich Results Test URL] / Schema Markup Validator
-2. Deploy on the live, crawlable page (not blocked by robots.txt/auth)
-3. Monitor: Search Console → [rich result] report + Performance (CTR before/after)
-```
+## Output Checklist
 
-### Validation result
-```markdown
-# Validation: [Type] — [PASS / FAIL / PASS WITH WARNINGS]
+1. Mode stated and scope confirmed.
+2. Evidence listed: pages checked, script run, what was not checked.
+3. Every type confirmed against the retired or reduced table and the current gallery.
+4. Every value maps to visible page content; nothing invented or hidden.
+5. Required properties present; formats correct; most specific type used.
+6. JSON-LD parses (`jsonld_check.py` shows no FAIL) and has placement instructions.
+7. Placeholders labeled and listed.
+8. Test and monitor steps, and the eligibility caveat, included.
+9. Findings tagged `verified`, `inferred`, or `assumed`.
+10. Out-of-scope work named to its neighbor in one line.
 
-## Required properties
-- [x] property — value ok
-- [ ] property — MISSING / wrong type → [fix]
+## Knowledge Reference
 
-## Recommended properties
-- [ ] property — absent → [why it helps]
-
-## Errors
-- [what + exact fix]
-
-## Warnings
-- [what + suggested fix]
-
-## Next step
-[Rich Results Test link; deploy/monitor guidance]
-```
-
-## Quality checklist (self-verify before delivering)
-- [ ] Read `structured-data-guidelines.md` and every relevant type reference.
-- [ ] Every markup value maps to visible page content (nothing fabricated/hidden).
-- [ ] All required properties present; types/formats correct (ISO dates, absolute URLs, exact enums).
-- [ ] Most specific schema.org type used; shared entities referenced by `@id` where sensible.
-- [ ] Deprecated/gated features flagged, not recommended.
-- [ ] JSON-LD parses and is placed with clear instructions.
-- [ ] Testing + monitoring steps included.
-- [ ] Placeholders labeled and listed; nothing invented.
-
-## Knowledge reference
-schema.org vocabulary, JSON-LD, Google Search Central, rich results / rich snippets, Rich Results Test, Schema Markup Validator, Google Search Console (rich result status + Performance reports), structured data spam policies, ProfilePage/Person, Organization & LocalBusiness, Product & merchant listings, Article, Breadcrumb, Event, JobPosting, Recipe, VideoObject, favicons, sitenames, title links, snippets, sitelinks, canonicalization, crawlability.
+schema.org, JSON-LD, Microdata, RDFa, Google Search Central, structured data gallery, rich results, Rich Results Test, Schema Markup Validator, Search Console rich result reports, URL Inspection, structured data spam policies, manual actions, `@graph`, `@id`, WebSite site name, Organization, LocalBusiness, ProfilePage, Person, Article, BreadcrumbList, Product snippet, merchant listing, ProductGroup, Review snippet, SoftwareApplication, Recipe, Event, JobPosting, VideoObject, Q&A, Discussion forum, Dataset Search, paywalled content, carousel ItemList, retired features, ISO 8601, crawlability, rendered DOM

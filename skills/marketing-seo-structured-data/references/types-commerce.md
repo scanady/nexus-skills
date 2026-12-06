@@ -1,76 +1,88 @@
-# Type Reference — Commerce
+# Type Reference: Commerce
 
-Product (merchant listing + product snippet), Review snippet, Software app, Subscription & paywalled content, Vacation rental.
-Format: what it does · Google doc · required · recommended · JSON-LD · pitfalls. **Verify required properties against the linked Google doc before finalizing.**
+Product (snippet, merchant listing, variants), merchant policies, Review snippet, Software app, Subscription and paywalled content, Vacation rental. Properties verified against each Google feature page in December 2026; re-check the linked page before you call markup complete.
 
----
+Docs root: `https://developers.google.com/search/docs/appearance/structured-data/<page>`
 
-## Product (`Product`) — two experiences
-Doc (overview): https://developers.google.com/search/docs/appearance/structured-data/product
-Google has **two** product experiences with different requirements:
-- **Product snippet** — a normal blue result enriched with price/availability/rating/review. Any site with product pages.
-- **Merchant listing** — shopping-focused experiences for pages where the product can be **bought directly**; stricter requirements (shipping, returns, etc.).
-Docs: product snippet → .../product-snippet · merchant listing → .../merchant-listing
+## Product (`Product`): snippet or merchant listing
 
-**Common core:**
-- **Required:** `name`; and for a rich result at least one of `offers`, `review`, or `aggregateRating` (with the required sub-props below).
-- **Recommended:** `image`, `description`, `brand` (`Brand`/`Organization`), `sku`/`gtin`/`mpn`, `aggregateRating`, `review`.
+Pages: `product` (chooser), `product-snippet`, `merchant-listing`, `product-variants`. Pick by what the page does.
 
-**`offers` (`Offer`):** `price` + `priceCurrency` (ISO 4217), `availability` (e.g. `https://schema.org/InStock`), `url`, `priceValidUntil`, `itemCondition`. Or `AggregateOffer` with `lowPrice`/`highPrice`/`offerCount`.
-**Merchant listing extras:** `shippingDetails` (`OfferShippingDetails`) and `hasMerchantReturnPolicy` (`MerchantReturnPolicy`) are needed to avoid warnings and qualify for shopping surfaces.
-**`aggregateRating`:** `ratingValue`, `reviewCount` or `ratingCount`, `bestRating`/`worstRating`.
-**`review` (`Review`):** `author`, `reviewRating` (`ratingValue`, `bestRating`, `worstRating`).
+| Experience | For | Required on `Product` |
+|---|---|---|
+| Product snippet | Pages where the visitor **cannot** buy directly: reviews, comparisons, editorial pages | `name`, plus one of `offers`, `review`, `aggregateRating` |
+| Merchant listing | Pages where the visitor **can** buy from you | `name`, `image`, `offers` (with `price` and `priceCurrency`) |
+
+Adding the merchant-listing properties usually makes the page eligible for snippets too.
+
+**`Offer`**
+- Required: `price` (a plain number, no currency symbol) or `priceSpecification.price`. Merchant listings also need `priceCurrency` (ISO 4217 such as `USD`).
+- Recommended: `availability` (full schema.org URL such as `https://schema.org/InStock`), `priceValidUntil` (a past date can suppress the snippet), `url`, `itemCondition`, `validFrom`, `validThrough`, `shippingDetails`, `hasMerchantReturnPolicy`.
+- `AggregateOffer` needs `lowPrice` and `priceCurrency`; add `highPrice`, `offerCount`.
+- Sale prices, member prices, and unit prices have their own patterns on the merchant listing page. Use `priceType` to mark the original price.
+
+**Recommended on `Product`:** `image`, `description`, `brand.name`, `sku`, `gtin` or `mpn`, `aggregateRating`, `review`, `color`, `size`, `material`, `hasCertification`. Product snippet reviews can carry `positiveNotes` and `negativeNotes` (at least two statements in total) for pros and cons.
+
+**Variants:** wrap the variants in a `ProductGroup` (`name`; `productGroupID`, `variesBy`, `hasVariant` recommended). Each variant is a `Product` with its own `offers`.
 
 ```html
 <script type="application/ld+json">
-{ "@context":"https://schema.org","@type":"Product",
-  "name":"PLACEHOLDER product","image":["https://example.com/p.jpg"],
-  "description":"PLACEHOLDER","brand":{"@type":"Brand","name":"PLACEHOLDER"},
-  "sku":"PLACEHOLDER",
-  "offers":{"@type":"Offer","price":"19.99","priceCurrency":"USD",
-    "availability":"https://schema.org/InStock","url":"https://example.com/product",
-    "priceValidUntil":"2026-12-31","itemCondition":"https://schema.org/NewCondition"},
-  "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","reviewCount":"128"} }
+{ "@context": "https://schema.org", "@type": "Product",
+  "name": "PLACEHOLDER product", "image": ["https://example.com/p-1x1.jpg"],
+  "description": "PLACEHOLDER", "brand": { "@type": "Brand", "name": "PLACEHOLDER" }, "sku": "PLACEHOLDER",
+  "offers": { "@type": "Offer", "price": 19.99, "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock", "url": "https://example.com/product",
+    "priceValidUntil": "2027-12-31" } }
 </script>
 ```
-- **Pitfalls:** **ratings/reviews not visible on the page**; using site/brand-wide reviews on a single product (self-serving — disallowed); `price` with currency symbol instead of numeric + `priceCurrency`; wrong `availability` enum URL; merchant-listing warnings for missing shipping/returns.
 
----
+Pitfalls: ratings or reviews that the page does not show; one site-wide rating on a product; `"price": "$19.99"`; short-name or misspelled `availability`; a price that differs from the visible price.
 
-## Review snippet (`Review` / `AggregateRating`)
-Star ratings on results. Allowed **only** on a defined set of schema types.
-Doc: https://developers.google.com/search/docs/appearance/structured-data/review-snippet
-- **Allowed host types include:** `Book`, `Course`, `CreativeWorkSeason`/`CreativeWorkSeries`, `Episode`, `Event`, `Game`, `HowTo` (deprecated), `LocalBusiness`, `MediaObject`, `Movie`, `Product`, `Recipe`, `SoftwareApplication`, `Organization` (limited). **Not** allowed to review an entire website/`Article` generically.
-- **Required in a `Review`:** `author` (`Person`/`Organization`, with `name`), `reviewRating` (`ratingValue`; `bestRating`/`worstRating` if scale ≠ 5).
-- **`AggregateRating` required:** `ratingValue` + (`ratingCount` or `reviewCount`).
-- **Rules:** reviews must be **genuine** and **visible on the page**; no self-serving reviews (a business reviewing itself); don't aggregate reviews you don't host.
-- **Pitfalls:** attaching reviews to a disallowed type; invisible/aggregated third-party reviews; single-review pages using `AggregateRating`.
+## Merchant policies (nested under `Organization`)
 
----
+Pages: `return-policy`, `shipping-policy`, `loyalty-program`. Optional additions for sellers; put them on the `Organization` markup.
+
+| Type | Required | Notes |
+|---|---|---|
+| `MerchantReturnPolicy` | `applicableCountry` and `returnPolicyCategory`, or `merchantReturnLink` | Add `merchantReturnDays`, `returnFees`, `returnMethod` where they apply |
+| `ShippingService` | `shippingConditions` | Merchant-level shipping policy (documented Nov 2025); cost and delivery time by destination, weight, order value |
+| `MemberProgram` | `name`, `description`, `hasTiers` (each tier: `name`, `hasTierBenefit`) | Loyalty program (documented June 2025); add `url` |
+
+`Offer.shippingDetails` and `Offer.hasMerchantReturnPolicy` still work per product.
+
+## Review snippet (`Review`, `AggregateRating`)
+
+Page: `review-snippet`. Star ratings, as part of another feature.
+
+- **Supported hosts:** `Book`, Course list, `Event`, `LocalBusiness` (see below), `Movie`, `Product`, `Recipe`, `SoftwareApplication`, `CreativeWorkSeason`, `CreativeWorkSeries`, `Episode`, `Game`, `MediaObject`, `MusicPlaylist`, `MusicRecording`, `Organization` (see below). `HowTo` is no longer a host. An `Article`, a whole site, or a category page is not a host.
+- **`Review` required:** `author` (a real name), `reviewRating.ratingValue`, `itemReviewed` unless the review is nested in its host. Recommended: `datePublished`, `bestRating`, `worstRating` (defaults 5 and 1).
+- **`AggregateRating` required:** `ratingValue` and one of `ratingCount` or `reviewCount`; `itemReviewed` unless nested.
+- **Rules:** reviews and ratings must be visible on the page. Review a specific item, not a category. Do not aggregate other sites' reviews. Several reviews need an aggregate rating too. Fake or undisclosed-incentive reviews are banned (guideline added July 2026).
+- **Self-serving reviews:** a `LocalBusiness` or `Organization` that controls the reviews about itself on its own site (including embedded third-party widgets) is ineligible. Ratings must come directly from users, not editors.
+- Employer ratings use `EmployerAggregateRating`. See `types-entity-jobs.md`.
 
 ## Software app (`SoftwareApplication`)
-App info rich result with rating, price, OS.
-Doc: https://developers.google.com/search/docs/appearance/structured-data/software-app
-- **Required:** `name`, and **`aggregateRating`** (`ratingValue` + `ratingCount`/`reviewCount`), plus **one of** `offers` (with `price`/`priceCurrency`; `0` for free) or an equivalent, and `applicationCategory` and `operatingSystem`.
-- **Pitfalls:** missing rating (this feature centers on it); ratings not shown on page.
 
----
+Page: `software-app`. Also `MobileApplication` and `WebApplication`.
 
-## Subscription & paywalled content (`isAccessibleForFree` + `hasPart`)
-Lets Google understand paywalled content without treating it as **cloaking** (serving Googlebot different content than users). Pairs with `Article`/`NewsArticle`/etc.
-Doc: https://developers.google.com/search/docs/appearance/structured-data/paywalled-content
-- **Add to the CreativeWork:** `isAccessibleForFree: false`, and `hasPart` → `WebPageElement` with `isAccessibleForFree:false` and a `cssSelector` marking the paywalled section(s).
+- **Required:** `name`, `offers.price` (`0` for free; add `priceCurrency` when above 0), and one of `aggregateRating` or `review`.
+- **Recommended:** `applicationCategory` (from Google's supported list, such as `GameApplication`, `BusinessApplication`), `operatingSystem`.
+
+## Subscription and paywalled content (`isAccessibleForFree`)
+
+Page: `paywalled-content`. Lets Google tell a paywall from cloaking.
+
+- **Required:** `isAccessibleForFree: false` on the article.
+- **Recommended:** `hasPart` as `WebPageElement` with `isAccessibleForFree: false` and a `.class` `cssSelector` that matches the gated section's class in the HTML. Class selectors only.
+- JavaScript paywalls make it hard for Google to see what is gated; prefer server-rendered markup.
+
 ```html
 "isAccessibleForFree": false,
-"hasPart": { "@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paywall" }
+"hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".paywall" }
 ```
-- **Why it matters:** without it, showing Googlebot full text but users a paywall can look like cloaking. This is the sanctioned way.
-- **Pitfalls:** `cssSelector` not matching the actual gated element; marking free content as paid.
 
----
+## Vacation rental (`VacationRental`) (gated)
 
-## Vacation rental (`VacationRental`)
-For vacation-rental listing platforms; requires **Google onboarding / partner program**, not just on-page markup.
-Doc: https://developers.google.com/search/docs/appearance/structured-data/vacation-rental
-- Uses `VacationRental` with `name`, `image`, `latitude`/`longitude`/`address`, `numberOfBedrooms`/`Bathrooms`, `amenityFeature`, `aggregateRating`, `containsPlace`.
-- **Flag to the user:** this is a program/feed-based feature — check eligibility before investing.
+Page: `vacation-rental`. Needs Google's partner integration (an interest form and extra setup), not markup alone. Check eligibility before investing.
+
+- **Required:** `name`, `identifier`, `image` (at least 8 photos), `latitude` and `longitude` (5 decimal places), `containsPlace` with an `Accommodation` and `occupancy.value`. Recommended: `additionalType`, ratings, address.

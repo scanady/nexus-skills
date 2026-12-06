@@ -14,7 +14,7 @@ Google changes which types earn rich results. Before calling a type "missing opp
 |---|---|---|
 | Organization | Home | Name, logo, `sameAs` links. Every site |
 | WebSite | Home | Site name. The sitelinks search box feature was retired in 2024 |
-| BreadcrumbList | Any page below the top level | Must mirror the visible trail |
+| BreadcrumbList | Any page below the top level | Must mirror the visible trail. Shown on desktop results only since 2025 |
 | Article / NewsArticle / BlogPosting | Posts | Needs author, dates, image |
 | Product + Offer | Product pages | Price, availability; Review and AggregateRating only when real |
 | LocalBusiness | Location pages | Address and hours match the visible page and the business profile |
@@ -25,10 +25,10 @@ Google changes which types earn rich results. Before calling a type "missing opp
 
 | Type | Status | Action |
 |---|---|---|
-| FAQPage | Rich result limited since Aug 2023 to well-known government and health sites | Keep only if the FAQ is real page content. Do not promise a SERP gain |
+| FAQPage | Rich result no longer shown in Google Search since May 2026 (limited to government and health sites from Aug 2023) | Keep only if the FAQ is real page content. It earns no rich result |
 | HowTo | Rich result removed from Google Search in 2023 | Leave or remove. Do not sell it as a win |
 | QAPage | Applies to single-question community pages, not FAQs | Check it is not misused |
-| SpecialAnnouncement and other retired types | No longer processed | Remove |
+| Course info, ClaimReview, estimated salary, learning video, SpecialAnnouncement, vehicle listing, practice problems | Retired from Google Search during 2025 | Earns nothing. Remove, or leave as harmless |
 
 ## Validation checklist
 

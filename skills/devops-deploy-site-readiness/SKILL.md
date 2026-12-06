@@ -4,14 +4,14 @@ description: 'Review, fix, and verify a website''s production plumbing end to en
 license: MIT
 metadata:
   author: scanady
-  version: "1.0.0"
+  version: "1.1.0"
   domain: devops
-  triggers: pre-launch website checklist, fix www vs apex redirect, sitemap couldn't fetch, favicon not showing in google, set up search console, add security headers, configure dmarc for my domain, audit site seo setup, wire analytics and cookie consent
-  anti-triggers: adsense approval review, structured data markup only, conversion rate optimization, product hunt launch, go-to-market plan, penetration test, information architecture sitemap
+  triggers: pre-launch website checklist, fix www vs apex redirect, sitemap couldn't fetch, favicon not showing in google, set up search console, add security headers, configure dmarc for my domain, wire analytics and cookie consent
+  anti-triggers: full seo audit, keyword research, ga4 event tracking plan, adsense approval review, structured data markup only, conversion rate optimization, product hunt launch, go-to-market plan, penetration test, information architecture sitemap
   role: specialist
   scope: implementation
   output-format: report
-  related-skills: marketing-seo-structured-data, marketing-seo-adsense-readiness, devops-security-audit-lead, marketing-seo-cro
+  related-skills: marketing-seo-audit, marketing-seo-structured-data, marketing-analytics-tracking-plan, marketing-seo-answer-engine, marketing-seo-adsense-readiness, devops-security-audit-lead, marketing-seo-cro
 ---
 
 # Site Readiness: Review, Fix, Verify
@@ -106,6 +106,10 @@ After deploy and DNS changes, re-run `site_probe.py` against production; report 
 Advisory — run the light pass here, delegate depth when the user wants it and the skill is available:
 
 - JSON-LD types, rich results, title-link/snippet tuning → `marketing-seo-structured-data`
+- Ranking problems, crawl and indexation diagnosis, Core Web Vitals triage, site structure → `marketing-seo-audit`
+- Event taxonomy, GA4/GTM/Plausible goals, tracking that misfires → `marketing-analytics-tracking-plan`
+- AI-assistant citations, crawler-policy tradeoffs, AI-referral tracking → `marketing-seo-answer-engine`
+- Reading Search Console performance after launch → `marketing-seo-search-performance`
 - AdSense eligibility, ads.txt, ad placement → `marketing-seo-adsense-readiness`
 - Secrets, dependency CVEs, exploitability of forms/APIs → `devops-security-audit-lead`
 - Landing-page conversion copy and layout → `marketing-seo-cro`

@@ -1,6 +1,6 @@
-# Official Google Sources — AdSense Readiness Skill
+# Official Google Sources
 
-All official sources used to build the AdSense Readiness skill. These provide the authoritative basis for every audit and review criterion.
+Authoritative sources for every audit and review criterion. Re-check the live page before you cite a policy; Google may change policy at any time and holds publishers responsible for staying current. Pages marked verified were read in December 2026.
 
 ---
 
@@ -60,12 +60,17 @@ All official sources used to build the AdSense Readiness skill. These provide th
 | COPPA compliance | https://support.google.com/publisherpolicies/answer/10436800 |
 | How Google uses data (partner sites) | https://www.google.com/policies/privacy/partners/ |
 | User-generated content overview | https://support.google.com/adsense/answer/1355699 |
+| Google consent management requirements for the EEA, UK, and Switzerland (publishers; verified) | https://support.google.com/adsense/answer/13554116 |
+| Publisher integration with the IAB Europe TCF | https://support.google.com/adsense/answer/9804260 |
+| Consent mode settings in AdSense | https://support.google.com/adsense/answer/16053245 |
+| Block sensitive categories in AdSense (Blocking Controls) | https://support.google.com/adsense/answer/164131 |
 
 ## Technical Requirements
 
 | Resource | URL |
 |----------|-----|
-| ads.txt specification | https://support.google.com/adsense/answer/7532444 |
+| ads.txt guide in AdSense (verified) | https://support.google.com/adsense/answer/12171612 |
+| ads.txt specification (IAB Tech Lab) | https://iabtechlab.com/ads-txt/ |
 | Authorized inventory policy | https://support.google.com/publisherpolicies/answer/11128498 |
 | Abusive experiences policy | https://support.google.com/publisherpolicies/answer/11128079 |
 | Malware policy | https://support.google.com/publisherpolicies/answer/10437483 |
@@ -119,4 +124,4 @@ All official sources used to build the AdSense Readiness skill. These provide th
 
 ---
 
-*Last updated: February 2026*
+*Last reviewed: December 2026*

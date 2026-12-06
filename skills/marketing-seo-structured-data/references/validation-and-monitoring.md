@@ -1,63 +1,78 @@
-# Validation, Testing & Monitoring
+# Validation, Testing and Monitoring
 
-How to confirm markup is correct, deploy it, and diagnose "why isn't my rich result showing."
+How to confirm markup is correct, ship it, and diagnose "valid but no rich result". Tool names and menu labels change; re-check Google's current documentation for exact report names.
 
-## The tools (what each is for)
+## The tools
 
-| Tool | URL | Use it to |
-|------|-----|-----------|
-| **Rich Results Test** | https://search.google.com/test/rich-results | Check whether a page/snippet is **eligible for a Google rich result**, per feature. The authoritative eligibility check. Tests live URL or pasted code. |
-| **Schema Markup Validator** | https://validator.schema.org/ | Validate **generic schema.org** syntax/vocabulary (no Google-feature opinion). Use for types Google doesn't have a rich result for. |
-| **URL Inspection** (Search Console) | search.google.com/search-console | See how Google **actually rendered/indexed** the live page, incl. detected structured data; request indexing. |
-| **Rich result status reports** (Search Console) | Search Console → Enhancements | Post-deploy: aggregate **valid / warning / error** counts per feature across the site, with examples. |
-| **Performance report** (Search Console) | Search Console → Performance | Measure **impact**: filter by "Search Appearance" = the rich result; compare CTR/impressions before vs. after. |
+| Tool | Use it to |
+|---|---|
+| `scripts/jsonld_check.py` (offline) | Extract every JSON-LD block, find parse errors, and check each node's required and recommended properties, formats, and retired types. Fast first pass; no network except `--url` |
+| Rich Results Test (`search.google.com/test/rich-results`) | The authoritative per-feature eligibility check for a URL or pasted code |
+| Schema Markup Validator (`validator.schema.org`) | Generic schema.org syntax and vocabulary, with no Google feature opinion. Use for types Google has no rich result for |
+| URL Inspection (Search Console) | See how Google rendered and indexed the live page, and request indexing |
+| Rich result reports (Search Console) | After release: valid, warning, and error counts per feature, with example URLs |
+| Performance report (Search Console) | Measure effect: filter by search appearance and compare clicks, impressions, CTR before and after |
 
-Note: the legacy "Structured Data Testing Tool" is retired — use the Rich Results Test + Schema Markup Validator.
+The old Structured Data Testing Tool is gone. Types Google retired also left the Rich Results Test and the reports (Sept 2025 for course info, claim review, estimated salary, learning video, special announcement, vehicle listing; Jan 2026 for practice problems; FAQ in 2026). A missing report for those types is not a fault. Search Console API support for retired types ended on a schedule in the changelog.
 
-## Pre-deploy validation checklist
+## Reading `jsonld_check.py`
 
-- [ ] **Parses** as valid JSON-LD (no trailing commas, correct quotes, one root object or an `@graph` array).
-- [ ] `@context` is `https://schema.org` and `@type` is the most specific correct type.
-- [ ] **All required properties** for the feature are present (verify against the type's Google doc).
-- [ ] **Types/formats correct:** dates in **ISO 8601** (`2026-07-15` or `2026-07-15T09:00:00-05:00`), URLs **absolute** and crawlable, numbers unquoted where numeric, enums spelled exactly (e.g. `https://schema.org/InStock`, `EmploymentType` values).
-- [ ] Every value **matches visible page content**; nothing fabricated or hidden.
-- [ ] Referenced **images/URLs are crawlable** (not robots.txt-blocked, not behind auth).
-- [ ] Shared entities referenced by `@id`; multi-entity pages nested or in `@graph`.
-- [ ] Rich Results Test shows the intended feature **detected with no errors** (warnings on recommended props are OK but worth filling).
+| Output | Meaning | Action |
+|---|---|---|
+| `FAIL` | A required property is missing or empty, a format is invalid, `@context` is wrong, or a block does not parse | Fix before release; the item is not eligible |
+| `WARN` | A recommended property is missing or odd, a type is retired, or a date is stale | Add the property if the page can support it honestly; drop retired types from the plan |
+| `NOTE` | Optional detail, or a gated or reduced type | Read; no change needed |
+| `PASS` | No required or recommended gaps in the script's table | Still confirm in the Rich Results Test |
 
-## Errors vs. warnings
+Limits `verified` in the script header: the property table is a snapshot of Google's docs; Microdata and RDFa are not parsed; the script cannot see whether markup matches visible content, whether the page is indexable, or whether a review is genuine. Those are your checks below.
 
-- **Errors** = the item is **ineligible** for the rich result until fixed (missing required property, wrong type). Must fix.
-- **Warnings** = eligible, but a **recommended** property is missing; adding it improves quality/appearance. Should fix where data exists.
+## Pre-release checklist
 
-## Deploy & monitor sequence
+- [ ] Every block parses (no trailing commas, straight quotes).
+- [ ] `@context` is `https://schema.org`; `@type` is the most specific correct type.
+- [ ] Required properties are present for the feature (check the feature page, not memory).
+- [ ] Dates are ISO 8601 (`2026-07-15` or `2026-07-15T09:00:00-05:00`); durations are `PT30M` style; URLs are absolute; numbers are plain (`19.99`, not `$19.99`); enums are exact (`https://schema.org/InStock`).
+- [ ] Every value matches what a reader sees on the page. Nothing hidden or invented.
+- [ ] Image and URL values are crawlable.
+- [ ] Shared entities use one `@id`; several items are nested or in `@graph`.
+- [ ] The type is not in the retired table in `structured-data-guidelines.md`.
+- [ ] The Rich Results Test detects the intended feature with no errors. Warnings on recommended properties are acceptable but worth filling.
 
-1. Validate in Rich Results Test (code, then live URL after deploy).
-2. Deploy to the live, crawlable page (same markup on duplicates).
-3. **URL Inspection** → confirm Google renders the markup; **Request indexing**.
-4. Watch the **rich result status report** for valid/error counts as Google recrawls (can take days).
-5. Track **Performance** (filter by the search appearance) for CTR/impression change. Structured data affects appearance/CTR, not ranking directly.
+## Errors and warnings
 
-## "My markup is valid but no rich result shows" — decision tree
+- **Error:** the item is ineligible until fixed (missing required property, wrong type).
+- **Warning:** eligible, but a recommended property is absent. Add it where data exists.
 
-Eligibility ≠ display. Walk these in order:
+## Ship and monitor
 
-1. **Is the feature still live?** Confirm it isn't deprecated/gated (HowTo removed; FAQ gated to gov/health; sitelinks search box removed). See `structured-data-guidelines.md`.
-2. **Does the Rich Results Test detect it with zero errors?** If errors → fix required properties first.
-3. **Is the page indexed?** URL Inspection. If not indexed, no rich result. Fix crawl/index/robots/noindex issues.
-4. **Is the markup crawlable & rendered?** JS-injected JSON-LD must appear in the rendered DOM; images/URLs not blocked.
-5. **Content quality / relevance:** Google withholds rich results on low-quality, thin, or policy-violating pages, and where markup doesn't match visible content.
-6. **Manual action?** Search Console → Security & Manual Actions → "Structured data issue." A manual action removes eligibility until you fix and request review.
-7. **Duplicate/canonical:** markup must be on the canonical (and ideally all duplicate) URLs.
-8. **It's still Google's call + it takes time.** Even with everything correct, Google may choose not to show it, and recrawl/rollout takes days to weeks. Don't conclude failure prematurely.
+1. Run `jsonld_check.py` on the template output, then the Rich Results Test on code, then on the live URL.
+2. Release to the live, crawlable page. Put the same markup on duplicate URLs.
+3. URL Inspection: confirm Google renders the markup; request indexing for key pages.
+4. Watch the rich result report as Google recrawls (days to weeks).
+5. Compare Performance for that search appearance before and after. Expect a CTR effect, not a ranking effect.
+
+## "Valid but no rich result": decision tree
+
+Eligibility is not display. Work in order.
+
+1. **Is the feature still live?** Check the retired table in `structured-data-guidelines.md` and the current gallery. FAQ, HowTo, sitelinks search box, course info, claim review, and the other retired types never show.
+2. **Is the feature gated or limited?** Vacation rental, math solver, book actions, and the restaurant carousel need a program, not only markup. Breadcrumbs show on desktop only; the movie carousel on mobile only. Events must be physical and public.
+3. **Does the test show zero errors?** If not, fix required properties first.
+4. **Is the page indexed?** URL Inspection. No index, no rich result.
+5. **Is the markup in the rendered HTML?** JavaScript-injected JSON-LD must appear in the rendered DOM. Images and URLs must not be blocked.
+6. **Does the markup match visible content, and is the content good enough?** Google withholds rich results on thin, spammy, or mismatched pages. Reviews must be visible and genuine; self-serving business reviews do not qualify.
+7. **Is any data stale?** An expired `priceValidUntil`, a past event, or an expired job can suppress the result.
+8. **Manual action?** Search Console, Manual actions, "Structured data issue".
+9. **Canonical and duplicates:** markup on the canonical and, ideally, all duplicates.
+10. **It is Google's call, and it takes time.** Even correct markup may not show. Do not declare failure within days of release.
 
 ## Common concrete mistakes
 
-- Relative image/URL values instead of absolute `https://…`.
-- Dates as `07/15/2026` instead of ISO 8601.
-- Marking up content not visible on the page (e.g. reviews rendered only after login).
-- Aggregate `AggregateRating`/`review` on a page that doesn't actually display those reviews.
-- Wrong enum casing/URL (`InStock` vs `https://schema.org/InStock`).
-- Multiple conflicting `@type` blocks for the same entity instead of one `@graph`.
-- `Product` review snippet used to review the *whole site/brand* rather than a specific product (self-serving — disallowed).
-- FAQ/HowTo markup added expecting rich results that no longer render.
+- Relative image or `item` URLs.
+- Dates as `07/15/2026`; times without timezone.
+- Reviews or ratings that the page does not show, or a site-wide rating on one product.
+- `"price": "$19.99"` or a short-form `availability`.
+- Several conflicting blocks for one entity instead of one `@graph` or `@id` links.
+- A second `Organization` block on every page instead of one entity referenced by `@id`.
+- FAQ or HowTo markup added in 2026 in the hope of a rich result.
+- Online-only events marked up for the event experience.
