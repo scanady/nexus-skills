@@ -5,13 +5,13 @@ description: 'Audit one landing page against 13 conversion principles and return
 license: MIT
 metadata:
   author: scanady
-  version: "1.0.0"
+  version: "1.0.1"
   domain: marketing
   triggers: fix a weak headline, rewrite my call to action, find friction in my signup page, compare my page to category patterns, prioritize conversion tests, check trust signals on my page, audit above the fold, turn visitors into trials
   role: analyst
   scope: analysis
   output-format: report
-  related-skills: marketing-analytics-tracking-plan, marketing-content-brand-copywriter, data-analysis-statistical-methods, marketing-seo-audit
+  related-skills: design-ux-marketing, marketing-analytics-tracking-plan, marketing-content-brand-copywriter, data-analysis-statistical-methods, marketing-seo-audit
 ---
 
 # Landing Page CRO Audit

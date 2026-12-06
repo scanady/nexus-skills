@@ -4,7 +4,7 @@ description: 'Design, review, and improve web applications so users never get st
 license: MIT
 metadata:
   author: nexus-agents
-  version: "1.3.0"
+  version: "1.5.0"
   domain: design
   triggers: audit a web app's UX, how well does the app guide users, users get lost or stuck, what should the user do next, make the app frictionless, design a dashboard, redesign our portal, validate this design, plan settings and profile pages, what should every app have, pick the right form control, add dark mode properly, check the app's accessibility, review an approval or payment flow
   anti-triggers: marketing website, landing page, brand identity, pick a visual style, logo, define design tokens only, user research plan
@@ -12,7 +12,7 @@ metadata:
   scope: design
   output-format: specification
   priority: specific
-  related-skills: design-research-ux-researcher, design-web-impactful, marketing-seo-audit, marketing-seo-structured-data, devops-deploy-site-readiness
+  related-skills: design-research-ux-researcher, design-ux-marketing, design-web-impactful, marketing-seo-audit, marketing-seo-structured-data, devops-deploy-site-readiness
 ---
 
 # App UX
@@ -89,7 +89,11 @@ Where no visual system exists, say that one is needed, build on plain neutral to
 | An existing design made better | **Improve** | Review, then the fixes, then the checks again |
 | A change to an app that exists: a feature added, one page fixed or decluttered | **Change** | The change, built in the project's own system, with what was removed and what was seen running |
 | Only the structure: "plan the sitemap", "map the pages" | **Page map** | The fit, the page map, and the navigation. Nothing else. |
-| One decision: "title case or sentence case?", "radio or dropdown?" | **Answer** | Three lines: the default, the reason, and when to do otherwise |
+| One decision: "title case or sentence case?", "radio or dropdown?" | **Answer** | Three short lines for the user's case: the default, the reason, and when to do otherwise |
+
+## See It, Do Not Only Read It
+
+Judge and verify what a person sees, not only the text or the code. Open every screen in scope in a real browser, at desktop width and at 390 px, in light and dark, take a screenshot of each, and look at it region by region. This holds for an app at a public address as much as for a local one, and for every screen you build or change. Reading a page's source, a fetch, or the code is not seeing it: use those for what they show, never in place of the screenshot. When no browser can be run, say so at the top of the reply and say what was used instead.
 
 ## Design Workflow
 
@@ -99,9 +103,11 @@ Where no visual system exists, say that one is needed, build on plain neutral to
 4. **Settle the defaults.** Go through `references/checks.md`. Take each Default. Write down only the departures, with the reason, and the few decisions that need the product's own answer. Do not ask the user to decide these one at a time.
 5. **Detail.** For each core view: its sections, its header, how a record opens, every state, its size tier. Every action once, with its control and its rung on the risk ladder. A command and a key are listed only where the fit calls for them: a product with a handful of screens, or one nobody works in all day, gets neither.
 6. **Build, when code is asked for.** In the project's own stack and design system. Build the screens the top jobs need and no more, and say what was left out. Use realistic data, including the longest and the emptiest cases. Build the states.
-7. **Validate.** Walk each main outcome from a cold start and answer, on every screen: where do I go next, what do I do next, what does it take to reach the outcome. Run the checks and the screen review on the result, with the page probe. Fix what fails, or list it as open.
+7. **Validate.** Walk each main outcome from a cold start and answer, on every screen: where do I go next, what do I do next, what does it take to reach the outcome. For built screens, open each in a browser, screenshot it at desktop width and 390 px, and look at the screenshots. Run the checks and the screen review on the result, with the page probe. Fix what fails, or list it as open.
 
-Write the spec with `assets/design-spec.md`. A request for only a sitemap or a page map gets section 5 of the spec without its actions table, with the fit from section 1. It leaves out the comparison of structures, the states, the actions, the defaults, and the validation: the user asked for the structure, and the rest waits until they ask.
+Write the spec with `assets/design-spec.md`, using a section only where it has something to say for this product.
+
+**A sitemap or page-map request gets three things and stops:** the fit in four lines at most, the page map as a tree with an address for each page, and the navigation table. No paths, actions, structures compared, states, defaults, open questions, or validation: the user asked for the structure, and the rest waits until they ask.
 
 ## Change Workflow
 
@@ -111,16 +117,16 @@ For a change to an app that exists. The project's system leads, and this skill s
 2. **Open the checks for what the change touches.** A commitment: group K and `references/trust.md`. A list or an action on many rows: group E. A form: group F. A figure: group M. A home or a crowded view: group C and `references/work-and-views.md`.
 3. **Say what goes.** List every block, link, and function the change removes, and why. A removal is a decision, never a side effect.
 4. **Compare each figure with what it opens.** A count or an amount that is a link opens exactly the records it counts (M4). A figure for this month does not open every month.
-5. **See it run.** Open the changed screen in a browser. Do the job the change is for, and force one failure. Run the page probe at desktop width and at 390 px. Fix what this shows. A change that was only read, never run, is not finished: if it cannot be run, say why and say what was checked instead.
+5. **See it run.** Open the changed screen in a browser, screenshot it at desktop width and 390 px, and look at the screenshots. Do the job the change is for, and force one failure. Run the page probe at both widths. Fix what this shows. A change that was only read, never seen running, is not finished: if it cannot be run, say why and say what was checked instead.
 6. **Report** what changed, what was removed, what was seen running, and what was not checked.
 
 ## Review Workflow
 
-1. **Evidence and fit.** An app that opens from a file or a local address is run: open it in a browser, use it, and run the page probe. Reading the code comes second and finds different faults. A review from code alone says why the app was not run. Say what was used. Settle the fit, the roles, and the screens in scope. Run the project's own lint and checklist first, if it has them.
+1. **Evidence and fit.** Open the app in a browser, local or at an address, screenshot each screen in scope, look at the screenshots, use it, and run the page probe. Reading the code comes second and finds different faults. A review without a browser says why at the top. Say what was used. Settle the fit, the roles, and the screens in scope. Run the project's own lint and checklist first, if it has them.
 2. **Judge the product before checking it.** State the product's promise in one sentence. Meet it as a new user. Do the work it exists for, as its real users would: walk each top outcome from a cold start, and on every screen ask where do I go next, what do I do next, and what does it take to reach the outcome. Judge each main view against the promise. Look for what is missing. Write the critique before opening the checks. This gets the larger share of the time.
 3. **Run the checks, and finish them.** Group by group, for every screen in scope, with the page probe at each width and theme, and by forcing each state. Open every screenshot and read it closely; the last screen gets the same care as the first. Every group is run or skipped with a reason, and every Must that applies is checked. Apply each for its purpose, not its letter.
 4. **Judge.** Give each finding a severity, set by fit, and keep small ones small. Score each group that applies, with evidence. Say what is good.
-5. **Report** with `assets/review-report.md`: whether the product keeps its promise, the critique, and the five fixes that matter most come first. Those fixes are chosen from the critique and the checks together.
+5. **Report** in the reply, following `assets/review-report.md`: whether the product keeps its promise, the critique, and the five fixes that matter most come first. Those fixes are chosen from the critique and the checks together. Keep it tight: a section with nothing to say for this product is left out, each finding is said once, and small findings go in one line.
 6. **Improve, when asked.** Merge the findings, confirm each cause before fixing it, and check each fix against the product's own principles. Fix the P0 and P1 findings, run again the checks that found them, check what the fix itself may have broken, and report the result. Suggest which checks the project should automate.
 
 The method is in `references/review-method.md`.
@@ -159,7 +165,7 @@ Load a reference when the work reaches its subject. Do not load them all at the 
 ## Inputs and Outputs
 
 - **Inputs.** Whatever the user can give: a description, a running address with an account, a repository, screenshots, a design system. For a review, ask for realistic data and the least privileged role.
-- **Outputs.** Reply in the conversation by default. A design spec or a review longer than about a thousand words goes in a file, and the reply carries the summary: what was designed or found, the decisions made for the user, what was left out, and the questions that remain. Put the file in the project's own place for design documents, or beside the work, and say where it is.
+- **Outputs.** Reply in the conversation, specs and reviews included. Write to a file only when the user asks. Keep the reply targeted: lead with the verdict or the decisions, say each point once, and cut anything that does not change what the user does. A template lists what to cover; it is not a set of headings to fill. Hold each reply to its budget: a design from a short or vague brief, 800 words; a design from a detailed brief, 2,000; a review, 1,500; a page map, 600; an answer, 80. To fit, cut detail and repetition before cutting any part the mode requires, and use tables over prose.
 - **The project's system wins.** Where the project has a design system, a style guide, or its own checks, use them, and report only where they fall short of a Must.
 
 ## Constraints
@@ -173,7 +179,8 @@ Load a reference when the work reaches its subject. Do not load them all at the 
 - Give each action a visible control. Where the fit calls for a command or a key, it is added to the control, never used in place of it.
 - Put each action that changes something on the risk ladder, and use the pattern for its rung.
 - Design every state of every core screen.
-- In a review: use the running app when it can be run, judge it against its own promise before running any check, see the first run, state the evidence, give each finding its evidence and a buildable fix, name what works, and list what was not checked.
+- See what you judge: open every screen you review, build, or change in a browser, screenshot it at desktop width and 390 px, and look at the screenshots.
+- In a review: use the running app, judge it against its own promise before running any check, see the first run, state the evidence, give each finding its evidence and a buildable fix, name what works, and list what was not checked.
 - Validate your own design with the checks before handing it over.
 
 ### MUST NOT DO
@@ -216,14 +223,14 @@ Load a reference when the work reaches its subject. Do not load them all at the 
 9. Probe results
 10. Not checked, and open questions
 
-**Answer.** Three lines and nothing after them: the default, the reason, and when to do otherwise. No build notes or implementation details unless the user asks.
+**Answer.** Three short lines, about 80 words in all, and nothing after them: the default, the reason, and when to do otherwise. Say each for the user's case (their users, their screen, their data), not in general. No build notes, examples, or implementation details unless the user asks.
 
 ## Related Skills
 
 Suggestions only. This skill works without them.
 
 - To plan and run user research, personas, and usability tests, consider `design-research-ux-researcher`.
-- For a marketing website, consider `design-web-impactful`.
+- For a public marketing site (its pages, pricing, demo and sign-up paths, proof), consider `design-ux-marketing`. For its concept and look, consider `design-web-impactful`.
 - To get a public site found (rankings, sitemaps, launch plumbing), consider `marketing-seo-audit` and `devops-deploy-site-readiness`. For structured data and rich results, consider `marketing-seo-structured-data`.
 
 ## Knowledge Reference

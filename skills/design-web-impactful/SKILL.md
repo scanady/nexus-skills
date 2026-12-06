@@ -4,14 +4,14 @@ disable-model-invocation: false
 description: 'Design and build conceptually distinctive, award-caliber marketing surfaces that drive conversion and earn attention. Use when a site needs genuine uniqueness: "feels flat", "looks AI-generated", "needs to impress top designers", "award-worthy design", "standout landing page", "unlike any competitor". Two modes: conversion-safe for B2B precision, expressive for award ambition. Never generic, never templated.'
 license: MIT
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   domain: frontend
   triggers: award-worthy design, make it unique, feels flat, looks AI-generated, standout landing page, impress top designers, high-impact homepage, expressive web design, conversion design, redesign homepage
-  anti-triggers: dashboard, admin console, data table, internal tool, documentation site, design system component library, backend
+  anti-triggers: dashboard, admin console, data table, internal tool, documentation site, design system component library, backend, plan the sitemap, what pages the site needs, pricing page structure, demo or trial path, review the site's UX
   role: principal-marketing-frontend-designer
   scope: implementation
   output-format: code
-  related-skills: design-ux-application
+  related-skills: design-ux-marketing, design-ux-application
   examples: |
     - "the homepage feels flat, redesign it"
     - "this site looks AI-generated, fix it"
@@ -42,8 +42,11 @@ Choose before any visual decision. Mode changes the ambition ceiling, not the un
 
 | Situation | Use |
 |-----------|-----|
-| Marketing, landing, or brand surface where design drives conversion or impression | **this skill** |
+| Marketing, landing, or brand surface where design drives conversion or impression: the concept, art direction, type, motion, signature moment | **this skill** |
+| What the site's pages are, what each says and proves, pricing, demo and sign-up paths, forms, proof, honesty, search readiness | `design-ux-marketing` |
 | General UI, components, dashboards, internal tools | `design-ux-application` |
+
+`design-ux-marketing` decides what is on each page and why; this skill decides how it looks and what makes it memorable. When a site spec from it exists, take each page's question, section order, and primary action from the spec. Its Musts (open prices, honest proof, pausable motion, readable text over images) stand over any visual choice.
 
 Do not use this skill for dashboards, data-dense consoles, documentation sites, or component libraries. Quiet design serves those better.
 
