@@ -2,7 +2,8 @@
   {"query": "Give me some creative ways to market my newsletter app without spending money on ads.", "should_trigger": true},
   {"query": "I need fresh marketing ideas for my Shopify skincare shop. Tiny team, small budget.", "should_trigger": true},
   {"query": "What unusual stunts have SaaS companies used to get attention that I could borrow?", "should_trigger": true},
-  {"query": "Our trial users churn after week one and nobody refers anyone. What could we try?", "should_trigger": true},
+  {"query": "Our trial users churn after week one and nobody refers anyone. What could we try?", "should_trigger": false, "expected_skill": "product-strategy-habit-loops"},
+  {"query": "We have no marketing budget to speak of. Give me some creative ways to get our bookkeeping app in front of freelancers.", "should_trigger": true},
   {"query": "Write the onboarding email sequence for those trial users.", "should_trigger": false, "expected_skill": "content-copy-email-sequences"},
   {"query": "Lay out a 90-day plan for entering the SMB segment, including positioning and sales motion.", "should_trigger": false, "expected_skill": "marketing-campaign-go-to-market"}
 ]

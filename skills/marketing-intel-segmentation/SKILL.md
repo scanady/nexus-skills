@@ -1,7 +1,7 @@
 ---
 name: marketing-intel-segmentation
 disable-model-invocation: false
-description: 'Turns customer data into validated segments with statistical profiles, opportunity sizing, journey maps, and an operationalization plan. Use for "segment my customers", "find groups in this CRM export", "which customers are worth targeting", "RFM analysis", "ICP from our best accounts".'
+description: 'Turns customer data into validated segments with statistical profiles, opportunity sizing, journey maps, and an operationalization plan. Use for "segment my customers", "find groups in this CRM export", "RFM analysis", "ICP from our best accounts". Not for choosing which market segments to enter from account counts and cost to reach (research-market-researcher).'
 metadata:
   version: "1.1.0"
   domain: marketing

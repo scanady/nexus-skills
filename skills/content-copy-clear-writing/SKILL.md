@@ -1,7 +1,7 @@
 ---
 name: content-copy-clear-writing
 disable-model-invocation: false
-description: Write, edit, or review text so it reads like a clear-thinking person wrote it, with every fact kept and none made up. Use for docs, READMEs, commit messages, PR descriptions, release notes, error messages, UI copy, emails, and posts, or when asked to "tighten this up", "get to the point", "make this sound human", or "fix the AI-sounding parts".
+description: Write, edit, or review text so it reads like a clear-thinking person wrote it, with every fact kept and none made up. Use for docs, READMEs, commit messages, PR descriptions, release notes, error messages, emails, and edits to existing posts, or when asked to "tighten this up", "get to the point", "make this sound human", or "fix the AI-sounding parts". Not for deciding what a product flow asks, offers, and confirms (design-ux-application).
 license: MIT
 metadata:
   version: "2.2.1"

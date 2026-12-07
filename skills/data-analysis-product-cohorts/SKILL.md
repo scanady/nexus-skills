@@ -1,7 +1,7 @@
 ---
 name: data-analysis-product-cohorts
 disable-model-invocation: false
-description: Show whether users come back by turning event data into cohort retention tables, curve-shape readings, and funnel leak findings. Use when asked to "analyze retention", "build a cohort table", "why are users churning", "compare signup cohorts", or "find the funnel drop-off". Not for choosing KPIs or writing scorecards.
+description: Show whether users come back by turning event data into cohort retention tables, curve-shape readings, and funnel leak findings. Use when asked to "analyze retention", "build a cohort table", "why are users churning", "compare signup cohorts", or "find the funnel drop-off". Not for marketing funnels from stage counts (marketing-analytics-campaign-attribution), choosing KPIs, or writing scorecards.
 license: MIT
 metadata:
   author: nexus

@@ -1,7 +1,7 @@
 ---
 name: marketing-seo-audit
 disable-model-invocation: false
-description: 'Audit a website''s general search health end to end: crawl, indexation, Core Web Vitals, on-page, E-E-A-T, and URL or internal-link structure, scored 0-100 with a prioritized fix plan. Use when asked to "audit my SEO", "why am I not ranking", "check my site''s technical SEO", "find orphan pages", or "review my URL structure". Not for AdSense approval or reading Search Console exports.'
+description: 'Audit a website''s general search health end to end: crawl, indexation, Core Web Vitals, on-page, E-E-A-T, and URL or internal-link structure, scored 0-100 with a prioritized fix plan. Use when asked to "audit my SEO", "why am I not ranking", "check my site''s technical SEO", "find orphan pages", or "review my URL structure", and for what could break for search in a site migration or replatform. Not for AdSense approval or reading Search Console exports.'
 license: MIT
 metadata:
   author: scanady

@@ -1,7 +1,7 @@
 ---
 name: data-analysis-statistical-methods
 disable-model-invocation: false
-description: Compute and interpret statistics on business data with bundled scripts — distributions, trends and seasonality, anomalies, significance tests, intervals, and sample sizes — and state what the numbers do and do not support. Use when asked "is this difference significant", "read this A/B test", "how many users do we need", "find anomalies in this metric", "what's the trend", or "can we say X caused Y". Not for regression models (data-analysis-statistical-modeling) or auditing a finished analysis (data-analysis-validator).
+description: Compute and interpret statistics on business data with bundled scripts — distributions, trends and seasonality, anomalies, significance tests, intervals, and sample sizes — and state what the numbers do and do not support. Use when asked "why are the mean and median so different", "is this difference significant", "read this A/B test", "how many users do we need", "find anomalies in this metric", "what's the trend", or "can we say X caused Y". Not for regression models (data-analysis-statistical-modeling) or auditing a finished analysis (data-analysis-validator).
 license: MIT
 metadata:
   author: nexus

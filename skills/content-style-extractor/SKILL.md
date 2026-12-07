@@ -1,7 +1,7 @@
 ---
 name: content-style-extractor
 disable-model-invocation: false
-description: 'Learn the style and structure of sample writing so you can write something similar without copying it. Use when asked to "analyze the style of these posts", "what makes this newsletter work", "describe this writer''s voice", "reverse-engineer this landing page''s structure", or "give me a style blueprint to write like this". Produces a reusable blueprint of tone, voice, and structure, not the content itself.'
+description: 'Learn the style and structure of sample writing so you can write something similar without copying it. Use when asked to "analyze the style of these posts", "what makes this newsletter work", "describe this writer''s voice", "reverse-engineer this landing page''s structure", or "give me a style blueprint to write like this". Produces a reusable blueprint of tone, voice, and structure, not the content itself, and does not rewrite text in that style.'
 license: MIT
 metadata:
   version: "1.0.1"

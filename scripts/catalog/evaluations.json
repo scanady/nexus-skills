@@ -801,7 +801,7 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 16,
+      "passed": 17,
       "total": 17
     }
   },
@@ -1032,7 +1032,7 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 5,
+      "passed": 6,
       "total": 6
     }
   },
@@ -1091,8 +1091,8 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 5,
-      "total": 6
+      "passed": 7,
+      "total": 7
     }
   },
   "content-style-extractor": {
@@ -1151,7 +1151,7 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 5,
+      "passed": 6,
       "total": 6
     }
   },
@@ -1679,7 +1679,7 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 5,
+      "passed": 6,
       "total": 6
     }
   },
@@ -2154,7 +2154,7 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 5,
+      "passed": 6,
       "total": 6
     }
   },
@@ -2217,7 +2217,7 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 5,
+      "passed": 6,
       "total": 6
     }
   },
@@ -2278,7 +2278,7 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 24,
+      "passed": 25,
       "total": 25
     }
   },
@@ -2339,7 +2339,7 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 23,
+      "passed": 25,
       "total": 25
     }
   },
@@ -2966,7 +2966,7 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 5,
+      "passed": 6,
       "total": 6
     }
   },
@@ -4160,7 +4160,7 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 8,
+      "passed": 9,
       "total": 9
     }
   },
@@ -4271,8 +4271,8 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 5,
-      "total": 6
+      "passed": 7,
+      "total": 7
     }
   },
   "marketing-analytics-campaign-attribution": {
@@ -4332,7 +4332,7 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 5,
+      "passed": 6,
       "total": 6
     }
   },
@@ -4632,8 +4632,8 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 5,
-      "total": 6
+      "passed": 7,
+      "total": 7
     }
   },
   "marketing-campaign-product-hunt-launch": {
@@ -4752,7 +4752,7 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 5,
+      "passed": 6,
       "total": 6
     }
   },
@@ -5292,7 +5292,7 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 6,
+      "passed": 5,
       "total": 6
     }
   },
@@ -5949,7 +5949,7 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 7,
+      "passed": 8,
       "total": 8
     }
   },
@@ -7082,7 +7082,7 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 5,
+      "passed": 6,
       "total": 6
     }
   },

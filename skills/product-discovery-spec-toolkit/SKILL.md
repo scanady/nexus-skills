@@ -1,7 +1,7 @@
 ---
 name: product-discovery-spec-toolkit
 disable-model-invocation: false
-description: 'Use to prioritize a feature backlog with RICE scoring (script, portfolio analysis, capacity roadmap) or to synthesize customer interviews into themes and next experiments. Not for writing PRDs or specs (product-spec-prd-generator), go/no-go on an idea (product-strategy-validator), or computing retention from event data.'
+description: 'Use to prioritize a feature backlog with RICE scoring (script, portfolio analysis, capacity roadmap) or to turn interview notes into RICE inputs. Not for writing PRDs or specs (product-spec-prd-generator), go/no-go on an idea (product-strategy-validator), computing retention from event data, or synthesizing research into themes (design-research-ux-researcher).'
 license: MIT
 metadata:
   version: "1.1.0"

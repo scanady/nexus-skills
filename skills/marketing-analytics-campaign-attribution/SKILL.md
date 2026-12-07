@@ -1,7 +1,7 @@
 ---
 name: marketing-analytics-campaign-attribution
 disable-model-invocation: false
-description: 'Credits channels for conversions from journey data, finds funnel drop-off, and computes ROI, ROAS, and CPA with offline Python scripts. Use for "which channel gets credit", "compare attribution models", "where do we lose people in the marketing funnel by channel or campaign", "is this campaign profitable", "calculate ROAS".'
+description: 'Credits channels for conversions from journey data, finds funnel drop-off, and computes ROI, ROAS, and CPA with offline Python scripts. Use for "which channel gets credit", "compare attribution models", "where do we lose people in the marketing funnel by channel or campaign", "is this campaign profitable", "calculate ROAS", or "where are we leaking people from landing page to trial to paid". Not for product-event retention cohorts (data-analysis-product-cohorts).'
 license: MIT
 metadata:
   author: scanady

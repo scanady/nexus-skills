@@ -1,7 +1,7 @@
 ---
 name: content-story-brief
 disable-model-invocation: false
-description: 'Develops the outcome, audience alignment, and narrative arc behind a presentation, brief, or memo before any drafting starts, producing a structured story brief rather than slides or draft copy. Use when asked to "find the story for this deck", "shape the narrative before I build it", "align this to the audience", "flip the story for executives", or "nail the story arc first".'
+description: 'Develops the outcome, audience alignment, and narrative arc behind a presentation, brief, or memo before any drafting starts, producing a structured story brief rather than slides or draft copy. Use when asked to "find the story for this deck", "shape the narrative before I build it", "align this to the audience", "flip the story for executives", or "nail the story arc first". Not for planning a review meeting or deck outline (strategy-exec-presentation-designer).'
 license: MIT
 metadata:
   version: "1.0.2"

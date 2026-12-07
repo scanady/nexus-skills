@@ -1,7 +1,7 @@
 ---
 name: knowledge-context-curator
 disable-model-invocation: false
-description: 'Build and maintain a governed, source-backed context repository for agents: ingest sources into auditable pages, route a fact to the right store, deduplicate before storing, query, curate, and lint. Use for "ingest these sources", "build a context repository", "organize research for agents", "where should I save this", "deduplicate my notes". Not for vector or RAG search (ai-rag-architect) or session hand-off notes (knowledge-context-session-handover).'
+description: 'Build and maintain a governed, source-backed context repository for agents: ingest sources into auditable pages, route a fact to the right store, deduplicate before storing, query, curate, and lint. Use for "ingest these sources", "build a context repository", "organize research for agents", "where should I save this", "deduplicate my notes", "package only the context an agent needs for a task". Not for vector or RAG search (ai-rag-architect) or session hand-off notes (knowledge-context-session-handover).'
 license: MIT
 metadata:
   version: "1.2.0"

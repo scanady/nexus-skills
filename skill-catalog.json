@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-07T06:17:10Z",
+  "generated_at": "2026-12-07T07:05:10Z",
   "sources": [
     {
       "id": "source-1",
@@ -35,8 +35,8 @@
     "over_specification_flagged": 18,
     "routing": {
       "skills": 104,
-      "passed": 696,
-      "total": 715
+      "passed": 716,
+      "total": 718
     }
   },
   "skills": [
@@ -845,7 +845,7 @@
       "frontmatter": {
         "name": "ai-product-specialist",
         "disable_model_invocation": false,
-        "description": "Ship and operate LLM-powered product features: fallback behavior when the model fails, trust UX, cost control, and evaluation gates before release. Use for \"what happens when the model times out or is down\", \"how should the UI show sources and confidence\", \"our LLM bill tripled\", \"can we ship this AI feature\", or an AI feature production-readiness review. Not for choosing a vector DB or chunking (ai-rag-architect) or writing prompts (ai-prompt-engineer).",
+        "description": "Ship and operate LLM-powered product features: fallback behavior when the model fails, trust UX, cost control, and evaluation gates before release. Use for \"what happens when the model times out or is down\", \"how should the UI show sources and confidence\", \"our LLM bill tripled\", \"can we ship this AI feature\", or an AI feature production-readiness review. Not for choosing a vector DB or chunking (ai-rag-architect) writing prompts (ai-prompt-engineer), or deciding where an AI feature sits in the app's screens and flows (design-ux-application).",
         "license": "Apache-2.0",
         "compatibility": null,
         "allowed_tools": null,
@@ -865,8 +865,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 5,
-        "estimated_tokens": 3881,
-        "skill_md_tokens": 1681,
+        "estimated_tokens": 3904,
+        "skill_md_tokens": 1703,
         "complexity_class": "detailed",
         "skill_pattern": "A"
       },
@@ -1345,7 +1345,7 @@
       "frontmatter": {
         "name": "content-copy-clear-writing",
         "disable_model_invocation": false,
-        "description": "Write, edit, or review text so it reads like a clear-thinking person wrote it, with every fact kept and none made up. Use for docs, READMEs, commit messages, PR descriptions, release notes, error messages, UI copy, emails, and posts, or when asked to \"tighten this up\", \"get to the point\", \"make this sound human\", or \"fix the AI-sounding parts\".",
+        "description": "Write, edit, or review text so it reads like a clear-thinking person wrote it, with every fact kept and none made up. Use for docs, READMEs, commit messages, PR descriptions, release notes, error messages, emails, and edits to existing posts, or when asked to \"tighten this up\", \"get to the point\", \"make this sound human\", or \"fix the AI-sounding parts\". Not for deciding what a product flow asks, offers, and confirms (design-ux-application).",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -1365,8 +1365,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 10,
-        "estimated_tokens": 16905,
-        "skill_md_tokens": 3225,
+        "estimated_tokens": 16930,
+        "skill_md_tokens": 3249,
         "complexity_class": "comprehensive",
         "skill_pattern": "B"
       },
@@ -1426,7 +1426,7 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 16,
+          "passed": 17,
           "total": 17
         },
         "script_languages": [
@@ -1745,7 +1745,7 @@
       "frontmatter": {
         "name": "content-copy-executive-writing",
         "disable_model_invocation": false,
-        "description": "Rewrite or edit a technical leader's existing draft for senior, non-technical executives, matching structure to objective and keeping the author's voice. Use for \"rewrite this for my CIO\", \"make this executive-ready\", \"translate this for leadership\", or feedback on a board or steering-committee update.",
+        "description": "Rewrite or edit a technical leader's existing draft or notes for senior, non-technical executives, matching structure to objective and keeping the author's voice. Use for \"rewrite this for my CIO\", \"make this executive-ready\", \"translate this for leadership\", \"make my notes make sense to the board\", or feedback on a board or steering-committee update.",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -1765,8 +1765,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 4,
-        "estimated_tokens": 14937,
-        "skill_md_tokens": 3804,
+        "estimated_tokens": 14950,
+        "skill_md_tokens": 3817,
         "complexity_class": "comprehensive",
         "skill_pattern": "A"
       },
@@ -1825,7 +1825,7 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 5,
+          "passed": 6,
           "total": 6
         },
         "script_languages": [
@@ -1847,7 +1847,7 @@
       "frontmatter": {
         "name": "content-story-brief",
         "disable_model_invocation": false,
-        "description": "Develops the outcome, audience alignment, and narrative arc behind a presentation, brief, or memo before any drafting starts, producing a structured story brief rather than slides or draft copy. Use when asked to \"find the story for this deck\", \"shape the narrative before I build it\", \"align this to the audience\", \"flip the story for executives\", or \"nail the story arc first\".",
+        "description": "Develops the outcome, audience alignment, and narrative arc behind a presentation, brief, or memo before any drafting starts, producing a structured story brief rather than slides or draft copy. Use when asked to \"find the story for this deck\", \"shape the narrative before I build it\", \"align this to the audience\", \"flip the story for executives\", or \"nail the story arc first\". Not for planning a review meeting or deck outline (strategy-exec-presentation-designer).",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -1867,8 +1867,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 5,
-        "estimated_tokens": 3770,
-        "skill_md_tokens": 1775,
+        "estimated_tokens": 3792,
+        "skill_md_tokens": 1797,
         "complexity_class": "detailed",
         "skill_pattern": "A"
       },
@@ -1927,8 +1927,8 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 5,
-          "total": 6
+          "passed": 7,
+          "total": 7
         },
         "script_languages": [
           "none"
@@ -1948,7 +1948,7 @@
       "frontmatter": {
         "name": "content-style-extractor",
         "disable_model_invocation": false,
-        "description": "Learn the style and structure of sample writing so you can write something similar without copying it. Use when asked to \"analyze the style of these posts\", \"what makes this newsletter work\", \"describe this writer's voice\", \"reverse-engineer this landing page's structure\", or \"give me a style blueprint to write like this\". Produces a reusable blueprint of tone, voice, and structure, not the content itself.",
+        "description": "Learn the style and structure of sample writing so you can write something similar without copying it. Use when asked to \"analyze the style of these posts\", \"what makes this newsletter work\", \"describe this writer's voice\", \"reverse-engineer this landing page's structure\", or \"give me a style blueprint to write like this\". Produces a reusable blueprint of tone, voice, and structure, not the content itself, and does not rewrite text in that style.",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -1968,8 +1968,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 2,
-        "estimated_tokens": 3675,
-        "skill_md_tokens": 2559,
+        "estimated_tokens": 3685,
+        "skill_md_tokens": 2569,
         "complexity_class": "detailed",
         "skill_pattern": "A"
       },
@@ -2029,7 +2029,7 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 5,
+          "passed": 6,
           "total": 6
         },
         "script_languages": [
@@ -2250,7 +2250,7 @@
       "frontmatter": {
         "name": "data-analysis-business-context",
         "disable_model_invocation": false,
-        "description": "Assemble the framing an analysis needs before the numbers — what a metric officially means, who owns it, what changed, and which source wins when they conflict. Use when asked \"what does this metric mean\", \"who owns this number\", \"which dashboard is the source of truth\", or \"get me up to speed before I analyze this\". Not for profiling a dataset or running the analysis.",
+        "description": "Assemble the framing an analysis needs before the numbers — what a metric officially means, who owns it, what changed, and which source wins when they conflict. Use when asked \"what does this metric mean\", \"who owns this number\", \"which dashboard is the source of truth\", or \"get me up to speed before I analyze this\". Not for profiling a dataset, running the analysis, or checking which of two numbers is calculated wrong (data-analysis-validator).",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -2270,8 +2270,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 4,
-        "estimated_tokens": 7618,
-        "skill_md_tokens": 3273,
+        "estimated_tokens": 7637,
+        "skill_md_tokens": 3293,
         "complexity_class": "comprehensive",
         "skill_pattern": "A"
       },
@@ -2752,7 +2752,7 @@
       "frontmatter": {
         "name": "data-analysis-product-cohorts",
         "disable_model_invocation": false,
-        "description": "Show whether users come back by turning event data into cohort retention tables, curve-shape readings, and funnel leak findings. Use when asked to \"analyze retention\", \"build a cohort table\", \"why are users churning\", \"compare signup cohorts\", or \"find the funnel drop-off\". Not for choosing KPIs or writing scorecards.",
+        "description": "Show whether users come back by turning event data into cohort retention tables, curve-shape readings, and funnel leak findings. Use when asked to \"analyze retention\", \"build a cohort table\", \"why are users churning\", \"compare signup cohorts\", or \"find the funnel drop-off\". Not for marketing funnels from stage counts (marketing-analytics-campaign-attribution), choosing KPIs, or writing scorecards.",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -2772,8 +2772,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 7,
-        "estimated_tokens": 9865,
-        "skill_md_tokens": 1450,
+        "estimated_tokens": 9886,
+        "skill_md_tokens": 1471,
         "complexity_class": "compact",
         "skill_pattern": "B"
       },
@@ -2854,7 +2854,7 @@
       "frontmatter": {
         "name": "data-analysis-statistical-methods",
         "disable_model_invocation": false,
-        "description": "Compute and interpret statistics on business data with bundled scripts — distributions, trends and seasonality, anomalies, significance tests, intervals, and sample sizes — and state what the numbers do and do not support. Use when asked \"is this difference significant\", \"read this A/B test\", \"how many users do we need\", \"find anomalies in this metric\", \"what's the trend\", or \"can we say X caused Y\". Not for regression models (data-analysis-statistical-modeling) or auditing a finished analysis (data-analysis-validator).",
+        "description": "Compute and interpret statistics on business data with bundled scripts — distributions, trends and seasonality, anomalies, significance tests, intervals, and sample sizes — and state what the numbers do and do not support. Use when asked \"why are the mean and median so different\", \"is this difference significant\", \"read this A/B test\", \"how many users do we need\", \"find anomalies in this metric\", \"what's the trend\", or \"can we say X caused Y\". Not for regression models (data-analysis-statistical-modeling) or auditing a finished analysis (data-analysis-validator).",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -2874,8 +2874,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 12,
-        "estimated_tokens": 18430,
-        "skill_md_tokens": 2773,
+        "estimated_tokens": 18441,
+        "skill_md_tokens": 2784,
         "complexity_class": "detailed",
         "skill_pattern": "B"
       },
@@ -2935,7 +2935,7 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 5,
+          "passed": 6,
           "total": 6
         },
         "script_languages": [
@@ -3055,7 +3055,7 @@
       "frontmatter": {
         "name": "data-analysis-validator",
         "disable_model_invocation": false,
-        "description": "Audit an existing analysis for decision readiness, tracing its claims through methods, calculations, visuals, and evidence. Use when asked to \"review this analysis\", \"check these numbers\", \"QA this dashboard\", \"verify this conclusion\", or \"is this ready to share\". Not for profiling a raw dataset or fitting a new model.",
+        "description": "Audit an existing analysis for decision readiness, tracing its claims through methods, calculations, visuals, and evidence. Use when asked to \"review this analysis\", \"check these numbers\", \"QA this dashboard\", \"verify this conclusion\", or \"is this ready to share\", including working out which of two conflicting numbers is wrong. Not for profiling a raw dataset or fitting a new model.",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -3075,8 +3075,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 2,
-        "estimated_tokens": 4904,
-        "skill_md_tokens": 2577,
+        "estimated_tokens": 4920,
+        "skill_md_tokens": 2594,
         "complexity_class": "detailed",
         "skill_pattern": "A"
       },
@@ -3255,7 +3255,7 @@
       "frontmatter": {
         "name": "data-eng-database-optimizer",
         "disable_model_invocation": false,
-        "description": "Use when a database is slow, queries are taking too long, or you need to analyze an execution plan. Invoke for index design, query rewrites, configuration tuning, partitioning, lock contention, or improving cache hit rates. Also use when asked to \"optimize this query\", \"why is my database slow\", \"EXPLAIN ANALYZE\", \"add an index\", \"tune PostgreSQL config\", or \"MySQL performance\". Not for designing a new data layer from scratch (data-eng-database-architect).",
+        "description": "Use when a database is slow, queries are taking too long, or you need to analyze an execution plan. Invoke for index design, query rewrites, configuration tuning, partitioning, lock contention, or improving cache hit rates. Also use when asked to \"optimize this query\", \"why is my database slow\", \"EXPLAIN ANALYZE\", \"add an index\", \"what index fits this WHERE clause\", \"tune PostgreSQL config\", or \"MySQL performance\". Not for designing a new data layer from scratch (data-eng-database-architect).",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -3275,8 +3275,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 6,
-        "estimated_tokens": 13421,
-        "skill_md_tokens": 1052,
+        "estimated_tokens": 13430,
+        "skill_md_tokens": 1061,
         "complexity_class": "compact",
         "skill_pattern": "A"
       },
@@ -3746,7 +3746,7 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 5,
+          "passed": 6,
           "total": 6
         },
         "script_languages": [
@@ -3767,7 +3767,7 @@
       "frontmatter": {
         "name": "design-scroll-storytelling",
         "disable_model_invocation": false,
-        "description": "Builds layered scroll-driven web experiences: parallax depth scenes, pinned chapters, clip-path section reveals, and products that travel between sections. Use when asked for \"scroll storytelling\", \"parallax landing page\", \"Apple-style product scroll\", \"sections that overlap\", \"product floating between sections\", or \"text that lights up on scroll\". For the page's concept and conversion design, use design-web-impactful.",
+        "description": "Builds layered scroll-driven web experiences: parallax depth scenes, pinned chapters, clip-path section reveals, and products that travel between sections. Use when asked for \"scroll storytelling\", \"parallax landing page\", \"Apple-style product scroll\", \"sections that overlap\", \"product floating between sections\", or \"text that lights up on scroll\", or to debug GSAP ScrollTrigger pins that jump or jitter. For the page's concept and conversion design, use design-web-impactful.",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -3787,8 +3787,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 15,
-        "estimated_tokens": 36480,
-        "skill_md_tokens": 4681,
+        "estimated_tokens": 36495,
+        "skill_md_tokens": 4695,
         "complexity_class": "comprehensive",
         "skill_pattern": "B"
       },
@@ -3851,7 +3851,7 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 5,
+          "passed": 6,
           "total": 6
         },
         "script_languages": [
@@ -3955,7 +3955,7 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 24,
+          "passed": 25,
           "total": 25
         },
         "script_languages": [
@@ -3976,7 +3976,7 @@
       "frontmatter": {
         "name": "design-ux-marketing",
         "disable_model_invocation": false,
-        "description": "Design, review, and improve public marketing and sales websites so no visitor is left wondering whether the product is for them, what it will take, or what to do next. Page map and navigation, product and solution pages, pricing, demo and contact-sales, sign-up and trial, customer proof, education and docs hubs, comparison pages, forms, honesty and consent, speed, and search and AI readiness, against verifiable checks. Produces a site spec, a scored review, or the pages in code. Use for \"plan our marketing site\", \"review our website\", \"design the pricing page\", \"why do visitors not book demos\", or \"restructure our product pages\".",
+        "description": "Design, review, and improve public marketing and sales websites so no visitor is left wondering whether the product is for them, what it will take, or what to do next. Page map and navigation, product and solution pages, pricing, demo and contact-sales, sign-up and trial, customer proof, education and docs hubs, comparison pages, forms, honesty and consent, speed, and search and AI readiness, against verifiable checks. Produces a site spec, a scored review, or the pages in code. Use for \"plan our marketing site\", \"review our website\", \"design the pricing page\", \"why do visitors not book demos\", or \"restructure our product pages\". Not for building a product tour page from screenshots (design-product-overview-builder).",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -3996,8 +3996,8 @@
         "has_assets": true,
         "has_license_file": false,
         "file_count": 18,
-        "estimated_tokens": 72143,
-        "skill_md_tokens": 6879,
+        "estimated_tokens": 72165,
+        "skill_md_tokens": 6901,
         "complexity_class": "comprehensive",
         "skill_pattern": "B"
       },
@@ -4058,7 +4058,7 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 23,
+          "passed": 25,
           "total": 25
         },
         "script_languages": [
@@ -4605,7 +4605,7 @@
       "frontmatter": {
         "name": "devops-deploy-site-readiness",
         "disable_model_invocation": false,
-        "description": "Review, fix, and verify a website's production plumbing: canonical www/apex host, redirects and DNS, robots.txt and sitemap.xml, favicons and social previews, analytics and consent, security headers, email DNS (SPF/DKIM/DMARC), and Search Console setup (not performance reports). Use when asked to \"make my site launch-ready\", \"do a go-live check\", or \"why is Search Console failing for my site\".",
+        "description": "Review, fix, and verify a website's production plumbing: canonical www/apex host, redirects and DNS, robots.txt and sitemap.xml, favicons and social previews, analytics and consent, security headers, email DNS (SPF/DKIM/DMARC), and Search Console setup (not performance reports or migration search-risk reviews, which belong to marketing-seo-audit). Use when asked to \"make my site launch-ready\", \"do a go-live check\", or \"why is Search Console failing for my site\".",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -4625,8 +4625,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 8,
-        "estimated_tokens": 33152,
-        "skill_md_tokens": 3671,
+        "estimated_tokens": 33169,
+        "skill_md_tokens": 3688,
         "complexity_class": "comprehensive",
         "skill_pattern": "B"
       },
@@ -5022,7 +5022,7 @@
       "frontmatter": {
         "name": "devops-security-vulnerability-analyst",
         "disable_model_invocation": false,
-        "description": "Analyze a codebase like an attacker: map attack surface, apply OWASP 2025, test exploitability, and prioritize auth, injection, supply-chain, and design flaws. Use when asked to \"review code for exploits\", \"analyze attack surface\", \"check OWASP compliance\", \"find auth or injection risks\", or perform exploitability-driven AppSec analysis rather than a broad infrastructure or DevSecOps audit.",
+        "description": "Analyze a codebase like an attacker: map attack surface, apply OWASP 2025, test exploitability, and prioritize auth, injection, supply-chain, and design flaws. Use when asked to \"review code for exploits\", \"analyze attack surface\", \"check OWASP compliance\", \"find auth or injection risks\", \"does this fail open when auth times out\", or perform exploitability-driven AppSec analysis rather than a broad infrastructure or DevSecOps audit.",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -5042,8 +5042,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 3,
-        "estimated_tokens": 7168,
-        "skill_md_tokens": 2181,
+        "estimated_tokens": 7178,
+        "skill_md_tokens": 2192,
         "complexity_class": "detailed",
         "skill_pattern": "B"
       },
@@ -5105,7 +5105,7 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 5,
+          "passed": 6,
           "total": 6
         },
         "script_languages": [
@@ -7105,7 +7105,7 @@
       "frontmatter": {
         "name": "knowledge-context-curator",
         "disable_model_invocation": false,
-        "description": "Build and maintain a governed, source-backed context repository for agents: ingest sources into auditable pages, route a fact to the right store, deduplicate before storing, query, curate, and lint. Use for \"ingest these sources\", \"build a context repository\", \"organize research for agents\", \"where should I save this\", \"deduplicate my notes\". Not for vector or RAG search (ai-rag-architect) or session hand-off notes (knowledge-context-session-handover).",
+        "description": "Build and maintain a governed, source-backed context repository for agents: ingest sources into auditable pages, route a fact to the right store, deduplicate before storing, query, curate, and lint. Use for \"ingest these sources\", \"build a context repository\", \"organize research for agents\", \"where should I save this\", \"deduplicate my notes\", \"package only the context an agent needs for a task\". Not for vector or RAG search (ai-rag-architect) or session hand-off notes (knowledge-context-session-handover).",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -7125,8 +7125,8 @@
         "has_assets": true,
         "has_license_file": false,
         "file_count": 22,
-        "estimated_tokens": 22916,
-        "skill_md_tokens": 3533,
+        "estimated_tokens": 22929,
+        "skill_md_tokens": 3547,
         "complexity_class": "comprehensive",
         "skill_pattern": "B"
       },
@@ -7186,7 +7186,7 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 8,
+          "passed": 9,
           "total": 9
         },
         "script_languages": [
@@ -7300,7 +7300,7 @@
       "frontmatter": {
         "name": "legal-compliance-regulatory-monitor",
         "disable_model_invocation": false,
-        "description": "Collect and maintain upstream compliance intelligence for financial services and life insurance marketing across company, industry, federal, and state guidance. Use when teams need regulatory monitoring, state-by-state scans, standards-register updates, evidence libraries, or compliant language strategy for future reviews rather than a line-by-line go/no-go review of one asset.",
+        "description": "Collect and maintain upstream compliance intelligence for financial services and life insurance marketing across company, industry, federal, and state guidance. Use when teams need regulatory monitoring, state-by-state scans, standards-register updates, evidence libraries, or compliant language strategy for future reviews rather than a line-by-line go/no-go review of one asset or rewriting marketing copy.",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -7320,8 +7320,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 14,
-        "estimated_tokens": 3984,
-        "skill_md_tokens": 2142,
+        "estimated_tokens": 3991,
+        "skill_md_tokens": 2149,
         "complexity_class": "detailed",
         "skill_pattern": "A"
       },
@@ -7381,8 +7381,8 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 5,
-          "total": 6
+          "passed": 7,
+          "total": 7
         },
         "script_languages": [
           "none"
@@ -7402,7 +7402,7 @@
       "frontmatter": {
         "name": "marketing-analytics-campaign-attribution",
         "disable_model_invocation": false,
-        "description": "Credits channels for conversions from journey data, finds funnel drop-off, and computes ROI, ROAS, and CPA with offline Python scripts. Use for \"which channel gets credit\", \"compare attribution models\", \"where do we lose people in the marketing funnel by channel or campaign\", \"is this campaign profitable\", \"calculate ROAS\".",
+        "description": "Credits channels for conversions from journey data, finds funnel drop-off, and computes ROI, ROAS, and CPA with offline Python scripts. Use for \"which channel gets credit\", \"compare attribution models\", \"where do we lose people in the marketing funnel by channel or campaign\", \"is this campaign profitable\", \"calculate ROAS\", or \"where are we leaking people from landing page to trial to paid\". Not for product-event retention cohorts (data-analysis-product-cohorts).",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -7422,8 +7422,8 @@
         "has_assets": true,
         "has_license_file": false,
         "file_count": 16,
-        "estimated_tokens": 15086,
-        "skill_md_tokens": 2047,
+        "estimated_tokens": 15122,
+        "skill_md_tokens": 2082,
         "complexity_class": "detailed",
         "skill_pattern": "B"
       },
@@ -7484,7 +7484,7 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 5,
+          "passed": 6,
           "total": 6
         },
         "script_languages": [
@@ -7994,8 +7994,8 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 5,
-          "total": 6
+          "passed": 7,
+          "total": 7
         },
         "script_languages": [
           "none"
@@ -8117,7 +8117,7 @@
       "frontmatter": {
         "name": "marketing-campaign-psychology",
         "disable_model_invocation": false,
-        "description": "Explains which cognitive biases and persuasion principles drive a buyer behavior and how to apply them ethically in a campaign, page, or price. Use for \"why do visitors abandon checkout\", \"which bias explains this\", \"how should we frame our pricing\", \"is this urgency tactic manipulative\".",
+        "description": "Explains which cognitive biases and persuasion principles drive a buyer behavior and how to apply them ethically in a campaign, page, or price. Use for \"why do visitors abandon checkout\", \"which bias explains this\", \"how should we frame our pricing\", \"is this urgency tactic manipulative\". Not for designing a full nudge or behavioural-intervention program (content-behavioral-nudge-unit).",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -8137,8 +8137,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 4,
-        "estimated_tokens": 6394,
-        "skill_md_tokens": 1603,
+        "estimated_tokens": 6419,
+        "skill_md_tokens": 1628,
         "complexity_class": "detailed",
         "skill_pattern": "A"
       },
@@ -8198,7 +8198,7 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 5,
+          "passed": 6,
           "total": 6
         },
         "script_languages": [
@@ -8827,7 +8827,7 @@
       "frontmatter": {
         "name": "marketing-intel-segmentation",
         "disable_model_invocation": false,
-        "description": "Turns customer data into validated segments with statistical profiles, opportunity sizing, journey maps, and an operationalization plan. Use for \"segment my customers\", \"find groups in this CRM export\", \"which customers are worth targeting\", \"RFM analysis\", \"ICP from our best accounts\".",
+        "description": "Turns customer data into validated segments with statistical profiles, opportunity sizing, journey maps, and an operationalization plan. Use for \"segment my customers\", \"find groups in this CRM export\", \"RFM analysis\", \"ICP from our best accounts\". Not for choosing which market segments to enter from account counts and cost to reach (research-market-researcher).",
         "license": null,
         "compatibility": null,
         "allowed_tools": null,
@@ -8847,8 +8847,8 @@
         "has_assets": true,
         "has_license_file": false,
         "file_count": 10,
-        "estimated_tokens": 26085,
-        "skill_md_tokens": 5132,
+        "estimated_tokens": 26105,
+        "skill_md_tokens": 5152,
         "complexity_class": "comprehensive",
         "skill_pattern": "B"
       },
@@ -9033,7 +9033,7 @@
       "frontmatter": {
         "name": "marketing-seo-answer-engine",
         "disable_model_invocation": false,
-        "description": "Reviews whether AI assistants and AI search can fetch, parse, and quote a site, labelling every recommendation documented, observed, or speculation, with a crawler-policy check and a citation log. Use when asked to \"show up in ChatGPT\", \"get cited by AI\", \"allow or block GPTBot\", \"answer engine optimization\", or \"track AI referral traffic\".",
+        "description": "Reviews whether AI assistants and AI search can fetch, parse, and quote a site, labelling every recommendation documented, observed, or speculation, with a crawler-policy check and a citation log. Use when asked to \"show up in ChatGPT\", \"get cited by AI\", \"allow or block GPTBot\", \"answer engine optimization\", or \"track AI referral traffic\". Not for reviewing a marketing site's indexable pages and page content as a whole (design-ux-marketing).",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -9053,8 +9053,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 8,
-        "estimated_tokens": 21754,
-        "skill_md_tokens": 2733,
+        "estimated_tokens": 21780,
+        "skill_md_tokens": 2759,
         "complexity_class": "detailed",
         "skill_pattern": "B"
       },
@@ -9116,7 +9116,7 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 6,
+          "passed": 5,
           "total": 6
         },
         "script_languages": [
@@ -9137,7 +9137,7 @@
       "frontmatter": {
         "name": "marketing-seo-audit",
         "disable_model_invocation": false,
-        "description": "Audit a website's general search health end to end: crawl, indexation, Core Web Vitals, on-page, E-E-A-T, and URL or internal-link structure, scored 0-100 with a prioritized fix plan. Use when asked to \"audit my SEO\", \"why am I not ranking\", \"check my site's technical SEO\", \"find orphan pages\", or \"review my URL structure\". Not for AdSense approval or reading Search Console exports.",
+        "description": "Audit a website's general search health end to end: crawl, indexation, Core Web Vitals, on-page, E-E-A-T, and URL or internal-link structure, scored 0-100 with a prioritized fix plan. Use when asked to \"audit my SEO\", \"why am I not ranking\", \"check my site's technical SEO\", \"find orphan pages\", or \"review my URL structure\", and for what could break for search in a site migration or replatform. Not for AdSense approval or reading Search Console exports.",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -9157,8 +9157,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 11,
-        "estimated_tokens": 16374,
-        "skill_md_tokens": 2375,
+        "estimated_tokens": 16391,
+        "skill_md_tokens": 2393,
         "complexity_class": "detailed",
         "skill_pattern": "B"
       },
@@ -10054,7 +10054,7 @@
       "frontmatter": {
         "name": "product-discovery-spec-toolkit",
         "disable_model_invocation": false,
-        "description": "Use to prioritize a feature backlog with RICE scoring (script, portfolio analysis, capacity roadmap) or to synthesize customer interviews into themes and next experiments. Not for writing PRDs or specs (product-spec-prd-generator), go/no-go on an idea (product-strategy-validator), or computing retention from event data.",
+        "description": "Use to prioritize a feature backlog with RICE scoring (script, portfolio analysis, capacity roadmap) or to turn interview notes into RICE inputs. Not for writing PRDs or specs (product-spec-prd-generator), go/no-go on an idea (product-strategy-validator), computing retention from event data, or synthesizing research into themes (design-research-ux-researcher).",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -10074,8 +10074,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 3,
-        "estimated_tokens": 7437,
-        "skill_md_tokens": 1375,
+        "estimated_tokens": 7447,
+        "skill_md_tokens": 1385,
         "complexity_class": "compact",
         "skill_pattern": "B"
       },
@@ -10157,7 +10157,7 @@
       "frontmatter": {
         "name": "product-spec-feature-forge",
         "disable_model_invocation": false,
-        "description": "Use to turn a feature idea into an implementation-ready spec: requirements workshop, EARS requirements, Given/When/Then acceptance criteria, error handling and a TODO checklist. Also has a quick mode that asks 1-5 clarifying questions when a request is ambiguous, and an options mode that compares 2-3 approaches before specifying. Not for product-level PRDs (product-spec-prd-generator) or specs reverse-engineered from code (product-spec-reverse-engineer).",
+        "description": "Use to turn a feature idea into an implementation-ready spec: requirements workshop, EARS requirements, Given/When/Then acceptance criteria, error handling and a TODO checklist. Also has a quick mode that asks 1-5 clarifying questions when a task could mean several things and a wrong guess is costly, and an options mode that compares 2-3 approaches before specifying. Not for product-level PRDs (product-spec-prd-generator) or specs reverse-engineered from code (product-spec-reverse-engineer).",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -10177,8 +10177,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 8,
-        "estimated_tokens": 6075,
-        "skill_md_tokens": 1081,
+        "estimated_tokens": 6085,
+        "skill_md_tokens": 1091,
         "complexity_class": "compact",
         "skill_pattern": "A"
       },
@@ -10235,7 +10235,7 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 7,
+          "passed": 8,
           "total": 8
         },
         "script_languages": [
@@ -12085,7 +12085,7 @@
       "frontmatter": {
         "name": "skill-architect",
         "disable_model_invocation": false,
-        "description": "Scaffold, review, or refine an Agent Skill: archetype classification, SKILL.md spec compliance, description and trigger optimization, and metadata. Use when asked to create, build, audit, or improve a skill, or to fix a skill description or frontmatter. Not for running evals.",
+        "description": "Scaffold, review, or refine an Agent Skill: archetype classification, SKILL.md spec compliance, description and trigger optimization, and metadata. Use when asked to create, build, audit, or improve a skill, or to fix a skill description or frontmatter, including two skills that fire on the same requests. Not for running evals or for rebuilding or reinterpreting a skill found on GitHub or elsewhere (skill-reinterpreter, invoked by name).",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -12105,8 +12105,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 17,
-        "estimated_tokens": 22921,
-        "skill_md_tokens": 4885,
+        "estimated_tokens": 22963,
+        "skill_md_tokens": 4926,
         "complexity_class": "comprehensive",
         "skill_pattern": "C"
       },
@@ -12166,7 +12166,7 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 5,
+          "passed": 6,
           "total": 6
         },
         "script_languages": [
@@ -12187,7 +12187,7 @@
       "frontmatter": {
         "name": "skill-evaluator",
         "disable_model_invocation": false,
-        "description": "Run structured evaluation cycles against an Agent Skill — design test cases, compare with-skill vs without-skill runs, write assertions, grade outputs with evidence, aggregate pass rates, and iterate. Use when asked to \"evaluate a skill\", \"test a skill with evals\", \"benchmark a skill\", \"run skill evals\", \"grade skill output\", \"write assertions for a skill\", or \"iterate on a skill using eval results\". Also covers routing-quality evals (invocability, collision against neighbor skills, over-specification risk).",
+        "description": "Run structured evaluation cycles against an Agent Skill — design test cases, compare with-skill vs without-skill runs, write assertions, grade outputs with evidence, aggregate pass rates, and iterate. Use when asked to \"evaluate a skill\", \"test a skill with evals\", \"benchmark a skill\", \"run skill evals\", \"grade skill output\", \"write assertions for a skill\", or \"iterate on a skill using eval results\". Also measures routing quality (invocability, collision with neighbor skills); rewriting the descriptions to fix a collision is skill-architect's job.",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -12207,8 +12207,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 10,
-        "estimated_tokens": 20420,
-        "skill_md_tokens": 4742,
+        "estimated_tokens": 20430,
+        "skill_md_tokens": 4752,
         "complexity_class": "comprehensive",
         "skill_pattern": "C"
       },
@@ -12974,7 +12974,7 @@
       "frontmatter": {
         "name": "strategy-exec-presentation-designer",
         "disable_model_invocation": false,
-        "description": "Outline an executive meeting or deck: objective, narrative flow, action-title sections, speaker notes, visual guidance, discussion catalysts and next steps, plus an optional pre-read and post-meeting template. Use for \"build an exec deck\", \"design a steering committee presentation\", \"structure a decision meeting\", \"outline a progress review\". Not for writing the briefing text (strategy-tech-exec-narrative) or rewriting a draft (content-copy-executive-writing).",
+        "description": "Outline an executive meeting or deck: objective, narrative flow, action-title sections, speaker notes, visual guidance, discussion catalysts and next steps, plus an optional pre-read and post-meeting template. Use for \"build an exec deck\", \"design a steering committee presentation\", \"structure a decision meeting\", \"outline a progress review\", \"prepare our quarterly program review with the COO\". Not for writing the briefing text (strategy-tech-exec-narrative) or rewriting a draft (content-copy-executive-writing).",
         "license": null,
         "compatibility": null,
         "allowed_tools": null,
@@ -12994,8 +12994,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 4,
-        "estimated_tokens": 11923,
-        "skill_md_tokens": 3648,
+        "estimated_tokens": 11937,
+        "skill_md_tokens": 3661,
         "complexity_class": "comprehensive",
         "skill_pattern": "A"
       },

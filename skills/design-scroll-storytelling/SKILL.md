@@ -1,7 +1,7 @@
 ---
 name: design-scroll-storytelling
 disable-model-invocation: false
-description: 'Builds layered scroll-driven web experiences: parallax depth scenes, pinned chapters, clip-path section reveals, and products that travel between sections. Use when asked for "scroll storytelling", "parallax landing page", "Apple-style product scroll", "sections that overlap", "product floating between sections", or "text that lights up on scroll". For the page''s concept and conversion design, use design-web-impactful.'
+description: 'Builds layered scroll-driven web experiences: parallax depth scenes, pinned chapters, clip-path section reveals, and products that travel between sections. Use when asked for "scroll storytelling", "parallax landing page", "Apple-style product scroll", "sections that overlap", "product floating between sections", or "text that lights up on scroll", or to debug GSAP ScrollTrigger pins that jump or jitter. For the page''s concept and conversion design, use design-web-impactful.'
 license: MIT
 metadata:
   version: "1.3.1"

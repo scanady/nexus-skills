@@ -1,7 +1,7 @@
 ---
 name: data-analysis-business-context
 disable-model-invocation: false
-description: Assemble the framing an analysis needs before the numbers — what a metric officially means, who owns it, what changed, and which source wins when they conflict. Use when asked "what does this metric mean", "who owns this number", "which dashboard is the source of truth", or "get me up to speed before I analyze this". Not for profiling a dataset or running the analysis.
+description: Assemble the framing an analysis needs before the numbers — what a metric officially means, who owns it, what changed, and which source wins when they conflict. Use when asked "what does this metric mean", "who owns this number", "which dashboard is the source of truth", or "get me up to speed before I analyze this". Not for profiling a dataset, running the analysis, or checking which of two numbers is calculated wrong (data-analysis-validator).
 license: MIT
 metadata:
   author: nexus
