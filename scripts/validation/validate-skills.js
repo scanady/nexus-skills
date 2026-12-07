@@ -4,8 +4,8 @@
  *
  * Validates every skill in skills/ against the Agent Skills spec
  * (frontmatter, naming, description length, required files), then validates
- * the plugin packages in plugin-packages/ and their skill membership.
- * Exits non-zero if any errors are found. Warnings do not fail the build.
+ * the plugin packages in plugin-packages/ and their skill membership, and the
+ * eval suites in evals/ (see validate-evals.js).
  *
  * Usage:
  *   node scripts/validation/validate-skills.js                  ← validate all skills
@@ -29,6 +29,7 @@ const {
   loadPluginPackage,
   matchSkills
 } = require('../../src/core/plugins');
+const { validateEvals } = require('./validate-evals');
 
 function parseArgs(argv) {
   const args = { strict: false, skills: [] };
@@ -269,6 +270,13 @@ function main() {
     console.log(`\nChecked related-skills in ${all.length} skills — ${related.length} error(s)`);
     errors += related.length;
   }
+
+  const evals = validateEvals(args.skills);
+  evals.errors.forEach(e => console.log(`❌ ${e}`));
+  evals.warnings.forEach(w => console.log(`⚠️  ${w}`));
+  console.log(`\nChecked ${evals.suites} eval suite(s) — ${evals.errors.length} error(s), ${evals.warnings.length} warning(s)`);
+  errors += evals.errors.length;
+  warnings += evals.warnings.length;
 
   if (errors > 0 || (args.strict && warnings > 0)) {
     process.exit(1);

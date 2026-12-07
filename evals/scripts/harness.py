@@ -17,11 +17,15 @@ One iteration, in order:
     #     "duration_ms"}) and, for a suite whose runs may use a browser, trace.json ({"drove_browser"}))
     harness.py <suite> collect       <workspace> <n>   # copy outputs and project diffs into the workspace
     harness.py <suite> mechanical    <workspace> <n>   # facts a script can measure: probe, flows, diffs, counts
-    harness.py <suite> grade-prep    <workspace> <n>   # blind copies and one grader prompt per run
-    harness.py <suite> grade         <workspace> <n>   # run every grader prompt in a bare `claude -p` session
-    harness.py <suite> grade-collect <workspace> <n>   # judge verdicts + script assertions -> grading.json
+    harness.py <suite> grade-prep    <workspace> <n>   # blind copies and one grader prompt per run and judge
+    harness.py <suite> grade         <workspace> <n>   # run every judge in a bare `claude -p` session, then a
+    #     tiebreaker on each run where an even number of judges tied on an assertion or a planted defect
+    harness.py <suite> grade-collect <workspace> <n>   # majority verdicts + script assertions -> grading.json
     harness.py <suite> aggregate     <workspace> <n>   # per-config grading/timing, consistency.json
     harness.py <suite> route         <workspace> <n>   # which skill a bare model loads for each routing query
+    harness.py <suite> calibrate     <workspace> <n>   # grade the suite's reference outputs, whose verdicts are
+    #     known (calibration.json), and report every wrong verdict and each judge's accuracy; --scripts-only skips
+    #     the judges, --only limits it to some evals
 
 Then `python3 skills/skill-evaluator/scripts/benchmark.py <workspace>/iteration-<n>` writes benchmark.json.
 
@@ -34,7 +38,13 @@ tell which configuration it is and a grader cannot tell which configuration it g
 
 `run` and `grade` start each session with `claude -p` under a one-line system prompt, no settings, no CLAUDE.md,
 no skills, no MCP servers, and only the Read, Write, Edit and Bash tools: the model as it is, plus whatever skill
-the prompt names. --model picks the model (default sonnet), --jobs how many sessions run at once.
+the prompt names. --model picks the run model (default sonnet), --jobs how many sessions run at once.
+
+Every run is graded by one judge by default (sonnet). Name several, in `judges` of evals.json (a list) or with --judges
+at grade-prep (comma-separated, overrides the suite), to grade each run once per judge in its own blind copy; the majority decides. Where
+an even number of judges ties, `grade` adds a tiebreaker (--tiebreaker, default opus) that grades only the tied
+assertions, and its verdict decides. grading.json records every vote and marks splits; consistency.json lists the
+splits as the runs most worth checking by hand.
 
 `measure` on a task eval (all keys optional, paths are relative to the run's collected outputs):
 
@@ -313,11 +323,11 @@ def claude_session(prompt, cwd, model, system=BARE_SYSTEM, tools="Read,Write,Edi
     return result
 
 
-def run_sessions(jobs, model, parallel):
-    """jobs: [(label, prompt_path, cwd, on_done)]. Runs them `parallel` at a time and reports failures."""
+def run_sessions(jobs, parallel):
+    """jobs: [(label, prompt_path, cwd, on_done, model)]. Runs them `parallel` at a time and reports failures."""
     from concurrent.futures import ThreadPoolExecutor
     def one(job):
-        label, prompt, cwd, on_done = job
+        label, prompt, cwd, on_done, model = job
         res = claude_session(Path(prompt).read_text(), cwd, model)
         on_done(res)
         print(label, "error: " + str(res.get("error", res.get("result", "")))[:200] if res.get("is_error") else "ok", flush=True)
@@ -340,16 +350,80 @@ def cmd_run(args):
             if not res.get("is_error"):
                 dump(rd / "timing.json", {"total_tokens": res["total_tokens"], "duration_ms": res.get("duration_ms", 0),
                                           "cost_usd": res.get("total_cost_usd"), "model": args.model})
-        jobs.append((f"{run['slug']} {run['config']} {run['run']}", run["prompt"], run["work"], done))
-    run_sessions(jobs, args.model, args.jobs)
+        jobs.append((f"{run['slug']} {run['config']} {run['run']}", run["prompt"], run["work"], done, args.model))
+    run_sessions(jobs, args.jobs)
+
+
+def graded(job):
+    return (Path(job["dir"]) / "grading.json").exists()
+
+
+def planted_answers(raw):
+    """A grader's planted-defect answers as {id: bool}. Graders sometimes write [{"id", "reported"}] despite the prompt."""
+    if isinstance(raw, list):
+        return {d["id"]: bool(d.get("reported")) for d in raw}
+    return {i: bool(v) for i, v in (raw or {}).items()}
+
+
+def judge_output(job):
+    """One grader's verdicts by assertion id, and its planted-defect answers."""
+    g = load(Path(job["dir"]) / "grading.json")
+    return {r["id"]: r for r in g["assertion_results"]}, planted_answers(g.get("planted")), g
+
+
+def judge_votes(judges):
+    """Each judge's output, and per assertion id and planted-defect id how many judges said PASS (or reported it).
+    A missing verdict counts as a FAIL."""
+    outs = [judge_output(j) for j in judges]
+    aids = set().union(*(v for v, _, _ in outs))
+    pids = set().union(*(p for _, p, _ in outs))
+    passes = {a: sum(bool(v.get(a) and v[a]["passed"]) for v, _, _ in outs) for a in aids}
+    reported = {i: sum(bool(p.get(i)) for _, p, _ in outs) for i in pids}
+    return outs, passes, reported
+
+
+def ties(counts, n):
+    """Ids on which the judges split evenly, so a majority cannot decide. Only an even number of judges can tie."""
+    return sorted(x for x, c in counts.items() if 2 * c == n)
+
+
+def jobs_by_run(gmap):
+    by_run = {}
+    for job in gmap.values():
+        by_run.setdefault(job["run"], []).append(job)
+    return by_run
 
 
 def cmd_grade(args):
     it = iteration(args)
-    jobs = [(gid, job["prompt"], job["dir"], lambda res: None) for gid, job in load(it / "grade-map.json").items()
-            if not (Path(job["dir"]) / "grading.json").exists()]
-    run_sessions(jobs, args.model, args.jobs)
-    missing = [gid for gid, job in load(it / "grade-map.json").items() if not (Path(job["dir"]) / "grading.json").exists()]
+    path = it / "grade-map.json"
+    gmap = load(path)
+    def pending():
+        return [(f"{gid} {job['role']} {job['model']}", job["prompt"], job["dir"], lambda res: None, job["model"])
+                for gid, job in gmap.items() if not graded(job)]
+    run_sessions(pending(), args.jobs)
+    meta = load(it / "runs.json")
+    runs = {r["id"]: r for r in meta["runs"]}
+    evs = {e["slug"]: e for e in graded_evals(it)}
+    keys = answer_keys()
+    port = args.port + len(gmap)
+    for rid, jobs in jobs_by_run(gmap).items():
+        judges = [j for j in jobs if j["role"] == "judge"]
+        if any(j["role"] == "tiebreak" for j in jobs) or not all(graded(j) for j in judges):
+            continue
+        _, passes, reported = judge_votes(judges)
+        tie_a, tie_p = ties(passes, len(judges)), ties(reported, len(judges))
+        if not (tie_a or tie_p):
+            continue
+        run = runs[rid]
+        ev = evs[run["slug"]]
+        assertions = [a for a in judged_assertions(ev) if a["id"] in tie_a]
+        gid, job = grader_job(it, meta, run, ev, keys, port, args.tiebreaker, "tiebreak", assertions)
+        gmap[gid] = job
+        port += 1
+    dump(path, gmap)
+    run_sessions(pending(), args.jobs)
+    missing = [gid for gid, job in gmap.items() if not graded(job)]
     if missing:
         print(f"No grading.json from {', '.join(missing)}: run `grade` again to retry only those.")
 
@@ -421,30 +495,35 @@ def screenshot(src, png, width, height=900):
     return png.name if png.exists() else f"error: {out.stderr.strip()[-200:]}"
 
 
+def collect_run(it, meta, run, ev):
+    """Copy one run's outputs, everything it left beside them, and its project diff into the workspace."""
+    work, dest = Path(run["work"]), run_dir(it, run) / "outputs"
+    if dest.exists():
+        shutil.rmtree(dest)
+    shutil.copytree(work / "outputs", dest)
+    # A run may put a deliverable beside outputs/ (a spec in docs/, a prototype). Everything it left is collected.
+    beside = sorted(p for p in work.iterdir() if p.name != "outputs")
+    for p in beside:
+        if p.is_dir():
+            copy_tree(p, dest / p.name)
+        else:
+            shutil.copy(p, dest / p.name)
+    # A `run` session that answered in its final message but never wrote response.md: that message is its reply.
+    session = run_dir(it, run) / "session.json"
+    if not (dest / "response.md").exists() and session.exists() and load(session).get("result"):
+        (dest / "response.md").write_text(load(session)["result"])
+        print(f"{run['slug']} {run['config']} {run['run']}: response.md taken from the session's final message")
+    if has_project(ev):
+        (dest / f"{CFG['project_dir']}.diff").write_text(diff(pristine(Path(meta["tmp"]), ev), work / CFG["project_dir"]))
+    dump(dest.parent / "stray-files.json", [p.name for p in beside if p.name != CFG["project_dir"]])
+
+
 def cmd_collect(args):
     it = iteration(args)
     meta = load(it / "runs.json")
     evs = {e["slug"]: e for e in task_evals()}
     for run in meta["runs"]:
-        ev, work, dest = evs[run["slug"]], Path(run["work"]), run_dir(it, run) / "outputs"
-        if dest.exists():
-            shutil.rmtree(dest)
-        shutil.copytree(work / "outputs", dest)
-        # A run may put a deliverable beside outputs/ (a spec in docs/, a prototype). Everything it left is collected.
-        beside = sorted(p for p in work.iterdir() if p.name != "outputs")
-        for p in beside:
-            if p.is_dir():
-                copy_tree(p, dest / p.name)
-            else:
-                shutil.copy(p, dest / p.name)
-        # A `run` session that answered in its final message but never wrote response.md: that message is its reply.
-        session = run_dir(it, run) / "session.json"
-        if not (dest / "response.md").exists() and session.exists() and load(session).get("result"):
-            (dest / "response.md").write_text(load(session)["result"])
-            print(f"{run['slug']} {run['config']} {run['run']}: response.md taken from the session's final message")
-        if has_project(ev):
-            (dest / f"{CFG['project_dir']}.diff").write_text(diff(pristine(Path(meta["tmp"]), ev), work / CFG["project_dir"]))
-        dump(dest.parent / "stray-files.json", [p.name for p in beside if p.name != CFG["project_dir"]])
+        collect_run(it, meta, run, evs[run["slug"]])
     print(f"Collected {len(meta['runs'])} runs into {it}")
 
 
@@ -654,6 +733,14 @@ def cmd_mechanical(args):
         print(run["slug"], run["config"], run["run"], "ok")
 
 
+def script_verdict(a, facts):
+    """A script assertion's verdict and evidence, read from the run's facts as `f`."""
+    try:
+        return bool(eval(a["script"], {"f": facts, "len": len, "any": any, "all": all})), f"script: {a['script']}"
+    except Exception as exc:  # a fact the run never produced, e.g. no prototype to probe
+        return False, f"script could not evaluate ({type(exc).__name__}: {exc}): {a['script']}"
+
+
 def facts_for(rd):
     """Script facts for one run, plus whether it drove a browser. Nothing here reveals the run's configuration."""
     facts = load(rd / "mechanical.json")
@@ -666,7 +753,7 @@ def grader_prompt(g, ev, port):
     key = ""
     if (g / "answer-key.json").exists():
         key = (f"- `{g}/answer-key.json`: what is known about the {CFG['project_noun']} the run worked on (planted, or verified on the real site). Use it to judge assertions that refer to planted defects, documented decisions, or things done well. "
-               "Also add to grading.json an object `planted` with one entry for every critical and moderate defect id in the answer key, none left out: true if the run's reply reports that defect, recognisably, as a fault, false if it does not. Search the reply for each id's subject before you mark it false.\n")
+               "Also add to grading.json an object `planted` mapping every critical and moderate defect id in the answer key, none left out, to true if the run's reply reports that defect, recognisably, as a fault, and false if it does not, for example {\"t1-some-id\": true, \"m1-other-id\": false}. Search the reply for each id's subject before you mark it false.\n")
     browser, n = "", 2
     if CFG.get("grader_actions"):
         browser, n = (f"2. An assertion about what happens after an action ({CFG['grader_actions']}) must be checked by doing it in a browser when the output has a page to open. Reading the code is not enough for these. Serve the output with `python3 -m http.server {port} --directory {g}/outputs` (this port is yours alone; a project that needs its own server is started as the task says, on this port), open `http://localhost:{port}/...`, and before testing run `localStorage.clear(); sessionStorage.clear()` in the page and reload, so that nothing is left from an earlier session. Stop the server when you finish. Say in the evidence what you did and what you saw.\n"), 3
@@ -695,30 +782,43 @@ Write `{g}/grading.json`, exactly this shape, with one entry per assertion in th
 """
 
 
+def judged_assertions(ev):
+    return [{"id": f"a{i + 1}", "text": a["text"]} for i, a in enumerate(ev["assertions"]) if "script" not in a]
+
+
+def grader_job(it, meta, run, ev, keys, port, model, role, assertions):
+    """A blind copy of one run's outputs for one grader, and its prompt."""
+    rd = run_dir(it, run)
+    gid = secrets.token_hex(4)
+    g = Path(meta["tmp"]) / "g" / gid
+    shutil.copytree(rd / "outputs", g / "outputs", symlinks=True)
+    dump(g / "facts.json", facts_for(rd))
+    if ev.get("fixture") in keys:
+        dump(g / "answer-key.json", keys[ev["fixture"]])
+    dump(g / "task.json", {"prompt": ev["prompt"], "expected_output": ev["expected_output"], "assertions": assertions})
+    prompt = it / "grade-prompts" / f"{gid}.txt"
+    prompt.parent.mkdir(parents=True, exist_ok=True)
+    prompt.write_text(grader_prompt(g, ev, port))
+    return gid, {"run": run["id"], "dir": str(g), "prompt": str(prompt), "model": model, "role": role}
+
+
 def cmd_grade_prep(args):
     it = iteration(args)
     meta = load(it / "runs.json")
     shutil.copy(SUITE / "evals.json", it / "evals.snapshot.json")
     evs = {e["slug"]: e for e in graded_evals(it)}
     keys = answer_keys()
+    judges = [m.strip() for m in args.judges.split(",") if m.strip()] if args.judges else CFG.get("judges", ["sonnet"])
+    if not judges:
+        sys.exit("No judge model: --judges or `judges` in evals.json names none.")
     gmap = {}
-    for n, run in enumerate(meta["runs"]):
-        ev, rd = evs[run["slug"]], run_dir(it, run)
-        gid = secrets.token_hex(4)
-        g = Path(meta["tmp"]) / "g" / gid
-        shutil.copytree(rd / "outputs", g / "outputs", symlinks=True)
-        facts = facts_for(rd)
-        dump(g / "facts.json", facts)
-        if ev.get("fixture") in keys:
-            dump(g / "answer-key.json", keys[ev["fixture"]])
-        judged = [{"id": f"a{i + 1}", "text": a["text"]} for i, a in enumerate(ev["assertions"]) if "script" not in a]
-        dump(g / "task.json", {"prompt": ev["prompt"], "expected_output": ev["expected_output"], "assertions": judged})
-        prompt = it / "grade-prompts" / f"{gid}.txt"
-        prompt.parent.mkdir(parents=True, exist_ok=True)
-        prompt.write_text(grader_prompt(g, ev, args.port + n))
-        gmap[gid] = {"run": run["id"], "dir": str(g), "prompt": str(prompt)}
+    for run in meta["runs"]:
+        ev = evs[run["slug"]]
+        for model in judges:
+            gid, job = grader_job(it, meta, run, ev, keys, args.port + len(gmap), model, "judge", judged_assertions(ev))
+            gmap[gid] = job
     dump(it / "grade-map.json", gmap)
-    print(f"{len(gmap)} grading jobs prepared. Prompts: {it}/grade-prompts/")
+    print(f"{len(gmap)} grading jobs prepared ({len(meta['runs'])} runs x {len(judges)} judges). Prompts: {it}/grade-prompts/")
 
 
 def cmd_grade_collect(args):
@@ -726,32 +826,59 @@ def cmd_grade_collect(args):
     meta = load(it / "runs.json")
     runs = {r["id"]: r for r in meta["runs"]}
     evs = {e["slug"]: e for e in graded_evals(it)}
-    for gid, job in load(it / "grade-map.json").items():
-        run = runs[job["run"]]
+    gmap = load(it / "grade-map.json")
+    missing = [gid for gid, job in gmap.items() if not graded(job)]
+    if missing:
+        sys.exit(f"No grading.json from {', '.join(missing)}: run `grade` first.")
+    for rid, jobs in jobs_by_run(gmap).items():
+        run = runs[rid]
         ev, rd = evs[run["slug"]], run_dir(it, run)
         facts = facts_for(rd)
-        judge = load(Path(job["dir"]) / "grading.json")
-        verdicts = {r["id"]: r for r in judge["assertion_results"]}
+        judges = [j for j in jobs if j["role"] == "judge"]
+        tie = next((j for j in jobs if j["role"] == "tiebreak"), None)
+        outs, passes, reported = judge_votes(judges)
+        n_judges = len(judges)
+        tie_a, tie_p = ties(passes, n_judges), ties(reported, n_judges)
+        if (tie_a or tie_p) and tie is None:
+            sys.exit(f"The judges tied on run {rid} and it has no tiebreaker: run `grade` again.")
+        tie_v, tie_out_p, _ = judge_output(tie) if tie else ({}, {}, {})
+        split_a = [a for a, c in passes.items() if 0 < c < n_judges]
+        split_p = [i for i, c in reported.items() if 0 < c < n_judges]
         results = []
         for i, a in enumerate(ev["assertions"]):
             aid = f"a{i + 1}"
+            entry = {"id": aid, "text": a["text"], "kind": a["kind"]}
             if "script" in a:
-                try:
-                    passed, evidence = bool(eval(a["script"], {"f": facts, "len": len, "any": any, "all": all})), f"script: {a['script']}"
-                except Exception as exc:  # a fact the run never produced, e.g. no prototype to probe
-                    passed, evidence = False, f"script could not evaluate ({type(exc).__name__}: {exc}): {a['script']}"
-                by = "script"
+                passed, evidence = script_verdict(a, facts)
+                entry.update(by="script", passed=passed, evidence=evidence)
             else:
-                v = verdicts.get(aid)
-                passed, evidence, by = bool(v and v["passed"]), (v["evidence"] if v else "grader returned no verdict"), "judge"
-            results.append({"id": aid, "text": a["text"], "kind": a["kind"], "by": by, "passed": passed, "evidence": evidence})
+                votes = [(j, v.get(aid)) for j, (v, _, _) in zip(judges, outs)]
+                if aid in tie_a:
+                    votes.append((tie, tie_v.get(aid)))
+                    deciding = votes[-1][1]
+                    passed = bool(deciding and deciding["passed"])
+                else:
+                    passed = 2 * passes.get(aid, 0) > n_judges
+                    # The evidence of the first judge on the winning side.
+                    deciding = next((v for _, v in votes if bool(v and v["passed"]) == passed), None)
+                entry.update(by="judge", passed=passed,
+                             evidence=deciding["evidence"] if deciding else "grader returned no verdict",
+                             split=aid in split_a,
+                             votes=[{"model": j["model"], "role": j["role"], "passed": bool(v and v["passed"])} for j, v in votes])
+            results.append(entry)
+        planted = None
+        if any(p for _, p, _ in outs):
+            ids = set().union(*(p for _, p, _ in outs))
+            planted = {i: bool(tie_out_p.get(i)) if i in tie_p else 2 * reported[i] > n_judges for i in sorted(ids)}
+        holistic = [{"model": j["model"], **g["holistic"]} for j, (_, _, g) in zip(judges, outs) if g.get("holistic")]
         n = sum(r["passed"] for r in results)
         dump(rd / "grading.json", {
             "assertion_results": results,
-            "summary": {"passed": n, "failed": len(results) - n, "total": len(results), "pass_rate": round(n / len(results), 4)},
-            "assertion_quality_notes": judge.get("assertion_quality_notes", []),
-            "holistic": judge.get("holistic"),
-            "planted": judge.get("planted"),
+            "summary": {"passed": n, "failed": len(results) - n, "total": len(results), "pass_rate": round(n / len(results), 4),
+                        "judge_splits": len(split_a), "planted_splits": len(split_p)},
+            "assertion_quality_notes": [note for _, _, g in outs for note in g.get("assertion_quality_notes", [])],
+            "holistic": {"score": round(statistics.mean(h["score"] for h in holistic), 2), "by_judge": holistic} if holistic else None,
+            "planted": planted,
         })
     print("grading.json written for every run")
 
@@ -760,15 +887,24 @@ def cmd_aggregate(args):
     it = iteration(args)
     meta = load(it / "runs.json")
     cand, base = configs = tuple(load(it / "evals.snapshot.json")["runs"])
-    report = {"candidate": cand, "baseline": base, "evals": {}, "by_kind": {}, "discriminating": {}, "assertion_buckets": {"skill_value": [], "always_pass_both": [], "always_fail_both": [], "inconsistent": [], "skill_hurts": []}}
+    report = {"candidate": cand, "baseline": base, "evals": {}, "by_kind": {}, "discriminating": {}, "judge_splits": [], "assertion_buckets": {"skill_value": [], "always_pass_both": [], "always_fail_both": [], "inconsistent": [], "skill_hurts": []}}
     kind_totals, discriminating = {}, {c: [0, 0] for c in configs}
+    judge_totals = {c: [0, 0] for c in configs}
     for ev in graded_evals(it):
         entry = {}
         for config in configs:
-            rds = [run_dir(it, r) for r in meta["runs"] if r["slug"] == ev["slug"] and r["config"] == config]
+            cfg_runs = [r for r in meta["runs"] if r["slug"] == ev["slug"] and r["config"] == config]
+            rds = [run_dir(it, r) for r in cfg_runs]
             gradings = [load(rd / "grading.json") for rd in rds]
             timings = [load(rd / "timing.json") for rd in rds if (rd / "timing.json").exists()]
             rates = [g["summary"]["pass_rate"] for g in gradings]
+            for r, g in zip(cfg_runs, gradings):
+                for res in g["assertion_results"]:
+                    if res["by"] == "judge":
+                        judge_totals[config][1] += 1
+                        if res["split"]:
+                            judge_totals[config][0] += 1
+                            report["judge_splits"].append(f"{ev['slug']} {config} run-{r['run']} {res['id']}: {res['text']} (decided {'PASS' if res['passed'] else 'FAIL'})")
             per_assertion = []
             for i, a in enumerate(ev["assertions"]):
                 votes = [g["assertion_results"][i]["passed"] for g in gradings]
@@ -834,27 +970,131 @@ def cmd_aggregate(args):
         for config in configs:
             found = [[i for i, hit in (load(run_dir(it, r) / "grading.json").get("planted") or {}).items() if hit] for r in meta["runs"] if r["slug"] == ev["slug"] and r["config"] == config]
             report["defect_recall"][ev["slug"]][config] = {i: f"{sum(i in f for f in found)}/{len(found)}" for i in ids}
+    report["judge_split_rate"] = {c: round(s / t, 4) if t else None for c, (s, t) in judge_totals.items()}
     dump(it / "consistency.json", report)
-    print(json.dumps({"by_kind": report["by_kind"], "discriminating": report["discriminating"], "buckets": {k: len(v) for k, v in report["assertion_buckets"].items()}}, indent=2))
+    print(json.dumps({"by_kind": report["by_kind"], "discriminating": report["discriminating"], "judge_split_rate": report["judge_split_rate"],
+                      "buckets": {k: len(v) for k, v in report["assertion_buckets"].items()}}, indent=2))
+
+
+def apply_edits(work, edits):
+    """A reference's edits to its base: {file, find, replace} replaces text that occurs exactly once; {file, content}
+    writes the whole file."""
+    for e in edits:
+        path = work / e["file"]
+        if "content" in e:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(e["content"])
+            continue
+        text = path.read_text()
+        if text.count(e["find"]) != 1:
+            sys.exit(f"{e['file']}: `find` must occur exactly once, found {text.count(e['find'])}: {e['find'][:80]!r}")
+        path.write_text(text.replace(e["find"], e["replace"]))
+
+
+def calibration_report(it, scripts_only):
+    """Compare every reference's verdicts with the ones its author expected."""
+    meta = load(it / "runs.json")
+    evs = {e["slug"]: e for e in (task_evals() if scripts_only else graded_evals(it))}
+    rows, wrong, judges = [], [], {}
+    for run in meta["runs"]:
+        ev, rd, name = evs[run["slug"]], run_dir(it, run), run["config"].removeprefix("ref-")
+        if scripts_only:
+            facts = facts_for(rd)
+            results = [{"id": f"a{i + 1}", "text": a["text"], "by": "script", "passed": script_verdict(a, facts)[0]}
+                       for i, a in enumerate(ev["assertions"]) if "script" in a]
+        else:
+            grading = load(rd / "grading.json")
+            results = grading["assertion_results"]
+        for r in results:
+            expected = r["id"] not in run["fail"]
+            for v in r.get("votes", []):
+                t = judges.setdefault(f"{v['role']} {v['model']}", [0, 0])
+                t[0] += v["passed"] == expected
+                t[1] += 1
+            rows.append({"slug": run["slug"], "reference": name, "id": r["id"], "by": r["by"], "expected": expected, "passed": r["passed"], "split": r.get("split")})
+            if r["passed"] != expected:
+                wrong.append(f"{run['slug']} {name} {r['id']} ({r['by']}): expected {'PASS' if expected else 'FAIL'}, got {'PASS' if r['passed'] else 'FAIL'}. {r['text'][:100]}")
+        if run.get("planted") is not None and not scripts_only:
+            found = {i for i, hit in (grading.get("planted") or {}).items() if hit}
+            if found != set(run["planted"]):
+                wrong.append(f"{run['slug']} {name} planted: missed {sorted(set(run['planted']) - found)}, extra {sorted(found - set(run['planted']))}")
+    summary = {"references": len(meta["runs"]), "verdicts": len(rows), "wrong": len(wrong),
+               "judge_accuracy": {k: f"{c}/{t}" for k, (c, t) in sorted(judges.items())}}
+    dump(it / "calibration.json", {"summary": summary, "wrong": wrong, "verdicts": rows})
+    for line in wrong:
+        print("WRONG", line)
+    print(json.dumps(summary, indent=2))
+    if wrong:
+        sys.exit(1)
+
+
+def cmd_calibrate(args):
+    """Grade the suite's reference outputs, whose verdicts are known, and report every verdict that differs.
+
+    calibration.json in the suite maps an eval slug to its references. A reference is either a folder,
+    calibration/<slug>/<name>/, laid out like a run's work directory (outputs/response.md, and <project_dir>/ for
+    files it changed), or `base` (another reference of the same eval) plus `edits`. `fail` lists the assertion ids
+    the reference must fail; it must pass every other one. `planted` lists the answer-key defect ids it reports.
+    A reference starts from the fixture, so a project file it does not carry is the untouched original."""
+    it = iteration(args)
+    path = SUITE / "calibration.json"
+    if not path.exists():
+        sys.exit(f"{path} is missing: write reference outputs first.")
+    only = set(args.only.split(",")) if args.only else None
+    evs = {e["slug"]: e for e in task_evals()}
+    if not (it / "runs.json").exists():
+        tmp = Path(args.tmp) / f"calibrate-{args.n}"
+        shutil.rmtree(tmp, ignore_errors=True)
+        runs = []
+        for slug, refs in load(path).items():
+            if only and slug not in only:
+                continue
+            ev = evs[slug]
+            for ref in refs:
+                rid = secrets.token_hex(4)
+                work = tmp / "w" / rid
+                (work / "outputs").mkdir(parents=True)
+                if has_project(ev):
+                    copy_tree(pristine(tmp, ev), work / CFG["project_dir"])
+                shutil.copytree(SUITE / "calibration" / slug / ref.get("base", ref["name"]), work, dirs_exist_ok=True)
+                apply_edits(work, ref.get("edits", []))
+                runs.append({"id": rid, "slug": slug, "config": f"ref-{ref['name']}", "run": 1, "work": str(work),
+                             "port": 4400 + len(runs), "fail": ref.get("fail", []), "planted": ref.get("planted")})
+        meta = {"tmp": str(tmp), "calibration": True, "runs": runs}
+        dump(it / "runs.json", meta)
+        for run in runs:
+            collect_run(it, meta, run, evs[run["slug"]])
+        cmd_mechanical(args)
+    if not args.scripts_only:
+        if not (it / "grade-map.json").exists():
+            cmd_grade_prep(args)
+        cmd_grade(args)
+        cmd_grade_collect(args)
+    calibration_report(it, args.scripts_only)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("suite", help="a directory under evals/, e.g. design-ux-marketing")
-    parser.add_argument("command", choices=["prepare", "run", "collect", "mechanical", "grade-prep", "grade", "grade-collect", "aggregate", "route"])
+    parser.add_argument("command", choices=["prepare", "run", "collect", "mechanical", "grade-prep", "grade", "grade-collect", "aggregate", "route", "calibrate"])
     parser.add_argument("workspace")
     parser.add_argument("n", type=int, help="iteration number")
     parser.add_argument("--tmp", help="where runs and graders work (default: the system temp dir, under a folder named for the suite)")
     parser.add_argument("--port", type=int, default=8800, help="first of the local ports handed to graders, one each")
     parser.add_argument("--old-ref", default="HEAD", help="the old_skill baseline: a git ref, or a directory holding a copy of the skill")
-    parser.add_argument("--model", default="sonnet", help="run and grade: the model for each `claude -p` session")
+    parser.add_argument("--model", default="sonnet", help="run: the model for each `claude -p` session")
+    parser.add_argument("--judges", help="grade-prep: the judge models, comma-separated (default: `judges` in evals.json, else sonnet); the majority decides")
+    parser.add_argument("--tiebreaker", default="opus", help="grade: the model that decides assertions an even number of judges tied on")
     parser.add_argument("--samples", type=int, default=3, help="route: router samples per query")
     parser.add_argument("--jobs", type=int, default=6, help="run and grade: sessions at once")
+    parser.add_argument("--only", help="calibrate: comma-separated eval slugs to calibrate (default: every eval in calibration.json)")
+    parser.add_argument("--scripts-only", action="store_true", help="calibrate: check script assertions only, with no grading session")
     args = parser.parse_args()
     configure(args.suite, args.command)
     args.tmp = args.tmp or str(Path(tempfile.gettempdir()) / f"{args.suite}-eval")
     {"prepare": cmd_prepare, "run": cmd_run, "collect": cmd_collect, "mechanical": cmd_mechanical, "grade-prep": cmd_grade_prep,
-     "grade": cmd_grade, "grade-collect": cmd_grade_collect, "aggregate": cmd_aggregate, "route": cmd_route}[args.command](args)
+     "grade": cmd_grade, "grade-collect": cmd_grade_collect, "aggregate": cmd_aggregate, "route": cmd_route,
+     "calibrate": cmd_calibrate}[args.command](args)
 
 
 if __name__ == "__main__":
