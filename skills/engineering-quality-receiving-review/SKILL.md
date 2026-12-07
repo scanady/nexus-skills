@@ -1,7 +1,17 @@
 ---
 name: engineering-quality-receiving-review
 disable-model-invocation: true
-description: Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation
+description: "Handle code review feedback with technical rigor: understand each item, verify it against the codebase, then implement or push back with reasoning, never performative agreement or blind implementation. Use when 'the reviewer asked for changes', 'address PR comments', or review feedback is unclear or questionable."
+license: MIT
+metadata:
+  version: "1.0.1"
+  domain: engineering
+  triggers: reviewer asked for changes, address PR comments, respond to code review feedback, review feedback seems wrong, implement the review suggestions
+  anti-triggers: request a review, review my code, critique my work
+  role: engineer
+  scope: review
+  output-format: code
+  related-skills: engineering-quality-critique-panel, engineering-quality-tdd
 ---
 
 # Code Review Reception
@@ -28,7 +38,7 @@ WHEN receiving code review feedback:
 ## Forbidden Responses
 
 **NEVER:**
-- "You're absolutely right!" (explicit CLAUDE.md violation)
+- "You're absolutely right!" (performative agreement)
 - "Great point!" / "Excellent feedback!" (performative)
 - "Let me implement that now" (before verification)
 
@@ -50,7 +60,7 @@ WHY: Items may be related. Partial understanding = wrong implementation.
 
 **Example:**
 ```
-your human partner: "Fix 1-6"
+the user: "Fix 1-6"
 You understand 1,2,3,6. Unclear on 4,5.
 
 ❌ WRONG: Implement 1,2,3,6 now, ask about 4,5 later
@@ -59,7 +69,7 @@ You understand 1,2,3,6. Unclear on 4,5.
 
 ## Source-Specific Handling
 
-### From your human partner
+### From the user
 - **Trusted** - implement after understanding
 - **Still ask** if scope unclear
 - **No performative agreement**
@@ -80,11 +90,11 @@ IF suggestion seems wrong:
 IF can't easily verify:
   Say so: "I can't verify this without [X]. Should I [investigate/ask/proceed]?"
 
-IF conflicts with your human partner's prior decisions:
-  Stop and discuss with your human partner first
+IF conflicts with the user's prior decisions:
+  Stop and discuss with the user first
 ```
 
-**your human partner's rule:** "External feedback - be skeptical, but check carefully"
+**Rule:** "External feedback - be skeptical, but check carefully"
 
 ## YAGNI Check for "Professional" Features
 
@@ -96,7 +106,7 @@ IF reviewer suggests "implementing properly":
   IF used: Then implement properly
 ```
 
-**your human partner's rule:** "You and reviewer both report to me. If we don't need this feature, don't add it."
+**Rule:** The user decides scope. If a feature isn't needed, don't add it.
 
 ## Implementation Order
 
@@ -119,15 +129,15 @@ Push back when:
 - Violates YAGNI (unused feature)
 - Technically incorrect for this stack
 - Legacy/compatibility reasons exist
-- Conflicts with your human partner's architectural decisions
+- Conflicts with the user's architectural decisions
 
 **How to push back:**
 - Use technical reasoning, not defensiveness
 - Ask specific questions
 - Reference working tests/code
-- Involve your human partner if architectural
+- Involve the user if architectural
 
-**Signal if uncomfortable pushing back out loud:** "Strange things are afoot at the Circle K"
+**If you are uncomfortable pushing back directly,** say so plainly and ask the user how to proceed.
 
 ## Acknowledging Correct Feedback
 
@@ -139,14 +149,10 @@ When feedback IS correct:
 
 ❌ "You're absolutely right!"
 ❌ "Great point!"
-❌ "Thanks for catching that!"
-❌ "Thanks for [anything]"
-❌ ANY gratitude expression
+❌ Filler praise or effusive thanks
 ```
 
-**Why no thanks:** Actions speak. Just fix it. The code itself shows you heard the feedback.
-
-**If you catch yourself about to write "Thanks":** DELETE IT. State the fix instead.
+**Why:** Actions speak. The code itself shows you heard the feedback. No filler praise; one short, factual acknowledgement is fine.
 
 ## Gracefully Correcting Your Pushback
 
@@ -196,14 +202,14 @@ Reviewer: "Implement proper metrics tracking with database, date filters, CSV ex
 
 **Unclear Item (Good):**
 ```
-your human partner: "Fix items 1-6"
+the user: "Fix items 1-6"
 You understand 1,2,3,6. Unclear on 4,5.
 ✅ "Understand 1,2,3,6. Need clarification on 4 and 5 before implementing."
 ```
 
 ## GitHub Thread Replies
 
-When replying to inline review comments on GitHub, reply in the comment thread (`gh api repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies`), not as a top-level PR comment.
+On GitHub, reply to inline review comments in the comment thread, not as a top-level PR comment. Example: `gh api repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies`. On other hosts use the equivalent thread-reply feature.
 
 ## The Bottom Line
 

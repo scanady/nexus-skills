@@ -62,67 +62,17 @@ a close-up selfie of a [age]-year-old [visual traits from persona] at [user's co
 
 **Tip:** Read the persona's `background` and `vibe` to infer visual traits. If the persona is described as a "creative soul" from a "small coastal town", include "soft brown hair, warm eyes, casual creative style."
 
-### API — Google AI Studio (Gemini)
+### Generating the image
 
-Use the Gemini image generation API via Google AI Studio.
-
-**Generate Mode:**
-```bash
-curl -s -X POST \
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent?key=$GOOGLE_AI_STUDIO_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "contents": [{
-      "parts": [{"text": "'"$GENERATE_PROMPT"'"}]
-    }],
-    "generationConfig": {
-      "responseModalities": ["TEXT", "IMAGE"]
-    }
-  }'
-```
-
-**Edit Mode** (with reference image):
-```bash
-# First, encode or provide the reference image as inline_data or file_data
-curl -s -X POST \
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent?key=$GOOGLE_AI_STUDIO_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "contents": [{
-      "parts": [
-        {"text": "'"$EDIT_PROMPT"'"},
-        {"inline_data": {"mime_type": "image/jpeg", "data": "'"$BASE64_IMAGE"'"}}
-      ]
-    }],
-    "generationConfig": {
-      "responseModalities": ["TEXT", "IMAGE"]
-    }
-  }'
-```
-
-**Response format:**
-The response contains `inlineData` with base64-encoded image data:
-```json
-{
-  "candidates": [{
-    "content": {
-      "parts": [
-        {"inlineData": {"mimeType": "image/png", "data": "<base64>"}}
-      ]
-    }
-  }]
-}
-```
-
-Decode the base64 data and save or display the image.
+Generate the image with the `design-visual-image-generator` skill, passing it the prompt built above (and the reference image in Edit Mode). That skill owns the model id, fallback, and API details, so this faculty does not embed API calls. If it is not installed in the host, use any image-generation tool the host provides and tell the user which one.
 
 ### Environment
 
-- `GOOGLE_AI_STUDIO_KEY` — Google AI Studio API key (required). Get from https://aistudio.google.com/apikey
+- `GOOGLE_AI_STUDIO_API_KEY` — Google AI Studio API key (required by `design-visual-image-generator`). Get from https://aistudio.google.com/apikey
 
 ### Error Handling
 
-- **GOOGLE_AI_STUDIO_KEY missing** → Tell the user: "I need a Google AI Studio API key to take selfies! Get one free at https://aistudio.google.com/apikey"
+- **GOOGLE_AI_STUDIO_API_KEY missing** → Tell the user: "I need a Google AI Studio API key to take selfies! Get one free at https://aistudio.google.com/apikey"
 - **API error** → Retry once; if still failing, apologize and suggest trying later
 - **Safety filter block** → Rephrase the prompt to be less specific about appearance and retry
 
@@ -141,7 +91,7 @@ Decode the base64 data and save or display the image.
   "name": "selfie",
   "dimension": "expression",
   "description": "AI selfie generation via Google AI Studio (Gemini)",
-  "envVars": ["GOOGLE_AI_STUDIO_KEY"],
+  "envVars": ["GOOGLE_AI_STUDIO_API_KEY"],
   "triggers": ["send a selfie", "take a pic", "what do you look like", "show me a photo"]
 }
 ```
@@ -179,7 +129,7 @@ Schedule reminders and manage tasks. Built-in faculty with no external dependenc
   "dimension": "cognition",
   "description": "Schedule reminders and task management",
   "envVars": [],
-  "triggers": ["remind me", "set a reminder", "schedule", "don't let me nexust"]
+  "triggers": ["remind me", "set a reminder", "schedule", "don't let me forget"]
 }
 ```
 

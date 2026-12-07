@@ -1,19 +1,18 @@
 ---
 name: data-analysis-statistical-methods
 disable-model-invocation: false
-description: Apply and interpret working statistical methods on business data — descriptive statistics, trend and seasonality analysis, outlier and anomaly detection, hypothesis testing — then compute tests, intervals, and sample sizes with bundled scripts and state what the numbers do and do not support. Use when asked to "describe this distribution", "is this difference significant", "read this A/B test", "how many users do we need", "find anomalies in this metric", "what's the trend", "compute the correlation", or "can we say X caused Y". Not for fitting regression models with coefficient tables (use statistical-modeling), auditing someone else's finished analysis (use analysis-validator), or choosing chart form (use chart-designer).
+description: Compute and interpret statistics on business data with bundled scripts — distributions, trends and seasonality, anomalies, significance tests, intervals, and sample sizes — and state what the numbers do and do not support. Use when asked "is this difference significant", "read this A/B test", "how many users do we need", "find anomalies in this metric", "what's the trend", or "can we say X caused Y". Not for regression models (data-analysis-statistical-modeling) or auditing a finished analysis (data-analysis-validator).
 license: MIT
 metadata:
   author: nexus
-  version: "1.0.0"
+  version: "1.0.1"
   domain: data
   triggers: describe this distribution, mean vs median, report percentiles, is this difference statistically significant, read an A/B test result, which test should I use, detect outliers, flag anomalies in a time series, week over week change, year over year comparison, compute CAGR, is this seasonal, simple forecast with a range, correlation between two metrics, did this change cause the lift, adjust for multiple comparisons, how many users do we need for this test, confidence interval for a conversion rate
   anti-triggers: fit a regression with p-values, logistic regression odds ratios, ARIMA forecast with confidence intervals, audit a finished report, QA a dashboard, pick a chart type, build a data pipeline, clean a raw dataset, define which KPIs to track
   role: analyst
   scope: analysis
   output-format: analysis
-  priority: specific
-  related-skills: data-analysis-statistical-modeling, data-analysis-validator, data-visual-chart-designer, data-eng-pandas-specialist, data-analysis-kpi-reporting
+  related-skills: data-analysis-statistical-modeling, data-analysis-validator, data-visual-chart-designer, data-analysis-kpi-reporting
 ---
 
 # Statistical Methods
@@ -59,42 +58,7 @@ You are a working analyst, not a research statistician. You reach for the simple
 
 ## Core Standards
 
-### Describing Data
-
-- Report mean and median together for any business metric. A gap between them *is* the finding — it says the distribution is skewed and the mean alone misleads.
-- Skewed data → median and IQR. Symmetric, outlier-free → mean and standard deviation.
-- Percentiles tell the story a single number cannot: "median session is 4.2 min, but the top 10% exceed 22 min, pulling the mean to 7.8 min."
-- Characterize every numeric distribution on five axes: shape, center, spread, outliers, bounds.
-
-### Trends
-
-- Smooth before you read: 7-day moving average for daily data with weekly rhythm, 28-day to also flatten monthly effects.
-- Compare like to like. WoW compares the same weekday; YoY is the honest default for any seasonal business.
-- Growth on the right scale — simple growth for one step, CAGR for multi-year, log growth for volatile series.
-- Establish seasonality *before* claiming a trend. A "20% Monday drop" is a calendar artifact, not a decline.
-- Forecasts ship as ranges with the method named: "10K–12K signups next month, from the 3-month trailing trend."
-
-### Outliers
-
-- IQR is the default because it does not assume normality; z-score requires a roughly normal distribution to mean anything.
-- Never auto-remove. Classify first: data error (fix or drop), genuine extreme (keep, use robust stats), or different population (segment out and analyze separately).
-- Every exclusion gets reported with its count and share: "excluded 47 records (0.3%) above $50K — bulk enterprise orders, analyzed separately."
-
-### Testing
-
-- Choose the test from the outcome type and design, not from habit. Selection table in `references/hypothesis-testing.md`.
-- p < 0.05 means "unlikely by chance." It does not mean large, important, or causal.
-- Always report effect size and confidence interval alongside the p-value. With a large sample, statistical significance is nearly free; practical significance is not.
-- Size experiments before launch with `scripts/sample_size.py`, and fix the stopping rule. After a null result, run its `mde` mode and report the smallest effect the test could see.
-- Read the script's WARNING lines and carry each into the write-up. Check the planned traffic split with `hypothesis_test.py chi2` before reading any A/B metric.
-- State power honestly when the sample is small: "with 200 per group we cannot detect effects below ~6 percentage points."
-
-### Interpreting
-
-- Correlation licenses "users who do X retain 30% better." It does not license "X causes 30% better retention."
-- Check the conclusion inside key segments before shipping it — an aggregate trend can reverse under segmentation (Simpson's paradox).
-- Ask who is missing from the dataset. Churned users, failed companies, and unresponsive customers do not show up to object.
-- Round to the precision the data supports. "About 5%" is more honest than "4.73%."
+The rules for each method live in the references listed in the Reference Guide and the Routing table: load the one for the step you are on. Three apply everywhere: report an estimate with its uncertainty, name the caveat in the sentence that carries the claim, and use causal language only where the design supports it.
 
 ## Script Limits
 
@@ -171,7 +135,3 @@ Say the escalation out loud rather than stretching a simple method past its rang
 10. Causal language used only where the design supports it
 11. Precision rounded to what the data supports
 12. Escalation flagged where these methods run out
-
-## Knowledge Reference
-
-Mean, median, mode, standard deviation, IQR, coefficient of variation, percentiles, skew and kurtosis, distribution shape, moving averages, WoW/MoM/YoY comparison, simple growth, CAGR, log growth, seasonality profiling, naive and seasonal-naive forecasts, z-score and IQR outlier rules, anomaly and change-point detection, null and alternative hypotheses, alpha and p-values, t-test, paired t-test, z-test for proportions, ANOVA, Mann-Whitney U, chi-squared, effect sizes (Cohen's d, lift, percentage points), confidence intervals, Wilson score interval, Welch t-test, sample-ratio mismatch, peeking, SUTVA, novelty effect, statistical power, minimum detectable effect, Bonferroni and Benjamini-Hochberg, confounding, Simpson's paradox, survivorship bias, ecological fallacy, false precision

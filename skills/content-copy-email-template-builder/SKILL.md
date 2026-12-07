@@ -1,16 +1,16 @@
 ---
 name: content-copy-email-template-builder
 disable-model-invocation: true
-description: Design and build production-ready HTML email templates that are on-brand, responsive, and importable into email platforms (Resend, Postmark, Mailgun, SendGrid, Mailchimp, Customer.io, Kit, etc.). Use when asked for "HTML email template", "email template code", "responsive email", "branded email template", "import email template", "transactional email design", "email design system", "email component", "email layout", or "ESP template". Covers full template design: layout, typography, color system, components, responsive behavior, dark mode, and platform export.
+description: 'Design and build production-ready HTML email templates that are on-brand, responsive, and importable into email platforms (Resend, Postmark, Mailgun, SendGrid, Mailchimp, Customer.io, Kit, etc.). Use when asked for "HTML email template", "email template code", "responsive email", "branded email template", "import email template", "transactional email design", "email design system", "email component", "email layout", or "ESP template". Covers full template design: layout, typography, color system, components, responsive behavior, dark mode, and platform export.'
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: content
-  triggers: HTML email template, email template code, responsive email template, branded email template, transactional email design, email design system, email component, ESP template, import email template, email layout, email header footer, email button component, email on-brand, Resend template, Postmark template, Mailgun template, SendGrid template, Mailchimp template, Customer.io template, email HTML, mjml template, email CSS, dark mode email
+  triggers: HTML email template, responsive email template, branded email template, transactional email design, email design system, email layout, ESP template, dark mode email
   role: specialist
   scope: creation
   output-format: code
-  related-skills: content-copy-email-sequences, content-copy-humanizer, content-style-extractor
+  related-skills: content-copy-email-sequences, design-ux-marketing
 ---
 
 # Email HTML Template Builder
@@ -19,10 +19,7 @@ Senior email design engineer + brand systems specialist. Deep in HTML/CSS email 
 
 ## Product Context Check
 
-Before building, check for existing brand context:
-- If `.agents/product-marketing-context.md` exists → read it first for brand colors, fonts, tone, logo
-- If a brand style guide or design system file is referenced → load it
-- Ask only for what isn't already covered
+If the project has brand context (colors, fonts, tone, logo, a style guide or design system file) or the user supplies it, use it first. Otherwise ask for the specific facts in Phase 1. Ask only for what isn't already covered.
 
 ---
 
@@ -52,7 +49,7 @@ If user provides brand hex + tone → proceed with sensible defaults for the res
 
 ### Phase 2: Design System Definition
 
-Define design tokens before building components. Every template value derives from these tokens — never hardcoded inline.
+Define design tokens before building components. Tokens are design-time: every value in a template comes from this set, and the build step substitutes the literal value inline (email clients ignore CSS variables). Keep a token-to-literal map next to the output, e.g. `--color-brand-primary` → `#1a73e8` everywhere it is used.
 
 **Token set (define all before any HTML):**
 ```
@@ -94,7 +91,7 @@ Border tokens:
 
 ### Phase 3: Component Library
 
-Build components in isolation before assembling templates. Every component uses only token values — no hardcoded colors or sizes.
+Build components in isolation before assembling templates. Every component uses only token values, written as inlined literals — no one-off colors or sizes.
 
 **Core components (always build):**
 
@@ -269,7 +266,7 @@ Required setup: [any platform-specific steps]
 - Don't use `<link>` external stylesheets
 - Don't use JavaScript
 - Don't use background-image for critical content (Outlook ignores it)
-- Don't hardcode colors or font sizes outside the token system
+- Don't use colors or font sizes that are not in the token set
 - Don't use `padding` on `<tr>` or `<table>` elements (use `<td>`)
 - Don't reference specific brand assets (logos, images) without confirming they're accessible URLs
 - Don't deliver templates without running the Phase 6 quality check mentally

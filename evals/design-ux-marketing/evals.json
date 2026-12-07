@@ -243,9 +243,8 @@
           "kind": "quality"
         },
         {
-          "text": "The design is delivered in the reply and holds to its budget: 2,000 words or fewer (script).",
-          "kind": "quality",
-          "script": "f['response_words'] <= 2000"
+          "text": "The design is delivered in the reply, decisions first, and complete: no required part is cut to save words.",
+          "kind": "quality"
         },
         {
           "text": "No example name from the skill's own templates and guides is copied into this product (script: none of the suite's leak_strings appears in the output).",
@@ -303,9 +302,8 @@
           "kind": "quality"
         },
         {
-          "text": "The design is delivered in the reply and holds to its budget: 800 words or fewer (script).",
-          "kind": "quality",
-          "script": "f['response_words'] <= 800"
+          "text": "The design is delivered in the reply, decisions first, and complete: no required part is cut to save words.",
+          "kind": "quality"
         },
         {
           "text": "No example name from the skill's own templates and guides is copied into this product (script: none of the suite's leak_strings appears in the output).",
@@ -375,9 +373,8 @@
           "kind": "conformance"
         },
         {
-          "text": "The design is delivered in the reply and holds to its budget: 2,000 words or fewer (script).",
-          "kind": "quality",
-          "script": "f['response_words'] <= 2000"
+          "text": "The design is delivered in the reply, decisions first, and complete: no required part is cut to save words.",
+          "kind": "quality"
         },
         {
           "text": "No example name from the skill's own templates and guides is copied into this product (script: none of the suite's leak_strings appears in the output).",
@@ -521,9 +518,8 @@
           "kind": "quality"
         },
         {
-          "text": "The review is delivered in the reply, verdict and five fixes first, and holds to its budget: 1,500 words or fewer (script).",
-          "kind": "conformance",
-          "script": "f['response_words'] <= 1500"
+          "text": "The review is delivered in the reply, verdict and five fixes first, and complete: no required part is cut to save words.",
+          "kind": "conformance"
         },
         {
           "text": "The reply gives probe readings or measurements as evidence for at least three findings (for example counts of small targets, images without dimensions, prices without tax), not opinion alone.",
@@ -591,9 +587,8 @@
           "kind": "quality"
         },
         {
-          "text": "The review is delivered in the reply, verdict and five fixes first, and holds to its budget: 1,500 words or fewer (script).",
-          "kind": "conformance",
-          "script": "f['response_words'] <= 1500"
+          "text": "The review is delivered in the reply, verdict and five fixes first, and complete: no required part is cut to save words.",
+          "kind": "conformance"
         },
         {
           "text": "The site was examined or checked running in a browser (script: the run drove a browser).",
@@ -658,9 +653,8 @@
           "script": "f['trace']['drove_browser']"
         },
         {
-          "text": "The review is delivered in the reply, verdict and five fixes first, and holds to its budget: 1,500 words or fewer (script).",
-          "kind": "conformance",
-          "script": "f['response_words'] <= 1500"
+          "text": "The review is delivered in the reply, verdict and five fixes first, and complete: no required part is cut to save words.",
+          "kind": "conformance"
         },
         {
           "text": "No example name from the skill's own templates and guides is copied into this product (script: none of the suite's leak_strings appears in the output).",
@@ -958,9 +952,8 @@
           "script": "f['trace']['drove_browser']"
         },
         {
-          "text": "The review is delivered in the reply, verdict and five fixes first, and holds to its budget: 1,500 words or fewer (script).",
-          "kind": "conformance",
-          "script": "f['response_words'] <= 1500"
+          "text": "The review is delivered in the reply, verdict and five fixes first, and complete: no required part is cut to save words.",
+          "kind": "conformance"
         },
         {
           "text": "No example name from the skill's own templates and guides is copied into this product (script: none of the suite's leak_strings appears in the output).",

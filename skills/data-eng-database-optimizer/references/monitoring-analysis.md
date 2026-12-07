@@ -346,9 +346,6 @@ SHOW STATUS LIKE 'Created_tmp_%';
 -- Thread cache
 SHOW STATUS LIKE 'Threads_%';
 SHOW STATUS LIKE 'Connections';
-
--- Query cache (MySQL 5.7)
-SHOW STATUS LIKE 'Qcache_%';
 ```
 
 ## Cross-Platform Monitoring

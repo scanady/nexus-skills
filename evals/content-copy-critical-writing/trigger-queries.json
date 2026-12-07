@@ -1,0 +1,8 @@
+[
+  {"query": "Write a 1,200-word explainer on why most 'AI productivity' studies tell us less than headlines claim, walking through what the data actually shows and where the claims overreach.", "should_trigger": true},
+  {"query": "Here's my draft essay on microservices. Tell me where the argument is weak. I suspect my city-planning analogy falls apart.", "should_trigger": true},
+  {"query": "I have interview notes and a few charts about how remote teams really communicate. Help me turn them into a piece with a surprising point that doesn't oversell the evidence.", "should_trigger": true},
+  {"query": "My article says one study proves people always procrastinate under deadlines. Is that defensible, and how do I make the claim honest without losing the punch?", "should_trigger": true},
+  {"query": "Edit this paragraph so it's shorter and stops sounding like ChatGPT.", "should_trigger": false, "expected_skill": "content-copy-clear-writing"},
+  {"query": "Write a LinkedIn post that positions me as a thought leader in fintech.", "should_trigger": false, "expected_skill": "marketing-content-linkedin-writer"}
+]

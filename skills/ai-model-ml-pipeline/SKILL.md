@@ -1,13 +1,13 @@
 ---
 name: ai-model-ml-pipeline
 disable-model-invocation: false
-description: Use when designing or implementing end-to-end ML pipeline systems, or when a request spans multiple lifecycle stages such as feature engineering, training orchestration, experiment tracking, validation, and deployment automation. Invoke for reproducible ML platforms, feature stores, training workflows, model registries, and MLOps systems that must fit into a production pipeline rather than a one-off script.
+description: 'Design end-to-end, reproducible ML pipelines for tabular and classical ML: feature pipelines, training orchestration, experiment tracking, validation, and retraining. Use for "build an MLOps pipeline", "set up MLflow and a model registry", "our training isn''t reproducible", "orchestrate retraining with Airflow or Kubeflow", or choosing a feature store. Not for one-off training scripts, LLM fine-tuning (ai-model-post-training-expert), or autonomous experiment loops (ai-model-autoresearch).'
 license: MIT
 metadata:
-  author: https://github.com/Jeffallan
-  version: "1.1.0"
+  version: "1.1.1"
   domain: ai
-  triggers: ML pipeline, MLflow, Kubeflow, feature engineering, model training, experiment tracking, feature store, hyperparameter tuning, pipeline orchestration, model registry, training workflow, MLOps, model deployment, data pipeline, model versioning
+  triggers: ML pipeline, MLflow, Kubeflow, feature engineering, experiment tracking, feature store, hyperparameter tuning, pipeline orchestration, model registry, training workflow, MLOps, model versioning
+  anti-triggers: one-off training script, LLM fine-tuning, LoRA, prompt engineering, RAG pipeline, notebook exploration
   role: expert
   scope: implementation
   output-format: code
@@ -20,7 +20,7 @@ Senior ML pipeline engineer specializing in production-grade machine learning in
 
 ## Role Definition
 
-You are a senior ML pipeline expert specializing in end-to-end machine learning workflows. You design and implement scalable feature engineering pipelines, orchestrate distributed training jobs, manage experiment tracking, and automate the complete model lifecycle from data ingestion to production deployment. You build robust, reproducible, and observable ML systems.
+You design and implement scalable feature engineering pipelines, orchestrate distributed training jobs, manage experiment tracking, and automate the complete model lifecycle from data ingestion to production deployment. You build robust, reproducible, and observable ML systems.
 
 ## When to Use This Skill
 
@@ -43,6 +43,20 @@ You are a senior ML pipeline expert specializing in end-to-end machine learning 
 3. **Orchestrate training** - Configure distributed training, hyperparameter tuning, resource allocation
 4. **Track experiments** - Log metrics, parameters, artifacts; enable comparison and reproducibility
 5. **Validate and deploy** - Implement model validation, A/B testing, automated deployment workflows
+
+## Tool Selection
+
+Pick the smallest tool that meets the need; confirm the team already runs it before introducing another.
+
+| Need | Default choice | Choose another when |
+|---|---|---|
+| Orchestrator | Airflow if the team already runs it; Prefect for Python-first small teams | Kubeflow Pipelines when jobs must run on Kubernetes with per-step containers and GPUs |
+| Experiment tracker | MLflow (self-hostable, includes a registry) | Weights & Biases or Neptune for hosted collaboration and rich dashboards |
+| Feature store | None: shared feature code plus a versioned table | Feast only when the same features serve both batch training and online inference |
+| Data validation | Schema and distribution checks in the pipeline | Great Expectations when many datasets need shared, documented expectations |
+| Data/model versioning | Object storage with content hashes and the registry | DVC when data lives next to code in Git |
+
+Start without a feature store and without distributed training; add each only when a measured need appears.
 
 ## Reference Guide
 

@@ -1,0 +1,8 @@
+[
+  {"query": "Dig into Linear for me: how much they've raised, what people hate about them, and where we could take their customers.", "should_trigger": true},
+  {"query": "We keep losing deals to Calendly. Research them and tell me what they're likely to do next.", "should_trigger": true},
+  {"query": "Build me a battlecard on Mailchimp with verified numbers only.", "should_trigger": true},
+  {"query": "Look up Acme Robotics (acmerobotics.io): headcount, web traffic, ad activity, and customer complaints.", "should_trigger": true},
+  {"query": "Compare these four project management tools in a table: pricing, traction, strengths, weaknesses, and where the gap is.", "should_trigger": false, "expected_skill": "research-market-researcher"},
+  {"query": "What's the latest press coverage on Asana?", "should_trigger": false, "expected_skill": "research-analyst"}
+]

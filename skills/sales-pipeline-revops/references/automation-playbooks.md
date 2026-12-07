@@ -24,15 +24,15 @@ Platform-specific workflow recipes for HubSpot, Salesforce, scheduling tools, an
 
 ### 2. MQL SLA Breach Alert
 
-**Trigger:** Lifecycle Stage = "MQL" AND Days since last contacted > 0.5 (12 hours)
+**Trigger:** Lifecycle Stage = "MQL" AND no logged call or email more than 4 business hours after assignment (the first-contact SLA)
 
 **Actions:**
-1. Send internal email to owner: "SLA warning: [Contact] not contacted"
-2. If no activity after 24h → alert sales manager
-3. If no activity after 48h → reassign via round-robin rotation
+1. Send internal email to owner: "SLA breach: [Contact] not contacted"
+2. If no activity after 8 business hours → alert sales manager
+3. If no activity after 24 business hours → reassign via round-robin rotation
 4. Create task for new owner: "Urgent: [Contact] — reassigned due to SLA breach"
 
-**Outcome:** No MQL goes unworked beyond 48 hours
+**Outcome:** No MQL goes unworked beyond 24 business hours
 **Note:** Exclude contacts where last activity type = Call or Meeting
 
 ---
@@ -153,9 +153,9 @@ Platform-specific workflow recipes for HubSpot, Salesforce, scheduling tools, an
 
 **Flow steps:**
 1. Get Records: Leads where Status = "MQL" AND LastActivityDate < TODAY − 1
-2. Decision: is lead older than 48h with no activity?
+2. Decision: is lead older than 24 business hours with no activity?
    - YES → reassign to next rep, create urgent task, alert manager
-   - NO → send reminder email to current owner
+   - NO, but older than 8 business hours → alert manager; older than 4 → send reminder email to current owner
 
 ---
 
@@ -306,8 +306,8 @@ Booking form submitted
 **Actions:**
 1. Slack DM to rep
 2. Email to rep
-3. If 2h+ overdue → Slack DM to manager
-4. If 4h+ overdue → reassign in CRM via webhook
+3. If 4h+ overdue (8 business hours since assignment) → Slack DM to manager
+4. If 20h+ overdue (24 business hours since assignment) → reassign in CRM via webhook
 
 ---
 

@@ -108,6 +108,14 @@ Engagement = what they do. Score based on behavioral signals with time decay.
 
 ---
 
+## Privacy and Fairness
+
+- Score business-relevant attributes only. Do not use or proxy for protected traits.
+- Geography, free-mail, and student-domain signals can wrongly penalize valid buyers. Treat them as review flags or small adjustments, never automatic disqualifiers, and check outcomes by region and segment for skew.
+- Use data the contact provided or that you may lawfully enrich; honor opt-outs and deletion requests, and confirm consent and data-protection rules (GDPR, CCPA) for the regions you sell into.
+
+---
+
 ## Negative Scoring
 
 Apply automatically. Don't skip — bad signals inflate pipeline.
@@ -115,7 +123,7 @@ Apply automatically. Don't skip — bad signals inflate pipeline.
 | Signal | Points | Notes |
 |--------|--------|-------|
 | Competitor email domain | −50 | Auto-flag for review |
-| Student email (.edu) | −30 | May still be valid; review case-by-case |
+| Student email (.edu) | −30 | Review flag; often still valid, see Privacy and Fairness |
 | Personal email (gmail, yahoo) | −10 | Less relevant for B2B; adjust for SMB |
 | Unsubscribe | −20 | Reduce engagement score |
 | Hard bounce | −50 | Remove from scoring |

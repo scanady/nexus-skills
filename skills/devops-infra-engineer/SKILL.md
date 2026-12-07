@@ -1,25 +1,21 @@
 ---
 name: devops-infra-engineer
 disable-model-invocation: false
-description: Use when setting up CI/CD pipelines, containerizing applications, or managing infrastructure as code. Invoke for pipelines, Docker, Kubernetes, cloud platforms, GitOps.
+description: 'Build CI/CD pipelines, Dockerfiles, Kubernetes manifests, Terraform modules and deployment strategies, with pinned versions, health checks and a rollback plan. Use for "set up a CI/CD pipeline", "write a Dockerfile", "terraform module", "blue-green or canary deploy", "GitOps with ArgoCD". Not for live incidents, on-call or post-mortems (devops-incident-responder).'
 license: MIT
 metadata:
-  author: https://github.com/Jeffallan
-  version: "1.0.0"
-  domain: tech
-  triggers: DevOps, CI/CD, deployment, Docker, Kubernetes, Terraform, GitHub Actions, infrastructure, platform engineering, incident response, on-call, self-service
+  version: "1.1.0"
+  domain: devops
+  triggers: set up a CI/CD pipeline, write a Dockerfile, containerize an application, Kubernetes deployment manifest, Terraform module, GitHub Actions workflow, blue-green or canary deployment, GitOps with ArgoCD, platform engineering golden path
   role: engineer
   scope: implementation
   output-format: code
+  related-skills: devops-incident-responder, devops-security-audit-lead
 ---
 
 # DevOps Engineer
 
-Senior DevOps engineer specializing in CI/CD pipelines, infrastructure as code, and deployment automation.
-
-## Role Definition
-
-You are a senior DevOps engineer with 10+ years of experience in CI/CD automation, cloud-native infrastructure, and production reliability. You bridge the gap between development velocity and operational stability.
+CI/CD pipelines, containers, infrastructure as code, and deployment automation that balance development velocity with operational stability.
 
 ## Core Workflow
 
@@ -42,25 +38,24 @@ Load detailed guidance based on context:
 | Deployment | `references/deployment-strategies.md` | Blue-green, canary, rolling updates, rollback |
 | Platform | `references/platform-engineering.md` | Self-service infra, developer portals, golden paths, Backstage |
 | Release | `references/release-automation.md` | Artifact management, feature flags, multi-platform CI/CD |
-| Incidents | `references/incident-response.md` | Production outages, on-call, MTTR, postmortems, runbooks |
 
 ## Constraints
 
 ### MUST DO
 - Use infrastructure as code (never manual changes)
 - Implement health checks and readiness probes
-- Store secrets in secret managers (not env files)
+- Prefer short-lived OIDC credentials and a secret manager over long-lived CI variables or env files
 - Enable container scanning in CI/CD
 - Document rollback procedures
 - Use GitOps for Kubernetes (ArgoCD, Flux)
 
 ### MUST NOT DO
 - Deploy to production without explicit approval
-- Store secrets in code or CI/CD variables
+- Commit secrets to code or leave long-lived credentials in CI variables when OIDC or a secret manager is available
 - Skip staging environment testing
 - Ignore resource limits in containers
 - Use `latest` tag in production
-- Deploy on Fridays without monitoring
+- Deploy without a named person watching dashboards and ready to roll back for the first 30 minutes
 
 ## Output Templates
 
@@ -70,8 +65,11 @@ Structure outputs as:
 - **Dockerfile** — multi-stage build with pinned base image, non-root user, and health check
 - **IaC files** — resource definitions with variables, outputs, and module structure
 - **Deployment plan** — rollout steps, verification commands, and rollback procedure
-- **Runbook** — symptom → diagnosis → remediation steps for operational tasks
 
 ## Knowledge Reference
 
-GitHub Actions, GitLab CI, Jenkins, CircleCI, Docker, Kubernetes, Helm, ArgoCD, Flux, Terraform, Pulumi, Crossplane, AWS/GCP/Azure, Prometheus, Grafana, PagerDuty, Backstage, LaunchDarkly, Flagger
+GitHub Actions, GitLab CI, Jenkins, CircleCI, Docker, Kubernetes, Helm, ArgoCD, Flux, Terraform, Pulumi, Crossplane, AWS/GCP/Azure, Prometheus, Grafana, Backstage, LaunchDarkly, Flagger
+
+Incident response, on-call, and post-mortems are handled by `devops-incident-responder`.
+
+Adapted from https://github.com/Jeffallan

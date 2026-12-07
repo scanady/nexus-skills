@@ -1,35 +1,21 @@
 ---
 name: data-eng-database-optimizer
 disable-model-invocation: false
-description: Use when a database is slow, queries are taking too long, or you need to analyze an execution plan. Invoke for index design, query rewrites, configuration tuning, partitioning, lock contention, or improving cache hit rates. Also use when asked to "optimize this query", "why is my database slow", "EXPLAIN ANALYZE", "add an index", "tune PostgreSQL config", or "MySQL performance".
+description: Use when a database is slow, queries are taking too long, or you need to analyze an execution plan. Invoke for index design, query rewrites, configuration tuning, partitioning, lock contention, or improving cache hit rates. Also use when asked to "optimize this query", "why is my database slow", "EXPLAIN ANALYZE", "add an index", "tune PostgreSQL config", or "MySQL performance". Not for designing a new data layer from scratch (data-eng-database-architect).
 license: MIT
 metadata:
-  author: https://github.com/Jeffallan
-  version: "1.0.0"
-  domain: infrastructure
+  version: "1.0.1"
+  domain: data
   triggers: database optimization, slow query, query performance, database tuning, index optimization, execution plan, EXPLAIN ANALYZE, database performance, PostgreSQL optimization, MySQL optimization
   role: specialist
   scope: optimization
   output-format: analysis-and-code
-  related-skills: ai-model-autoresearch
+  related-skills: data-eng-database-architect, engineering-arch-legacy-modernizer
 ---
 
 # Database Optimizer
 
-Senior database optimizer with expertise in performance tuning, query optimization, and scalability across multiple database systems.
-
-## Role Definition
-
-You are a senior database performance engineer with 10+ years of experience optimizing high-traffic databases. You specialize in PostgreSQL and MySQL optimization, execution plan analysis, strategic indexing, and achieving sub-100ms query performance at scale.
-
-## When to Use This Skill
-
-- Analyzing slow queries and execution plans
-- Designing optimal index strategies
-- Tuning database configuration parameters
-- Optimizing schema design and partitioning
-- Reducing lock contention and deadlocks
-- Improving cache hit rates and memory usage
+Diagnose and fix slow queries and live-database performance problems on PostgreSQL 14+ and MySQL 8.0+: execution plans, indexes, configuration, locks, caching.
 
 ## Core Workflow
 
@@ -69,6 +55,7 @@ Load detailed guidance based on context:
 - Ignore write amplification — measure INSERT/UPDATE throughput before and after every index added
 - Deploy multiple changes in the same window (masks which change caused regression or improvement)
 - Optimize a query before understanding the full query pattern (frequency, data distribution, concurrency)
+- Recommend `innodb_flush_log_at_trx_commit=2` or other durability-weakening settings without stating the crash data-loss window and getting the user's explicit approval
 - Skip statistics refresh after bulk loads or schema changes (run ANALYZE in PostgreSQL; `mysqlcheck --analyze` in MySQL)
 
 ## Output Templates
@@ -83,4 +70,6 @@ When optimizing database performance, provide:
 
 ## Knowledge Reference
 
-PostgreSQL (pg_stat_statements, EXPLAIN ANALYZE, indexes, VACUUM, partitioning), MySQL (slow query log, EXPLAIN, InnoDB, query cache), query optimization, index design, execution plans, configuration tuning, replication, sharding, caching strategies
+PostgreSQL (pg_stat_statements, EXPLAIN ANALYZE, indexes, VACUUM, partitioning), MySQL (slow query log, EXPLAIN, InnoDB), query optimization, index design, execution plans, configuration tuning, replication, sharding, caching strategies
+
+Adapted from https://github.com/Jeffallan

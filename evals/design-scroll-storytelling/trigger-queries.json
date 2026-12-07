@@ -1,0 +1,8 @@
+[
+  {"query": "I want the hero of our site to have the product image sitting in front of the headline while the background drifts slower as you scroll.", "should_trigger": true},
+  {"query": "Can you make a section where the text stays put and the three feature screenshots swap in one by one as the visitor scrolls?", "should_trigger": true},
+  {"query": "Build me an Apple-style page for our new headphones, with the product floating from one section to the next.", "should_trigger": true},
+  {"query": "my gsap scrolltrigger pin keeps jumping on mobile safari, help", "should_trigger": true},
+  {"query": "Our homepage feels generic and templated. Rethink the whole concept so it could win an award.", "should_trigger": false, "expected_skill": "design-web-impactful"},
+  {"query": "Plan which pages our marketing site needs and where pricing should live.", "should_trigger": false, "expected_skill": "design-ux-marketing"}
+]

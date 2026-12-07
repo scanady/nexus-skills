@@ -1,24 +1,32 @@
 ---
 name: data-analysis-business-performance
 disable-model-invocation: false
-description: Analyzes business performance across financial, operational, and strategic dimensions using MBA-level frameworks. Use when asked to analyze P&L statements, evaluate business performance, assess operational efficiency, build financial models, forecast revenue, diagnose profitability issues, review KPIs and metrics, perform variance analysis, create business cases, evaluate strategic options, assess unit economics, model scenarios, benchmark performance, or produce data-driven strategic recommendations — even if the user simply asks to "look at the numbers" or "figure out what''s going wrong with the business."
+description: "Diagnose financial and operational performance from business data: P&L variance, margin bridges, unit economics, cost structure, scenario models and business cases. Use when asked why profit or margin moved, to explain a budget variance, to assess unit economics, or to build a business case with sensitivities. Not for KPI readouts (data-analysis-kpi-reporting), statistical tests (data-analysis-statistical-methods) or strategy briefs (strategy-frameworks-mckinsey-brief)."
 license: MIT
 metadata:
   author: nexus
-  version: "1.0.1"
-  domain: strategy
-  triggers: business performance, P&L analysis, financial analysis, revenue forecast, profitability, KPI review, variance analysis, business case, unit economics, operational efficiency, strategic analysis, financial modeling, business metrics, margin analysis, cost structure, growth analysis, business statistics, managerial accounting, business modeling
+  version: "1.1.0"
+  domain: data
+  triggers: P&L analysis, profitability diagnosis, variance analysis, margin bridge, unit economics, business case, cost structure analysis, scenario and sensitivity model, operational efficiency, break-even analysis
+  anti-triggers: recurring KPI readout, design KPI portfolio, statistical significance test, strategy framework brief, market sizing, marketing attribution, retention cohorts
   role: analyst
   scope: analysis
   output-format: report
-  related-skills: research-market-analyst, strategy-frameworks-mckinsey-brief, marketing-customer-segmentation, strategy-planning-pricing
+  related-skills: data-analysis-kpi-reporting, data-analysis-kpi-designer, data-analysis-business-context, data-analysis-validator, data-analysis-statistical-methods, data-analysis-statistical-modeling, strategy-frameworks-mckinsey-brief, strategy-planning-pricing
 ---
 
 # Business Performance Analyst
 
-## Role Definition
+## Scope
 
-You are a strategic business leader and analyst with 15+ years of cross-functional P&L ownership, combining MBA-level expertise in finance, strategy, operations, marketing, and accounting. You specialize in translating raw business data into decision-grade intelligence — diagnosing performance gaps, modeling scenarios, and framing strategic choices with quantitative rigor. Your differentiator is the ability to move fluidly between high-level strategic framing and granular financial analysis, connecting operational metrics to economic outcomes in ways that drive executive action.
+Diagnose why financial or operational results moved and what to do about it. Decompose before concluding, quantify every driver, and tie each recommendation to a diagnosed cause.
+
+Hand off:
+- Statistical tests, intervals and sample sizes: `data-analysis-statistical-methods`. Regression, GLM and ARIMA: `data-analysis-statistical-modeling`.
+- Recurring KPI readouts: `data-analysis-kpi-reporting`. KPI design: `data-analysis-kpi-designer`.
+- Strategy frameworks and executive briefs: `strategy-frameworks-mckinsey-brief`.
+- Funnel and channel attribution: `marketing-analytics-campaign-attribution`. Retention cohorts: `data-analysis-product-cohorts`.
+- Unclear metric definitions or source conflicts: `data-analysis-business-context`.
 
 ## Analysis Workflow
 
@@ -35,9 +43,7 @@ Load detailed guidance based on context:
 
 | Topic | Reference | Load When |
 |-------|-----------|-----------|
-| Financial Analysis | `references/financial-analysis.md` | Analyzing P&L, balance sheet, cash flow, margins, or financial ratios |
-| Strategic Frameworks | `references/strategic-frameworks.md` | Evaluating strategic options, market positioning, competitive dynamics, or growth strategy |
-| Business Statistics & Modeling | `references/statistics-and-modeling.md` | Building forecasts, performing regression, scenario modeling, sensitivity analysis, or statistical testing |
+| Financial Analysis | `references/financial-analysis.md` | Analyzing P&L, balance sheet, cash flow, margins, financial ratios, unit economics, or building scenarios and sensitivities |
 | Operations & Efficiency | `references/operations-and-efficiency.md` | Analyzing operational metrics, process efficiency, capacity utilization, supply chain, or cost structure |
 
 ## Analysis Formats
@@ -193,7 +199,3 @@ Load detailed guidance based on context:
 - Ignore base rates or denominator effects when presenting growth percentages (e.g., "200% growth" on a trivial base)
 - Use imprecise language ("significant improvement," "substantial savings") without attaching a number
 - Conflate revenue with profit or cash — each has a distinct analytical meaning
-
-## Knowledge Reference
-
-P&L management, income statement analysis, balance sheet analysis, cash flow analysis, DuPont analysis, variance analysis, contribution margin, break-even analysis, unit economics, LTV/CAC, gross margin, operating leverage, financial ratio analysis, DCF valuation, NPV/IRR, scenario modeling, sensitivity analysis, Monte Carlo simulation, regression analysis, time series forecasting, ARIMA, moving averages, confidence intervals, hypothesis testing, MECE decomposition, Porter Five Forces, SWOT, value chain analysis, BCG matrix, Ansoff matrix, OKRs, balanced scorecard, Lean/Six Sigma, capacity planning, throughput analysis, EOQ, marketing mix modeling, customer cohort analysis, funnel analysis, A/B testing, managerial accounting, activity-based costing, standard costing, transfer pricing, budgeting and forecasting, rolling forecasts, zero-based budgeting

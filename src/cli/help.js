@@ -73,12 +73,12 @@ ${supportedAgents}
 Examples:
   npx nxa list --full
   npx nxa install --skill ops-process-sop-creator
-  npx nxa install --skill content-copy-humanizer,research-analyst --global
+  npx nxa install --skill content-copy-clear-writing,research-analyst --global
   npx nxa install --plugin engineering --plugin data
-  npx nxa install -a claude-code -a github-copilot --skill content-copy-humanizer
+  npx nxa install -a claude-code -a github-copilot --skill content-copy-clear-writing
   npx nxa upgrade --global
   npx nxa upgrade --global --overwrite
-  npx nxa upgrade --skill content-copy-humanizer -a claude-code
+  npx nxa upgrade --skill content-copy-clear-writing -a claude-code
   npx nxa list --installed --global --full
   npx nxa remove --skill impeccable --global
   npx nxa install --source-url https://github.com/scanady/nexus-skills.git --source-ref main

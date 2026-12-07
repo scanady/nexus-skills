@@ -1,15 +1,16 @@
 ---
 name: skill-reinterpreter
 disable-model-invocation: true
-description: Reinterpret a local or remote skill into this repo, either by merging the ideas that fit into an existing skill or by creating a new skill inspired by it. Use when asked to "reinterpret a skill", "merge this skill into my existing one", "port ideas from this skill", or "create a skill inspired by this GitHub skill". Not skill-architect (edits one skill in place) or skill-evaluator (tests).
+description: "Reinterpret a local or remote skill into this repo, either by merging the ideas that fit into an existing skill or by creating a new skill inspired by it. Use when asked to reinterpret a skill, merge this skill into my existing one, port ideas from a skill, or create a skill inspired by a GitHub skill."
 license: MIT
 metadata:
-  version: "1.4.0"
-  domain: agent
+  version: "1.4.1"
+  domain: agents
   triggers: reinterpret skill, merge skill into existing skill, port skill from GitHub, create skill inspired by another skill, rebuild skill from scratch, clone and improve skill, refresh skill with best practices
   role: architect
   scope: design
   output-format: specification
+  anti-triggers: edit a skill in place, review a skill, evaluate a skill
   related-skills: skill-architect, content-copy-clear-writing
 ---
 
@@ -88,6 +89,8 @@ Ask only for missing fields.
 
 ### 2. Load and Analyze Reference
 
+0. Find the reference's license and author (a `LICENSE` file, the `license` frontmatter field, or the remote repo's license). Record it with the source URL or path for the report. If the license forbids derivatives or is absent for a remote skill, tell the user before writing.
+
 1. Read `SKILL.md`. List every file in the tree (references, scripts, assets, agents).
 2. Pull from `SKILL.md`: core intent, objective, deliverables, activation scenarios, hard constraints.
 3. Pull from each support file: role in workflow, what the agent does with it, structure worth keeping.
@@ -148,7 +151,7 @@ Before declaring done:
 - Every in-scope support file has a reinterpreted counterpart.
 - No verbatim copies. Spot-check by diffing against the reference.
 - Collision scan done, result recorded.
-- Run the repository's skill validator if one exists. Report output, pass or fail.
+- Run the skill validator: `npm run validate` in this repo (or `node scripts/validation/validate-skills.js`). In another project, run `python3 <skill-architect>/scripts/validate.py <skill-dir>` if the `skill-architect` skill is installed. If neither exists, say so in the report and check frontmatter and links by hand. Report output, pass or fail.
 - Merge mode: target's original behavior still intact. Nothing it did before is broken.
 - Reference unchanged.
 
@@ -166,8 +169,9 @@ Always output:
 6. Files excluded by scope: list with reason
 7. Collision scan: neighbors checked, result
 8. Validator output: pass/fail
-9. Deviations from this workflow: list, or "none"
-10. Final status: success/failure. On failure: failing check.
+9. Reference license and credit: source, author, license; where credit was recorded (for example, an "Adapted from <url>" line at the end of the new SKILL.md)
+10. Deviations from this workflow: list, or "none"
+11. Final status: success/failure. On failure: failing check.
 
 No success claim without this block.
 

@@ -1,0 +1,8 @@
+[
+  {"query": "Write a 1,500 word article that can rank for 'how to descale a kettle'.", "should_trigger": true},
+  {"query": "My post on email deliverability slid from page 1 to page 3 over six months. Rewrite it or redirect it?", "should_trigger": true},
+  {"query": "I have a draft ready. Before I publish, check the headings, internal links and metadata.", "should_trigger": true},
+  {"query": "Give my writer a brief for a comparison post. They need to know what the top results already cover.", "should_trigger": true},
+  {"query": "Which keywords should we target for our new accounting software, and which page should own each?", "should_trigger": false, "expected_skill": "marketing-seo-keyword-strategy"},
+  {"query": "Add JSON-LD Article markup to this page.", "should_trigger": false, "expected_skill": "marketing-seo-structured-data"}
+]

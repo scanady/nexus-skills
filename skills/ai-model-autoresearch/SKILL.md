@@ -1,17 +1,17 @@
 ---
 name: ai-model-autoresearch
 disable-model-invocation: false
-description: Design autonomous AI research systems inspired by Karpathy's autoresearch framework. Use when asked to 'set up autoresearch', 'design an autonomous training loop', 'create an AI research experiment', 'build a self-improving model pipeline', 'autonomous model training', 'autoresearch for my problem', or when the user has a problem/challenge that could benefit from autonomous iterative model training with automated evaluation. Also use when asked to 'design evaluation criteria for model training', 'create a training harness', 'set up experiment tracking for ML', or when someone wants an AI agent to autonomously explore model architectures, hyperparameters, or training strategies to solve a specific problem.
+description: 'Design autonomous AI research systems inspired by Karpathy''s autoresearch: a fixed data and evaluation harness, a single agent-editable training script, an agent program, and a logged experiment runner. Use for "set up autoresearch", "design an autonomous training loop", "let an agent iterate on my model and keep only improvements", "design the evaluation metric for an autonomous training loop", or a training harness for agent-driven experiments. Not for a production ML pipeline (ai-model-ml-pipeline) or LLM fine-tuning recipes (ai-model-post-training-expert).'
 license: MIT
 metadata:
   author: nexus-agents
-  version: "1.1.0"
+  version: "1.1.1"
   domain: ai
   triggers: autoresearch, autonomous research, autonomous training, self-improving model, iterative model training, experiment loop, automated ML research, model evaluation harness, training pipeline design, autonomous AI experiments, autoresearch framework, research automation, ML experiment design
   role: expert
   scope: design
   output-format: specification
-  related-skills: product-spec-brainstorming, engineering-quality-tdd
+  related-skills: product-spec-feature-forge, engineering-quality-tdd, ai-model-ml-pipeline
 ---
 
 # Autoresearch System Designer
@@ -60,44 +60,9 @@ The autoresearch pattern is built on a simple but powerful loop:
 
 ### Phase 0: Data Readiness (Pre-Flight)
 
-Before the autonomous loop begins, ensure the data is understood, clean, and feature-complete. This phase is human-guided — the agent does not run autonomously here. Skip this phase only when the data is already well-understood and prepared (e.g., a known benchmark dataset).
+Before the autonomous loop begins, make sure the data is understood, clean, and feature-complete. This phase is human-guided; the agent does not run autonomously here. Skip it only when the data is already well understood (for example a known benchmark). Load `references/data-readiness.md` and work through its four steps: EDA, cleansing, domain feature engineering (locked into `src/[slug]/prepare.py`), and quality gates (completeness, class balance, train/val drift, leakage scan). Assess synthetic data only if needed (see `references/data-pipeline.md` Stage 1).
 
-Load `references/data-readiness.md` for detailed guidance on each step.
-
-**Step 1 — Exploratory Data Analysis (EDA):**
-- Profile the dataset: row count, column types, cardinalities, null rates, basic statistics
-- Visualize distributions of key features and the target variable
-- Check class balance (for classification) or target distribution (for regression)
-- Compute correlation matrix between features and target — flag highly correlated feature pairs
-- Identify potential data leakage: features that are proxies for the target or derived from future information
-- Examine outliers and decide whether to clip, winsorize, or leave them
-- Check that train/validation splits have similar distributions
-
-**Step 2 — Data Cleansing:**
-- Document null handling decisions per feature (drop, impute with median/mode/zero, flag-and-impute)
-- Handle duplicates: exact duplicates (drop), near-duplicates (investigate)
-- Fix data type issues: strings that should be numeric, dates that need encoding, inconsistent categorical labels
-- Apply outlier treatment decided in EDA (clip bounds become fixed constants in `src/[slug]/prepare.py`)
-- Validate referential integrity across related features (e.g., payments_made ≤ expected_payments)
-
-**Step 2.5 — Synthetic Data Assessment (if needed):**
-- Evaluate whether synthetic data generation is needed (class imbalance, insufficient volume, privacy restrictions, missing edge cases)
-- Choose appropriate technique: SMOTE/ADASYN for imbalance, CTGAN/SDV for privacy-preserving generation, domain simulation for edge cases, augmentation for robustness
-- Validate synthetic data quality: statistical fidelity, privacy preservation, downstream utility
-- See `references/data-pipeline.md` Stage 1 for detailed synthetic data guidance
-
-**Step 3 — Domain Feature Engineering (Round 1):**
-- Create features that require business/domain knowledge and lock them into `src/[slug]/prepare.py`
-- These are features the autonomous agent should NOT experiment with — they represent ground-truth domain logic
-- See the Feature Engineering Split section below for what belongs here vs. in `src/[slug]/train.py`
-
-**Step 4 — Data Quality Gates:**
-- Minimum completeness: no feature used in training has > 5% nulls after cleansing (or document why)
-- Class balance assessment: if imbalance ratio > 10:1, document the strategy (metric choice, class weighting, oversampling)
-- Train/val distribution check: KS test or visual comparison on key features — flag drift > 0.1
-- Feature-target leakage scan: no feature has > 0.95 AUC with the target on its own (unless it's a known strong signal)
-
-**Produce:** A data readiness report summarizing EDA findings, cleansing decisions, engineered features, and quality gate results. This report informs the design of `src/[slug]/prepare.py`.
+**Produce:** A data readiness report that informs the design of `src/[slug]/prepare.py`.
 
 ### Phase 1: Problem Decomposition
 
@@ -120,7 +85,7 @@ Interview the user to understand their problem deeply before designing any compo
 The evaluation metric and harness are the most critical components. A bad metric means autonomous exploration optimizes for the wrong thing. Load `references/evaluation-design.md` for detailed guidance.
 
 **Design decisions:**
-- **Primary metric**: A single scalar that the agent optimizes (lower or higher is better). Must be vocab-size-independent and architecture-independent so changes are fairly compared.
+- **Primary metric**: A single scalar that the agent optimizes (lower or higher is better). Must be architecture-independent so changes are fairly compared (for language models, also vocabulary-size-independent, for example bits per byte).
 - **Secondary metrics**: Tracked but not optimized (e.g., peak VRAM, inference latency, parameter count).
 - **Evaluation data**: Held-out validation set, fixed across all experiments.
 - **Evaluation function**: Deterministic, fast, and included in the prepare script (read-only to the agent).
@@ -133,37 +98,13 @@ Design the complete data pipeline — from acquisition and understanding through
 
 Load `references/data-pipeline.md` for comprehensive pipeline guidance covering all four stages.
 
-**Pipeline Stages:**
-- **Stage 1 — Data Acquisition & Understanding**: Source identification, collection scripts, synthetic data generation (when needed), schema review, data dictionary, volume assessment
-- **Stage 2 — Data Preparation**: Data wrangling (reshape, merge, pivot), cleaning (nulls, outliers, types, duplicates), feature engineering (domain + derived), data integration (multi-source reconciliation)
-- **Stage 3 — Exploratory Data Analysis**: Statistical profiling, visualization generation (distributions, relationships, temporal, anomalies), pattern and correlation discovery, hypothesis testing to validate assumptions
-- **Stage 4 — Pipeline Implementation**: Translate all decisions from Stages 1–3 into the fixed `src/[slug]/prepare.py` script — constants, acquisition caching, preprocessing transforms, dataloader, evaluation harness
+**Pipeline stages:** acquisition and understanding, preparation, EDA, then implementation of everything as the fixed `src/[slug]/prepare.py` (constants, caching, transforms, dataloader, evaluation harness). Details per stage are in the reference.
 
 **Design principle:** Everything that must remain constant across experiments lives here. The agent cannot modify this file. If something should be experimentable, it belongs in the train script instead.
 
 #### Feature Engineering Split
 
-Feature engineering spans two files. The split is deliberate — it keeps domain knowledge fixed while letting the agent explore learned representations.
-
-**`src/[slug]/prepare.py` (fixed, read-only) — Domain features:**
-- Features requiring business logic or domain expertise (e.g., "policy in surrender period" flag, affordability quartile, tenure bucket)
-- Explicit interaction terms with known actuarial/domain meaning (e.g., premium_to_income_ratio)
-- Cleaning transforms: null imputation strategy, outlier clip bounds, categorical encoding scheme
-- Calendar/time-derived features (day of week, month, seasonality flags)
-- Aggregation features from transaction history (rolling averages, cumulative counts)
-
-These are locked because changing them between experiments breaks comparability — you can't tell if a metric improvement came from the model or the data.
-
-**`src/[slug]/train.py` (agent-modifiable) — Learned features:**
-- Learned embeddings for categorical features (instead of label encoding)
-- Cross-feature attention or interaction layers (letting the model discover non-obvious combinations)
-- Polynomial or higher-order feature layers within the network
-- Feature selection via learned gating or attention weights
-- Input normalization variants (layer norm, batch norm on input, learned scaling)
-
-These are safe for the agent to experiment with because they don't change the raw input data — they change how the model interprets it.
-
-**Rule of thumb:** If creating the feature requires knowing something about the business domain that isn't in the data itself, it belongs in `src/[slug]/prepare.py`. If it's a mathematical transform the model could theoretically learn, it belongs in `src/[slug]/train.py`.
+Domain features (business logic, cleaning transforms, calendar and aggregation features) are locked in `src/[slug]/prepare.py`; learned representations (embeddings, interaction layers, input normalization) live in `src/[slug]/train.py`. Rule of thumb: if creating the feature needs knowledge that is not in the data, it belongs in prepare; if the model could learn the transform, it belongs in train. Load `references/feature-engineering-split.md` for the full lists.
 
 ### Phase 4: Training Script Design
 
@@ -219,56 +160,20 @@ Load `references/program-design.md` for agent instruction patterns.
 
 ### Phase 5.5: Process Consistency Enforcement
 
-Design the enforcement layer that makes the program file operational instead of merely aspirational.
-
-**Required outputs:**
-- **Blessed runner**: a single experiment command such as `python -m [slug].run_experiment --description "..."` that becomes the only supported path for logged runs
-- **Direct-run guard**: `train.py` should require an explicit override flag or environment variable for manual debugging so autonomous work does not casually bypass the runner
-- **Workspace instructions**: a `copilot-instructions.md` or `AGENTS.md` file that says the process itself is part of the project and prohibits side probes during autoresearch
-- **File-specific instructions**: an `.instructions.md` file scoped to `src/[slug]/train.py` that reinforces one-change-per-experiment and runner-only execution
-- **Optional hooks**: if the environment supports hooks, provide a blocking rule for known bad patterns such as direct `train.py` runs or inline Python probes during autoresearch
-
-**What the runner must do:**
-- Launch exactly one logged experiment
-- Write or overwrite `output/[slug]/run.log`
-- Append one row to `output/[slug]/results.jsonl` on success and on crash
-- Stamp provenance fields such as runner name, git commit, branch, timestamp, and train-script hash when practical
-- Refresh monitoring artifacts after each run
-
-**Design principle:** skill text and markdown instructions are advisory. If you want a process that stays consistent, you must create artifacts that make the correct path the default and the incorrect path inconvenient or blocked.
+Skill text and markdown instructions are advisory, so build artifacts that make the correct path the default: a single blessed runner (`src/[slug]/run_experiment.py`) that logs every run and crash, a direct-run guard on `train.py`, workspace instructions that forbid side probes, a file-specific `.instructions.md` for `train.py`, and optional hooks. Load `references/process-enforcement.md` for what each must contain.
 
 ### Phase 6: Observability & Monitoring Setup
 
-Design the monitoring infrastructure that makes the autonomous loop transparent and manageable. Without observability, you cannot tell if the loop is making progress, wasting compute, or failing silently.
+Make the loop transparent: without it you cannot tell whether it is progressing, burning compute, or failing silently. Load `references/observability.md` for the full design. Components: experiment visualization from `results.jsonl`, circuit breakers (consecutive crashes, plateau, resource exhaustion), convergence detection with escalation stages, checkpoint management with a disk budget, resource and cost tracking, and a fairness check when the model affects people.
 
-Load `references/observability.md` for detailed guidance on all monitoring, documentation, and tracking systems.
-
-**Components:**
-- **Experiment visualization**: Script to generate metric progression charts, keep/crash rates, and resource trends from `results.jsonl`
-- **Circuit breakers**: Automated thresholds for consecutive crashes, metric plateau, and resource exhaustion — built into the experiment loop
-- **Convergence detection**: Statistical plateau detection with escalation stages (widen search → architecture pivot → simplification → back to basics)
-- **Checkpoint management**: Strategy for saving best model, current model, and periodic snapshots with disk budget
-- **Resource monitoring**: GPU utilization, throughput, disk usage tracked per experiment
-- **Cost tracking**: Estimated compute cost per experiment and cumulative spend with budget guardrails
-
-**Documentation artifacts created during preparation:**
-- **Assumptions register** (`output/[slug]/assumptions-register.md`) — Assumptions from every phase, with risk-if-wrong and validation status
-- **Decision log** (`output/[slug]/decision-log.md`) — Why each major decision was made, not just what was decided
-- **Data manifest** (`output/[slug]/data-manifest.md`) — Data sources, checksums, pull dates, transform lineage
-- **Environment manifest** (`output/[slug]/environment-manifest.json`) — Python version, CUDA version, GPU model, package versions, seeds
-
-**Documentation artifacts maintained during the loop:**
-- **Experiment journal** (`output/[slug]/experiment-journal.md`) — Qualitative observations, pattern recognition, strategy shifts at natural breakpoints
-
-**Fairness (when applicable):**
-- If the model affects people, identify protected attributes, check proxy features, measure baseline fairness, and track fairness metrics as secondary metrics throughout the loop
+Documentation artifacts: assumptions register, decision log, data manifest and environment manifest at preparation time; experiment journal during the loop (paths in `references/file-system-layout.md`).
 
 ### Phase 7: Integration & Validation
 
 Assemble all components and verify the system works end-to-end before handing it to an autonomous agent.
 
 **Validation checklist:**
-- [ ] prepare script runs without errors and produces training data + tokenizer
+- [ ] prepare script runs without errors and produces training data (plus a tokenizer for text models)
 - [ ] train script runs within the time budget and produces the primary metric
 - [ ] blessed runner executes one complete logged experiment end-to-end
 - [ ] direct invocation of `train.py` is blocked or clearly marked as manual-debug-only
@@ -290,64 +195,30 @@ Assemble all components and verify the system works end-to-end before handing it
 
 ## Reference Guide
 
-Load detailed guidance based on context:
+Load a reference at the step that needs it:
 
-| Topic | Reference | Load When |
-|-------|-----------|-----------|| Data Readiness | `references/data-readiness.md` | Running Phase 0 — EDA, cleansing, domain feature engineering, quality gates || Evaluation Metrics | `references/evaluation-design.md` | Designing the primary metric and evaluation harness |
-| Model Selection | `references/model-selection.md` | Choosing model type (ML, DL, hybrid) and specific architecture for the user's problem |
-| Data Pipeline | `references/data-pipeline.md` | Full pipeline design: acquisition, preparation, EDA, and prepare script implementation |
-| Agent Program | `references/program-design.md` | Writing the program.md agent instructions |
-| Observability & Monitoring | `references/observability.md` | Experiment visualization, circuit breakers, convergence detection, checkpoint management, documentation artifacts |
-| File System Layout | `references/file-system-layout.md` | Understanding the three-directory structure (src/, data/, output/) or confirming where any file belongs |
+| Step | Reference | Load When |
+|---|---|---|
+| Phase 0 | `references/data-readiness.md` | EDA, cleansing, domain feature engineering, quality gates |
+| Phase 2 | `references/evaluation-design.md` | Designing the primary metric and evaluation harness |
+| Phase 3 | `references/data-pipeline.md` | Full pipeline design: acquisition, preparation, EDA, prepare script |
+| Phase 3 | `references/feature-engineering-split.md` | Deciding which features go in prepare vs. train |
+| Phase 4 | `references/model-selection.md` | Choosing model type (ML, DL, hybrid) and architecture |
+| Phase 5 | `references/program-design.md` | Writing the `program.md` agent instructions |
+| Phase 5.5 | `references/process-enforcement.md` | Blessed runner, direct-run guard, workspace instructions, hooks |
+| Phase 6 | `references/observability.md` | Visualization, circuit breakers, convergence, checkpoints, documentation artifacts |
+| Phase 7, any step | `references/file-system-layout.md` | Confirming where any file belongs |
+| Handoff | `references/constraints-checklist.md` | Final review of all MUST and MUST NOT rules |
 
 ## Constraints
 
-### MUST DO
-- Run Phase 0 (Data Readiness) when working with real-world or unfamiliar data — skip only for well-known benchmarks
-- Document all data cleansing decisions before locking them into the prepare script — undocumented transforms are invisible tech debt
-- Explicitly split feature engineering between `src/[slug]/prepare.py` (domain features) and `src/[slug]/train.py` (learned features) — never leave the boundary ambiguous
-- Interview the user about their problem before designing any component — never assume the problem type or data format
-- Design the evaluation metric first, before the model or training script — the metric defines what "progress" means
-- Validate that the primary metric correlates with the user's real-world success criteria through concrete scenarios
-- Make the evaluation function deterministic — same model state must always produce the same metric value
-- Keep `src/[slug]/prepare.py` strictly read-only to the agent — it is the fixed ground truth
-- Confine all agent-modifiable code to `src/[slug]/train.py`
-- Generate a single blessed experiment command and make the program file refer only to that command
-- Create an execution wrapper that logs run metadata, captures crashes, and refreshes monitoring artifacts
-- Emit workspace-level instructions or equivalent customization that explicitly forbids side probes and points the agent to the blessed runner
-- Include a simplicity criterion in the program file — complexity costs must be weighed against metric gains
-- Set a fixed time budget per experiment so results are comparable regardless of what the agent changes
-- Design the baseline to be functional but not optimized — it should leave room for the agent to improve
-- Include crash handling guidance in the program file — fix trivial bugs, log and skip fundamental failures
-- Configure circuit breakers with explicit thresholds for consecutive crashes, metric plateau, and resource exhaustion — the loop must be able to self-diagnose pathological states
-- Generate an environment manifest before the first experiment — reproducibility requires exact environment specifications
-- Record data provenance with checksums for every data source — if the data changes, all prior experiments may be invalid
-- Maintain an assumptions register starting from Phase 0 — undocumented assumptions are invisible risks
-- Maintain a decision log capturing rationale (not just outcomes) for every major design choice
-- Include a checkpoint management strategy — save best model, current model, and periodic snapshots with disk budgets
-- Design a visualization script for results.jsonl — data that is logged but never visualized is data that is ignored
-- Stamp each logged result with enough provenance to audit how the run was launched and which code produced it, when practical
-- Evaluate fairness metrics for models that affect people — identify protected attributes, measure demographic parity or equalized odds as secondary metrics
+Review the full lists in `references/constraints-checklist.md` before handoff. The rules that matter most:
 
-### MUST NOT DO
-- Let the user skip evaluation design — a missing or poorly-designed metric makes the entire system useless
-- Allow the agent to modify the evaluation function or data pipeline — this breaks experiment comparability
-- Design metrics that depend on model vocabulary size or architecture details — metrics must be architecture-independent
-- Create a program file without explicit scope boundaries — ambiguity about what's modifiable leads to the agent breaking infrastructure
-- Omit the never-stop directive — the agent must run autonomously without asking for human confirmation
-- Use subjective or human-judged metrics as the primary optimization target — the metric must be automatically computable
-- Skip the baseline run — every experiment run must be compared against an established baseline
-- Design experiments without a results logging schema — untracked experiments are wasted compute
-- Tell the agent to use ad hoc shell probes, inline Python snippets, or off-log metric checks to choose ideas during autoresearch
-- Bundle multiple problems into one autoresearch system — each system optimizes for exactly one metric
-- Hardcode hyperparameters in `src/[slug]/prepare.py` that should be experimentable — anything the agent should tune belongs in `src/[slug]/train.py`
-- Let the agent modify data cleansing logic or domain feature definitions — these are fixed decisions from Phase 0
-- Skip EDA and data quality gates when working with real-world data — garbage in, garbage out applies double in an autonomous loop
-- Launch the autonomous loop without circuit breakers configured — an unmonitored loop can waste unlimited compute or silently fail
-- Omit the assumptions register — assumptions that are not documented cannot be validated or challenged
-- Let documentation artifacts go stale — the decision log and assumptions register must be updated as new decisions are made
-- Skip the environment manifest — without exact environment specs, results cannot be reproduced
-- Rely on the skill text alone to enforce discipline when workspace customizations, wrappers, or hooks can make the correct behavior explicit
+- Interview the user first, and design the evaluation metric before the model. The metric must be deterministic, automatically computable, architecture-independent, and checked against real-world success scenarios.
+- `src/[slug]/prepare.py` (data, domain features, evaluation, time budget) is read-only to the agent; all agent-modifiable code lives in `src/[slug]/train.py`. Split feature engineering between them explicitly.
+- One blessed runner, one results schema, a recorded baseline, a simplicity criterion, and crash handling in the program file.
+- Circuit breakers, an environment manifest, a data manifest with checksums, an assumptions register, and a decision log before the loop starts.
+- Never let the agent edit the evaluation function or data cleansing, never skip the baseline, and never rely on skill text alone when a wrapper, instruction file, or hook can enforce the process.
 
 ## Output Deliverables
 
@@ -376,4 +247,6 @@ See `references/file-system-layout.md` for the full directory structure and rati
 
 ## Knowledge Reference
 
-autoresearch, nanochat, autonomous ML research, experiment tracking, evaluation harness, bits per byte, validation loss, model architecture search, hyperparameter optimization, neural architecture search, PyTorch, training loop, gradient accumulation, learning rate scheduling, Muon optimizer, AdamW, Lion optimizer, mixed precision training, Flash Attention, BPE tokenization, experiment reproducibility, ablation studies, git-based experiment branching, wall-clock time budget, self-improving systems, Transformer, Mamba, Mamba-2, state space models, S4, Hyena, RWKV, xLSTM, RetNet, Jamba, Griffin, Mixture of Experts, MoE, Diffusion Transformer, DiT, latent diffusion, flow matching, VAE, GAN, ConvNeXt, EfficientNet, Vision Transformer, ViT, PatchTST, temporal CNN, WaveNet, Graph Neural Networks, GCN, GAT, GraphSAGE, equivariant GNN, KAN, Kolmogorov-Arnold Networks, FT-Transformer, TabNet, linear attention, sparse attention, sliding window attention, RoPE, ALiBi, exploratory data analysis, EDA, data profiling, data cleansing, data quality, feature engineering, domain features, learned features, data readiness, class imbalance, outlier treatment, null imputation, data leakage detection, train-validation distribution check, feature-target correlation, data acquisition, synthetic data generation, SMOTE, ADASYN, CTGAN, SDV, data wrangling, data integration, entity resolution, data preparation, hypothesis testing, statistical testing, Mann-Whitney U, Kolmogorov-Smirnov, chi-squared test, mutual information, visualization, correlation heatmap, distribution analysis, anomaly detection, isolation forest, DBSCAN, machine learning, XGBoost, LightGBM, CatBoost, Random Forest, logistic regression, ridge regression, support vector machine, SVM, KNN, naive Bayes, ensemble methods, stacking, bagging, boosting, gradient boosted trees, decision tree, hybrid models, model type selection, training foundation, baseline design, observability, monitoring, circuit breakers, convergence detection, plateau detection, checkpoint management, experiment journal, decision log, assumptions register, data lineage, data provenance, data manifest, environment manifest, reproducibility, cost tracking, compute budget, fairness metrics, demographic parity, equalized odds, disparate impact, bias detection, experiment visualization, metric progression, TensorBoard, Weights and Biases, MLflow, resource monitoring, GPU utilization, ARIMA, SARIMA, Prophet, exponential smoothing, ETS, VAR, N-BEATS, N-HiTS, TFT, Temporal Fusion Transformer, TimesNet, TSMixer, Informer, Autoformer, iTransformer, DeepAR, time series forecasting
+General: autoresearch, autonomous ML research, experiment tracking, evaluation harness, hyperparameter optimization, model architecture search, experiment reproducibility, ablation studies, git-based experiment branching, wall-clock time budget, EDA, data cleansing, feature engineering, class imbalance, data leakage, synthetic data (SMOTE, CTGAN), gradient boosting and tabular deep models, CNN, graph and time-series architectures, fairness metrics.
+
+LLM-pretraining branch (only when the problem is language-model training): nanochat, BPE tokenization, bits per byte, Muon, AdamW, Lion, Flash Attention, Transformer, Mamba and other state-space models, Mixture of Experts, RoPE and ALiBi.

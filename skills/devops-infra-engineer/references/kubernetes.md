@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: ghcr.io/org/app:latest
+          image: ghcr.io/org/app:1.4.2   # pin a version tag or @sha256 digest, never latest
           ports:
             - containerPort: 3000
           resources:

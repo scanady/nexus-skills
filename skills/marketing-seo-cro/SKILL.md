@@ -5,7 +5,7 @@ description: 'Audit one landing page against 13 conversion principles and return
 license: MIT
 metadata:
   author: scanady
-  version: "1.0.1"
+  version: "1.0.2"
   domain: marketing
   triggers: fix a weak headline, rewrite my call to action, find friction in my signup page, compare my page to category patterns, prioritize conversion tests, check trust signals on my page, audit above the fold, turn visitors into trials
   role: analyst
@@ -47,7 +47,7 @@ Do not skip principles. Record what works as well as what fails.
 
 ### 4. Benchmark (optional)
 
-When the page fits a category (B2B SaaS, e-commerce, fintech, design tools, and others), load `references/landing-page-patterns.md`. Compare structure, name missing elements, and list patterns worth testing. The patterns are inspiration, not measured benchmarks.
+When the page fits a category (B2B SaaS, e-commerce, fintech, design tools, and others), load `references/landing-page-patterns.md`. Compare structure, name missing elements, and list patterns worth testing. The patterns are structural inspiration, not measured benchmarks.
 
 ### 5. Write recommendations
 
@@ -67,7 +67,7 @@ Markdown report: Executive Summary, What's Working Well, Critical Issues, High-I
 |---|---|---|
 | 13 principles with detection criteria and fix patterns | `references/cro-principles.md` | Step 3, every audit |
 | Element extraction and audit checks (H1, CTAs, forms, proof, hierarchy) | `references/element-audit-framework.md` | Step 3, every audit |
-| Category patterns from well-known pages and section sequence | `references/landing-page-patterns.md` | Step 4, only when benchmarking against a page category |
+| Structural patterns by page category and section sequence | `references/landing-page-patterns.md` | Step 4, only when benchmarking against a page category |
 | Report layout | `references/report-template.md` | Step 6 |
 
 ## Handoffs
@@ -100,7 +100,7 @@ Advisory. Stay inside page-level conversion work; when the work belongs to a nei
 - Give generic advice such as "make it clearer"; write the replacement copy.
 - Recommend a change without its reason.
 - Skip principles or report only problems.
-- Present vendor marketing figures from the patterns reference as verified or as targets.
+- Quote a competitor's figures unless the user supplied them or you opened the page this session; date any such figure.
 - Design event tracking, size tests, or rewrite the whole page's copy; hand those off (below).
 
 ## Output Checklist

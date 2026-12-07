@@ -22,12 +22,10 @@ my-agent/
 │   └── memory.py            # Learn from user feedback
 ├── storage/
 │   ├── __init__.py
-│   └── notion_sync.py       # Or sheets_sync.py / supabase_sync.py
+│   └── notion_sync.py       # Notion storage
 ├── data/
 │   └── feedback.json        # User decision history (auto-updated)
 ├── .env.example
-├── setup.py                 # One-time DB/schema creation
-├── enrich_existing.py       # Backfill AI scores on old rows
 ├── requirements.txt
 └── .github/
     └── workflows/
@@ -35,11 +33,5 @@ my-agent/
 ```
 
 ## Adapting the Layout
-
-| Storage choice | Replace `notion_sync.py` with |
-|---|---|
-| Google Sheets | `sheets_sync.py` |
-| Supabase | `supabase_sync.py` |
-| Local SQLite | `sqlite_sync.py` |
 
 Add one file per data source under `scraper/sources/`. Name it after the source (e.g., `hackernews.py`, `github_trending.py`).

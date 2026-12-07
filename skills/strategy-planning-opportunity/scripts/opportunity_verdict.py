@@ -5,10 +5,11 @@ Usage:
     python3 opportunity_verdict.py --input scores.json [--format md|json]
     python3 opportunity_verdict.py --input - < scores.json
     python3 opportunity_verdict.py --sample
+    python3 opportunity_verdict.py --weights
 
 Pipeline:
   1. Weighted score 0-100 from the 9 rubric dimensions and the profile weights
-     (venture | bootstrapped | micro). Same weights as references/scoring-rubric.md.
+     (venture | bootstrapped | micro). Print them with --weights.
   2. Base decision from the score band, stage, and goal.
   3. Veto gates (non-compensatory). One weak load-bearing dimension caps the decision,
      whatever the average. Gates only lower a decision, never raise it.
@@ -48,7 +49,7 @@ DIMENSIONS = {
     "portfolio": "Portfolio fit and opportunity cost",
 }
 
-# Percent weights per profile. Each row sums to 100. Mirrors references/scoring-rubric.md.
+# Percent weights per profile. Each row sums to 100. Single source of truth; `--weights` prints the table.
 WEIGHTS = {
     "venture":      {"pain": 15, "market": 15, "distribution": 15, "monetization": 15, "defensibility": 10,
                      "timing": 10, "fit": 10, "execution": 5, "portfolio": 5},
@@ -294,7 +295,15 @@ def main(argv):
     ap.add_argument("--input", help="Path to spec JSON, or '-' for stdin")
     ap.add_argument("--sample", action="store_true", help="Run the embedded sample")
     ap.add_argument("--format", choices=("md", "json"), default="md")
+    ap.add_argument("--weights", action="store_true", help="Print the weight table per profile (single source of truth)")
     args = ap.parse_args(argv)
+
+    if args.weights:
+        print("| Dimension | Venture-Scale | Bootstrapped / Cash Flow | Micro / Side Project |")
+        print("|---|---:|---:|---:|")
+        for key, label in DIMENSIONS.items():
+            print(f"| {label} | " + " | ".join(f"{WEIGHTS[p][key]}%" for p in ("venture", "bootstrapped", "micro")) + " |")
+        return 0
 
     if args.sample:
         spec = SAMPLE

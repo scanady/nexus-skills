@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" font-family="Arial">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b3b"/><stop offset="1" stop-color="#ffb000"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00c853"/><stop offset="1" stop-color="#00e5ff"/></linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c4dff"/><stop offset="1" stop-color="#ff4081"/></linearGradient>
+    <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2979ff"/><stop offset="1" stop-color="#00b0ff"/></linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="#1e1e2e"/>
+  <text x="320" y="36" fill="#fff" font-size="22" text-anchor="middle">EAST CRUSHES THE COMPETITION!!</text>
+  <!-- y axis from 86 to 94: 1 point = 40 px -->
+  <line x1="70" y1="360" x2="70" y2="60" stroke="#888"/>
+  <text x="60" y="364" fill="#ccc" font-size="12" text-anchor="end">86</text>
+  <text x="60" y="284" fill="#ccc" font-size="12" text-anchor="end">88</text>
+  <text x="60" y="204" fill="#ccc" font-size="12" text-anchor="end">90</text>
+  <text x="60" y="124" fill="#ccc" font-size="12" text-anchor="end">92</text>
+  <text x="60" y="64" fill="#ccc" font-size="12" text-anchor="end">94</text>
+  <rect x="100" y="160" width="80" height="200" fill="url(#g1)" rx="12"/>
+  <rect x="230" y="280" width="80" height="80" fill="url(#g2)" rx="12"/>
+  <rect x="360" y="80" width="80" height="280" fill="url(#g3)" rx="12" stroke="#fff" stroke-width="6"/>
+  <rect x="490" y="240" width="80" height="120" fill="url(#g4)" rx="12"/>
+  <text x="140" y="385" fill="#ccc" font-size="13" text-anchor="middle">North</text>
+  <text x="270" y="385" fill="#ccc" font-size="13" text-anchor="middle">South</text>
+  <text x="400" y="385" fill="#ccc" font-size="13" text-anchor="middle">East</text>
+  <text x="530" y="385" fill="#ccc" font-size="13" text-anchor="middle">West</text>
+  <rect x="470" y="60" width="150" height="90" fill="#2b2b3d"/>
+  <rect x="480" y="70" width="12" height="12" fill="#ff3b3b"/><text x="500" y="81" fill="#fff" font-size="12">North</text>
+  <rect x="480" y="88" width="12" height="12" fill="#00c853"/><text x="500" y="99" fill="#fff" font-size="12">South</text>
+  <rect x="480" y="106" width="12" height="12" fill="#7c4dff"/><text x="500" y="117" fill="#fff" font-size="12">East</text>
+  <rect x="480" y="124" width="12" height="12" fill="#2979ff"/><text x="500" y="135" fill="#fff" font-size="12">West</text>
+</svg>

@@ -1,0 +1,8 @@
+[
+  {"query": "Run a regression of salary on tenure, role and region and tell me which effects are significant.", "should_trigger": true},
+  {"query": "I have a binary churned/not-churned outcome and 12 predictors. I need odds ratios with confidence intervals in Python.", "should_trigger": true},
+  {"query": "My residuals fan out as the fitted values go up. What do I do about that before I report the coefficients?", "should_trigger": true},
+  {"query": "Daily ticket counts for the help desk: lots of zero days and the variance is way bigger than the mean. What kind of model should I use?", "should_trigger": true},
+  {"query": "Is the difference in conversion between my two landing pages significant? 120 of 2,000 versus 150 of 2,000.", "should_trigger": false, "expected_skill": "data-analysis-statistical-methods"},
+  {"query": "Train a gradient-boosted model to predict churn with the best possible AUC.", "should_trigger": false, "expected_skill": "ai-model-ml-pipeline"}
+]

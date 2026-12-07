@@ -1,0 +1,32 @@
+[
+  {
+    "query": "I want to message founders of seed-stage fintechs on LinkedIn about our bookkeeping service. Write me a 3-step sequence.",
+    "should_trigger": true
+  },
+  {
+    "query": "I met a VP of Ops at a conference last week. Draft a short follow-up email that gets me a call.",
+    "should_trigger": true
+  },
+  {
+    "query": "Nobody replies to my cold emails. Here's my current one; rewrite it so it feels less salesy.",
+    "should_trigger": true
+  },
+  {
+    "query": "A lead went quiet after two emails from me. What's a good last message to send?",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a short email to a few trade-site editors asking if they'd cite our new research report, with one follow-up.",
+    "should_trigger": true
+  },
+  {
+    "query": "Draft a six-email onboarding drip for new free-trial users.",
+    "should_trigger": false,
+    "expected_skill": "content-copy-email-sequences"
+  },
+  {
+    "query": "Write a LinkedIn post announcing our seed round.",
+    "should_trigger": false,
+    "expected_skill": "marketing-content-linkedin-writer"
+  }
+]

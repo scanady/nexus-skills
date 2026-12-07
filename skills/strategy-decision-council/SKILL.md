@@ -4,13 +4,13 @@ disable-model-invocation: true
 description: Convene a four-voice council for ambiguous decisions, tradeoffs, and go/no-go calls. Use when multiple valid paths exist and you need structured disagreement before choosing. Trigger when a user says "help me decide", "second opinion", "what would you choose", "should I", "go/no-go", "multiple perspectives", "I'm torn between", "tradeoff analysis", or when facing decisions like monorepo vs polyrepo, ship now vs hold, or scope vs speed tradeoffs.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: strategy
   triggers: help me decide, second opinion, what would you choose, should I, go/no-go, I'm torn between, tradeoff analysis, multiple perspectives, ambiguous decision, decision council, dissent, ship now or hold
   role: specialist
   scope: analysis
   output-format: report
-  related-skills: strategy-critical-reasoning, strategy-frameworks-mckinsey-brief, product-strategy-validator
+  related-skills: strategy-critical-reasoning, strategy-decision-interrogator, strategy-outcome-design
 ---
 
 # Council
@@ -48,10 +48,10 @@ Examples:
 | --- | --- |
 | Verifying whether output is correct | `strategy-critical-reasoning` |
 | Breaking a feature into implementation steps | `engineering-dev-writing-plans` |
-| Designing system architecture | just execute directly |
-| Reviewing code for bugs or security | `engineering-quality-requesting-review` |
-| Straight factual questions | just answer directly |
-| Obvious execution tasks | just do the task |
+| Designing a system end to end (not choosing between options) | `engineering-arch-system-designer` |
+| Reviewing finished work or code for defects | `engineering-quality-critique-panel` |
+| Stress-testing one position, not comparing paths | `strategy-critical-reasoning` |
+| Straight factual questions, or an obvious answer | answer directly |
 
 ## Roles
 
@@ -95,6 +95,8 @@ Before reading other voices, write down:
 Do this first so the synthesis does not simply mirror the external voices.
 
 ### 4. Launch three independent voices in parallel
+
+If subagents are unavailable, run the three voices sequentially as separate, clearly bounded passes, each written from only the question and compact context. Tell the user independence is reduced, and treat the Architect's anchoring risk as higher when weighing the verdict.
 
 Each subagent gets:
 - the decision question
@@ -167,7 +169,7 @@ Keep it scannable on a phone screen.
 ## Persistence Rule
 
 Only persist a decision when it materially changes something real:
-- Update the relevant issue, ticket, or doc directly if the decision changes active execution truth
+- Ask the user before writing to any issue, ticket, or doc, even if the decision changes active execution truth
 - Store durable lessons in your project's knowledge base or session notes if applicable
 - Do not auto-persist every council outcome
 
@@ -206,21 +208,21 @@ Adversarial collaboration, pre-mortem analysis, red teaming, steel manning, anch
 ## Related Skills
 
 - `strategy-critical-reasoning` — adversarial challenge and evidence audit for a single position
-- `strategy-frameworks-mckinsey-brief` — formalize the outcome when the decision becomes a strategic brief
-- `product-strategy-validator` — run a product diagnostic before convening a council on a feature or build decision
+- `strategy-decision-interrogator` — one-question-at-a-time pressure test when the decision is not yet framed
+- `strategy-outcome-design` — define the outcome and success measure before choosing between paths
 
 ## Example
 
 Question:
 
 ```text
-Should we ship ECC 2.0 as alpha now, or hold until the control-plane UI is more complete?
+Should we roll the new checkout out behind a feature flag to 10% of users first, or ship it to everyone at once?
 ```
 
 Likely council shape:
-- Architect pushes for structural integrity and avoiding a confused surface
-- Skeptic questions whether the UI is actually the gating factor
-- Pragmatist asks what can be shipped now without harming trust
-- Critic focuses on support burden, expectation debt, and rollout confusion
+- Architect pushes for a clean rollback path and one consistent surface
+- Skeptic questions whether a 10% sample is large enough to learn anything
+- Pragmatist asks what can ship now without harming trust
+- Critic focuses on support burden, mixed-state bugs, and rollout confusion
 
 The value is not unanimity. The value is making the disagreement legible before choosing.

@@ -5,7 +5,6 @@
     "engineering-arch-architecture-decision-records",
     "engineering-arch-design-reviewer",
     "engineering-arch-legacy-modernizer",
-    "engineering-arch-principle-engineer",
     "engineering-arch-system-designer",
     "engineering-dev-data-scraper",
     "engineering-dev-writing-plans",
@@ -13,7 +12,6 @@
     "engineering-quality-code-simplifier",
     "engineering-quality-critique-panel",
     "engineering-quality-receiving-review",
-    "engineering-quality-requesting-review",
     "engineering-quality-tdd"
   ]
 }

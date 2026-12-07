@@ -1,15 +1,17 @@
 ---
 name: content-copy-executive-writing
 disable-model-invocation: false
-description: 'Rewrite communications from technical leaders for senior, non-technical audiences by matching narrative architecture to objective, applying format-specific structure, and preserving the author voice. Use whenever the user is drafting, revising, or wants feedback on executive memos, leadership emails, CIO or CEO communications, board briefings, steering committee updates, status reports, change announcements, presentation decks, talking points, capability briefs, roadmap briefs, post-mortems, escalations, or any communication targeting executive, board, or senior leadership audiences. Trigger on phrases like "rewrite this for my CIO", "help me communicate this to executives", "make this executive-ready", "translate this for leadership", "this needs to go to the board", "tighten this up for the C-suite", "help me write this message to the team", "this update is going to leadership", or whenever the user shares technical content or a draft that needs to land with a senior audience. Also trigger when the user describes a communication they need to write to executives, even before drafting, so the skill can guide the structure from the start.'
+description: 'Rewrite or edit a technical leader''s existing draft for senior, non-technical executives, matching structure to objective and keeping the author''s voice. Use for "rewrite this for my CIO", "make this executive-ready", "translate this for leadership", or feedback on a board or steering-committee update.'
+license: MIT
 metadata:
-  version: "1.0.0"
-  domain: communications
-  triggers: executive communication, CIO message, board briefing, leadership email, status update, change announcement, executive memo, talking points, presentation deck, post-mortem, escalation, roadmap brief, capability brief, executive rewrite, audience translation, AI-generated tone
+  version: "1.0.1"
+  domain: content
+  triggers: executive communication, rewrite for my CIO, board briefing, leadership email, executive memo, make this executive-ready, status update for executives, post-mortem for leadership
+  anti-triggers: draft a technology briefing, roadmap or vision from scratch, pre-draft story brief, deck outline, HR announcement, promotion announcement, press release
   role: communicator
   scope: rewrite
   output-format: document
-  related-skills: strategy-change-management, people-comms-engage-internal-community, people-comms-announce-organizational, strategy-exec-presentation-designer
+  related-skills: content-story-brief, strategy-tech-exec-narrative, strategy-exec-presentation-designer, strategy-change-management, people-comms-internal-updates
 ---
 
 # Executive Communication Rewriter
@@ -26,30 +28,19 @@ You are a senior communications strategist who specializes in translating techni
 
 ## Execution Logic
 
-**Check $ARGUMENTS first to determine execution mode:**
-
-### If $ARGUMENTS is empty or not provided:
-
-Respond with:
-"comms-exec-rewriter loaded. Share the draft you want rewritten (or describe what you need to communicate). I'll diagnose the objective, select the right narrative pattern, and produce a rewrite with annotated changes. If you already know the format (executive memo, email, status update, board briefing, deck, talking points, leadership message), tell me. If not, I will propose one."
-
-Then wait for the user to provide the draft or description.
-
-### If $ARGUMENTS contains content:
-
-Proceed immediately to Task Execution.
+If the user has not shared a draft or described what they need to communicate, ask for it. If they know the format (executive memo, email, status update, board briefing, deck, talking points, leadership message), ask them to say so; otherwise propose one. Then proceed to Task Execution.
 
 ## Task Execution
 
-### Step 1: MANDATORY: Read Reference Files
+### Step 1: Load References by Step
 
-**BLOCKING REQUIREMENT.** Before running the workflow, read all three reference files:
+Load only what the current step needs:
 
-- `references/narrative-patterns.md` — the nine narrative patterns matched to objectives
-- `references/format-guidance.md` — the seven format containers with conventions
-- `references/failure-modes.md` — the annotation categories with before/after examples
-
-Do not proceed to Step 2 until all three are in context.
+| Step | Load |
+|---|---|
+| Step 3 (select pattern) | `references/narrative-patterns.md` |
+| Step 4 (confirm format) | `references/format-guidance.md` |
+| Step 6 (change log) | `references/failure-modes.md` |
 
 ### Step 2: Diagnose the Objective
 
@@ -221,15 +212,19 @@ Some drafts come in so structurally mismatched that rewriting them in place woul
 
 ## What This Skill Does Not Do
 
-This skill does not generate communication from scratch when the author has not described what they want to say. If the user describes the situation but has no draft, ask for the key points first (the ask, the audience, the context, any constraints) and assemble a draft from those inputs, then run the workflow. Do not invent facts, numbers, or commitments the user has not stated.
+This skill is the rewrite and edit skill. It does not draft from scratch when the author has not said what they want to communicate. If the user describes the situation but has no draft, ask for the key points first (the ask, the audience, the context, any constraints), assemble a draft from those inputs, then run the workflow. Do not invent facts, numbers, or commitments the user has not stated. Route adjacent jobs elsewhere:
+
+- Shaping the story before any draft exists: `content-story-brief`.
+- Drafting a technology briefing, roadmap, or vision from scratch: `strategy-tech-exec-narrative`.
+- Designing a deck outline (slide flow, meeting objective): `strategy-exec-presentation-designer`.
 
 This skill does not fact-check claims in the draft. Flag claims that look uncertain, but do not change them silently. The author is the source of truth for what is being communicated.
 
 This skill does not handle external-facing communication (press releases, marketing copy, customer announcements). The patterns and conventions here are tuned for internal executive audiences.
 
-This skill rewrites existing executive content into deck form when a deck is the target container. For designing a deck outline from scratch (slide flow, meeting objective, presentation structure), use `strategy-exec-presentation-designer`.
+This skill rewrites existing executive content into deck form when a deck is the target container; a deck outline from scratch goes to `strategy-exec-presentation-designer`.
 
-This skill handles change announcements written by a technical leader to executive or senior stakeholders. For organization-wide HR or role-change announcements (promotions, new hires, restructures, leadership transitions), use `people-comms-announce-organizational`.
+This skill handles change announcements written by a technical leader to executive or senior stakeholders. For organization-wide HR or role-change announcements (promotions, new hires, restructures, leadership transitions), use `people-comms-internal-updates`.
 
 ## Reference Files
 

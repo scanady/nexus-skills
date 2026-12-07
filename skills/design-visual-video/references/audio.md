@@ -36,7 +36,7 @@ Gemini voices: whether each reads as a woman's or a man's voice, and its publish
 
 Other providers (`--provider` or `EXPLAINER_TTS_PROVIDER`):
 - `elevenlabs`: exact word timings from the provider. Needs your own ElevenLabs key and voice id. Use it only when the user asks or has already configured it.
-- `edge`: free Microsoft Edge voices with exact word timings (e.g. `en-US-AndrewMultilingualNeural`, `en-US-AvaMultilingualNeural`). The endpoint is unofficial and can break. Use it only when the user wants zero TTS cost.
+- `edge`: free Microsoft Edge voices with exact word timings (e.g. `en-US-AndrewMultilingualNeural`, `en-US-AvaMultilingualNeural`). The endpoint is unofficial: it can break, and Microsoft's terms may not allow its use in a product or for commercial output. Use it only when the user wants zero TTS cost, and tell them this first.
 - `silent`: silent clips of estimated length. Use it for a free animatic before any paid voice, and as the fallback when voice generation is blocked.
 - Any other OpenRouter speech model works through `--model` (e.g. `openai/gpt-4o-mini-tts-2025-12-15`, `minimax/speech-2.8-hd`). Voice names differ per model.
 

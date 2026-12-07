@@ -1,0 +1,8 @@
+[
+  {"query": "My extraction prompt returns valid JSON about 90% of the time. How do I get it to 99%+?", "should_trigger": true},
+  {"query": "Here's the system prompt for our legal intake bot; it ignores the refusal rules half the time. Can you tighten it and build a test set?", "should_trigger": true},
+  {"query": "The same prompt works great on Claude but gets weird results on Gemini. How do I port it?", "should_trigger": true},
+  {"query": "I want the model to reason step by step before answering but only show the final answer. How should I structure that?", "should_trigger": true},
+  {"query": "Design the retrieval pipeline and reranking for our RAG chatbot over internal wikis.", "should_trigger": false, "expected_skill": "ai-rag-architect"},
+  {"query": "Review my SKILL.md description so the agent picks the skill up more reliably.", "should_trigger": false, "expected_skill": "skill-architect"}
+]

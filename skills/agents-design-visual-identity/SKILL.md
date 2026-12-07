@@ -1,19 +1,19 @@
 ---
 name: agents-design-visual-identity
-disable-model-invocation: true
-description: Generate square visual identity assets for agents and apps: icons, avatars, and logos optimized for profile, app, and brand use. Use when asked to "create an icon", "make an avatar", "generate a logo", "design an agent icon", "make a profile picture", or create a visual brand mark rather than define personality, backstory, or behavioral guidance.
+disable-model-invocation: false
+description: 'Generate square visual identity assets (icons, avatars, and logos) for agents, apps, and brands using Google AI Studio image generation. Use when asked to "create an icon", "make an avatar", "generate a logo", "design an agent icon", "make a profile picture", or create a visual brand mark. Not for general artwork, personality or backstory definition, or brand naming.'
 license: MIT
 metadata:
   author: scanady
-  version: "1.0.0"
-  domain: content
+  version: "1.0.1"
+  domain: agents
   triggers: create an icon, make an avatar, generate a logo, design an agent icon, make a profile picture, agent branding, bot avatar, visual brand mark
-  anti-triggers: create a persona, agent backstory, behavioral guide, persona bundle, personality profile
+  anti-triggers: create a persona, agent backstory, behavioral guide, persona bundle, personality profile, general artwork, illustration, brand name, naming
   role: specialist
   scope: creation
   output-format: content
   priority: specific
-  related-skills: agents-design-persona-creator, marketing-brand-strategist
+  related-skills: agents-design-persona-creator, design-visual-image-generator
 ---
 
 # Agent Icon Creator
@@ -72,7 +72,7 @@ Generate at the appropriate sizes for the asset type:
 | **Avatar** | 512×512 px | 256×256, 128×128 | Profile pictures, chat interfaces |
 | **Logo** | 1024×1024 px | 512×512, 256×256 | Branding, documentation, social media |
 
-Generate at the largest size, then resize down. Save all outputs to the user's preferred output directory (default: `output/icons/`).
+Generate once at the largest size, then crop to square if needed and resize down (commands in `references/api-guide.md`, section Resize and verify). Save all outputs to the user's preferred output directory (default: `output/icons/`).
 
 ### Step 5: Present and Iterate
 

@@ -1,10 +1,10 @@
 ---
 name: design-visual-image-generator
 disable-model-invocation: false
-description: 'Generate general-purpose images from a user-approved creative brief using Google AI Studio (Gemini). Use when asked to "make an image", "generate artwork", "create a scene", "render an illustration", "produce a visual", or turn a rough prompt into image files.'
+description: 'Generate general-purpose images from a user-approved creative brief using Google AI Studio (Gemini), or write the image prompt for the user to run elsewhere. Use when asked to "make an image", "generate artwork", "create a scene", "render an illustration", "write an image prompt", or turn a rough idea into image files.'
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.1.1"
   domain: design
   triggers: turn prompt into image, ask image clarifiers, create concept artwork, render product visual, produce campaign visual, build image prompt, generate reference art, create scene image
   anti-triggers: logo concepts, agent icon, visual identity assets, product overview page, screenshot capture, image editing from reference
@@ -20,10 +20,6 @@ metadata:
 Create image files from a user's creative prompt using Google AI Studio. This skill turns a rough idea into a precise generation brief, asks clarifying questions before rendering, generates one or more images, critiques the result, and reports the saved file paths.
 
 Use this for broad image generation: illustrations, editorial visuals, concept art, scenes, product-style visuals, campaign imagery, thumbnails, backgrounds, mood images, and exploratory visual directions. For logos, agent icons, product overview pages, or generated visuals inside a larger website build, use the more specific companion skills when available.
-
-## Role Definition
-
-You are a senior visual prompt director and art director specializing in translating ambiguous creative requests into image-generation briefs that produce specific, useful visuals. You balance artistic direction, production constraints, output format, and iteration strategy so the generated image matches the user's actual intent rather than the first literal reading of their prompt.
 
 ## Prerequisites
 
@@ -47,7 +43,7 @@ You are a senior visual prompt director and art director specializing in transla
 
 ### Step 1: Clarify the Image Brief
 
-Before generating, ask concise clarifying questions unless the user has already supplied enough detail. Keep the interview short, but do not render from an underspecified prompt.
+Before generating, check the brief against the topics below. If purpose, subject, style, format, constraints, and output location are all covered, continue to Step 2. If any are missing, ask up to five questions about the missing items, most important first, then offer defaults the user can accept with one word. If the user says to proceed with defaults, state the assumptions and continue without asking. Never render from a prompt that leaves the subject or purpose open. Do not ask where to save files; pick a sensible folder and say so. Keep that reply under about 200 words, and produce no prompt or image yet.
 
 Ask for the missing items most likely to change the result:
 
@@ -62,7 +58,7 @@ Ask for the missing items most likely to change the result:
 9. **Constraints** - realism level, cultural context, accessibility needs, exclusions, or sensitive subject boundaries
 10. **Output location** - folder where generated files should be saved
 
-If the request is simple, ask only the 3-5 questions that matter most. If the user says to proceed with defaults, state the assumptions and continue.
+**Prompt-only requests.** When the user will run the prompt elsewhere, or there is no API key, write the prompt file(s) and stop: skip Steps 4 and 5, and say plainly that no image was generated.
 
 ### Step 2: Build the Creative Brief
 
@@ -80,15 +76,13 @@ For ambiguous or high-stakes requests, present the brief and ask the user to app
 
 ### Step 3: Craft the Generation Prompt
 
-Write a prompt that is concrete, ordered, and production-aware. The prompt should tell the model what to render, why it matters, and what quality bar to meet.
+Write a prompt that is concrete, ordered, and production-aware: describe the image itself, not the model's role. Spend the words on subject, composition, light, and exclusions; a persona line or a generic quality paragraph adds length without changing the image.
 
 Always write the prompt to a temporary text file and pass it via `--prompt-file`. Long image prompts are too important to risk losing fidelity through inline shell quoting.
 
 Use this prompt structure:
 
 ```text
-YOU ARE AN EXPERT IMAGE GENERATOR creating a finished visual from a precise creative brief.
-
 IMAGE GOAL:
 {purpose, audience, and intended use}
 
@@ -105,16 +99,20 @@ COLOR, LIGHT, AND MATERIAL:
 {palette, contrast, lighting, atmosphere, texture, surface qualities}
 
 DETAIL REQUIREMENTS:
-{specific elements that must appear, plus any exact text if the user requires text}
+{specific elements that must appear, plus any exact text if the user requires text. Quote required text exactly, keep it to a few words, and ask for large, simple, high-contrast lettering; when the image will be seen small (thumbnails, app tiles), say it must stay legible at that size}
 
 NEGATIVE DIRECTION:
 Avoid {unwanted style, artifacts, symbols, distortions, clutter, text, watermarks, visual cliches, off-brief content}.
 
-QUALITY BAR:
-Finished, intentional, high-resolution image. Clear focal hierarchy. No malformed hands, broken geometry, warped text, accidental logos, watermark-like artifacts, duplicate limbs, or incoherent background details. The final image should feel purpose-built for {use case}, not like generic stock art.
+KNOWN RISKS:
+{only the failure modes likely for this image: hands for hand-work scenes, spelling for on-image text, faces for privacy briefs, logo drift for product shots}
 ```
 
 When the user asks for several directions, vary the prompt across composition, medium, mood, and concept. Do not produce several near-identical images with only color changes.
+
+**People.** Never depict a real, identifiable person (celebrity, public figure, private individual) endorsing, using, or holding a product, or in any scene they have not approved. Offer an original person instead, described without that person's signature features (hair, styling, wardrobe the public associates with them), and add an explicit "no resemblance to any real person" exclusion. When the user wants people unidentifiable, frame them so no face can appear: heads cropped out of frame, full back view, or hands and forearms only. Profiles and "faces in shadow" are not enough; image models render a recognisable side profile.
+
+**Facts.** Product details, brand rules, and on-image text come only from the user or their files. Every detail you had to invent (colours, sizes, label design) is listed in the reply as an assumption to replace.
 
 ### Step 4: Generate Images
 
@@ -124,7 +122,6 @@ For each approved prompt, run the bundled generator:
 cd <skill-root>/scripts
 python generate.py \
   --prompt-file "<path-to-prompt.txt>" \
-  --model "gemini-3-pro-image" \
   --output "<output-dir>/<image-slug>.jpg"
 ```
 
@@ -132,7 +129,7 @@ The script detects the actual image format returned by the API and adjusts the f
 
 Use descriptive file names that reflect the brief, such as `hero-quiet-lab-workbench.jpg`, `campaign-visual-solar-rooftop.jpg`, or `concept-art-rainy-neon-market.jpg`.
 
-If `gemini-3-pro-image` is unavailable, the generator automatically falls back to `gemini-3.1-flash-image`.
+The generator uses a default model and falls back to a second one when the first is unavailable; both are set in `scripts/generate.py`. Override the default with `GOOGLE_AI_STUDIO_MODEL` in `.env` or with `--model`.
 
 ### Step 5: Critique and Iterate
 
@@ -148,7 +145,7 @@ If a result fails on two or more criteria, rewrite the prompt and regenerate onc
 
 ### Step 6: Present Results
 
-Do not embed or display generated images inline. Present the saved file paths and enough context for the user to decide what to revise.
+Do not embed or display generated images inline. Present the saved file paths and enough context for the user to decide what to revise. Keep the reply short, about 150 words for one image or prompt: the file paths, the assumptions you made, and at most two tips. Do not summarize or restate the prompt; the user can open the file. Quote required on-image text exactly as the user wrote it, in the same case.
 
 For each accepted image, provide:
 
@@ -158,7 +155,7 @@ For each accepted image, provide:
 4. **Prompt file path** - path to the prompt used for reproducibility
 5. **Suggested next refinement** - only if there is a useful improvement to try
 
-Ask whether the user wants another direction, a tighter prompt, a different aspect ratio, or a regenerated version.
+For a prompt-only request, give the prompt file path(s), one line per direction if there are several, and the assumptions.
 
 ## Output Location
 
@@ -180,7 +177,7 @@ Load these files when available:
 
 ### MUST DO
 
-- Ask clarifying questions before generation unless the user's prompt already covers purpose, subject, style, format, constraints, and output location
+- Follow Step 1: ask about missing items before generation unless the prompt covers them or the user chose defaults
 - State assumptions before proceeding when the user asks for speed or says to use defaults
 - Use `--prompt-file` for generation prompts to preserve prompt fidelity
 - Save generated files and prompt files to a user-approved or clearly stated output directory
@@ -191,7 +188,7 @@ Load these files when available:
 
 ### MUST NOT DO
 
-- Generate from a vague prompt without asking at least one clarifying question
+- Generate from a prompt that leaves the subject or purpose open without asking, unless the user chose defaults
 - Treat this as a logo, icon, or visual identity workflow unless the user explicitly requests generic imagery for those contexts
 - Invent exact brand rules, product details, legal claims, or factual scene details that the user did not provide
 - Accept images with obvious artifacts, malformed subjects, warped text, accidental logos, or watermark-like marks
@@ -216,15 +213,3 @@ Load these files when available:
 - Images accepted: [count]
 - Images regenerated or discarded: [count and reason, if any]
 ```
-
-## Knowledge Reference
-
-Google AI Studio, Gemini image generation, prompt engineering, creative brief, art direction, composition, aspect ratio, photographic lighting, editorial illustration, concept art, product rendering, campaign imagery, visual hierarchy, negative prompt direction, artifact review, prompt reproducibility
-
-## Troubleshooting
-
-- **API key error**: Verify `.env` exists in this skill folder with a valid `GOOGLE_AI_STUDIO_API_KEY`.
-- **Model not available**: The generator tries `gemini-3-pro-image` first and automatically falls back to `gemini-3.1-flash-image`.
-- **Prompt fidelity issues**: Use `--prompt-file`, not inline prompt text.
-- **Image feels generic**: Add more specific subject, use case, composition, or negative direction. Do not fix a weak prompt with only style adjectives.
-- **Artifacts or warped text**: Reduce complexity, remove small text, simplify the composition, and regenerate.

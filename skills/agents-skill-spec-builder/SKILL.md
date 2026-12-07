@@ -1,13 +1,13 @@
 ---
 name: agents-skill-spec-builder
 disable-model-invocation: true
-description: Create complex, multi-phase workflow skills using specification-driven decomposition with typed steps, explicit state, and verification. Use when the user needs a skill with structured control flow, branching, iteration, parallel execution, or subagent composition — not a simple single-prompt skill. Use when asked for a "workflow skill", "multi-step skill", "skill with branching", "skill with parallel steps", "complex skill", or when a skill request implies long-horizon orchestration that benefits from explicit state management and typed operations.
+description: "Create complex multi-phase workflow skills by decomposing the goal into steps with explicit state and verification. Use when asked for a workflow skill, multi-step skill, or a skill with branching, iteration, parallel steps, or subagents; not for simple single-prompt skills."
 license: MIT
 metadata:
   author: scanady
-  version: "1.0.0"
+  version: "1.0.1"
   domain: agents
-  triggers: workflow skill, multi-step skill, multi-phase skill, complex skill, structured skill, skill with branching, skill with iteration, skill with parallel steps, skill with control flow, skill with typed steps, skill with verification, skill with state management, composable skill, orchestration skill, long-horizon skill, spec-driven skill, skill with subagents
+  triggers: workflow skill, multi-step skill, complex skill, skill with branching, skill with parallel steps, skill with subagents, skill with verification, long-horizon skill
   role: architect
   scope: design
   output-format: specification
@@ -64,7 +64,7 @@ If the user's proposed name conflicts with the taxonomy, propose the closest val
 
 ### 2. Decompose the Goal into a Workflow Specification
 
-Translate the user's goal into a structured sequence of typed operations. This specification is the intermediate design artifact — it defines how the skill will work before any files are written. Load `references/workflow-constructs.md` for the full vocabulary.
+Translate the user's goal into a structured sequence of typed operations. The step types, `save_as`, `call`, and `parallel` are a planning notation: skills run as prose, with no runtime executing this notation. Use it to find missing inputs, state, and checks, then translate every constraint that matters into plain instructions in the final skill. This specification is the intermediate design artifact — it defines how the skill will work before any files are written. Load `references/workflow-constructs.md` for the full vocabulary.
 
 **2a. Identify step types for each operation:**
 
@@ -216,7 +216,7 @@ If any check fails, revise the skill to match the specification before deliverin
 
 Present the completed skill with:
 1. The built skill directory — ready to install and invoke
-2. The workflow specification used to construct it (for future modification)
+2. The workflow specification used to construct it, saved inside the built skill as `references/workflow-spec.md` (for future modification), with the variable dependency graph as its last section
 3. A verification summary showing the skill covers the user's stated goal
 
 Offer:
@@ -242,7 +242,7 @@ Load `references/specification-patterns.md` for ready-to-use templates covering 
 
 | Topic | Reference | Load When |
 |-------|-----------|-----------|
-| Typed workflow constructs | `references/workflow-constructs.md` | Always — designing any workflow specification |
+| Typed workflow constructs | `references/workflow-constructs.md` | Step 2 — designing the workflow specification |
 | Common specification patterns | `references/specification-patterns.md` | Selecting a workflow structure for the skill |
 | Pre/post condition verification | `references/verification-guide.md` | Defining verification conditions (Step 3) |
 | Portable taxonomy | `references/agent-taxonomy.md` | Selecting the skill domain/category, deriving the category prefix, and validating the final name when the user does not provide a project taxonomy |
@@ -282,9 +282,9 @@ Load `references/specification-patterns.md` for ready-to-use templates covering 
 Every skill build produces:
 
 1. **Skill Directory** — SKILL.md + references/ + agents/ + scripts/ as needed — the installable, invocable skill
-2. **Workflow Specification** — the declarative design document used to construct the skill (retained for future modification)
+2. **Workflow Specification** — the declarative design document, saved as `references/workflow-spec.md` in the built skill
 3. **Verification Table** — pre/post conditions confirming the skill accomplishes the user's goal
-4. **Variable Dependency Graph** — producer → consumer map for all named state
+4. **Variable Dependency Graph** — producer → consumer map for all named state, a section of `references/workflow-spec.md`
 5. **Taxonomy Placement** — selected domain, category, prefix, final name, and any documented exception
 
 ## Knowledge Reference

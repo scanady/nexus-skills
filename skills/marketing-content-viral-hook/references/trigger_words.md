@@ -1,6 +1,8 @@
 # Viral Trigger Words Reference
 
-Trigger words amplify emotional impact and can increase engagement by ~10x. Use 1-2 per hook for maximum viral potential.
+Trigger words amplify emotional impact. Use 1-2 per hook, only where the content delivers what the word promises. No engagement figure is claimed here; test hooks on your own audience.
+
+> Numbers and claims in the examples (hours, dollars, post counts) are illustrative placeholders. Use only figures the user supplied.
 
 ---
 
@@ -20,8 +22,8 @@ secretly, quietly, discovered, revealed, uncovered, hidden, actually, undergroun
 - ✅ Strong: "Steal my secretly tested process to get 10K followers"
 
 **Pattern: Authority Credibility**
-- ❌ Weak: "I run a 23-person agency. Here's what works"
-- ✅ Strong: "I run a 23-person agency. Here's what nobody tells you (quietly revealed)"
+- ❌ Weak: "I run a [N]-person agency. Here's what works"
+- ✅ Strong: "I run a [N]-person agency. Here's what nobody tells you about [topic]"
 
 **Pattern: Analysis-Based**
 - ❌ Weak: "I analyzed 500 viral posts. Here's what I found"
@@ -53,8 +55,8 @@ losing, wasting, costing, stealing, killing, sabotaging, destroying, bleeding, l
 - ✅ Strong: "One calendar tweak stopped me from wasting 8 hours per week"
 
 **Key difference:**
-- "Losing time" = generic, nexusttable
-- "Bleeding 12 hours" = visceral, shareable (~10x more engagement)
+- "Losing time" = generic, forgettable
+- "Bleeding 12 hours" = visceral and specific (use only a figure you can support)
 
 ---
 
@@ -78,7 +80,7 @@ backwards, opposite, counterintuitive, paradox, irony, myth, misconception, illu
 - ✅ Strong: "Everyone preaches hustle. The paradox: I worked half the hours and grew 3x faster"
 
 **Pattern: Reset Expectations**
-- ❌ Weak: "Nexust everything about productivity"
+- ❌ Weak: "Forget everything about productivity"
 - ✅ Strong: "Everything you know about productivity is a misconception. Here's why"
 
 ---
@@ -135,7 +137,7 @@ every, all, none, always, never, only, biggest, worst, zero, entirely, completel
 
 | Hook Pattern | Best Trigger Words | Example |
 |--------------|-------------------|---------|
-| Authority Credibility | Insider words | "I run a 23-person agency. Here's what **nobody tells you**" |
+| Authority Credibility | Insider words | "I run a [N]-person agency. Here's what **nobody tells you**" |
 | You're Losing | Helper + Amplifier | "You're **literally bleeding** 12 hours **every** week" |
 | Myth-Busting | Thinker words | "The **biggest myth** about SaaS is **completely backwards**" |
 | Steal My Process | Insider words | "**Steal my secretly tested** cold email sequence" |
@@ -143,18 +145,3 @@ every, all, none, always, never, only, biggest, worst, zero, entirely, completel
 | Data-Driven | Amplifier | "I analyzed **exactly** 1,000 posts. **Zero** used this tactic" |
 | Cautionary Tale | Helper words | "I hired too fast and **hemorrhaged** $200K" |
 | Tiny Change | Helper + Amplifier | "One tweak **stopped me from wasting literally** 8 hours/week" |
-
----
-
-## Impact Comparison
-
-Understanding the measurable difference trigger words make:
-
-| Without Trigger Words | With Trigger Words | Engagement Multiplier |
-|-----------------------|-------------------|----------------------|
-| "You're losing time on meetings" | "You're bleeding 12 hours every week on meetings" | ~10x shares |
-| "I found patterns in viral posts" | "I uncovered the hidden patterns nobody talks about" | ~8x saves |
-| "Common advice is wrong" | "The biggest myth is completely backwards" | ~12x engagement |
-| "Here's my process" | "Steal my secretly tested process" | ~7x clicks |
-
-**The difference is measurable.** Trigger words transform good hooks into viral hooks.

@@ -1,0 +1,32 @@
+[
+  {
+    "query": "We're a 40-person startup with three product lines and no shared direction. Help me work out where we should play over the next three years.",
+    "should_trigger": true,
+    "expected_skill": "product-strategy-vision"
+  },
+  {
+    "query": "Pick the right framework to figure out why customers switch away from us to a competitor, and run it on our situation.",
+    "should_trigger": true,
+    "expected_skill": "product-strategy-vision"
+  },
+  {
+    "query": "Draft a one-page vision narrative for our leadership offsite for the analytics product. I'll give you the customer and the problem.",
+    "should_trigger": true,
+    "expected_skill": "product-strategy-vision"
+  },
+  {
+    "query": "How do I decide which of our strategic bets belong in the core business versus the transformational bucket? We have about 12 initiatives.",
+    "should_trigger": true,
+    "expected_skill": "product-strategy-vision"
+  },
+  {
+    "query": "Draft a multi-year technology vision for our engineering org for the CTO to present to the board.",
+    "should_trigger": false,
+    "expected_skill": "strategy-tech-exec-narrative"
+  },
+  {
+    "query": "Write the go-to-market plan for our launch: channels, messaging and pricing.",
+    "should_trigger": false,
+    "expected_skill": "marketing-campaign-go-to-market"
+  }
+]

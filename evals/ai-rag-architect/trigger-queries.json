@@ -1,0 +1,8 @@
+[
+  {"query": "Our chatbot answers from 40k internal PDFs but keeps pulling the wrong sections. How do we debug retrieval?", "should_trigger": true},
+  {"query": "pgvector or Qdrant for about 20M embeddings with per-tenant filtering?", "should_trigger": true},
+  {"query": "We're switching to a new embedding model next month. How do we migrate without downtime and compare quality?", "should_trigger": true},
+  {"query": "Should I chunk contracts by heading or fixed size, and how do I measure whether it matters?", "should_trigger": true},
+  {"query": "Turn this folder of research notes into a source-backed knowledge base my agents can navigate, with an index and a change log.", "should_trigger": false, "expected_skill": "knowledge-context-curator"},
+  {"query": "Tune this slow Postgres query that joins three big tables.", "should_trigger": false, "expected_skill": "data-eng-database-optimizer"}
+]

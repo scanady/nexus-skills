@@ -1,0 +1,8 @@
+[
+  {"query": "We're moving 400 people in claims from the old mainframe screens to a new web platform this fall and I'm worried they'll just keep using workarounds. What do I need to put in place?", "should_trigger": true},
+  {"query": "Draft a plan to get our sales org to actually use the new CRM. The last rollout flopped and the VPs are skeptical.", "should_trigger": true},
+  {"query": "Leadership just announced we're merging two engineering teams under one manager and morale is tanking. How should we handle the next 90 days?", "should_trigger": true},
+  {"query": "I need a stakeholder map and a comms cadence for rolling out the new expense policy to 2,000 staff across five offices, including how to handle pushback.", "should_trigger": true},
+  {"query": "Write the all-hands announcement that Maria Chen is being promoted to VP of Operations.", "should_trigger": false, "expected_skill": "people-comms-internal-updates"},
+  {"query": "Here is my technical memo about the platform migration. Make it something the CIO can send to the board.", "should_trigger": false, "expected_skill": "content-copy-executive-writing"}
+]

@@ -1,0 +1,36 @@
+[
+  {
+    "query": "I've built an MVP scheduling tool for dentists and have 12 beta users. How do I get my first 100 customers?",
+    "should_trigger": true
+  },
+  {
+    "query": "We're expanding into the UK next quarter after doing well in the US. What's our plan for getting into the UK market?",
+    "should_trigger": true
+  },
+  {
+    "query": "Nobody has heard of us yet. What's the best way to get this B2B product in front of buyers with almost no budget?",
+    "should_trigger": true
+  },
+  {
+    "query": "Which channels and sales motion should we use to bring our API product to market? We're three engineers and a designer.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our SaaS has steady signups but almost nobody converts to paid. What are the three best things to do next?",
+    "should_trigger": true
+  },
+  {
+    "query": "We've been live for a year and growth has stalled at $20k MRR. What's the one bottleneck and what do we do about it?",
+    "should_trigger": true
+  },
+  {
+    "query": "Plan my Product Hunt launch for next Tuesday. What do I do the week before?",
+    "should_trigger": false,
+    "expected_skill": "marketing-campaign-product-hunt-launch"
+  },
+  {
+    "query": "Should I even pursue this startup idea? Score it and tell me the riskiest assumption to test first.",
+    "should_trigger": false,
+    "expected_skill": "strategy-planning-opportunity"
+  }
+]

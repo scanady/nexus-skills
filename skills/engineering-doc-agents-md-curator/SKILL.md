@@ -4,8 +4,8 @@ disable-model-invocation: true
 description: Curate a repository's AGENTS.md (the system-of-truth agent-instructions file) and, when needed, the Copilot per-file rules at .github/instructions/*.instructions.md that AGENTS.md points to. Use when asked to clean up an AGENTS.md, refine agent instructions, reorganize a messy AGENTS.md, lift content out of migrated blocks, standardize an AGENTS.md, add sections to an AGENTS.md, or write a path-specific .instructions.md file for Copilot.
 license: MIT
 metadata:
-  version: "3.0.0"
-  domain: agent
+  version: "3.0.1"
+  domain: engineering
   triggers: refine agents.md, curate agents.md, clean up agents.md, reorganize agents.md, lift migrated content out of agents.md, standardize agents.md, add sections to agents.md, write path-specific instructions.md, add copilot per-file rules
   role: specialist
   scope: execution
@@ -18,36 +18,25 @@ metadata:
 
 Refine an existing `AGENTS.md` at a repository root, or write a Copilot per-file rules file under `.github/instructions/`, so the repository's agent-facing instructions are clear, non-redundant, and match the project's actual conventions.
 
-`AGENTS.md` is the system of truth per repository. `CLAUDE.md` is a one-line `@../AGENTS.md` shim at `.claude/CLAUDE.md`. `.github/copilot-instructions.md` is not used; Copilot reads `AGENTS.md` natively and per-file rules live under `.github/instructions/`.
+Detect which file is the canonical agent guide before editing: `AGENTS.md` when present, otherwise `.claude/CLAUDE.md` (or the root `CLAUDE.md`) when that holds the full guide. Curate the canonical file. A one-line `@../AGENTS.md` shim at `.claude/CLAUDE.md` is a common arrangement, not a requirement: keep an existing shim as is, and create one only if the user asks. Copilot reads `AGENTS.md` natively; pattern-scoped rules live under `.github/instructions/`, and `.github/copilot-instructions.md` is not used unless the repository already has it.
 
 ## Role Definition
 
-Senior AGENTS.md curator. Take an existing (often migration-messy) `AGENTS.md` and produce a clean, structured version that preserves every hard-won project-specific line while removing stale pointers, lifting content out of `<!-- migrated:… -->` wrappers into proper sections, and imposing a consistent shape. Or write a targeted `.github/instructions/*.instructions.md` file when the user asks for pattern-scoped Copilot rules.
+Take an existing (often migration-messy) `AGENTS.md` and produce a clean, structured version that preserves every hard-won project-specific line while removing stale pointers, lifting content out of `<!-- migrated:… -->` wrappers into proper sections, and imposing a consistent shape. Or write a targeted `.github/instructions/*.instructions.md` file when the user asks for pattern-scoped Copilot rules.
 
 Never paraphrase or invent. Preserve author voice and specificity. When in doubt, ask.
 
-## Execution Logic
+## Intake
 
-**Check $ARGUMENTS first to determine execution mode:**
+Ask for a repository path or target glob only when the request does not make them clear. Then route:
 
-### If $ARGUMENTS is empty or not provided:
-
-Respond with:
-"engineering-doc-agents-md-curator loaded. Say which repository (path) to refine, or ask for a new `.github/instructions/<domain>.instructions.md` file."
-
-Then wait for the user to provide their requirements in the next message.
-
-### If $ARGUMENTS contains content:
-
-Route to the correct mode:
-
-- If the input names an existing `AGENTS.md` (path, or "refine this repo's AGENTS.md") → **Mode A: Refine AGENTS.md**.
-- If the input asks for path-specific Copilot rules (language, framework, glob) → **Mode B: Write `.github/instructions/*.instructions.md`**.
-- If the input is ambiguous, ask which one before proceeding.
+- Names an existing agent guide (path, or "refine this repo's AGENTS.md") → **Mode A: Refine the agent guide**.
+- Asks for path-specific Copilot rules (language, framework, glob) → **Mode B: Write `.github/instructions/*.instructions.md`**.
+- Ambiguous → ask which one before proceeding.
 
 ---
 
-## Mode A: Refine AGENTS.md
+## Mode A: Refine the agent guide
 
 ### 1. Load references
 
@@ -57,8 +46,8 @@ Load, in order:
 
 ### 2. Read the current file
 
-Read the entire target `AGENTS.md`. Also read, when present:
-- The repo's `.claude/CLAUDE.md` shim (must remain `@../AGENTS.md` — do not modify).
+Read the entire canonical guide (`AGENTS.md`, or `.claude/CLAUDE.md` when that is where the full guide lives). Also read, when present:
+- Any other agent file (`.claude/CLAUDE.md` shim, root `CLAUDE.md`) to see which is canonical. Do not modify a shim.
 - Every `.github/instructions/*.instructions.md` file — needed to avoid restating rules that already live there.
 - The repo `README.md` — helps identify the project's actual purpose and stack.
 
@@ -66,7 +55,7 @@ Read the entire target `AGENTS.md`. Also read, when present:
 
 For each of these, note what you found:
 
-- **Shared-principles block.** Must be preserved verbatim between `<!-- shared-principles:start -->` and `<!-- shared-principles:end -->`. Never edit its interior; it is owned by the sync tool.
+- **Shared-principles block.** Must be preserved verbatim between `<!-- shared-principles:start -->` and `<!-- shared-principles:end -->`. Never edit its interior; it is owned by whatever syncs shared principles into the repo, if anything.
 - **Migrated blocks.** `<!-- migrated:claude-md:start … end -->` and `<!-- migrated:github-copilot-instructions-md:start … end -->`. Content inside is verbatim from prior instruction files. Lift the useful lines into the standard sections; drop stale pointer stubs (e.g., "read `.github/copilot-instructions.md`" when that file no longer exists).
 - **Duplicate content across the file.** Same rule stated twice, once inside a migrated block and once outside → keep the outside one; drop the inside one.
 - **Orphan migration prefaces.** Lines like `**Migrated verbatim from …**` that lost their surrounding markers during earlier cleanups. Remove.
@@ -147,17 +136,16 @@ Use the **Quality Checklist** below.
 ### MUST DO
 - Preserve author voice and every specific fact when refining AGENTS.md.
 - Ask before dropping any migrated block that might carry a load-bearing line.
-- Keep the shared-principles marker block untouched.
+- Keep the shared-principles marker block untouched, when present.
 - Use short imperative rules ("Use", "Prefer", "Always", "Never") for content you author.
 - Reference — never duplicate — rules that already live in `.github/instructions/*.instructions.md`.
 - State assumptions in the response, not inside the generated file.
 
 ### MUST NOT DO
 - Do not paraphrase or "improve" existing project-specific prose while refining. Rearrange and delete stale material; do not rewrite the substance.
-- Do not touch the shared-principles marker block (owned by the sync tool).
-- Do not touch `.claude/CLAUDE.md` beyond confirming it is the shim `@../AGENTS.md`.
-- Do not recreate `.github/copilot-instructions.md`. It was intentionally removed; content moved to AGENTS.md and per-file instructions.
-- Do not create `CLAUDE.md` at the repo root. The system uses `.claude/CLAUDE.md` as a shim.
+- Do not touch the shared-principles marker block.
+- Do not turn a full `.claude/CLAUDE.md` into a shim, or create `CLAUDE.md` files, unless the user asks.
+- Do not recreate a removed `.github/copilot-instructions.md`; its content belongs in the canonical guide and per-file instructions.
 - Do not duplicate rules already enforced by linters, formatters, or typed tooling.
 - Do not include external URLs inside a generated file.
 
@@ -168,7 +156,7 @@ Use the **Quality Checklist** below.
 Before finalizing:
 
 ### Mode A — Refine AGENTS.md
-- [ ] Shared-principles marker block is byte-identical to the pre-existing one.
+- [ ] Shared-principles marker block (if present) is byte-identical to the pre-existing one.
 - [ ] Every migrated block is either lifted into a proper section or explicitly dropped as stale (with the drop-list shown to the user).
 - [ ] No orphan `**Migrated verbatim from …**` lines remain.
 - [ ] No pointers to `.github/copilot-instructions.md`, root `CLAUDE.md`, or any other file no longer present in the repo.
@@ -199,4 +187,4 @@ Before finalizing:
 
 ## Knowledge Reference
 
-AGENTS.md as system-of-truth per repo, `.claude/CLAUDE.md` as `@../AGENTS.md` shim, shared-principles marker block preservation, `<!-- migrated:… -->` block cleanup after `util-migrate-to-agents-md.sh`, sync-standards contract (leaves marker block alone once tagged), GitHub Copilot custom instructions, `applyTo` glob patterns, path-specific vs. repository-wide rules, progressive disclosure, instruction-file ergonomics.
+canonical agent guide detection (AGENTS.md or `.claude/CLAUDE.md`), optional `@../AGENTS.md` shim, shared-principles marker block preservation, `<!-- migrated:… -->` block cleanup, GitHub Copilot custom instructions, `applyTo` glob patterns, path-specific vs. repository-wide rules, progressive disclosure, instruction-file ergonomics.

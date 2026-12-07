@@ -1,6 +1,6 @@
 # Case Studies
 
-How successful products implement the Hook — plus instructive failures. Each maps Trigger · Action · Variable Reward · Investment.
+Illustrative analyses from public product behavior, not dated or sourced; products change, so verify current behavior before citing. How successful products implement the Hook — plus instructive failures. Each maps Trigger · Action · Variable Reward · Investment.
 
 ## Instagram — visual Tribe hook
 - **Trigger** — "X liked your photo", badges (external); boredom, loneliness, FOMO, validation (internal).

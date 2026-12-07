@@ -1,0 +1,8 @@
+[
+  {"query": "I'm launching on Product Hunt in three weeks. I have 800 email subscribers and 1.2k followers on X. What should I do?", "should_trigger": true},
+  {"query": "What day and time should I go live on PH, and how should I write my maker comment?", "should_trigger": true},
+  {"query": "Is it worth launching my dev tool on Product Hunt at all, and how long does prep usually take?", "should_trigger": true},
+  {"query": "My launch got 60 upvotes and then went quiet. What should I have done differently and where else can I post it?", "should_trigger": true},
+  {"query": "Write a thread announcing our launch for X, punchy and contrarian.", "should_trigger": false, "expected_skill": "marketing-content-x-thread-builder"},
+  {"query": "Build a go-to-market strategy for the six months after launch.", "should_trigger": false, "expected_skill": "marketing-campaign-go-to-market"}
+]

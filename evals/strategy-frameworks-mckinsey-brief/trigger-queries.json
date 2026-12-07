@@ -1,0 +1,8 @@
+[
+  {"query": "Our regional margin has dropped six points in two years and the board wants to know why and what to do. Can you write the strategy memo?", "should_trigger": true},
+  {"query": "Should we enter the German market next year or double down in the UK? I need a structured recommendation I can take to the exec committee.", "should_trigger": true},
+  {"query": "Break down why our customer churn went up into separate non-overlapping causes, put a hypothesis on each, then tell me what to do about it.", "should_trigger": true},
+  {"query": "We're a $200M logistics firm bleeding money on last-mile delivery. Diagnose the root cause and give leadership a turnaround plan.", "should_trigger": true},
+  {"query": "Which of our three SaaS pricing tiers is leaving money on the table, and how should we reprice?", "should_trigger": false, "expected_skill": "strategy-planning-pricing"},
+  {"query": "Go through our P&L and explain the variance against forecast line by line.", "should_trigger": false, "expected_skill": "data-analysis-business-performance"}
+]

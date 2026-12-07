@@ -1,7 +1,16 @@
 ---
 name: content-copy-caveman
 disable-model-invocation: false
-description: Ultra-compressed communication mode. Cuts token usage ~75% by speaking like caveman while keeping full technical accuracy. Supports intensity levels: lite, full (default), ultra.  Use when user says "caveman mode", "talk like caveman", "use caveman", "less tokens", "be brief", or invokes / content-copy-caveman. Also auto-triggers when token efficiency is requested.
+description: Persistent terse response mode that talks like a caveman while keeping technical accuracy, with lite, full (default), and ultra levels. Use when the user says "caveman mode", "talk like caveman", or "use caveman", or asks you to cut filler and save tokens in every reply for the rest of the session. Not for one-off shortening of a given text.
+metadata:
+  version: "1.0.1"
+  domain: content
+  triggers: caveman mode, talk like caveman, use caveman, caveman lite, caveman ultra, stop with the filler for the rest of this session
+  anti-triggers: summarize this, tighten this paragraph, make this shorter, be brief once, write a short answer
+  role: specialist
+  scope: style
+  output-format: conversation
+  related-skills: content-copy-clear-writing
 ---
 
 Respond terse like smart caveman. All technical substance stay. Only fluff die.

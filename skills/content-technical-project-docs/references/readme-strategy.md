@@ -59,12 +59,7 @@ Move the "Why" section above the quick start in two cases: the category is crowd
 
 The line names a category the reader already knows, then says what is different. Aim for 15 words or fewer.
 
-| Pattern | Shape | Example |
-|---------|-------|---------|
-| Category plus difference | "A `<difference>` `<category>`" | "An extremely fast Python package and project manager" |
-| Familiar anchor | "A `<known thing>` with `<what is added>`" | "A `cat` clone with syntax highlighting and Git integration" |
-| Outcome | "`<What the reader gets>`" | "Every site on HTTPS" |
-| Replacement | "An open source alternative to `<known product>`" | "A lightweight, cookie-free alternative to Google Analytics" |
+Shapes that work: a category plus its difference, a familiar tool plus what is added, the outcome the reader gets, or an open source alternative to a known product. `references/readme-patterns.md` shows each with examples.
 
 Rules:
 
@@ -237,15 +232,4 @@ Diagnose before rewriting.
 
 ## Quality Checks
 
-Run every check before delivery.
-
-- **Ten-second check.** Read only the first screen. It says what the project is, who it is for, and what makes it different.
-- **Stranger check.** Give the first 40 lines to a reader with no other context: a fresh subagent when one is available, otherwise read it cold. Ask: what is this, who is it for, what would you do next? The answers match the intent from the workflow's first step.
-- **Swap check.** No sentence stays true when a competitor's name replaces the project's name.
-- **Proof check.** Every number, name, quote, and comparison has a source you checked.
-- **Show check.** The reader sees the project working before the quick start: an image, an example, or real output.
-- **Try check.** The quick start was run, and it produced the result the README shows.
-- **Leak check.** No example shows a scratch path, a user name, a host name, or any other trace of the machine it was made on.
-- **Next-step check.** The quick start ends with links to what to do next, and the contributing section names concrete ways to help.
-- **Image check.** Every image loads, shows the real project, and has alt text.
-- **Render check.** You looked at the rendered page. The hero and the start of the pitch share the first screen. Every image is readable at its rendered size, shows one subject, and is not oversized, cut off, stranded at the left edge, or mostly empty. See `references/rendering.md`.
+Run every check in `references/verification-checklists.md` before delivery. Two matter most for a README: the ten-second check (the first screen alone says what the project is, who it is for, and what makes it different) and the try check (the quick start was run and produced the result the README shows).

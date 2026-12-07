@@ -1,207 +1,200 @@
 ---
 name: marketing-content-x-thread-builder
 disable-model-invocation: false
-description: Creates tweetstorms, hot takes, and fast-moving X threads using creator-voice matching, punchy hooks, and feed-native brevity. Use when asked for 'a tweetstorm', 'an X thread', 'a Twitter hot take', 'feed-ready X copy', or thread-first social content rather than polished LinkedIn narrative writing.
+description: 'Writes X threads and tweetstorms (hook tweet, numbered body tweets, closer) and short single posts such as hot takes, using structural voice archetypes, punchy hooks, and feed-native brevity. Use when asked for "a tweetstorm", "an X thread", "a Twitter hot take", or "feed-ready X copy" rather than polished LinkedIn narrative writing.'
 license: MIT
 metadata:
-   version: "1.0.0"
-   domain: marketing
-   triggers: tweetstorm, X thread, Twitter hot take, feed-ready X copy, thread-first social content, tweet-sized opinion
-   anti-triggers: LinkedIn thought leadership, founder LinkedIn update, long professional narrative, carousel caption, lead magnet post, LinkedIn post
-   role: writer
-   scope: creation
-   output-format: content
-   priority: specific
-   related-skills: marketing-content-linkedin-writer, marketing-content-viral-hook, marketing-content-lead-magnet
+  version: "1.1.0"
+  domain: marketing
+  triggers: tweetstorm, X thread, thread on X, Twitter hot take, feed-ready X copy, thread-first social content, tweet-sized opinion
+  anti-triggers: LinkedIn thought leadership, founder LinkedIn update, long professional narrative, carousel caption, comment-to-get giveaway post, lead magnet post, LinkedIn post, hook only
+  role: writer
+  scope: creation
+  output-format: content
+  priority: specific
+  related-skills: marketing-content-linkedin-writer, marketing-content-viral-hook, marketing-content-engine
 ---
 
-# X Writer
+# X Thread Builder
 
 ## Purpose
-Generate 3 viral X posts in different proven formats, matched to a creator voice, using battle-tested templates and patterns that drive engagement.
+Two modes:
+- **Thread mode:** one X thread (hook tweet, body tweets, closer) with every tweet under 280 characters.
+- **Post mode:** 3 single X posts in 3 different formats, for a topic that fits one tweet.
 
----
-
-## Execution Logic
-
-**Check $ARGUMENTS first to determine execution mode:**
-
-### If $ARGUMENTS is empty or not provided:
-Respond with:
-"x-writer loaded, proceed with your topic or idea"
-
-Then wait for the user to provide their requirements in the next message.
-
-### If $ARGUMENTS contains content:
-Proceed immediately to Task Execution (skip the "loaded" message).
+Pick the mode from the request: "thread", "tweetstorm", or an idea too big for one post → Thread mode. "Tweet", "hot take", "post ideas", or a short idea → Post mode. Unclear → ask once. A post draft that will not fit 280 characters becomes a thread. For hook-only requests, or a giveaway post that asks for a comment, use `marketing-content-viral-hook`. LinkedIn writing goes to `marketing-content-linkedin-writer`.
 
 ---
 
 ## Task Execution
 
-When user requirements are available (either from initial $ARGUMENTS or follow-up message):
+When the topic is known (ask for it if not):
 
-### 1. MANDATORY: Read Reference Files FIRST
-**BLOCKING REQUIREMENT — DO NOT SKIP THIS STEP**
+### 1. Load References by Step
 
-Before doing ANYTHING else, you MUST use the Read tool to read ALL three reference files. This is non-negotiable:
+Load each file when its step starts, not before.
 
-```
-Read: ./references/formats.md
-Read: ./references/posts.md
-Read: ./references/voices.md
-```
+| Step | Load |
+|---|---|
+| 3. Choose voice | `./references/voices.md`: 7 structural voice archetypes |
+| 4. Choose formats | `./references/formats.md`: 8 single-post formats and the Thread format |
+| 4. Draft | `./references/posts.md`: original skeletons for each format, including a thread |
 
-**What you will find:**
-- **formats.md**: 8 proven post formats with structure templates, psychology, and format-specific rules
-- **posts.md**: 49+ proven viral posts organized by format type — the example library
-- **voices.md**: Creator voice profiles with writing DNA, signature patterns, and example posts
+### 2. Check for Business Context and Facts
+If the project has a `FOUNDER_CONTEXT.md` or the user supplies equivalent context, use it (industry terminology, audience pain points, brand voice, company, products). Otherwise ask for the facts the post needs: real numbers, results, names, and links. Do not invent them.
 
-**DO NOT PROCEED** to Step 2 until you have read all three files and have their content in context.
+### 3. Analyze Input and Choose a Voice
+Extract the topic, goal (engagement, authority, education, humor), and any voice preference.
 
-### 2. Check for Business Context
-Check if `FOUNDER_CONTEXT.md` exists in the project root.
-- **If it exists:** Read it and use the business context to personalize output (industry terminology, audience pain points, brand voice, company name, products).
-- **If it doesn't exist:** Proceed using defaults from "Defaults & Assumptions."
+If the user named a voice or gave samples → match it. If they named a real person to imitate → match the structure of their style from the user's samples only; do not quote them or claim their authorship.
 
-### 3. Analyze Input & Select Voice
-From the user's requirements, extract:
-- **Topic/idea** — What they want to post about
-- **Goal** — What they want the post to achieve (engagement, authority, education, humor)
-- **Voice preference** — If they specified a voice or tone
+Otherwise pick the best-fit archetype yourself and do not ask first:
 
-**Voice Matching Logic:**
+| Topic | Archetype |
+|---|---|
+| Business advice, pricing, sales, productivity | Direct Coach |
+| Life philosophy, contrarian takes, minimalism | Detached Philosopher |
+| Startup advice, hiring, founder roles | Peer Founder |
+| Habits, routines, learning, fitness | Habit Builder |
+| AI and tech trends, tool launches | Tech Scout |
+| SaaS growth, revenue strategy | Growth Operator |
+| Responsibility, focus, hard truths | Reality-Check Essayist |
+| Author's context or samples available | Own Voice |
 
-If the user specified a voice → use that voice directly.
+After delivery, offer one or two other archetypes the user could try.
 
-If the user did NOT specify a voice:
-1. Analyze the topic and FOUNDER_CONTEXT.md brand voice
-2. Auto-suggest the best match based on topic:
-   - Business advice, mindset, pricing, sales, productivity → suggest **Alex Hormozi**
-   - Life philosophy, contrarian takes, self-improvement, minimalism → suggest **Naval Ravikant**
-   - Startup advice, CEO/founder roles, hiring, company building → suggest **Andrew Gazdecki**
-   - Self-improvement, productivity hacks, fitness + learning, habits → suggest **Dakota Robertson**
-   - AI trends, tool launches, tech stack recommendations, urgent opportunities → suggest **Machina**
-   - SaaS growth, AI productivity, founder mindset, revenue strategy → suggest **Ognjen Gatalo**
-   - Personal responsibility, escaping default paths, harsh reality checks, focus training → suggest **Dan Koe**
-3. Ask the user to confirm using AskUserQuestion:
-   - **[Suggested Voice] (Recommended)** — [one-line description of why it fits]
-   - **[Other Voice 1]** — [one-line description]
-   - **[Other Voice 2]** — [one-line description]
-   - **My own voice** — Natural tone based on FOUNDER_CONTEXT.md brand voice
+### 4. Draft
+**Thread mode:** follow the Thread format in `formats.md`. Write the hook tweet first and offer one alternative hook tweet. Then write 5-9 body tweets, one point each, with varied shape, and a closer with one next step the user approves. Show each tweet's character count.
 
-### 4. Generate 3 Viral Posts
-Using the formats, posts, and voice you loaded in Steps 1-3:
+**Post mode:** select 3 DIFFERENT formats that fit the topic and goal, apply the archetype's sentence structure and rhythm, and draft each post from the format's structure template and the skeletons in `posts.md`.
 
-1. **Select 3 DIFFERENT formats** from formats.md that best fit the user's topic and goal
-2. **Study the example posts** in posts.md for those formats — internalize the rhythm, structure, and length
-3. **Apply the selected voice** from voices.md — match their sentence structure, rhythm, and signature patterns (not their exact words or examples)
-4. **Draft each post** following the format's structure template, the voice's DNA, and all Writing Rules below
-5. **Run each post through the Screenshot Test:** "Would someone screenshot this and share it?" If no → rewrite before continuing
+Run each post, or the thread's hook tweet, through the Screenshot Test: "Would someone screenshot this and share it?" If no → rewrite.
 
 **Critical requirements:**
-- Each post must use a DIFFERENT format (no repeats)
-- Each post must sound like the selected voice (structural match, not word-for-word copy)
-- Each post must be about the user's SPECIFIC topic (not generic advice)
-- Each post must follow the format's structure template from formats.md
-- Each post must be ready to copy-paste and post immediately — no placeholders
+- About the user's specific topic, not generic advice.
+- Match the voice's structure, not specific words.
+- Facts, numbers, and results are the user's own. Unknown → ask first; otherwise leave a `[bracketed]` slot. Never invent a metric, result, or claim.
+- Ready to post once the slots are filled.
 
 ### 5. Format and Verify
-- Structure output according to **Output Format** section
-- Complete **Quality Checklist** self-verification before presenting output
-- If any post feels generic, forced, or wouldn't pass the Screenshot Test → rewrite before presenting
+Output per "Output Format" and run the Quality Checklist.
 
 ---
 
 ## Writing Rules
-Hard constraints. No interpretation.
+Hard constraints.
 
-### Core Rules (Apply to ALL posts)
-- Maximum 280 characters for single posts. If a post exceeds 280 characters, it must be structured as a thread (each tweet under 280 characters).
-- First line is the hook — it determines whether people click "Show more." Make it the strongest line in the post.
-- Use line breaks strategically. White space = visual breathing room = readability.
-- No hashtags. They reduce reach and look amateur on X.
-- No engagement bait ("like if you agree", "RT if this resonates", "thoughts?"). It kills reach.
-- No emojis unless the voice or topic specifically calls for it. When used, maximum 1-2 per post.
-- Specific numbers > vague claims ("17 strategies" not "many strategies").
-- Opinions > facts. X rewards bold takes, not Wikipedia summaries.
-- Active voice only. Never passive.
-- Present tense preferred.
-- Every word must earn its place. If you can cut a word without losing meaning, cut it.
-- No "I think" or "In my opinion" — just state the opinion as fact. Confidence is voice.
+### Core Rules (all posts)
+- 280 characters max per post and per tweet. A longer single post becomes a thread.
+- First line is the hook. Make it the strongest line.
+- Use line breaks for breathing room.
+- No hashtags.
+- No engagement bait ("like if you agree", "RT if this resonates", "thoughts?").
+- No emojis unless the voice or topic calls for them; max 1-2 per post.
+- Specific numbers the user supplied > vague claims. No number → claim without one, or a `[number]` slot.
+- Opinions > facts. Bold takes, not summaries.
+- Active voice. Present tense preferred.
+- Cut any word that adds nothing.
+- No "I think" or "In my opinion". State the opinion.
 
 ### Voice-Matching Rules
-- Match the voice's SENTENCE STRUCTURE — short choppy lines vs flowing sentences, fragments vs complete thoughts.
-- Match their RHYTHM — how they pace ideas, where they place line breaks, how they build tension.
-- Match their PERSPECTIVE — coaching from authority (Hormozi) vs philosophical detachment (Naval) vs peer founder advice (Gazdecki).
-- Do NOT copy their exact phrases, examples, or company references. Create original content that SOUNDS like them structurally.
-- If the user chose "My own voice," use a natural, conversational tone that matches FOUNDER_CONTEXT.md brand voice. If no context exists, default to direct and conversational.
+- Match SENTENCE STRUCTURE: choppy lines vs flowing sentences, fragments vs full thoughts.
+- Match RHYTHM: pacing, line breaks, tension.
+- Match PERSPECTIVE: coaching from authority, philosophical detachment, or peer advice.
+- Do not copy phrases or examples from the references. Do not name or quote a real person's work.
+- "Own Voice" with no context → direct and conversational.
 
 ### Format-Specific Rules
-- **One-Liners:** One sentence. One idea. No explanations. Every word carries weight.
-- **Two-Part Punch:** Line break between parts. Second part MUST change the meaning of the first.
-- **Numbered Lists:** Odd numbers preferred. Each item must be specific and standalone. Strong, opinionated closer.
-- **Stacked Progression:** Same grammatical structure per line. Build momentum. The final line MUST break the pattern.
-- **Comparison:** Stark, obvious contrast. Don't lecture — let the contrast make the point.
-- **Example + Takeaway:** Use real, named companies or people. Minimum 3 examples. Actionable closer.
-- **Reverse Advice:** Deadpan delivery. No winking. Every item is a real mistake people make.
-- **Humor:** One joke per post. Deadpan > trying hard. Industry-specific > generic. Never explain the joke.
+- **One-Liners:** one sentence, one idea, no explanation.
+- **Two-Part Punch:** line break between parts; the second part changes the meaning of the first.
+- **Numbered Lists:** odd numbers preferred; each item specific and standalone; strong, opinionated closer.
+- **Stacked Progression:** same grammatical structure per line; the final line breaks the pattern.
+- **Comparison:** stark contrast; let it make the point.
+- **Example + Takeaway:** real, named examples the user can verify; at least 3; actionable closer.
+- **Reverse Advice:** deadpan; every item a real mistake.
+- **Humor:** one joke; deadpan; industry-specific; never explain it.
+- **Thread:** see `formats.md`. Tweet 1 stands alone; one point per tweet; closer has one approved next step.
 
 ### The Screenshot Test
-Before finalizing ANY post, ask yourself: "Would someone screenshot this and share it with their group chat?" If the answer is no — the post isn't good enough. Rewrite it.
+Before finalizing any post: "Would someone screenshot this and share it with their group chat?" If not, rewrite.
 
 ---
 
 ## Output Format
-Present exactly 3 posts, each labeled with its format and voice:
 
+### Thread mode
+```markdown
+## Your X Thread
+
+**Voice:** [Archetype]
+**Topic:** [User's topic]
+
+**Alternative hook tweet:** [text]
+
+---
+
+**1/** [Hook tweet] *(N chars)*
+
+**2/** [Body tweet] *(N chars)*
+
+...
+
+**[last]/** [Closer tweet] *(N chars)*
+
+---
+Try another voice: [one or two archetypes].
+```
+
+### Post mode
 ```markdown
 ## Your 3 X Posts
 
-**Voice:** [Selected voice name]
+**Voice:** [Archetype]
 **Topic:** [User's topic]
 
 ---
 
 ### Post 1 — [Format Name]
 
-[Full post text, ready to copy and paste]
+[Full post, ready to copy]
 
 ---
 
 ### Post 2 — [Format Name]
 
-[Full post text, ready to copy and paste]
+[Full post]
 
 ---
 
 ### Post 3 — [Format Name]
 
-[Full post text, ready to copy and paste]
+[Full post]
+
+---
+Try another voice: [one or two archetypes].
 ```
 
-**Example:**
-
+Example (Post mode; `[slots]` are the user's real facts):
 ```markdown
 ## Your 3 X Posts
 
-**Voice:** Alex Hormozi
-**Topic:** Why most SaaS founders fail
+**Voice:** Direct Coach
+**Topic:** Why most SaaS launches stall
 
 ---
 
 ### Post 1 — Comparison
 
-SaaS founders who fail:
+Founders who stall:
 
-- Build for 6 months in silence
+- Build for months in silence
 - Launch to crickets
 - Blame the market
 
-SaaS founders who win:
+Founders who grow:
 
 - Post the idea before writing code
-- Get 50 people to say "I'd pay for that"
+- Ask [N] people if they'd pay
 - Build only what was validated
 
 The market doesn't lie. Your assumptions do.
@@ -210,7 +203,7 @@ The market doesn't lie. Your assumptions do.
 
 ### Post 2 — One-Liner
 
-The graveyard of failed startups isn't full of bad ideas. It's full of founders who built before they sold.
+Most failed startups didn't have a bad idea. They built before they sold.
 
 ---
 
@@ -226,51 +219,23 @@ You shipped a product. You never shipped distribution.
 
 ---
 
-## References
+## Quality Checklist
 
-**These files MUST be read using the Read tool before generating any posts (see Step 1):**
+### Mode and Format
+- [ ] Mode matches the request (thread vs single posts)
+- [ ] Post mode: 3 different formats, each following its structure
+- [ ] Thread mode: hook tweet works alone; one point per tweet; closer has one next step; no tweet is only a restatement
 
-| File | Purpose |
-|------|---------|
-| `./references/formats.md` | 8 proven post formats with structure templates, psychology, and rules |
-| `./references/posts.md` | 51+ proven viral posts organized by format — the example library |
-| `./references/voices.md` | 7 creator voice profiles (Hormozi, Naval, Gazdecki, Dakota, Machina, Ognjen, Dan Koe) with writing DNA and example posts |
+### Voice
+- [ ] Posts match the archetype's sentence structure and rhythm
+- [ ] No phrases lifted from references; no real person named or quoted
 
-**Why all three matter:** Formats provide structural templates for how posts are built. Posts show those templates executed at the highest level with real examples. Voices add the human layer that makes content feel authentic instead of AI-generated. All three together = posts that go viral because they have proven structure + proven patterns + authentic voice.
-
----
-
-## Quality Checklist (Self-Verification)
-
-Before finalizing output, verify ALL of the following:
-
-### Pre-Execution Check
-- [ ] I read `./references/formats.md` before generating posts
-- [ ] I read `./references/posts.md` before generating posts
-- [ ] I read `./references/voices.md` before generating posts
-- [ ] I have all formats, example posts, and voice profiles in context
-
-### Format Verification
-- [ ] Each post uses a DIFFERENT format from formats.md (no repeats)
-- [ ] Each post follows its format's structure template exactly
-- [ ] Format-specific rules are followed (line counts, structure requirements)
-
-### Voice Verification
-- [ ] All 3 posts match the selected voice's sentence structure and rhythm
-- [ ] Posts sound like the voice — structurally matched, not copied
-- [ ] No phrases or examples were directly lifted from voice example posts
-
-### Content Verification
-- [ ] All 3 posts are about the user's specific topic (not generic filler)
-- [ ] Each post contains specific details, numbers, or examples (nothing vague)
+### Content
+- [ ] About the user's specific topic
+- [ ] Every number, name, and result is the user's own or a `[bracketed]` slot
 - [ ] No hashtags, engagement bait, or unnecessary emojis
-- [ ] Every post is under 280 characters OR clearly structured as a thread
-- [ ] Each post is ready to copy-paste and post immediately
-
-### The Screenshot Test
-- [ ] Would someone screenshot Post 1 and share it? If no → rewrite
-- [ ] Would someone screenshot Post 2 and share it? If no → rewrite
-- [ ] Would someone screenshot Post 3 and share it? If no → rewrite
+- [ ] Every post and tweet is 280 characters or less (checked, not assumed)
+- [ ] Passes the Screenshot Test
 
 **If ANY check fails → revise before presenting.**
 
@@ -278,15 +243,11 @@ Before finalizing output, verify ALL of the following:
 
 ## Defaults & Assumptions
 
-Use these unless the user overrides:
+- Mode: Post mode for a short idea; Thread mode when asked for a thread or when the idea needs more than 280 characters.
+- Number of posts: 3, each in a different format. Thread length: 7-11 tweets.
+- Voice: best-fit archetype, with alternatives offered after delivery.
+- Goal: engagement (likes, reposts, bookmarks).
+- Audience: founders, entrepreneurs, builders (unless supplied context says otherwise).
+- Character limit: 280 per post or tweet.
 
-- **Number of posts:** 3 (each in a different format)
-- **Voice:** Ask user to choose (auto-suggest based on topic and FOUNDER_CONTEXT.md)
-- **Goal:** Maximize engagement (likes, reposts, bookmarks)
-- **Audience:** Founders, entrepreneurs, builders (unless FOUNDER_CONTEXT specifies otherwise)
-- **Tone:** Matches selected voice profile
-- **Post type:** Single post (not thread) unless the topic requires more depth
-- **Character limit:** 280 characters per post (X standard)
-- **Topic specificity:** Use the user's exact topic — never drift to generic startup advice
-
-Document any assumptions made in the output.
+State any assumption made in the output.

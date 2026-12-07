@@ -4,7 +4,7 @@ description: 'Design, review, and improve web applications so users never get st
 license: MIT
 metadata:
   author: nexus-agents
-  version: "1.5.0"
+  version: "1.6.0"
   domain: design
   triggers: audit a web app's UX, how well does the app guide users, users get lost or stuck, what should the user do next, make the app frictionless, design a dashboard, redesign our portal, validate this design, plan settings and profile pages, what should every app have, pick the right form control, add dark mode properly, check the app's accessibility, review an approval or payment flow
   anti-triggers: marketing website, landing page, brand identity, pick a visual style, logo, define design tokens only, user research plan
@@ -165,7 +165,7 @@ Load a reference when the work reaches its subject. Do not load them all at the 
 ## Inputs and Outputs
 
 - **Inputs.** Whatever the user can give: a description, a running address with an account, a repository, screenshots, a design system. For a review, ask for realistic data and the least privileged role.
-- **Outputs.** Reply in the conversation, specs and reviews included. Write to a file only when the user asks. Keep the reply targeted: lead with the verdict or the decisions, say each point once, and cut anything that does not change what the user does. A template lists what to cover; it is not a set of headings to fill. Hold each reply to its budget: a design from a short or vague brief, 800 words; a design from a detailed brief, 2,000; a review, 1,500; a page map, 600; an answer, 80. To fit, cut detail and repetition before cutting any part the mode requires, and use tables over prose.
+- **Outputs.** Reply in the conversation, specs and reviews included. Write to a file only when the user asks. Keep the reply targeted: lead with the verdict or the decisions, say each point once, and cut anything that does not change what the user does. A template lists what to cover; it is not a set of headings to fill. Hold a page map to 600 words and an answer to 80. A design or a review has no word budget: it is complete first, then as short as completeness allows.
 - **The project's system wins.** Where the project has a design system, a style guide, or its own checks, use them, and report only where they fall short of a Must.
 
 ## Constraints

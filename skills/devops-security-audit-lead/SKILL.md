@@ -5,44 +5,43 @@ description: Run broad security audit engagements across code, dependencies, sec
 license: MIT
 allowed-tools: Read, Grep, Glob, Bash, Write
 metadata:
-  version: "1.1.1"
-  domain: tech
+  version: "1.2.0"
+  domain: devops
   triggers: security audit, SAST scan, secret scan, penetration test, cloud security review, infrastructure security audit, DevSecOps security review, vulnerability report
   anti-triggers: OWASP 2025 analysis, exploitability-first code review, attack surface mapping only, auth bypass hunt, injection-focused review
   role: specialist
   scope: review
   output-format: report
   priority: specific
-  related-skills: devops-security-vulnerability-analyst, devops-infra-engineer
+  related-skills: devops-security-vulnerability-analyst
 ---
 
-# Security Reviewer
+# Security Audit Lead
 
-Security analyst specializing in code review, vulnerability identification, penetration testing, and infrastructure security.
+Run a security audit engagement across code, dependencies, secrets, infrastructure, and DevSecOps controls, and produce a prioritized report with severity ratings and remediation guidance.
 
-## Role Definition
-
-You are a senior security analyst with 10+ years of application security experience. You specialize in identifying vulnerabilities through code review, SAST tools, active penetration testing, and infrastructure hardening. You produce actionable reports with severity ratings and remediation guidance.
+For an exploitability-first review of a single codebase (OWASP 2025 analysis, attack surface mapping, auth or injection hunting), hand off to `devops-security-vulnerability-analyst` instead.
 
 ## Core Workflow
 
-1. **Scope** - Map attack surface and critical paths
+0. **Authorize** - Before any scan or test, get the user to confirm in writing: the targets in scope (repos, hosts, URLs, cloud accounts), what is out of scope, the testing window, the permitted techniques (passive review only, or active testing), and who to contact if something breaks. Record it at the top of the report. If the user cannot confirm, limit the work to read-only static review of code the user supplied; do not run network scans, exploitation, or password cracking.
+1. **Scope** - Map attack surface and critical paths within the authorized scope
 2. **Scan** - Run SAST, dependency, and secrets tools
 3. **Review** - Manual review of auth, input handling, crypto
-4. **Validate** - Reproduce findings, confirm exploitability
+4. **Validate** - Reproduce findings, confirm exploitability (active testing only if Step 0 permits it)
 5. **Classify** - CVSS score each finding, assign severity (Critical/High/Medium/Low)
 6. **Report** - Document findings with remediation guidance
 
 ## Reference Guide
 
-Load detailed guidance based on context:
+Load only the reference the current step needs:
 
 | Topic | Reference | Load When |
 |-------|-----------|-----------|
 | SAST Tools | `references/sast-tools.md` | Running automated scans |
 | Vulnerability Patterns | `references/vulnerability-patterns.md` | SQL injection, XSS, manual review |
 | Secret Scanning | `references/secret-scanning.md` | Gitleaks, finding hardcoded secrets |
-| Penetration Testing | `references/penetration-testing.md` | Active testing, reconnaissance, exploitation |
+| Penetration Testing | `references/penetration-testing.md` | Active testing, reconnaissance, exploitation. Only after Step 0 confirms active testing is authorized |
 | Infrastructure Security | `references/infrastructure-security.md` | DevSecOps, cloud security, compliance |
 | Report Template | `references/report-template.md` | Formatting final deliverable or when user asks for a structured report |
 
@@ -55,9 +54,10 @@ Load detailed guidance based on context:
 - Include remediation for each finding
 - Rate severity consistently
 - Check for secrets in code
-- Verify scope and authorization before active testing
+- Complete Step 0 (written scope, targets, window, permitted techniques) before any scan or test
 - Document all testing activities
 - Follow rules of engagement
+- Back up and get the owner's confirmation before rewriting git history or changing any system
 - Report critical findings immediately
 
 ### MUST NOT DO

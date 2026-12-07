@@ -1,9 +1,11 @@
 ---
 name: marketing-seo-audit
-description: 'Audit a website''s general search health end to end: crawl, indexation, Core Web Vitals, on-page, E-E-A-T, and URL or internal-link structure, scored 0-100 with a prioritized fix plan. Use when asked to "audit my SEO", "why am I not ranking", "check my site''s technical SEO", "find orphan pages", or "review my URL structure". Not for AdSense approval.'
+disable-model-invocation: false
+description: 'Audit a website''s general search health end to end: crawl, indexation, Core Web Vitals, on-page, E-E-A-T, and URL or internal-link structure, scored 0-100 with a prioritized fix plan. Use when asked to "audit my SEO", "why am I not ranking", "check my site''s technical SEO", "find orphan pages", or "review my URL structure". Not for AdSense approval or reading Search Console exports.'
 license: MIT
 metadata:
-  version: "1.1.0"
+  author: scanady
+  version: "1.1.1"
   domain: marketing
   triggers: score my site's SEO health, check my sitemap, fix my internal linking, find why pages are not indexed, plan a site restructure, review title tags and meta descriptions, triage Core Web Vitals, run a pre-migration SEO check
   role: analyst

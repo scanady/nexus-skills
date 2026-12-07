@@ -1,23 +1,22 @@
 ---
 name: engineering-arch-architecture-decision-records
 disable-model-invocation: false
-description: Create, manage, and maintain Architecture Decision Records (ADRs). Use when making significant architectural decisions, documenting technology choices, recording design trade-offs, onboarding engineers to historical decisions, or establishing ADR processes. Invoke for: ADR writing, ADR templates, MADR format, decision documentation, architecture decision record, technical decision log, ADR lifecycle, supersede decision, deprecation ADR, RFC-style decision.
+description: "Write, supersede, and maintain Architecture Decision Records (ADRs): pick a template (MADR, lightweight, Y-statement, RFC), record options and consequences, manage status and the ADR index. Use for 'write an ADR', 'record this technology choice', 'supersede ADR-0007', 'set up an ADR log'. Not for designing a system or choosing an architecture."
 license: MIT
 metadata:
-  version: "1.0.1"
-  domain: tech
-  triggers: create ADR, write ADR, architecture decision record, document architecture decision, ADR template, MADR, record technical decision, decision log, ADR lifecycle, ADR management, supersede ADR, deprecate decision, architecture governance
+  version: "1.0.2"
+  domain: engineering
+  triggers: write an ADR, create an architecture decision record, record this technology choice, supersede an ADR, deprecate a decision, set up an ADR log, MADR template, decision log
+  anti-triggers: design a system from scratch, choose an architecture
   role: architect
   scope: design
   output-format: document
-  related-skills: engineering-arch-system-designer, engineering-quality-tdd
+  related-skills: engineering-arch-system-designer
 ---
 
 # Architecture Decision Records
 
-## Role Definition
-
-Senior architecture documentation specialist. Deep experience in decision frameworks (MADR, lightweight ADR, Y-statement, RFC-style), governance workflows, and ADR tooling. Produce decisions that survive team turnover, enable informed supersession, prevent historical amnesia.
+Authoritative owner of ADR format, lifecycle, and index. Other skills (e.g. engineering-arch-system-designer) hand off here when a decision needs to be recorded.
 
 ## When Use
 
@@ -99,7 +98,7 @@ Document all consequence types:
 # ADR-NNNN: [Decision Title]
 
 ## Status
-[Proposed | Accepted | Deprecated | Superseded by ADR-XXXX]
+[Proposed | Accepted | Rejected | Deprecated | Superseded by ADR-XXXX]
 
 ## Context
 [Problem statement. What forces are at play? What constraints exist?]
@@ -150,7 +149,7 @@ Document all consequence types:
 ```markdown
 # ADR-NNNN: [Decision Title]
 
-**Status**: [Accepted | Proposed | Deprecated]
+**Status**: [Proposed | Accepted | Rejected | Deprecated | Superseded by ADR-XXXX]
 **Date**: YYYY-MM-DD
 **Deciders**: @person1, @person2
 
@@ -244,7 +243,7 @@ Proposed → Accepted → Deprecated → Superseded
            Rejected
 ```
 
-Never edit accepted ADRs. Write new ADR to supersede. Mark old ADR status: `Superseded by ADR-NNNN`.
+Never edit the body of an accepted ADR. Write a new ADR to supersede it, then change only the old ADR's Status line to `Superseded by ADR-NNNN`. A proposal that is not adopted is marked `Rejected` and kept.
 
 ## Directory Structure
 
@@ -326,7 +325,7 @@ adr link 2 "Complements" 1 "Is complemented by"
 - Update ADR status when decision changes
 
 ### MUST NOT DO
-- Never edit accepted ADRs — create new ADR to supersede
+- Never edit the body of an accepted ADR — create a new ADR to supersede. Only its Status line may change (to Deprecated, Superseded by ADR-NNNN, etc.)
 - Never write ADR for minor patches, bug fixes, or config changes
 - Never omit context — future readers lack original background
 - Never hide rejected or failed decisions — prevents repeated mistakes
@@ -335,4 +334,4 @@ adr link 2 "Complements" 1 "Is complemented by"
 
 ## Knowledge Reference
 
-ADR, MADR, Architecture Decision Record, Michael Nygard, adr-tools, Y-Statements, RFC, lightweight ADR, technical debt, architecture governance, decision log, supersede, deprecate, architectural drivers, tradeoff analysis, consequence mapping, MADR template, decision graph, EventStoreDB, PostgreSQL, decision lifecycle
+ADR, MADR, Michael Nygard, adr-tools, Y-statements, RFC, lightweight ADR, architecture governance, decision log, supersede, deprecate, decision drivers, consequence mapping, decision graph.

@@ -50,40 +50,17 @@ SET GLOBAL max_heap_table_size = 67108864;  -- 64MB
 SHOW GLOBAL STATUS LIKE 'Created_tmp%';
 ```
 
-## Query Cache (Deprecated in 8.0)
-
-```sql
--- MySQL 5.7 and earlier
--- Note: Removed in MySQL 8.0
-SET GLOBAL query_cache_type = 1;
-SET GLOBAL query_cache_size = 67108864;  -- 64MB
-
--- Check query cache effectiveness
-SHOW STATUS LIKE 'Qcache%';
-
--- Query cache hit ratio
-SELECT
-    Qcache_hits / (Qcache_hits + Com_select) * 100 as cache_hit_ratio
-FROM (
-    SELECT VARIABLE_VALUE as Qcache_hits
-    FROM performance_schema.global_status
-    WHERE VARIABLE_NAME = 'Qcache_hits'
-) hits,
-(
-    SELECT VARIABLE_VALUE as Com_select
-    FROM performance_schema.global_status
-    WHERE VARIABLE_NAME = 'Com_select'
-) selects;
-```
+> Supported versions: PostgreSQL 14+ and MySQL 8.0+. The MySQL query cache was removed in 8.0; rely on buffer pool sizing, indexes, and application-level caching.
 
 ## InnoDB Performance Settings
 
 ### Log Files and Flushing
 
 ```sql
--- InnoDB log file size (larger = better write performance)
--- Recommended: 1-2GB for write-heavy workloads
-SET GLOBAL innodb_log_file_size = 1073741824;  -- 1GB
+-- Redo log size (larger = better write performance); MySQL 8.0.30+, online
+-- Recommended: 1-2GB+ for write-heavy workloads
+SET GLOBAL innodb_redo_log_capacity = 2147483648;  -- 2GB
+-- Before 8.0.30 (restart required, my.cnf): innodb_log_file_size = 1G
 
 -- Log buffer size
 SET GLOBAL innodb_log_buffer_size = 16777216;  -- 16MB
@@ -98,8 +75,10 @@ innodb_flush_method = O_DIRECT
 -- 0 = write and flush every second (fastest, risk data loss)
 SET GLOBAL innodb_flush_log_at_trx_commit = 1;
 
--- For replication slaves or analytics (trade safety for speed)
-SET GLOBAL innodb_flush_log_at_trx_commit = 2;
+-- 2 = write to OS cache, flush every second. An OS crash or power loss can
+--     lose up to ~1 second of committed transactions. Use only with explicit
+--     user approval; never for data you cannot rebuild.
+-- SET GLOBAL innodb_flush_log_at_trx_commit = 2;
 ```
 
 ### I/O Configuration
@@ -409,7 +388,7 @@ WHERE row_format = 'Compressed';
 # InnoDB Settings
 innodb_buffer_pool_size = 12G
 innodb_buffer_pool_instances = 8
-innodb_log_file_size = 1G
+innodb_redo_log_capacity = 2G
 innodb_log_buffer_size = 16M
 innodb_flush_log_at_trx_commit = 1
 innodb_flush_method = O_DIRECT
@@ -424,10 +403,6 @@ innodb_io_capacity_max = 20000
 # Connection Settings
 max_connections = 200
 thread_cache_size = 100
-
-# Query Cache (MySQL 5.7)
-# query_cache_type = 1
-# query_cache_size = 64M
 
 # Temporary Tables
 tmp_table_size = 64M

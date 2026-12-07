@@ -22,8 +22,8 @@ gitleaks detect --baseline-path .gitleaks-baseline.json
 ## TruffleHog
 
 ```bash
-# Install
-pip install trufflehog
+# Install (current TruffleHog v3; the PyPI package of the same name is a legacy v2 tool)
+brew install trufflehog   # or download a release binary from github.com/trufflesecurity/trufflehog
 
 # Scan filesystem
 trufflehog filesystem .
@@ -83,7 +83,7 @@ repos:
 ```yaml
 # GitHub Actions
 - name: Gitleaks
-  uses: gitleaks/gitleaks-action@v2
+  uses: gitleaks/gitleaks-action@<full-commit-sha>   # pin to a reviewed release's commit SHA
   env:
     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -100,20 +100,29 @@ secret_detection:
 ## Remediation Steps
 
 1. **Rotate immediately** - Consider secret compromised
-2. **Remove from history** - Use git filter-branch or BFG
+2. **Remove from history** - Use git-filter-repo or BFG (history rewrite: see the safety steps below)
 3. **Add to .gitignore** - Prevent future commits
 4. **Use env variables** - Move to environment
 5. **Use secret manager** - AWS Secrets Manager, Vault
 
-```bash
-# Remove from git history (BFG)
-bfg --replace-text passwords.txt repo.git
+### Rewriting history (destructive, needs explicit confirmation)
 
-# Or git filter-branch
-git filter-branch --force --index-filter \
-  "git rm --cached --ignore-unmatch path/to/secret" \
-  --prune-empty --tag-name-filter cat -- --all
+Rewriting history changes every affected commit hash and requires a force-push that collaborators must re-clone for. Rotating the secret comes first and is the real fix; the rewrite only reduces exposure.
+
+1. Get the repository owner's confirmation of the repo, branches, and timing.
+2. Back up first: `git clone --mirror <repo-url> repo-backup.git`
+3. Work in a fresh clone, never the working copy in use.
+4. Rewrite, then inspect the result before pushing:
+
+```bash
+# Remove a file from all history (git-filter-repo)
+git filter-repo --invert-paths --path path/to/secret
+
+# Or replace secret strings listed in a file (BFG)
+bfg --replace-text passwords.txt repo.git
 ```
+
+5. Force-push only after the owner confirms the rewritten history, and tell collaborators to re-clone. `git filter-branch` is discouraged by Git itself in favour of `git filter-repo`.
 
 ## Quick Reference
 

@@ -5,7 +5,6 @@
 - [Cost Structure Analysis](#cost-structure-analysis)
 - [Process Efficiency](#process-efficiency)
 - [Capacity and Resource Planning](#capacity-and-resource-planning)
-- [Marketing Performance Analytics](#marketing-performance-analytics)
 
 ---
 
@@ -134,43 +133,4 @@ Capacity Gap = Required Capacity - Current Capacity
 
 Decision framework: **Make** when the activity is a core differentiator or requires deep institutional knowledge. **Buy** when the activity is commoditized, demand is volatile, or specialized expertise is needed only intermittently.
 
-## Marketing Performance Analytics
-
-### Funnel Analysis
-```
-Awareness → Interest → Consideration → Intent → Evaluation → Purchase
-   ↓           ↓           ↓             ↓          ↓           ↓
-[Impressions] [Clicks] [Leads]    [MQLs/SQLs] [Proposals] [Deals Won]
-```
-
-Track conversion rates between each stage. The stage with the lowest conversion rate (relative to benchmarks) is the primary optimization target.
-
-### Channel Economics
-| Channel | Metrics to Track | Healthy Signals |
-|---------|-----------------|----------------|
-| Paid Search | CPC, CTR, Conv Rate, ROAS | ROAS > 3x, declining CPC |
-| Paid Social | CPM, CTR, CPA, ROAS | CPA below LTV threshold |
-| Organic Search | Traffic, Rankings, Conv Rate | Growing traffic, stable/improving conv |
-| Email | Open rate, CTR, Revenue per send | Growing list + stable engagement |
-| Direct Sales | Pipeline, Win rate, Deal size, Cycle time | Growing pipeline + stable/improving win rate |
-
-### Attribution and ROI
-- **First-touch attribution:** Credits the channel that first introduced the customer — overstates top-of-funnel
-- **Last-touch attribution:** Credits the channel that closed — overstates bottom-of-funnel
-- **Multi-touch attribution:** Distributes credit across touchpoints — more accurate but harder to implement
-- **Incrementality testing:** A/B test channels on vs. off to measure true marginal impact — gold standard but expensive
-
-**Marketing ROI:**
-```
-Marketing ROI = (Revenue Attributable to Marketing - Marketing Spend) / Marketing Spend
-```
-
-Always calculate at the channel level, not just in aggregate. Aggregate ROI can mask a highly profitable channel subsidizing a money-losing one.
-
-### Customer Cohort Analysis
-Group customers by acquisition month/quarter and track:
-- **Retention curve:** % of cohort still active at month 1, 3, 6, 12
-- **Revenue curve:** Average revenue per customer over time (expansion vs. contraction)
-- **LTV realization:** Cumulative revenue and margin per customer over time
-
-Compare cohorts to identify: improving/deteriorating acquisition quality, impact of product changes, seasonal patterns in customer behavior.
+For funnel, channel and attribution analysis use `marketing-analytics-campaign-attribution`; for retention cohorts use `data-analysis-product-cohorts`.

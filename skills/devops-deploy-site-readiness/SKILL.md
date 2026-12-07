@@ -1,10 +1,11 @@
 ---
 name: devops-deploy-site-readiness
-description: 'Review, fix, and verify a website''s production plumbing end to end — canonical www/apex host, redirects and DNS, robots.txt and sitemap.xml, favicons and social previews, analytics and consent, security headers, email DNS (SPF/DKIM/DMARC), and Search Console. Use when asked to "make my site launch-ready", "do a go-live check", or "why is Search Console failing for my site".'
+disable-model-invocation: false
+description: 'Review, fix, and verify a website''s production plumbing: canonical www/apex host, redirects and DNS, robots.txt and sitemap.xml, favicons and social previews, analytics and consent, security headers, email DNS (SPF/DKIM/DMARC), and Search Console setup (not performance reports). Use when asked to "make my site launch-ready", "do a go-live check", or "why is Search Console failing for my site".'
 license: MIT
 metadata:
-  author: scanady
-  version: "1.1.0"
+  author: nexus-agents
+  version: "1.1.1"
   domain: devops
   triggers: pre-launch website checklist, fix www vs apex redirect, sitemap couldn't fetch, favicon not showing in google, set up search console, add security headers, configure dmarc for my domain, wire analytics and cookie consent
   anti-triggers: full seo audit, keyword research, ga4 event tracking plan, adsense approval review, structured data markup only, conversion rate optimization, product hunt launch, go-to-market plan, penetration test, information architecture sitemap
@@ -89,7 +90,7 @@ After deploy and DNS changes, re-run `site_probe.py` against production; report 
 | Topic | Reference | Load when |
 |---|---|---|
 | Full check catalog with IDs, pass criteria, severity, owner | `references/checklist.md` | Step 3 (always) |
-| Code templates: site constant, metadata helper, robots/sitemap/llms, JSON-LD, icons, OG image, headers, analytics + consent, contact form, redirects | `references/nextjs-implementation.md` | Step 5, or when proposing a concrete fix |
+| Code templates (Next.js App Router on Vercel; other stacks: see its last section): site constant, metadata helper, robots/sitemap/llms, JSON-LD, icons, OG image, headers, analytics + consent, contact form, redirects | `references/nextjs-implementation.md` | Step 5, or when proposing a concrete fix |
 | User-side steps: Vercel domains, DNS by provider, Resend/Workspace/M365, DMARC rollout, Search Console, Bing/IndexNow, analytics, consent, social re-scrape, registrar | `references/manual-runbooks.md` | Step 6, or when a finding's owner is User |
 | Recurring real-world failures and what fixed them | `references/field-lessons.md` | Step 3 prioritization; explaining *why* a fix matters |
 | Report structure | `references/report-template.md` | Step 4 and final handover |
@@ -141,4 +142,4 @@ Advisory — run the light pass here, delegate depth when the user wants it and 
 
 ## Knowledge Reference
 
-Next.js App Router Metadata API (metadataBase, alternates.canonical, openGraph, twitter, viewport, file conventions: favicon.ico, icon, apple-icon, opengraph-image, sitemap.ts, robots.ts, manifest.ts), next/og ImageResponse, next.config headers/redirects/rewrites, proxy.ts (Next 16), Vercel domains and system env vars (VERCEL_ENV, VERCEL_BRANCH_URL, VERCEL_PROJECT_PRODUCTION_URL), 301/308 redirects, X-Robots-Tag, Google Search Central (favicon, site names, sitemaps, canonicalization, soft 404), Search Console Domain property, Bing Webmaster Tools, IndexNow, schema.org Organization/Person/WebSite, Open Graph protocol, Twitter cards, llms.txt, AI crawler user agents (OAI-SearchBot, GPTBot, Claude-SearchBot, ClaudeBot, PerplexityBot, Google-Extended), Core Web Vitals (LCP, INP, CLS), Google Consent Mode v2, IAB TCF 2.2, Plausible, GA4, HSTS, CSP, Referrer-Policy, Permissions-Policy, X-Content-Type-Options, RFC 9116 security.txt, SPF (RFC 7208), DKIM, DMARC, null MX (RFC 7505), RFC 8058 one-click unsubscribe, MTA-STS, CAA, Resend, Turnstile, Upstash Ratelimit.
+Next.js App Router Metadata API (metadataBase, alternates.canonical, openGraph, twitter, viewport, file conventions: favicon.ico, icon, apple-icon, opengraph-image, sitemap.ts, robots.ts, manifest.ts), next/og ImageResponse, next.config headers/redirects/rewrites, proxy.ts (Next 16, as of 2026-09; recheck the Next.js docs for your version), Vercel domains and system env vars (VERCEL_ENV, VERCEL_BRANCH_URL, VERCEL_PROJECT_PRODUCTION_URL), 301/308 redirects, X-Robots-Tag, Google Search Central (favicon, site names, sitemaps, canonicalization, soft 404), Search Console Domain property, Bing Webmaster Tools, IndexNow, schema.org Organization/Person/WebSite, Open Graph protocol, Twitter cards, llms.txt, AI crawler user agents (OAI-SearchBot, GPTBot, Claude-SearchBot, ClaudeBot, PerplexityBot, Google-Extended), Core Web Vitals (LCP, INP, CLS), Google Consent Mode v2, IAB TCF 2.2, Plausible, GA4, HSTS, CSP, Referrer-Policy, Permissions-Policy, X-Content-Type-Options, RFC 9116 security.txt, SPF (RFC 7208), DKIM, DMARC, null MX (RFC 7505), RFC 8058 one-click unsubscribe, MTA-STS, CAA, Resend, Turnstile, Upstash Ratelimit.

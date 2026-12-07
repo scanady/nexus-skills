@@ -1,0 +1,8 @@
+[
+  {"query": "What could a hospital borrow from how airlines handle overbooking?", "should_trigger": true},
+  {"query": "Everyone in construction safety keeps proposing the same incremental fixes. Give me genuinely new concepts by borrowing mechanisms from completely different fields.", "should_trigger": true},
+  {"query": "Take how Spotify's recommendation loop works and tell me where else that structure could solve a real problem.", "should_trigger": true},
+  {"query": "Come up with some inventive angles for reducing food waste in restaurants. I want novel ideas with a reality check on each, not a brainstorm dump.", "should_trigger": true},
+  {"query": "Scan what's changing in tech and the market right now and tell me which underserved software niches are worth building a business around.", "should_trigger": false, "expected_skill": "research-market-opportunity"},
+  {"query": "I have an idea for a dog-walking marketplace. Is it worth pursuing or should I drop it?", "should_trigger": false, "expected_skill": "strategy-planning-opportunity"}
+]

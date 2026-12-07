@@ -117,18 +117,7 @@ Do not turn a quarterly review into a chronology of activity. Organize around ou
 
 ## Visual Guidance
 
-Use a visual only when it answers a specific comparison:
-
-| Question | Useful form |
-|---|---|
-| Current status across KPIs | Scorecard or bullet chart |
-| Trend and target over time | Line chart with target or control band |
-| Contribution to movement | Waterfall only when components reconcile |
-| Funnel or process loss | Funnel or stage-conversion table |
-| Segment concentration | Sorted bar chart or heatmap |
-| Actual versus plan by period | Variance bars or paired lines |
-
-Label units, period, cutoff, target basis, and material breaks. Avoid dual axes unless the relationship cannot be shown clearly another way. Never use a chart to imply causality that the evidence does not establish.
+Chart choice and design belong to `data-visual-chart-designer`. In a readout, label units, period, cutoff, target basis, and material breaks, and never use a chart to imply causality the evidence does not establish.
 
 ## Recurrence Rules
 

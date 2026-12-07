@@ -1,0 +1,8 @@
+[
+  {"query": "The data team dropped a 2GB parquet file on me with zero documentation. What is in it?", "should_trigger": true},
+  {"query": "Is customer_id really unique in this table, and what does one row actually represent?", "should_trigger": true},
+  {"query": "Before I build a churn model, can you look over users.csv and tell me if anything in there is weird or unusable?", "should_trigger": true},
+  {"query": "Run a quick quality pass on analytics.fct_sessions so I know which columns I can trust for the report.", "should_trigger": true},
+  {"query": "My colleague's analysis of last quarter's signups is attached. Do the numbers hold up?", "should_trigger": false, "expected_skill": "data-analysis-validator"},
+  {"query": "Write pandas code that merges these two dataframes and fills missing prices with the median for each category.", "should_trigger": false, "expected_skill": "none"}
+]

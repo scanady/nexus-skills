@@ -4,7 +4,7 @@ Standard structure for a repository's `AGENTS.md` — the system-of-truth agent-
 
 ## The Rule of the Marker Block
 
-The `<!-- shared-principles:start -->` / `<!-- shared-principles:end -->` block is owned by the sync tool (`scripts/sync-standards.sh` in `ifoundry-development`). It carries the pointer to the shared `.github/instructions/coding-principles.instructions.md` and `core-principles.instructions.md` files. **Never edit its interior.** Keep it byte-identical to what the sync tool produced.
+The `<!-- shared-principles:start -->` / `<!-- shared-principles:end -->` block is optional and, when present, is owned by whatever tool or person syncs shared principles into the repository. It carries the pointer to the shared `.github/instructions/coding-principles.instructions.md` and `core-principles.instructions.md` files. **Never edit its interior.** Keep it byte-identical to what is there. If the repository has no such block, do not add one.
 
 ## Standard Section Order
 
@@ -50,7 +50,7 @@ Pattern-scoped rules live in [.github/instructions/](.github/instructions/). See
 ### `<!-- shared-principles:… -->` block
 
 - Immediately after the H1.
-- Preserve byte-identical to the sync-tool output.
+- Preserve byte-identical.
 
 ### `## Repository specifics`
 
@@ -104,7 +104,7 @@ Pattern-scoped rules live in [.github/instructions/](.github/instructions/). See
 
 ## Common Post-Migration Cleanups
 
-After `util-migrate-to-agents-md.sh` runs, an AGENTS.md often carries:
+After an automated migration into AGENTS.md, a file may carry markers like these (marker convention: `<!-- migrated:<source>:start -->` … `<!-- migrated:<source>:end -->`):
 
 1. **Migrated block from CLAUDE.md** — `<!-- migrated:claude-md:start … end -->`. Content inside is verbatim from the pre-migration CLAUDE.md, minus the shared block. Lift substantive content into the standard sections; drop stale pointers.
 2. **Migrated block from copilot-instructions.md** — `<!-- migrated:github-copilot-instructions-md:start … end -->`. Same treatment. Content here is usually project overview, tech stack, or conventions — maps naturally to `## Repository specifics`, `## Project structure`, or `## Conventions`.

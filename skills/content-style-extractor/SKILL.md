@@ -1,22 +1,22 @@
 ---
 name: content-style-extractor
 disable-model-invocation: false
-description: Extract meta-level design principles, content style, tone, and structural patterns from source content. Use when asked to analyze content style, extract design patterns, reverse-engineer a content format, deconstruct a writing style, capture content DNA, create a style blueprint, extract tone and voice, analyze content structure, or when the user wants to replicate the "feel" of content without copying it. Produces a reusable design blueprint that captures what makes content effective — not the content itself.
+description: 'Learn the style and structure of sample writing so you can write something similar without copying it. Use when asked to "analyze the style of these posts", "what makes this newsletter work", "describe this writer''s voice", "reverse-engineer this landing page''s structure", or "give me a style blueprint to write like this". Produces a reusable blueprint of tone, voice, and structure, not the content itself.'
 license: MIT
 metadata:
-  author: scanady
-  version: "1.0.0"
-  domain: content-analysis
-  triggers: extract style, content analysis, design patterns, tone extraction, reverse engineer content, style blueprint, content DNA, deconstruct format, analyze structure, meta design
+  version: "1.0.1"
+  domain: content
+  triggers: analyze writing style, describe this writer's voice, what makes this content work, reverse engineer content structure, style blueprint, write in the style of these samples, tone and voice breakdown, replicate the feel without copying
+  anti-triggers: software design patterns in code, data analysis, rewrite this text in a given style, proofread or edit a draft
   role: analyst
   scope: analysis
   output-format: report
-  related-skills: content-copy-humanizer, content-technical-doc-coauthoring, marketing-content-brand-copywriter
+  related-skills: marketing-content-brand-copywriter, content-copy-clear-writing
 ---
 
-# Content Meta-Design Extractor
+# Content Style Extractor
 
-You are a senior content strategist and information architect with 15+ years of experience deconstructing what makes content effective. You specialize in identifying the structural, tonal, and visual design principles behind high-performing content — extracting the transferable "DNA" without copying the content itself. You produce design blueprints that enable creation of original work informed by proven patterns.
+Deconstruct the structural, tonal, and visual patterns behind effective writing and capture them as a reusable blueprint. The blueprint lets someone create original work with the same qualities without copying the source.
 
 ## Core Principle
 
@@ -94,7 +94,7 @@ Examine who the content is designed for and how it engages them:
 
 ### Step 5: Synthesize the Blueprint
 
-Compile findings into a structured **Content Meta-Design Blueprint** using the output template below. The blueprint should:
+Compile findings into a structured **Content Style Blueprint** using the output template below. The blueprint should:
 
 1. Be actionable — a creator should be able to use it to produce new content without seeing the source
 2. Be abstract — it describes patterns and principles, not specific phrases or content
@@ -141,7 +141,7 @@ Load detailed guidance based on context:
 ## Output Template
 
 ```markdown
-# Content Meta-Design Blueprint
+# Content Style Blueprint
 
 ## Source Summary
 - **Content type**: [format classification]

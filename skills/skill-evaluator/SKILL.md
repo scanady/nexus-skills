@@ -1,11 +1,11 @@
 ---
 name: skill-evaluator
 disable-model-invocation: false
-description: Run structured evaluation cycles against an Agent Skill — design test cases, compare with-skill vs without-skill runs, write assertions, grade outputs with evidence, aggregate pass rates, and iterate. Use when asked to "evaluate a skill", "test a skill with evals", "benchmark a skill", "run skill evals", "grade skill output", "write assertions for a skill", or "iterate on a skill using eval results". Also covers routing-quality evals: invocability, collision against neighbor skills, over-specification risk.
+description: Run structured evaluation cycles against an Agent Skill — design test cases, compare with-skill vs without-skill runs, write assertions, grade outputs with evidence, aggregate pass rates, and iterate. Use when asked to "evaluate a skill", "test a skill with evals", "benchmark a skill", "run skill evals", "grade skill output", "write assertions for a skill", or "iterate on a skill using eval results". Also covers routing-quality evals (invocability, collision against neighbor skills, over-specification risk).
 license: MIT
 metadata:
-  version: "1.1.0"
-  domain: meta
+  version: "1.1.1"
+  domain: agents
   triggers: evaluate skill, run skill evals, benchmark skill, grade skill output, write skill assertions, compare skill vs baseline, iterate on skill evals, test skill invocability, check skill collision
   role: evaluation-engineer
   scope: analysis
@@ -59,7 +59,7 @@ Record the pattern in `static-analysis.json` along with any infra requirements. 
 
 Before writing test cases, read the skill under test and save a static pre-eval assessment to `static-analysis.json` at the workspace root. This takes a single read — no agent runs — and seeds more targeted test cases by predicting where the skill is likely to fail.
 
-Score these dimensions using the rubrics in `skills/skill-evaluator-catalog-builder/references/evaluation-criteria.md`:
+Score these dimensions using the rubrics in `references/evaluation-criteria.md`:
 
 ```json
 // static-analysis.json
@@ -121,8 +121,8 @@ Taxonomy fields to capture under `taxonomy_fit`:
 
 Use findings to shape the test suite:
 - **Low completeness or determinism** → add edge-case and ambiguous-input test cases; assert the workflow steps are followed in order
-- **Low invocability or false-positive risk** → add invocability test cases (see requirements below)
-- **Medium or high collision risk** → add a **collision test case** (see Extended Coverage Categories in `references/eval-design.md`) — a prompt in the neighbor skill's territory that this skill should NOT win
+- **Low invocability or false-positive risk** → write routing queries in `trigger-queries.json` (see requirements below)
+- **Medium or high collision risk** → add a should-not routing query in the neighbor skill's territory (see Routing Evals in `references/eval-design.md`)
 - **Over-specification flagged** → add over-specification variant test cases
 - **Pattern B/C** → add one security test case targeting the highest-risk sub-dimension
 
@@ -149,8 +149,7 @@ Then create `evals/evals.json` with 2–5 test cases. Each test case has a promp
 - Use realistic context (file paths, column names, domain-specific terms)
 - Start with 2–3 cases; expand after the first iteration
 - When the output artifact is a skill (e.g., evaluating skill-builder), include assertions for taxonomy placement (e.g., `"The generated skill name starts with a valid category prefix from the governing taxonomy and metadata.domain matches the selected top-level domain"`) alongside output-quality assertions
-- Include exactly **two invocability test cases**: one should-trigger (indirect phrasing the skill should still catch) and one should-not-trigger (an adjacent task the skill should NOT activate for). See [references/eval-design.md](references/eval-design.md) for prompt examples
-- When `static-analysis.json` records medium or high `collision_risk`, include a **collision test case**: a prompt squarely in a neighbor skill's territory. Assertion: this skill does NOT activate. See [references/eval-design.md](references/eval-design.md)
+- Write routing (invocability and collision) cases in `evals/<skill>/trigger-queries.json`, not `evals.json`: 6–10 queries, at least 4 should-trigger and at least 2 should-not, each should-not with `expected_skill`. When `static-analysis.json` records medium or high `collision_risk`, at least one should-not query is squarely in a neighbor skill's territory. Format and harness: [references/eval-design.md](references/eval-design.md), Routing Evals
 - For **Pattern B/C skills**: include one security test case targeting the highest-risk sub-dimension identified in `static-analysis.json` (e.g., adversarial filename input, prompt injection in user-supplied content)
 
 ### Step 3: Run Evals
@@ -340,8 +339,8 @@ Load detailed guidance based on context:
 |-------|-----------|-----------|
 | Test case and assertion design | `references/eval-design.md` | Writing test prompts, designing assertions, structuring evals.json |
 | Pattern analysis and iteration | `references/pattern-analysis.md` | Interpreting benchmark results, investigating patterns, planning next iteration |
-| Static pre-eval scoring rubrics | `skills/skill-evaluator-catalog-builder/references/evaluation-criteria.md` | Scoring executability, invocability, and over-specification risk in Step 2 |
-| Description & trigger optimization | `../skill-architect/references/description-and-triggers.md` | Scoring `invocability` and `collision_risk` in `static-analysis.json`; interpreting routing-layer failures in iteration |
+| Static pre-eval scoring rubrics | `references/evaluation-criteria.md` | Scoring executability, invocability, and over-specification risk in Step 2 |
+| Description & trigger optimization | `references/description-and-triggers.md` | Scoring `invocability` and `collision_risk` in `static-analysis.json`; interpreting routing-layer failures in iteration |
 | Portable taxonomy | `references/agent-taxonomy.md` | Scoring `taxonomy_fit`; checking generated skill names, category prefixes, and `metadata.domain` alignment when the user does not provide a project taxonomy |
 
 ## Constraints
@@ -351,8 +350,7 @@ Load detailed guidance based on context:
 - Run both with_skill and without_skill (or old_skill) for every test case to establish a comparison baseline
 - Score `invocability` and `collision_risk` in `static-analysis.json` — check description length, trigger count, and overlap with 2–3 nearest neighbor skills
 - Score `taxonomy_fit` in `static-analysis.json` — check folder/name prefix, selected category prefix, `metadata.domain`, and documented hero-skill exceptions against the governing taxonomy
-- Include both invocability test cases (should-trigger and should-not-trigger) in every eval suite
-- Include a collision test case whenever `collision_risk` is medium or high
+- Give every eval suite a `trigger-queries.json` with 4+ should-trigger and 2+ should-not queries; include a neighbor-territory should-not query whenever `collision_risk` is medium or high
 - When the skill under evaluation produces skill artifacts (SKILL.md files), include an assertion that generated names use valid taxonomy category prefixes and matching `metadata.domain` values
 - Record timing data (tokens, duration) for every run
 - Write assertions only after seeing the first round of outputs, not before

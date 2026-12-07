@@ -1,7 +1,7 @@
 # Example Life Insurance Program — Compliance Standards Register
 
 **Program:** Example Life Insurance Program (Example Life/Partner Org)  
-**Last Updated:** 2025  
+**Illustrative sample, not legal authority.** This is a fictional program. Citations, statutes, and state rules below were not verified against primary sources and may be out of date. Use it for structure; confirm every legal point on the issuer's page before reuse.  
 **Schema:** Company → Industry → Federal → State (4-layer model)
 
 ---

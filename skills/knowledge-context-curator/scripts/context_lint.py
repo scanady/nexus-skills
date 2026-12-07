@@ -21,7 +21,7 @@ from pathlib import Path
 
 
 LINK_RE = re.compile(r"\[\[([^\]|]+)(?:\|[^\]]+)?\]\]")
-MD_LINK_RE = re.compile(r"\[([^\]]+)\]\((/[^)]+\.md|\.\.?/[^)]+\.md)\)")
+MD_LINK_RE = re.compile(r"\[([^\]]+)\]\(((?![A-Za-z][A-Za-z0-9+.-]*:)[^)#\s]+\.md)(?:#[^)]*)?\)")
 FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 CAPITALIZED_PHRASE_RE = re.compile(r"\b([A-Z][a-zA-Z0-9]+(?:\s+[A-Z][a-zA-Z0-9]+){0,3})\b")
 SKIP_TOP_LEVEL_FILES = {"SCHEMA.md", "index.md", "log.md", "README.md"}
@@ -71,8 +71,9 @@ def collect_pages(context_root: Path) -> list[dict]:
             pages.append({"path": str(md_path), "rel_path": str(rel), "slug": md_path.stem, "read_error": str(error)})
             continue
         meta, body, malformed = parse_frontmatter(text)
-        links = [match.group(1).strip() for match in LINK_RE.finditer(body)]
-        # Also collect standard markdown links (OKF-style) as slug references
+        wiki_links = [match.group(1).strip() for match in LINK_RE.finditer(body)]
+        links = []
+        # Collect relative markdown links (OKF-style) as slug references
         for match in MD_LINK_RE.finditer(body):
             link_path = match.group(2).strip()
             # Convert /path/to/concept.md or ./path.md to slug
@@ -87,6 +88,7 @@ def collect_pages(context_root: Path) -> list[dict]:
             "body": body,
             "line_count": text.count("\n") + 1,
             "links": links,
+            "wiki_links": wiki_links,
             "malformed_fm": malformed,
         })
     return pages
@@ -117,6 +119,7 @@ def lint(pages: list[dict], soft_cap: int, hard_cap: int, required_fm: list[str]
     findings = {
         "orphans": [],
         "broken_links": [],
+        "wiki_links": [],
         "oversized_hard": [],
         "oversized_soft": [],
         "missing_frontmatter": [],
@@ -154,6 +157,9 @@ def lint(pages: list[dict], soft_cap: int, hard_cap: int, required_fm: list[str]
         for link in page["links"]:
             if link not in all_slugs:
                 findings["broken_links"].append({"from": page["slug"], "from_path": page["rel_path"], "to": link})
+
+        for target in page["wiki_links"]:
+            findings["wiki_links"].append({"from_path": page["rel_path"], "to": target})
 
         if page["line_count"] > hard_cap:
             findings["oversized_hard"].append({"path": page["rel_path"], "lines": page["line_count"]})
@@ -228,7 +234,8 @@ def render_text(findings: dict) -> str:
 
     sections = [
         ("orphans", "Orphan pages", lambda item: f"  - {item['slug']}  ({item['path']})"),
-        ("broken_links", "Broken links", lambda item: f"  - [[{item['to']}]] referenced from {item['from_path']}"),
+        ("broken_links", "Broken links", lambda item: f"  - {item['to']} referenced from {item['from_path']}"),
+        ("wiki_links", "Wiki-style [[links]] (use standard markdown links)", lambda item: f"  - [[{item['to']}]] in {item['from_path']}"),
         ("oversized_hard", "Oversize over hard cap", lambda item: f"  - {item['path']}  ({item['lines']} lines)"),
         ("oversized_soft", "Oversize over soft cap", lambda item: f"  - {item['path']}  ({item['lines']} lines)"),
         ("missing_frontmatter", "Missing frontmatter fields", lambda item: f"  - {item['path']}  missing: {', '.join(item['missing'])}"),

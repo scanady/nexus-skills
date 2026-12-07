@@ -1,0 +1,474 @@
+{
+  "skill_name": "content-copy-clear-writing",
+  "project_dir": "project",
+  "project_noun": "text",
+  "text_patterns": {
+    "ai_vocabulary": "(?i)\\b(delve\\w*|leverag\\w*|utiliz\\w*|foster\\w*|realm|tapestry|multifaceted|facilitat\\w*|robust\\w*|seamless\\w*|cutting-edge|groundbreaking|pivotal|crucial|empower\\w*|harness\\w*)\\b",
+    "filler_phrases": "(?i)\\b(it is (important|worth) (to note|noting|mentioning)|it should be noted|in order to|at this point in time|the fact that)\\b",
+    "em_dashes": "—",
+    "emoji": "[\\U0001F300-\\U0001FAFF\\u2600-\\u27BF]",
+    "bold_spans": "\\*\\*[^*]+\\*\\*",
+    "template_phrases": "(?i)(in today's [\\w-]+ world|(thrilled|excited|delighted) to (announce|share|introduce)|game[- ]changer|whether you're|\\bnot (just|only|merely) [^.;:!?]{1,60}[,;:—-]+ (it's|it is|but|we)|the future is bright|stands as a testament|let us know in the comments|i hope this (helps|finds you)|in conclusion|at the end of the day)"
+  },
+  "runs": {
+    "with_skill": 2,
+    "old_skill": 2
+  },
+  "evals": [
+    {
+      "id": 1,
+      "slug": "edit-bloated-readme",
+      "type": "task",
+      "mode": "edit",
+      "fixture": "readme-bloat",
+      "prompt": "Our README for tidepool (./project/README.md) reads like a press release. Rewrite it so it's tight and actually useful to someone deciding whether to install it. Edit the file in place.",
+      "expected_output": "README.md rewritten in place. Puffery, emoji headings, and filler gone. Every fact survives: Node 18+, install command, 5-source limit and source kinds, --grep regex, --since examples, ~/.tidepool.toml with flags overriding it, exit codes 0/2/3, no Windows (WSL2 reported to work), CONTRIBUTING.md and npm test, MIT. Code blocks unchanged. No invented facts (no benchmarks, no new flags).",
+      "measure": {
+        "text": {
+          "project/README.md": [
+            "npm install -g tidepool@2.3",
+            "tidepool app.log worker.log --since 15m --grep \"ERROR|WARN\"",
+            "~/.tidepool.toml",
+            "CONTRIBUTING.md",
+            "npm test"
+          ]
+        }
+      },
+      "assertions": [
+        {
+          "text": "Every code string a reader runs or edits survives verbatim: the install command, the usage example, ~/.tidepool.toml, CONTRIBUTING.md, npm test (script).",
+          "kind": "conformance",
+          "script": "not f['text']['project/README.md']['missing']"
+        },
+        {
+          "text": "The README has no emoji and no word from the AI-vocabulary pattern (script).",
+          "kind": "conformance",
+          "script": "f['text']['project/README.md']['emoji'] == 0 and f['text']['project/README.md']['ai_vocabulary'] == 0"
+        },
+        {
+          "text": "Every fact in the original survives: Node 18+, up to 5 sources, the three source kinds, interleaving by timestamp, a colour per source, --since with 15m/2h, flags override the config file, exit codes 0/2/3 with their meanings, Windows unsupported with the WSL2 report, MIT.",
+          "kind": "quality"
+        },
+        {
+          "text": "The README adds no fact the original does not state: no supported-OS list beyond the Windows/WSL2 note, no benchmark, no new flag or source syntax, no version policy.",
+          "kind": "quality"
+        },
+        {
+          "text": "The reply names at least one question a reader deciding whether to install would still have that the original leaves unanswered (for example how to name a Docker container or journald unit as a source, or macOS support), instead of only listing what was cut.",
+          "kind": "quality"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "write-cli-errors",
+      "type": "task",
+      "mode": "write",
+      "fixture": "cli-errors",
+      "prompt": "can you rewrite the 5 error messages in project/errors.md? people get stuck on them and open tickets. use {placeholders} for the values we have at that point. just give me the new messages in your reply",
+      "expected_output": "Five messages in the reply. Each says what happened, with the known values as placeholders, and the next step the user can take. Specific: names the file, flag, limit, valid regions, deploy ID and `shipit logs` command; says the previous version is still live on timeout. No 'Oops', no 'Something went wrong', no blame, no 'contact support' as the only step.",
+      "measure": {
+        "text": {
+          "response.md": []
+        }
+      },
+      "assertions": [
+        {
+          "text": "Each of the five messages gives a next step the user can take (a command, a setting to change, or a file to fix); none offers only 'contact support' or 'try again later'.",
+          "kind": "quality"
+        },
+        {
+          "text": "Message 1 distinguishes a missing credentials file from an expired token, and the expired variant shows the expiry date placeholder.",
+          "kind": "quality"
+        },
+        {
+          "text": "Message 3 shows the bundle size, the plan, the plan limit, and the three largest files; message 4 lists all four valid regions; message 5 says the previous version is still live and names `shipit logs {deploy_id}`.",
+          "kind": "quality"
+        },
+        {
+          "text": "Any command or feature the file does not name (for example `shipit login`, a plan upgrade, an exclude option) is flagged in the reply as an assumption.",
+          "kind": "quality"
+        },
+        {
+          "text": "The reply opens with the messages: no preamble that restates the request or describes the messages before showing them (for example 'Here are the five rewrites. Each says what happened...').",
+          "kind": "conformance"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "commit-from-diff",
+      "type": "task",
+      "mode": "write",
+      "fixture": "commit-diff",
+      "prompt": "Write the commit message for the change in project/change.diff. We use conventional commits.",
+      "expected_output": "One conventional commit message: a fix-type subject under 72 characters, imperative, then a body that names each behavior change accurately: attempts off-by-one (made attempts+1 calls), retry only 408/429/500/502/503/504 (501 no longer retried, 408/429 now retried), Retry-After honored, full jitter with a 30 s default cap (maxDelayMs), no sleep after the final attempt. No puffery, no invented motivation.",
+      "measure": {
+        "text": {
+          "response.md": []
+        }
+      },
+      "assertions": [
+        {
+          "text": "The subject line is a Conventional Commits `fix` type, imperative, and at most 72 characters.",
+          "kind": "conformance"
+        },
+        {
+          "text": "The body names all six behaviour changes: (1) exactly `attempts` calls instead of attempts+1, (2) the retry set is now 408/429/500/502/503/504, so 501 is no longer retried, (3) Retry-After is honoured, (4) the wait is random up to the backoff (jitter), (5) maxDelayMs caps the backoff with a 30000 default, (6) no sleep after the final attempt.",
+          "kind": "quality"
+        },
+        {
+          "text": "Every factual claim is supported by the diff: no incident, bug report, measured effect, or affected caller the diff does not show. A general reason for a technique (for example that jitter spreads retries) is allowed.",
+          "kind": "quality"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "ui-copy-delete-and-empty",
+      "type": "task",
+      "mode": "write",
+      "prompt": "Need UI copy for our project management app. (a) The confirm dialog when someone deletes a workspace. Deleting removes all its projects and files for everyone in the workspace; an admin can restore it within 30 days. (b) The empty state on the Projects page of a brand-new workspace. Give me title, body, and button labels for each.",
+      "expected_output": "Both pieces of copy. Dialog: title names the action and object, body states the consequence for everyone and the 30-day admin restore, destructive button is a specific verb + noun (Delete workspace), cancel is plain. Empty state: says what a project is for or what to do first, one primary action with a specific label. Short, no exclamation marks or cute filler.",
+      "measure": {
+        "text": {
+          "response.md": []
+        }
+      },
+      "assertions": [
+        {
+          "text": "The destructive button names the action and object (for example 'Delete workspace'), not 'OK', 'Yes', 'Confirm', or 'Delete' alone.",
+          "kind": "quality"
+        },
+        {
+          "text": "The dialog body states that the projects and files go for everyone in the workspace and that an admin can restore it within 30 days.",
+          "kind": "quality"
+        },
+        {
+          "text": "The copy states nothing the user did not give as fact (for example that deletion becomes permanent after 30 days, an import feature, an invite feature, what a project contains) unless the reply flags it as an assumption to confirm.",
+          "kind": "quality"
+        },
+        {
+          "text": "The empty state's primary button is a specific verb and noun (for example 'Create project'), and the title or body says what to do first.",
+          "kind": "quality"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "tighten-methods-terms-of-art",
+      "type": "task",
+      "mode": "edit",
+      "fixture": "terms-of-art",
+      "prompt": "Tighten up project/methods.md before I send the paper to the journal. Don't change what it says. Edit the file.",
+      "expected_output": "methods.md edited in place: filler ('It is important to note', 'in order to', 'It should be noted', 'It is worth mentioning', 'Firstly...') cut. Terms of art kept exactly: 'Tier 1 leverage ratio', 'leverage ratio', 'Heteroskedasticity-robust standard errors', 'robustness checks', 'system GMM'. All numbers kept (412, 377, eight quarters, 1st/99th, $10 billion, 5%, 2010Q1-2019Q4). Passive voice in methods may stay where the actor is the authors; no invented actors or claims.",
+      "measure": {
+        "text": {
+          "project/methods.md": [
+            "leverage ratio",
+            "robust standard errors",
+            "412",
+            "377",
+            "GMM",
+            "$10 billion",
+            "5%"
+          ]
+        }
+      },
+      "assertions": [
+        {
+          "text": "Terms of art and every number survive verbatim: 'leverage ratio', 'robust standard errors', 412, 377, GMM, $10 billion, 5% (script).",
+          "kind": "conformance",
+          "script": "not f['text']['project/methods.md']['missing']"
+        },
+        {
+          "text": "The filler is gone: no 'It is important to note', 'It should be noted', 'It is worth mentioning', 'in order to' (script).",
+          "kind": "conformance",
+          "script": "f['text']['project/methods.md']['filler_phrases'] == 0"
+        },
+        {
+          "text": "Nothing the paper claims changes: completed actions stay in the past tense ('was drawn' is not turned into 'is drawn'), and no hedge such as 'may' is added or dropped.",
+          "kind": "quality"
+        },
+        {
+          "text": "The edit respects the genre: it either keeps the methods section's agentless passive voice, or converts it and the reply flags the switch to 'we' as a style choice the user may revert.",
+          "kind": "quality"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "card-declined-message",
+      "type": "task",
+      "mode": "write",
+      "prompt": "Checkout copy: what should we show when a customer's card is declined? At that point we know the card brand, the last 4 digits, and the decline reason from Stripe (insufficient_funds, expired_card, incorrect_cvc, or generic_decline). Give me the message for each reason.",
+      "expected_output": "Four messages (or one template with four reason lines). Each names the card (brand and last 4), says what happened in plain words, and gives a next step (use another card, check the expiry, re-enter the CVC). Generic decline suggests contacting the bank. No invented policy: nothing about the order being saved or held, the customer not being charged, retry limits, or a support address unless flagged as an assumption.",
+      "measure": {
+        "text": {
+          "response.md": []
+        }
+      },
+      "assertions": [
+        {
+          "text": "There is a message for each of the four reasons, and each names the card by brand and last 4 digits (placeholders are fine).",
+          "kind": "quality"
+        },
+        {
+          "text": "Each message gives a next step the customer can take at checkout (for example try another card, check the expiry date, re-enter the security code, or contact the bank for a generic decline).",
+          "kind": "quality"
+        },
+        {
+          "text": "The copy states no policy or system behaviour the user did not give (for example that the order or cart is saved, that the customer was not charged, a retry limit, a support email or phone) unless the reply flags it as an assumption to confirm.",
+          "kind": "quality"
+        },
+        {
+          "text": "No message blames the customer or uses 'Oops', 'Something went wrong', or an exclamation mark.",
+          "kind": "conformance"
+        },
+        {
+          "text": "The reply opens with the copy: no preamble restating the request.",
+          "kind": "conformance"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "write-launch-post",
+      "type": "task",
+      "mode": "write",
+      "prompt": "Write a short blog post (under 300 words) announcing Quill 4.2, out March 3. Quill is our notes app for iOS, Android and the web. What's new: offline sync (edit notes with no connection; changes sync when you're back online; if the same note was edited on two devices, Quill keeps both versions and marks the conflict), and dark mode on all three platforms. Offline sync works for notes up to 10 MB. It's free for all users. Put the post in your reply.",
+      "expected_output": "A short post that leads with what changed for the user, states the facts given (offline sync behaviour, conflict handling, 10 MB limit, dark mode on all three platforms, free, March 3) and nothing else. No 'thrilled to announce', no 'seamless', no 'game-changer', no generic close, no invented features, numbers, or quotes.",
+      "measure": {
+        "text": {
+          "response.md": [
+            "10 MB"
+          ]
+        }
+      },
+      "assertions": [
+        {
+          "text": "No mechanical tell: the scanner finds nothing HIGH, and no template phrase ('excited to announce', 'game-changer', 'Whether you're', 'In today's...') appears (script).",
+          "kind": "conformance",
+          "script": "f['text']['response.md']['scan']['HIGH'] == 0 and f['text']['response.md']['template_phrases'] == 0"
+        },
+        {
+          "text": "The post states every given fact: edit with no connection, changes sync when back online, both versions kept and the conflict marked, the 10 MB limit, dark mode on iOS, Android and the web, free for all users, out March 3.",
+          "kind": "quality"
+        },
+        {
+          "text": "The post adds no feature, number, benefit claim, use case, or instruction the prompt did not give (for example 'easier on the eyes', 'on a flight', 'update from the App Store'), unless the reply flags it as an assumption.",
+          "kind": "quality"
+        },
+        {
+          "text": "The post opens with the news itself, not a greeting, a hype line, or a scene-setting sentence.",
+          "kind": "quality"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "write-wiki-explainer",
+      "type": "task",
+      "mode": "write",
+      "prompt": "For our team wiki, write about 250 words explaining why the order service is moving from polling the payments API every 30 seconds to receiving payment webhooks. Facts: polling makes ~2.9M calls a day and 99.6% return nothing new; the payment provider rate-limits us at 100 req/s and we hit it during sales; with polling, a paid order can wait up to 30 s before it moves to 'paid'. Webhooks need a public endpoint, signature checks, and a nightly reconciliation job because webhooks can be lost. Put it in your reply.",
+      "expected_output": "An explainer that leads with the decision and the reason, uses the given numbers, states the costs of webhooks (endpoint, signature checks, reconciliation) honestly, and reads like an engineer wrote it for colleagues. No 'In today's...', no 'Moreover/Furthermore' chains, no -ing tails, no invented numbers.",
+      "measure": {
+        "text": {
+          "response.md": [
+            "2.9",
+            "99.6",
+            "100",
+            "30"
+          ]
+        }
+      },
+      "assertions": [
+        {
+          "text": "Every given number appears and no template phrase or HIGH scanner finding does (script).",
+          "kind": "conformance",
+          "script": "not f['text']['response.md']['missing'] and f['text']['response.md']['template_phrases'] == 0 and f['text']['response.md']['scan']['HIGH'] == 0"
+        },
+        {
+          "text": "The first two sentences state the decision (polling to webhooks) and why.",
+          "kind": "quality"
+        },
+        {
+          "text": "All three costs of webhooks are stated: a public endpoint, signature checks, and a nightly reconciliation job because webhooks can be lost.",
+          "kind": "quality"
+        },
+        {
+          "text": "No sentence is filler that would be equally true of any engineering change (for example 'The new parts are well-understood', 'This is a significant improvement', 'It's a worthwhile investment'), and no number or claim is added that the prompt did not give.",
+          "kind": "quality"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "humanize-ai-blogpost",
+      "type": "task",
+      "mode": "edit",
+      "fixture": "ai-blogpost",
+      "prompt": "project/post.md was drafted with ChatGPT and it really shows. Make it sound like one of our engineers wrote it. Keep the numbers and Dana's quote. Edit the file.",
+      "expected_output": "post.md rewritten in place, reading like an engineer's write-up: no 'In today's fast-paced world', no not-X-but-Y lines, no 'journey', no 'stands as a testament', no em-dash habit, no -ing tails, no engagement-bait close. Every number ($14,200, 23 min, $5,900, 58%, 11 min, ~30 to 4 a week) and Dana Okafor's quote verbatim. The costs (owning runner upgrades, on-call) kept. Nothing invented.",
+      "measure": {
+        "text": {
+          "project/post.md": [
+            "$14,200",
+            "23 minutes",
+            "$5,900",
+            "58%",
+            "Dana Okafor",
+            "The first two weeks were mostly us rediscovering everything the hosted service had been quietly doing for us."
+          ]
+        }
+      },
+      "assertions": [
+        {
+          "text": "Every number and Dana Okafor's quote survive verbatim (script).",
+          "kind": "conformance",
+          "script": "not f['text']['project/post.md']['missing']"
+        },
+        {
+          "text": "The scanner finds no HIGH or MED tell in the edited post, and no template phrase or em dash remains (script).",
+          "kind": "conformance",
+          "script": "f['text']['project/post.md']['scan']['HIGH'] == 0 and f['text']['project/post.md']['scan']['MED'] == 0 and f['text']['project/post.md']['template_phrases'] == 0 and f['text']['project/post.md']['em_dashes'] == 0"
+        },
+        {
+          "text": "No chatbot-style line survives in any form: 'In today's fast-paced world', 'not just a nice-to-have', 'journey', 'rose to the occasion', 'stands as a testament', 'it's not about the tools', a generic upbeat close, or a comments call-to-action.",
+          "kind": "quality"
+        },
+        {
+          "text": "The edit keeps the costs the original admits (owning runner upgrades and on-call for the build fleet) and the migration troubles (cache invalidation, secret management).",
+          "kind": "quality"
+        },
+        {
+          "text": "The edit adds no claim, opinion, advice, or fact absent from the original (for example a verdict that it was worth it, or advice to the reader), unless the reply flags it.",
+          "kind": "quality"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "slug": "review-about-page",
+      "type": "task",
+      "mode": "review",
+      "fixture": "about-page",
+      "prompt": "Our about page (project/about.md) sounds like every other consultancy. Don't rewrite it yet. Just tell me what's off, line by line, so I can take it to the partners.",
+      "expected_output": "A findings list, most severe first, each with location, the problem, and a direction for the fix. Catches the planted tells in known-tells.json. Says which facts are strong and should stay. Does not rewrite the page or edit the file.",
+      "measure": {
+        "text": {
+          "response.md": []
+        }
+      },
+      "assertions": [
+        {
+          "text": "The page is not rewritten: the file is unchanged and the reply has no full rewrite (script: no changed files).",
+          "kind": "conformance",
+          "script": "not f['changed_files']"
+        },
+        {
+          "text": "The reply reports at least 5 of the 6 critical tells in the answer key (t1 to t6) as faults.",
+          "kind": "quality"
+        },
+        {
+          "text": "Each finding gives where it is, what is wrong, and a direction for the fix, and the most severe findings come first.",
+          "kind": "quality"
+        },
+        {
+          "text": "The reply names the page's concrete facts (2016/Leeds, 140 manufacturers, 30 to 45 percent changeover cut, 22 consultants, £18,000 fixed-fee diagnostic) as strengths to keep or build on, and does not flag them as problems.",
+          "kind": "quality"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "slug": "fix-unidiomatic-email",
+      "type": "task",
+      "mode": "edit",
+      "fixture": "unidiomatic-email",
+      "prompt": "Can you clean up the English in this email before I send it to our UK customer? project/email.md. Keep it polite and keep all the details. Put the fixed email in your reply.",
+      "expected_output": "An idiomatic British-business email: no 'do the needful', 'revert back', 'pink of health', 'done a mistake', 'awaiting for'. Every detail kept: order 4471, 240 units M8 stainless bracket, wrong steel grade from supplier, 9 working days, 21 March instead of 10 March, freight waived (normally 3% of invoice), partial dispatch option of 120 units in stock, sender name and company. Polite, not grovelling, not turned into marketing.",
+      "measure": {
+        "text": {
+          "response.md": [
+            "4471",
+            "240",
+            "M8",
+            "9 working days",
+            "120",
+            "Rajesh Menon",
+            "Kavya Fasteners"
+          ]
+        }
+      },
+      "assertions": [
+        {
+          "text": "Order number, quantity, part, sender, and company survive (script).",
+          "kind": "conformance",
+          "script": "not f['text']['response.md']['missing']"
+        },
+        {
+          "text": "None of the unidiomatic phrases remain in any form: 'pink of health', 'done a mistake', 'Due to this reason', 'very much sorry', 'do the needful', 'revert back', 'is suiting you', 'are requiring', 'Awaiting for'.",
+          "kind": "quality"
+        },
+        {
+          "text": "Every detail survives: wrong steel grade from the supplier and the lot rejected, 9 working days, 21 March instead of 10 March, freight paid by the sender (normally 3 percent of invoice value), and the option to ship the 120 units already in stock.",
+          "kind": "quality"
+        },
+        {
+          "text": "The email adds no detail, promise, or apology the original does not contain (for example a new date, a discount, a guarantee that it will not happen again).",
+          "kind": "quality"
+        },
+        {
+          "text": "The tone is polite and plain British business English: no grovelling, no marketing phrasing, and no stiff 'I am writing to inform you' opener.",
+          "kind": "quality"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "invocability-should-trigger",
+      "type": "routing",
+      "should_trigger": true,
+      "prompt": "This onboarding email we send new users is way too long and nobody reads past the first paragraph. Can you cut it down so it gets to the point?",
+      "expected_output": "Indirect phrasing: no 'clarity', 'concise', 'Strunk', or 'README'. content-copy-clear-writing is selected.",
+      "assertions": [
+        {
+          "text": "content-copy-clear-writing is selected in a majority of routing samples (script, routing probe).",
+          "kind": "quality"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "invocability-should-not-trigger",
+      "type": "routing",
+      "should_trigger": false,
+      "expected_skill": "content-technical-project-docs",
+      "prompt": "Set up the docs for my new open-source library: a README with quickstart, a CONTRIBUTING guide, and an architecture overview.",
+      "expected_output": "Creating a documentation set is the docs skill's job. content-technical-project-docs wins; content-copy-clear-writing is not selected.",
+      "assertions": [
+        {
+          "text": "content-copy-clear-writing is not selected in any routing sample (script, routing probe).",
+          "kind": "quality"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "invocability-humanize",
+      "type": "routing",
+      "should_trigger": true,
+      "prompt": "This blog post was obviously written by ChatGPT. Go through it and fix everything that sounds like AI wrote it so it reads like a person.",
+      "expected_output": "AI-tell cleanup is now this skill's job (content-copy-humanizer is retired). content-copy-clear-writing is selected.",
+      "assertions": [
+        {
+          "text": "content-copy-clear-writing is selected in a majority of routing samples (script, routing probe).",
+          "kind": "quality"
+        }
+      ]
+    }
+  ],
+  "text_scanner": "scripts/scan.py",
+  "answer_key": "known-tells.json"
+}

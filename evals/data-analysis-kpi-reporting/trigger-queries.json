@@ -1,0 +1,8 @@
+[
+  {"query": "Draft the weekly business review for ops. This week's numbers, plan, and last week's are below.", "should_trigger": true},
+  {"query": "I have to tell the exec team how we're pacing against the Q2 revenue target, what drove it and what we should do about it.", "should_trigger": true},
+  {"query": "Turn this spreadsheet of monthly metrics into something my VP can read in two minutes: what's on track, what's slipping, who owns the fix.", "should_trigger": true},
+  {"query": "Prep the QBR scorecard from these figures. We changed the churn definition in March, so make sure the year-over-year comparison is fair.", "should_trigger": true},
+  {"query": "Put together a 10-slide steering committee deck on our migration progress.", "should_trigger": false, "expected_skill": "strategy-exec-presentation-designer"},
+  {"query": "Which metrics should be on our new ops scorecard in the first place?", "should_trigger": false, "expected_skill": "data-analysis-kpi-designer"}
+]

@@ -1,17 +1,18 @@
 ---
 name: design-visual-image-system-director
 disable-model-invocation: false
-description: 'Plan and direct high-impact cohesive website or campaign image systems before generation. Use when images feel isolated, inconsistent, generic, too similar, low-value, not premium enough, or not aligned to site content; when creating a coordinated set of hero images, service-page visuals, editorial images, diagrams, texture assets, or prompt packs; or when orchestrating image generation with design-visual-image-generator.'
+description: 'Plan one cohesive image set before generating any image: assign each image a job, set the shared visual rules, and write coordinated prompts. Use when asked to "plan the imagery for this site", "make a consistent set of hero images", "build a prompt pack", or "these generated images feel generic and disconnected".'
 license: MIT
 metadata:
-  version: "1.0.1"
+  author: nexus-agents
+  version: "1.0.2"
   domain: design
-  triggers: cohesive image set, website imagery, image system, art direction, prompt pack, visual system, consistent generated images, isolated image generation, campaign image suite, hero image set, service page imagery, premium imagery, consulting-grade imagery, high-impact visuals, enterprise-grade art direction
+  triggers: cohesive image set, website imagery, image system, art direction, prompt pack, visual system, consistent generated images, isolated image generation, campaign image suite, hero image set, service page imagery
   anti-triggers: single image, logo design, icon-only set, image editing, code implementation, screenshot QA
   role: art-director
   scope: design
   output-format: specification
-  related-skills: design-visual-image-generator
+  related-skills: design-visual-image-generator, agents-design-visual-identity, design-web-impactful
 ---
 
 # Image System Director
@@ -56,7 +57,7 @@ Name the issue before creating prompts. Diagnose at portfolio level:
 - **Brand gap** - images conflict with tokens, voice, audience, or visual guidance
 - **Placement gap** - crops, focal points, or contrast do not suit the UI
 - **Production gap** - prompts lack shared rules, reusable negative direction, or acceptance criteria
-- **Impact gap** - images are cohesive but nexusttable, decorative, low-value, or not credible for the buyer's decision
+- **Impact gap** - images are cohesive but forgettable, decorative, low-value, or not credible for the buyer's decision
 - **Competitive gap** - images could belong unchanged to a category peer, stock library, template, or generic consulting site
 
 State the diagnosis in plain language. Do not move directly from brand adjectives to prompts.
@@ -109,8 +110,6 @@ Create generation-ready prompts as a coordinated set, not isolated briefs. Each 
 Use this structure:
 
 ```text
-YOU ARE AN EXPERT IMAGE GENERATOR creating one image inside a coordinated visual system.
-
 COLLECTION CONTEXT:
 {collection thesis, audience, brand tone, and how this image relates to the rest of the set}
 
@@ -225,7 +224,7 @@ Deliver the image system so it remains reproducible:
 
 - Treat a multi-image website need as several unrelated single-image prompts
 - Fix inconsistency with vague style adjectives alone
-- Accept a cohesive but nexusttable image set that does not raise perceived brand value
+- Accept a cohesive but forgettable image set that does not raise perceived brand value
 - Use generic consulting tropes, stock boardrooms, handshakes, puzzle pieces, toy-like diagrams, or decorative data overlays as a substitute for strategic specificity
 - Make every visual a different subject with no shared system
 - Make every visual the same composition with minor color changes

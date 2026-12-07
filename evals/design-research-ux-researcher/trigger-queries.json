@@ -1,0 +1,8 @@
+[
+  {"query": "We're about to redesign onboarding and I have no idea who to talk to or what to ask. Can you help me set up a round of user interviews?", "should_trigger": true},
+  {"query": "Got 12 interview transcripts sitting in a doc. Help me turn them into themes and what we should actually change.", "should_trigger": true},
+  {"query": "Nobody on the team agrees on who our users are. Based on what customers told us in calls, put together a few proper personas.", "should_trigger": true},
+  {"query": "Our checkout test with 8 participants showed people hesitating at the shipping step. How do I write that up so the PM acts on it?", "should_trigger": true},
+  {"query": "Do a UX review of our admin dashboard in the browser and give me a scored list of issues.", "should_trigger": false, "expected_skill": "design-ux-application"},
+  {"query": "Cluster our 40k customers into segments by purchase behaviour and size the TAM for each.", "should_trigger": false, "expected_skill": "marketing-intel-segmentation"}
+]

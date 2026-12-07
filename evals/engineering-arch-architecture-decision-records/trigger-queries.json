@@ -1,0 +1,8 @@
+[
+  {"query": "We just picked Kafka over RabbitMQ after two weeks of arguing. How do I write that down so people understand why a year from now?", "should_trigger": true},
+  {"query": "Document our decision to move service-to-service calls from REST to gRPC, including the options we turned down.", "should_trigger": true},
+  {"query": "Our old decision to use MongoDB turned out wrong. How do I retire that doc without rewriting history?", "should_trigger": true},
+  {"query": "Set up a docs/adr folder with a template and an index for the team.", "should_trigger": true},
+  {"query": "Design the architecture for a ride-sharing app that has to handle a million daily users.", "should_trigger": false, "expected_skill": "engineering-arch-system-designer"},
+  {"query": "I'm torn between a monorepo and a polyrepo. Give me several perspectives and tell me what you'd choose.", "should_trigger": false, "expected_skill": "strategy-decision-council"}
+]

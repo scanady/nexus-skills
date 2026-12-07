@@ -62,6 +62,7 @@ Replace every `REPLACE_WITH_*` token. A committed file contains no `REPLACE_WITH
 | `REPLACE_WITH_SETUP_COMMANDS`, `REPLACE_WITH_TEST_COMMANDS` | The repo's real install and test commands, read from its manifest or README. Ask when they cannot be found |
 | `REPLACE_WITH_OWNER`, `REPLACE_WITH_DEFAULT_OWNER`, `REPLACE_WITH_OWNING_TEAM` | `@org/owning-team` for internal context; `@username` for external |
 | `REPLACE_WITH_SECURITY_TEAM` | `@org/security-team` |
+| `REPLACE_WITH_REGULATION` | The `regulations` input, joined with "and". Delete the line when none was given |
 | `REPLACE_WITH_PATH`, `REPLACE_WITH_PATH_OWNER` | One line per directory the user assigns to a different owner. Delete the line when there is none |
 | `REPLACE_WITH_SENSITIVE_PATH` | One line per existing infrastructure, deployment, or configuration directory (for example `/infra/`, `/terraform/`, `/config/`). Delete the line when there is none |
 | `REPLACE_WITH_ECOSYSTEM`, `REPLACE_WITH_DIRECTORY` | Dependabot ecosystem and the directory that holds its manifest |

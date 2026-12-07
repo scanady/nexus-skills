@@ -1,16 +1,18 @@
 ---
 name: marketing-analytics-social-performance
-description: 'Stress-test your own social post data before you act on it: robust medians, a permutation null, multiple-comparisons correction, and power sizing for any platform''s export. Use when asked to "analyze my post performance", "do videos really work better for me", "why did my reach drop", "is this pattern real", or "how many posts do I need to test this". Own exports only.'
+disable-model-invocation: false
+description: 'Stress-test your own social post data before you act on it: robust medians, a permutation null, multiple-comparisons correction, and power sizing for any platform''s export. Use when asked to "analyze my post performance", "do videos really work better for me", "why did my reach drop", "is this pattern real in my posts", or "how many posts do I need to test this". Own post exports only.'
 license: MIT
 metadata:
   author: scanady
-  version: "1.0.0"
+  version: "1.0.1"
   domain: marketing
-  triggers: find which format works for me, check whether a result is just noise, compare my posts before and after a change, plan a posting experiment, size an A/B test for posts, set up an outcome log, review my engagement rate, profile my post export
+  triggers: find which format works for me, check whether a result is just noise, compare my posts before and after a change, plan a posting experiment, size an A/B test for posts, set up an outcome log, review my engagement rate, profile my post export, analyze my posts
+  anti-triggers: general A/B test or experiment analysis outside social posts (data-analysis-statistical-methods), drafting posts (marketing-content-linkedin-writer)
   role: analyst
   scope: analysis
   output-format: report
-  related-skills: data-analysis-statistical-methods, data-analysis-kpi-reporting, marketing-content-linkedin-writer, marketing-analytics-tracking-plan
+  related-skills: data-analysis-statistical-methods, data-analysis-kpi-reporting, marketing-analytics-tracking-plan
 ---
 
 # Social Performance Analytics

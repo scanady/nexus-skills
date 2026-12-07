@@ -1,0 +1,8 @@
+[
+  {"query": "Add the right markup to this product page so Google can show price and stock.", "should_trigger": true},
+  {"query": "Search Console flagged a missing aggregateRating field on my review pages. How do I fix it?", "should_trigger": true},
+  {"query": "Is FAQ markup still worth adding to my pages?", "should_trigger": true},
+  {"query": "Here's the JSON-LD from my article template. Does it have everything Google needs?", "should_trigger": true},
+  {"query": "How do I get ChatGPT to quote my docs?", "should_trigger": false, "expected_skill": "marketing-seo-answer-engine"},
+  {"query": "Write the title tag and meta description for my services page.", "should_trigger": false, "expected_skill": "marketing-content-seo-article"}
+]

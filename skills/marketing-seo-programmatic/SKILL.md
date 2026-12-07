@@ -1,10 +1,11 @@
 ---
 name: marketing-seo-programmatic
+disable-model-invocation: false
 description: 'Decides whether a set of template pages built from a dataset deserves to exist, then specifies the template, URL pattern, per-row publish gates, and a staged indexing rollout. Use when asked for "programmatic SEO", "generate pages from a database", "template pages at scale", "location pages", or "avoid thin content at scale". Not for keyword research or JSON-LD.'
 license: MIT
 metadata:
   author: scanady
-  version: "1.0.0"
+  version: "1.0.1"
   domain: marketing
   triggers: build entity pages from a dataset, plan integration pages, decide if a page set is worth building, design a page template spec, stage indexing of new pages, check a CSV before publishing pages, rescue a thin database site, plan a directory site
   role: architect
@@ -104,7 +105,7 @@ Advisory. Name the neighbor in one line and stop; this skill works when they are
 - Demand for the query pattern, keyword-to-URL map → `marketing-seo-keyword-strategy`
 - JSON-LD per template, rich-result eligibility → `marketing-seo-structured-data`
 - AdSense "low value content" review of the finished set → `marketing-seo-adsense-readiness`
-- Acquiring, scraping, or cleaning the data → `engineering-dev-data-scraper`
+- Acquiring, scraping, or cleaning the data → ask the user to invoke `engineering-dev-data-scraper` (it is not auto-routed)
 - Index coverage and click trends after launch → `marketing-seo-search-performance`
 - Site tree, crawl faults, orphan pages, wider URL structure → `marketing-seo-audit`
 - One page's title, meta description, and on-page edits → `marketing-content-seo-article`

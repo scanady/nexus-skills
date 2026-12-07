@@ -1,0 +1,8 @@
+[
+  {"query": "I'm launching a meal-planning app for busy parents. What should I call it, and is the .com free?", "should_trigger": true},
+  {"query": "Help me name my consulting practice. I like short, memorable words.", "should_trigger": true},
+  {"query": "These name suggestions are all generic. Give me something more creative for my coffee subscription brand.", "should_trigger": true},
+  {"query": "We want to rename our internal tool before the public launch. Where do we start?", "should_trigger": true},
+  {"query": "Write the homepage hero copy for our new product.", "should_trigger": false, "expected_skill": "marketing-content-brand-copywriter"},
+  {"query": "Define our brand voice and visual identity: colors, tone, and positioning.", "should_trigger": false, "expected_skill": "agents-design-visual-identity"}
+]

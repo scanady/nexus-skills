@@ -1,6 +1,6 @@
 # Tests and Diagnostics
 
-The validation layer: assumption tests, influence detection, hypothesis tests, multiple-comparison corrections, robust covariance, and power/effect-size tools. Run the relevant checks *before* trusting any coefficient or p-value. Imports vary per test and are shown inline.
+The validation layer: assumption tests, influence detection, and robust covariance. Group-comparison tests, multiple-comparison corrections, power and effect sizes belong to `data-analysis-statistical-methods`. Run the relevant checks *before* trusting any coefficient or p-value. Imports vary per test and are shown inline.
 
 ## Residual Assumption Tests
 
@@ -48,39 +48,6 @@ infl = res.get_influence()          # OLSInfluence; GLMInfluence(res) for GLMs
 
 `influence_plot(res, criterion="cooks")` combines leverage, residual, and Cook's D in one view (bubble size = influence).
 
-## Hypothesis Tests (standalone)
-
-Means (`scipy.stats`): `ttest_1samp`, `ttest_ind` (add `equal_var=False` for Welch), `ttest_rel` (paired).
-
-Proportions (`statsmodels.stats.proportion.proportions_ztest`): one- or two-sample z-tests on counts/nobs.
-
-Categorical association: `chi2_contingency(table)` (independence), `chisquare(observed, expected)` (goodness of fit), `mcnemar(table, exact=True)` (paired binary), `StratifiedTable` (Cochran-Mantel-Haenszel across strata).
-
-Non-parametric (`scipy.stats`, when normality fails): `mannwhitneyu` (independent), `wilcoxon` (paired), `kruskal` (>2 groups); `sign_test` from `statsmodels.stats.descriptivestats`.
-
-## ANOVA
-
-```python
-# one-way
-from scipy.stats import f_oneway; f_oneway(g1, g2, g3)
-# two-way / factorial
-from statsmodels.formula.api import ols
-from statsmodels.stats.anova import anova_lm, AnovaRM
-anova_lm(ols("y ~ C(a) + C(b) + C(a):C(b)", data=df).fit(), typ=2)
-AnovaRM(df_long, depvar="score", subject="id", within=["time"]).fit()   # repeated measures
-```
-
-## Multiple Comparisons
-
-```python
-from statsmodels.stats.multicomp import pairwise_tukeyhsd
-from statsmodels.stats.multitest import multipletests
-pairwise_tukeyhsd(values, groups, alpha=0.05).summary()
-multipletests(pvals, alpha=0.05, method="bonferroni")   # or "fdr_bh" (less conservative)
-```
-
-Correct whenever you run many tests — uncorrected multiplicity inflates Type-I error.
-
 ## Robust Covariance
 
 Same estimates, defensible SEs:
@@ -91,41 +58,7 @@ res.get_robustcov_results(cov_type="HAC", maxlags=4)            # + autocorrelat
 res.get_robustcov_results(cov_type="cluster", groups=cluster)   # clustered data
 ```
 
-## Effect Sizes and Power
-
-Report effect sizes alongside p-values — significance is not magnitude.
-
-- **Cohen's d** = (mean₁ − mean₂) / pooled SD. Guide: 0.2 small, 0.5 medium, 0.8 large.
-- **Eta-squared** (ANOVA) = SS_effect / SS_total. Guide: 0.01 / 0.06 / 0.14.
-
-Power / sample size (`statsmodels.stats.power`):
-
-```python
-from statsmodels.stats.power import tt_ind_solve_power, TTestIndPower
-tt_ind_solve_power(effect_size=0.5, alpha=0.05, power=0.8)   # n per group
-tt_ind_solve_power(effect_size=0.5, nobs1=50, alpha=0.05)    # power at given n
-TTestIndPower().solve_power(...)                             # for power curves
-```
-
-## Descriptives and Group Comparison
-
-```python
-from statsmodels.stats.weightstats import DescrStatsW, CompareMeans
-d = DescrStatsW(x, weights=w)      # d.mean, d.std, d.tconfint_mean(), d.quantile(...)
-cm = CompareMeans(DescrStatsW(g1), DescrStatsW(g2))
-cm.ttest_ind(); cm.tconfint_diff(); cm.test_equal_var()
-```
-
-## Causal / Treatment Effects
-
-- Propensity scores: fit `Logit(treatment, X)`, predict scores, then match or weight.
-- Difference-in-differences: the interaction coefficient in `ols("y ~ treat + post + treat:post", data=df)`.
-
 ## Pitfalls
 
 - Skipping assumption tests, then over-trusting the coefficient table.
-- Multiple testing without correction.
-- Parametric tests on clearly non-normal data — switch to non-parametric.
-- Reporting p-values without effect sizes or confidence intervals.
-- Conflating statistical significance with practical significance.
-- Underpowered study → Type-II errors; check power before concluding "no effect."
+- Reporting p-values without effect sizes or confidence intervals; for power, effect sizes and multiple comparisons use `data-analysis-statistical-methods`.

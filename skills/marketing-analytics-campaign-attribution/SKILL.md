@@ -1,12 +1,14 @@
 ---
 name: marketing-analytics-campaign-attribution
-description: 'Credits channels for conversions from journey data, finds funnel drop-off, and computes ROI, ROAS, and CPA with offline Python scripts. Use for "which channel gets credit", "compare attribution models", "where do we lose people in the funnel", "is this campaign profitable", "calculate ROAS".'
+disable-model-invocation: false
+description: 'Credits channels for conversions from journey data, finds funnel drop-off, and computes ROI, ROAS, and CPA with offline Python scripts. Use for "which channel gets credit", "compare attribution models", "where do we lose people in the marketing funnel by channel or campaign", "is this campaign profitable", "calculate ROAS".'
 license: MIT
 metadata:
   author: scanady
-  version: "1.0.0"
+  version: "1.0.1"
   domain: marketing
   triggers: run first-touch versus last-touch, split revenue credit across touchpoints, find the funnel bottleneck, rank campaigns by CPA, compare segment funnels, reallocate channel budget, work out blended CAC, benchmark CTR and CPC, set time-decay half-life
+  anti-triggers: product-event funnel or retention cohorts (data-analysis-product-cohorts), setting up tracking (marketing-analytics-tracking-plan)
   role: analyst
   scope: analysis
   output-format: report

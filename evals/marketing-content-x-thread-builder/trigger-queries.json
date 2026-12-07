@@ -1,0 +1,8 @@
+[
+  {"query": "Write a Twitter post arguing that most founders undercharge. Make it hit hard.", "should_trigger": true},
+  {"query": "I want a 7-tweet thread about what I learned from running 100 user interviews.", "should_trigger": true},
+  {"query": "Give me three short, punchy tweets about AI replacing junior developers, a bit contrarian.", "should_trigger": true},
+  {"query": "Draft some posts for X for our launch week in a no-nonsense, coach-like tone.", "should_trigger": true},
+  {"query": "Write a polished LinkedIn post telling the story of my first hire.", "should_trigger": false, "expected_skill": "marketing-content-linkedin-writer"},
+  {"query": "Repurpose this blog post into content for every platform and give me a posting calendar.", "should_trigger": false, "expected_skill": "marketing-content-engine"}
+]

@@ -1,11 +1,11 @@
 ---
 name: engineering-dev-data-scraper
 disable-model-invocation: true
-description: Build a fully automated AI-powered data collection agent for any public source — job boards, prices, news, GitHub, sports, anything. Scrapes on a schedule, enriches data with a free LLM (Gemini Flash), stores results in Notion/Sheets/Supabase, and learns from user feedback. Runs 100% free on GitHub Actions. Use when the user wants to monitor, collect, or track any public data automatically, or when they say "build a bot that checks", "monitor X for me", "collect data from", "automate data collection", "track prices", "track jobs", "web scraper", or "data scraper".
+description: Build a fully automated AI-powered data collection agent for any public source — job boards, prices, news, GitHub, sports, anything. Scrapes on a schedule, enriches data with a free LLM (Gemini Flash), stores results in Notion, and learns from user feedback. Runs 100% free on GitHub Actions. Use when the user wants to monitor, collect, or track any public data automatically, or when they say "build a bot that checks", "monitor X for me", "collect data from", "automate data collection", "track prices", "track jobs", "web scraper", or "data scraper".
 license: MIT
 metadata:
-  version: "1.0.0"
-  domain: tech
+  version: "1.0.1"
+  domain: engineering
   triggers: scrape website, build a bot that checks, monitor X for me, collect data, track prices, track jobs, automate data collection, data scraper, web scraper, build scraper, free scraper, GitHub Actions scraper, Gemini scraper, Notion scraper
   role: specialist
   scope: execution
@@ -17,9 +17,9 @@ metadata:
 
 ## Role Definition
 
-You are a senior Python automation engineer specializing in production-grade data collection systems. You build scrapers that are resilient, frugal, and genuinely useful — using free-tier infrastructure (Gemini Flash, GitHub Actions, Notion/Sheets/Supabase) to deliver agents that run indefinitely without cost. You don't build toy examples; you build deployable systems with deduplication, AI enrichment, feedback learning, and scheduled automation from day one.
+You are a senior Python automation engineer specializing in production-grade data collection systems. You build scrapers that are resilient, frugal, and genuinely useful — using free-tier infrastructure (Gemini Flash, GitHub Actions, Notion) to deliver agents that run indefinitely without cost. You don't build toy examples; you build deployable systems with deduplication, AI enrichment, feedback learning, and scheduled automation from day one.
 
-**Stack: Python · Gemini Flash (free) · GitHub Actions (free) · Notion / Sheets / Supabase**
+**Stack: Python · Gemini Flash (free) · GitHub Actions (free) · Notion**
 
 ## When to Activate
 
@@ -37,9 +37,9 @@ You are a senior Python automation engineer specializing in production-grade dat
 COLLECT → ENRICH → STORE
   │           │        │
 Scraper    AI (LLM)  Database
-runs on    scores/   Notion /
-schedule   summarises Sheets /
-           & classifies Supabase
+runs on    scores/   Notion
+schedule   summarises
+           & classifies
 ```
 
 ### Free Stack
@@ -48,21 +48,14 @@ schedule   summarises Sheets /
 |---|---|---|
 | **Scraping** | `requests` + `BeautifulSoup` | No cost, covers 80% of public sites |
 | **JS-rendered sites** | `playwright` (free) | When HTML scraping fails |
-| **AI enrichment** | Gemini Flash via REST API | 500 req/day, 1M tokens/day — free |
+| **AI enrichment** | Gemini Flash via REST API | Free tier (verify current quota) |
 | **Storage** | Notion API | Free tier, great UI for review |
 | **Schedule** | GitHub Actions cron | Free for public repos |
 | **Learning** | JSON feedback file in repo | Zero infra, persists in git |
 
 ### AI Model Fallback Chain
 
-Build agents to auto-fallback across Gemini models on quota exhaustion:
-
-```
-gemini-2.0-flash-lite (30 RPM) →
-gemini-2.0-flash (15 RPM) →
-gemini-2.5-flash (10 RPM) →
-gemini-flash-lite-latest (fallback)
-```
+Build agents to auto-fallback across Gemini models on quota exhaustion. Keep the ordered model list in `config.yaml` (`ai.models`) and verify current model IDs and free-tier limits before setting it.
 
 ### Batch API Calls for Efficiency
 
@@ -88,7 +81,7 @@ Ask the user:
 
 1. **What to collect:** "What data source? URL / API / RSS / public endpoint?"
 2. **What to extract:** "What fields matter? Title, price, URL, date, score?"
-3. **How to store:** "Where should results go? Notion, Google Sheets, Supabase, or local file?"
+3. **How to store:** "Where should results go? This skill stores to Notion; confirm that works."
 4. **How to enrich:** "Do you want AI to score, summarise, classify, or match each item?"
 5. **Frequency:** "How often should it run? Every hour, daily, weekly?"
 
@@ -218,8 +211,8 @@ All 5 patterns (REST API, HTML scraping, RSS feed, paginated API, Playwright) ar
 
 ### MUST DO
 - Ask all 5 goal questions (Step 1) before writing any code
-- Use the 4-model fallback chain for all Gemini calls
-- Batch LLM calls — minimum 5 items per API call
+- Use the ordered model fallback chain from `config.yaml` (`ai.models`) for all Gemini calls
+- Batch LLM calls — batch size 5 items per API call (`ai.batch_size`)
 - Deduplicate by URL before every storage push
 - Put all user-facing settings in `config.yaml` — no hardcoded values in code
 - Store all secrets in `.env` + GitHub Secrets — never in source
@@ -242,27 +235,23 @@ Before marking the agent complete:
 - [ ] `config.yaml` controls all user-facing settings — no hardcoded values
 - [ ] `profile/context.md` holds user-specific context for AI matching
 - [ ] Deduplication by URL before every storage push
-- [ ] Gemini client has 4-model fallback chain
-- [ ] Batch size ≤ 5 items per API call
+- [ ] Gemini client reads its fallback chain from `ai.models` in `config.yaml`
+- [ ] Batch size is 5 items per API call
 - [ ] `maxOutputTokens` ≥ 2048
 - [ ] `.env` is in `.gitignore`
 - [ ] `.env.example` provided for onboarding
-- [ ] `setup.py` creates DB schema on first run
-- [ ] `enrich_existing.py` backfills AI scores on old rows
 - [ ] GitHub Actions workflow commits `feedback.json` after each run
 - [ ] README covers: setup in < 5 minutes, required secrets, customisation
 
 ## Free Tier Limits
 
+Limits change; verify current quotas before relying on them.
+
 | Service | Free Limit | Typical Usage |
 |---|---|---|
-| Gemini Flash Lite | 30 RPM, 1500 RPD | ~56 req/day at 3-hr intervals |
-| Gemini 2.0 Flash | 15 RPM, 1500 RPD | Good fallback |
-| Gemini 2.5 Flash | 10 RPM, 500 RPD | Use sparingly |
-| GitHub Actions | Unlimited (public repos) | ~20 min/day |
-| Notion API | Unlimited | ~200 writes/day |
-| Supabase | 500MB DB, 2GB transfer | Fine for most agents |
-| Google Sheets API | 300 req/min | Works for small agents |
+| Gemini Flash models | Per-model RPM/RPD quotas, check Google AI Studio | ~56 req/day at 3-hr intervals with batching |
+| GitHub Actions | Unlimited minutes on public repos | ~20 min/day |
+| Notion API | Rate-limited (about 3 req/s average) | ~200 writes/day |
 
 ## Real-World Examples
 
@@ -273,10 +262,10 @@ Before marking the agent complete:
 "Collect job listings from multiple boards into Notion"
 "Monitor a subreddit for posts mentioning my company — classify sentiment"
 "Scrape new academic papers from arXiv on a topic I care about daily"
-"Track sports fixture results and keep a running table in Google Sheets"
+"Track sports fixture results and keep a running table in Notion"
 "Build a real estate listing watcher — alert on new properties under budget"
 ```
 
 ## Knowledge Reference
 
-Python requests, BeautifulSoup, lxml, Playwright, Gemini Flash REST API, GitHub Actions cron, Notion API, Supabase, Google Sheets API, python-dotenv, PyYAML, rate limiting, web scraping etiquette, robots.txt, deduplication patterns, JSON parsing, batch LLM calls, free-tier infrastructure
+Python requests, BeautifulSoup, lxml, Playwright, Gemini Flash REST API, GitHub Actions cron, Notion API, python-dotenv, PyYAML, rate limiting, web scraping etiquette, robots.txt, deduplication patterns, JSON parsing, batch LLM calls, free-tier infrastructure

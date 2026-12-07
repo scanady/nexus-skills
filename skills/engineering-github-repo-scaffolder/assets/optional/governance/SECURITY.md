@@ -1,22 +1,26 @@
 # Security Policy
 
-## Reporting A Vulnerability
-
-Report security issues to {Security Contact}.
-
-Do not open public issues for vulnerabilities. Include enough detail to reproduce the issue and assess impact.
-
 ## Supported Versions
 
-Document supported versions here.
+Security fixes are applied to the latest release.
 
 | Version | Supported |
 |---|---|
 | {Version} | Yes |
 
-## Response Process
+## Reporting a Vulnerability
 
-1. The maintainers acknowledge the report.
-2. The maintainers assess severity and affected versions.
-3. A fix or mitigation is prepared.
-4. The maintainers publish guidance when disclosure is appropriate.
+**Do not open a public issue for a security vulnerability.**
+
+Report security issues to {Security Contact}. Include:
+
+- Description of the vulnerability and the affected component
+- Steps to reproduce
+- Potential impact
+- Suggested remediation, if known
+
+## Response Timeline
+
+- **Acknowledgement:** within 48 hours
+- **Initial assessment:** within 5 business days
+- **Resolution target:** within 90 days for critical issues

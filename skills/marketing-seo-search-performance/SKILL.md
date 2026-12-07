@@ -1,10 +1,11 @@
 ---
 name: marketing-seo-search-performance
-description: 'Reads Search Console and Bing Webmaster exports and reports where the next clicks are, what moved between two periods, and a monthly KPI set, with click upside estimated from the site''s own CTR curve. Use when asked to "analyze my Search Console data", "striking distance keywords", "low CTR pages", "which pages are losing traffic", "monthly SEO report", or "clicks dropped in Search Console".'
+disable-model-invocation: false
+description: 'Reads Search Console and Bing Webmaster exports and reports where the next clicks are, what moved between two periods, and a monthly KPI set, with click upside estimated from the site''s own CTR curve. Use when asked to "analyze my Search Console data", "striking distance keywords", "low CTR pages", "which pages are losing traffic", "monthly SEO report", or "clicks dropped in Search Console". Not for site-side technical diagnosis.'
 license: MIT
 metadata:
   author: scanady
-  version: "1.0.0"
+  version: "1.0.1"
   domain: marketing
   triggers: compare two Search Console periods, find decaying pages, split brand and non-brand clicks, find cannibalized queries, build an SEO KPI scorecard, scope a traffic drop by page and device, analyze Bing Webmaster data, pull Search Console data from the API
   role: analyst
@@ -101,7 +102,7 @@ Compare adds a scope table: when it started, which pages and queries carry the l
 
 | Script | Run | Output |
 |---|---|---|
-| `scripts/gsc_analyzer.py` | `--queries`, `--pages`, `--query-pages`, each with `--previous-*`; `--brand REGEX`; `--col-*`; threshold flags; `--json`; `--demo` | Verdict, ranked opportunities, action routing, then totals and brand split, striking distance, CTR gap, cannibalization, movers and decays, new and lost queries, not assessed |
+| `scripts/gsc_analyzer.py` (loader in `scripts/gsc_io.py`) | `--queries`, `--pages`, `--query-pages`, each with `--previous-*`; `--brand REGEX`; `--col-*`; threshold flags; `--json`; `--demo` | Verdict, ranked opportunities, action routing, then totals and brand split, striking distance, CTR gap, cannibalization, movers and decays, new and lost queries, not assessed |
 
 Python 3.9+, stdlib only, no network. Threshold defaults (impression floor, striking band, target position, curve rows, cannibalization share) are named constants, printed in every run, and overridable by flag. Expected CTR is the median CTR per position bucket of the supplied rows, shown in the output. No outside benchmark curve is used.
 

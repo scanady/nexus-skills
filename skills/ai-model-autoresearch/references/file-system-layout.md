@@ -7,6 +7,7 @@ src/[slug]/
 ├── prepare.py                          # Phase 3 output — fixed data pipeline (read-only to agent)
 ├── train.py                            # Phase 4 output — baseline training script (agent-modifiable)
 ├── program.md                          # Phase 5 output — agent instructions
+├── run_experiment.py                   # Phase 5.5 output — blessed runner (the only supported way to run a logged experiment)
 ├── visualize_results.py                # Script to generate monitoring charts from results.jsonl
 └── pyproject.toml                      # Dependencies (fixed)
 
@@ -39,6 +40,14 @@ output/[slug]/
     ├── best_model.pt                   # Best-performing model weights (kept indefinitely)
     ├── current_model.pt                # Most recent model weights (overwritten each run)
     └── snapshot_exp*.pt                # Periodic snapshots (last 3 kept)
+```
+
+Process artifacts outside `src/` (Phase 5.5, Output Deliverables 8 and 9):
+
+```
+AGENTS.md or .github/copilot-instructions.md              # workspace instructions: process, blessed runner, no side probes
+.github/instructions/autoresearch-process.instructions.md # scoped to src/[slug]/train.py: one change per run, runner-only execution
+hooks (optional)                                          # block direct train.py runs and inline probes where supported
 ```
 
 ## Directory Rationale

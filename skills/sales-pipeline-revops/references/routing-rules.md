@@ -170,9 +170,11 @@ When 3+ contacts from same account engage:
 | 1–24 hours | Baseline | Industry average |
 | 24+ hours | 60% below baseline | Lead effectively cold |
 
-Source: Lead Connect, InsideSales.com
+These multiples are reported by vendor studies (Lead Connect, InsideSales.com) and are directional, not a guarantee. Chart your own conversion by response-time bucket before using them to justify staffing.
 
 ### Implementing Speed-to-Lead
+
+This chain applies to hot inbound leads (demo or contact-sales requests). Every other MQL follows the standard SLA ladder in `lifecycle-definitions.md`: first contact within 4 business hours, manager alert at 8, reassign at 24.
 
 1. **Instant notification** — Push + email to rep on MQL creation
 2. **Auto-task with countdown** — Task with 5-minute SLA target

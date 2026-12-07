@@ -2,6 +2,8 @@
 
 This document contains 14 proven copywriting frameworks with selection guidance based on copy type, platform, and use case.
 
+> Every figure, name, and quote in the examples below is an illustrative placeholder to show the structure. Replace each with a fact the user supplies; never reuse one as if it were real.
+
 ---
 
 ## Framework Selection Matrix
@@ -276,7 +278,7 @@ Use this matrix as a starting point — most frameworks work across multiple con
 ```
 [Promise] Double your email open rates in 14 days.
 [Picture] Imagine waking up to replies from dream clients instead of crickets. Your inbox becomes a revenue stream, not a time sink.
-[Proof] 2,400+ marketers have used this system. Average improvement: 127%. "Went from 12% to 41% opens in week one." — Sarah K.
+[Proof] [Customer count] have used this system. [Measured improvement]. "[Real customer quote]" — [Name, with permission]
 [Push] We're closing enrollment Friday. Only 50 spots left at this price.
 [Prompt] Grab your spot now →
 ```

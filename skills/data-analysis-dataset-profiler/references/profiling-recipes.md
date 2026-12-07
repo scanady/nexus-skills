@@ -1,6 +1,19 @@
 # Profiling Recipes
 
-Query and code patterns for producing profile statistics. Load the sections matching your access path and column types. SQL is written for standard ANSI syntax with engine notes where dialects diverge.
+Query and code patterns for producing profile statistics. Load the sections matching your access path and column types. SQL uses ANSI constructs (`PERCENTILE_CONT`, `SUM(CASE ...)`, `DATE_TRUNC('month', d)`); the dialect table below lists where engines differ, so adapt the recipe rather than assuming it runs unchanged.
+
+## Dialect Differences
+
+| Need | PostgreSQL | Snowflake | DuckDB | BigQuery |
+|---|---|---|---|---|
+| Exact percentile | `PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m)` | same | `quantile_cont(m, 0.5)` | `PERCENTILE_CONT(m, 0.5) OVER ()` (analytic only) |
+| Approx percentile | `PERCENTILE_CONT` | `APPROX_PERCENTILE(m, 0.5)` | `approx_quantile(m, 0.5)` | `APPROX_QUANTILES(m, 100)[OFFSET(50)]` |
+| Conditional count | `COUNT(*) FILTER (WHERE x)` | `COUNT_IF(x)` | `COUNT(*) FILTER (WHERE x)` | `COUNTIF(x)` |
+| Truncate date | `DATE_TRUNC('month', d)` | same | same | `DATE_TRUNC(d, MONTH)` |
+| Current date | `CURRENT_DATE` | `CURRENT_DATE` | `CURRENT_DATE` | `CURRENT_DATE()` |
+| String cast | `CAST(id AS TEXT)` | `CAST(id AS VARCHAR)` | `CAST(id AS VARCHAR)` | `CAST(id AS STRING)` |
+| Hash for stable sample | `hashtext(id::text)` | `HASH(id)` | `hash(id)` | `FARM_FINGERPRINT(CAST(id AS STRING))` |
+| Regex replace | `REGEXP_REPLACE(s, '[0-9]', '9', 'g')` | `REGEXP_REPLACE(s, '[0-9]', '9')` | `regexp_replace(s, '[0-9]', '9', 'g')` | `REGEXP_REPLACE(s, r'[0-9]', '9')` |
 
 ## Cost Control Before Anything Runs
 
@@ -22,7 +35,7 @@ SELECT * FROM table SAMPLE BERNOULLI (1) REPEATABLE (42);
 -- PostgreSQL: block sampling, fast but clustered
 SELECT * FROM table TABLESAMPLE SYSTEM (1);
 
--- Portable fallback: hash the key so the sample is stable across runs
+-- Hash the key so the sample is stable across runs (BigQuery hash shown; swap per the dialect table)
 SELECT * FROM table WHERE MOD(ABS(FARM_FINGERPRINT(CAST(id AS STRING))), 100) = 0;
 ```
 
@@ -68,7 +81,8 @@ SELECT
   ROUND(1.0 * COUNT(DISTINCT col) / NULLIF(COUNT(col), 0), 4) AS cardinality_ratio
 FROM table;
 
--- Top and bottom values in one pass; the tail exposes placeholders
+-- Top and bottom values in one pass; the tail exposes placeholders.
+-- Skip this query for columns that look like PII (email, phone, name, address, free text): report counts and shapes instead.
 SELECT col, COUNT(*) AS freq
 FROM table
 GROUP BY col
@@ -89,17 +103,17 @@ SELECT
   MAX(m) AS max_val,
   AVG(m) AS mean_val,
   STDDEV(m) AS sd,
-  APPROX_QUANTILES(m, 100)[OFFSET(1)]  AS p1,
-  APPROX_QUANTILES(m, 100)[OFFSET(25)] AS p25,
-  APPROX_QUANTILES(m, 100)[OFFSET(50)] AS median,
-  APPROX_QUANTILES(m, 100)[OFFSET(75)] AS p75,
-  APPROX_QUANTILES(m, 100)[OFFSET(99)] AS p99,
-  COUNTIF(m = 0)  AS zeros,
-  COUNTIF(m < 0)  AS negatives
+  PERCENTILE_CONT(0.01) WITHIN GROUP (ORDER BY m) AS p1,
+  PERCENTILE_CONT(0.25) WITHIN GROUP (ORDER BY m) AS p25,
+  PERCENTILE_CONT(0.50) WITHIN GROUP (ORDER BY m) AS median,
+  PERCENTILE_CONT(0.75) WITHIN GROUP (ORDER BY m) AS p75,
+  PERCENTILE_CONT(0.99) WITHIN GROUP (ORDER BY m) AS p99,
+  SUM(CASE WHEN m = 0 THEN 1 ELSE 0 END) AS zeros,
+  SUM(CASE WHEN m < 0 THEN 1 ELSE 0 END) AS negatives
 FROM table;
 ```
 
-Dialect swaps: PostgreSQL uses `PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m)`; Snowflake uses `APPROX_PERCENTILE(m, 0.5)`; `COUNTIF(x)` becomes `SUM(CASE WHEN x THEN 1 ELSE 0 END)` where unsupported.
+On very large tables use the engine's approximate percentile from the dialect table instead of the exact form.
 
 Read the shape from mean versus median: mean far above median means a right tail; mean equal to median with a large standard deviation suggests bimodality worth a histogram. A histogram in fixed-width buckets settles it:
 
@@ -115,10 +129,10 @@ SELECT
   MIN(LENGTH(s)) AS min_len,
   MAX(LENGTH(s)) AS max_len,
   AVG(LENGTH(s)) AS avg_len,
-  COUNTIF(s = '')                        AS empty_strings,
-  COUNTIF(s <> TRIM(s))                  AS padded_values,
-  COUNTIF(s = LOWER(s)) AS all_lower,
-  COUNTIF(s = UPPER(s)) AS all_upper
+  SUM(CASE WHEN s = '' THEN 1 ELSE 0 END)        AS empty_strings,
+  SUM(CASE WHEN s <> TRIM(s) THEN 1 ELSE 0 END)  AS padded_values,
+  SUM(CASE WHEN s = LOWER(s) THEN 1 ELSE 0 END)  AS all_lower,
+  SUM(CASE WHEN s = UPPER(s) THEN 1 ELSE 0 END)  AS all_upper
 FROM table;
 ```
 
@@ -127,7 +141,8 @@ Empty string and null are different states and often mean different things — c
 Format consistency by pattern collapse — replace digits with `9` and letters with `A`, then count the resulting shapes. Few shapes means a structured field; many means free text:
 
 ```sql
-SELECT REGEXP_REPLACE(REGEXP_REPLACE(s, r'[0-9]', '9'), r'[A-Za-z]', 'A') AS shape,
+-- regex flags and raw-string syntax vary: see the dialect table
+SELECT REGEXP_REPLACE(REGEXP_REPLACE(s, '[0-9]', '9', 'g'), '[A-Za-z]', 'A', 'g') AS shape,
        COUNT(*) AS freq
 FROM table GROUP BY shape ORDER BY freq DESC LIMIT 20;
 ```
@@ -140,22 +155,23 @@ Case-variant duplicates hide category counts — `COUNT(DISTINCT s)` versus `COU
 SELECT
   MIN(d) AS earliest,
   MAX(d) AS latest,
-  COUNTIF(d IS NULL)          AS null_dates,
-  COUNTIF(d > CURRENT_DATE()) AS future_dates,
-  COUNT(DISTINCT DATE_TRUNC(d, MONTH)) AS months_covered
+  SUM(CASE WHEN d IS NULL THEN 1 ELSE 0 END)         AS null_dates,
+  SUM(CASE WHEN d > CURRENT_DATE THEN 1 ELSE 0 END)  AS future_dates,
+  COUNT(DISTINCT DATE_TRUNC('month', d)) AS months_covered
 FROM table;
 
 -- Volume by period; a gap or a cliff at the end signals a broken load
-SELECT DATE_TRUNC(d, DAY) AS day, COUNT(*) AS rows
+SELECT DATE_TRUNC('day', d) AS day, COUNT(*) AS rows
 FROM table GROUP BY day ORDER BY day DESC LIMIT 60;
 ```
 
 Find true gaps by joining against a generated calendar rather than eyeballing the series:
 
 ```sql
-WITH cal AS (SELECT day FROM UNNEST(GENERATE_DATE_ARRAY('2023-01-01', CURRENT_DATE())) AS day)
+-- generate_series shown (PostgreSQL/DuckDB); Snowflake: GENERATOR + DATEADD; BigQuery: GENERATE_DATE_ARRAY
+WITH cal AS (SELECT CAST(g AS DATE) AS day FROM generate_series(DATE '2023-01-01', CURRENT_DATE, INTERVAL '1 day') AS g)
 SELECT cal.day
-FROM cal LEFT JOIN (SELECT DISTINCT DATE(d) AS day FROM table) t USING (day)
+FROM cal LEFT JOIN (SELECT DISTINCT CAST(d AS DATE) AS day FROM table) t USING (day)
 WHERE t.day IS NULL
 ORDER BY cal.day;
 ```
@@ -166,13 +182,13 @@ Check timezone before reading any date statistic: a UTC-stored timestamp reporte
 
 ```sql
 -- Rule violation count: state implies timestamp
-SELECT COUNTIF(status = 'completed' AND completed_at IS NULL) AS violations FROM table;
+SELECT SUM(CASE WHEN status = 'completed' AND completed_at IS NULL THEN 1 ELSE 0 END) AS violations FROM table;
 
 -- Join key match rate against a suspected parent
 SELECT
   COUNT(*)                                AS child_rows,
-  COUNTIF(p.id IS NULL)                   AS unmatched,
-  ROUND(1.0 * COUNTIF(p.id IS NULL) / COUNT(*), 4) AS orphan_rate
+  SUM(CASE WHEN p.id IS NULL THEN 1 ELSE 0 END) AS unmatched,
+  ROUND(1.0 * SUM(CASE WHEN p.id IS NULL THEN 1 ELSE 0 END) / COUNT(*), 4) AS orphan_rate
 FROM child c LEFT JOIN parent p ON c.parent_id = p.id;
 
 -- Functional dependency: does a determine b? Any group above 1 breaks it.

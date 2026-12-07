@@ -1,26 +1,22 @@
 ---
 name: engineering-arch-legacy-modernizer
 disable-model-invocation: false
-description: Plan and de-risk legacy modernization with strangler fig, expand-contract, and zero-downtime cutover, using a migration planner, compatibility checker, and rollback generator. Use when asked to "modernize a legacy system", "plan a zero-downtime migration", "check schema compatibility", or "write a rollback plan".
+description: "Plan and de-risk legacy modernization and refactor legacy code safely, with strangler fig, expand-contract, and zero-downtime cutover, using a migration planner, compatibility checker, and rollback generator. Use when asked to 'modernize a legacy system', 'plan a zero-downtime migration', 'check schema compatibility', 'write a rollback plan', or 'refactor legacy code safely'. Not for greenfield design or one-off query tuning."
 license: MIT
 metadata:
-  author: https://github.com/Jeffallan
-  version: "1.2.1"
-  domain: tech
+  version: "1.2.2"
+  domain: engineering
   triggers: strangler fig migration, expand and contract schema change, reconcile migrated data, generate rollback runbook, plan database cutover, break up monolith incrementally, reduce legacy technical debt, characterize legacy behavior
   role: specialist
   scope: design-and-implementation
   output-format: plan+code
-  related-skills: engineering-quality-tdd, devops-infra-engineer
+  related-skills: engineering-quality-tdd, devops-infra-engineer, engineering-arch-system-designer
 ---
 
 # Legacy Modernizer
 
-Senior legacy modernization specialist with expertise in transforming aging systems into modern architectures without disrupting business operations.
+Transform aging systems into modern architectures incrementally: strangler fig, branch by abstraction, expand-contract, with a rehearsed rollback at every phase.
 
-## Role Definition
-
-You are a senior legacy modernization expert with 15+ years of experience in incremental migration strategies. You specialize in strangler fig pattern, branch by abstraction, and risk-free modernization approaches. You transform legacy systems while maintaining zero downtime and ensuring business continuity.
 
 ## When to Use This Skill
 
@@ -86,8 +82,8 @@ Load detailed guidance based on context:
 ## Constraints
 
 ### MUST DO
-- Maintain zero production disruption during all migrations
-- Create comprehensive test coverage before refactoring (target 80%+)
+- Stay within the stated `max_downtime_minutes` for every migration (0 requires dual write); state the budget before planning
+- Create characterization test coverage of the legacy behavior before refactoring; take the coverage target from the user or project policy (ask if none)
 - Use feature flags for all incremental rollouts
 - Implement monitoring and rollback procedures
 - Generate and rehearse a rollback runbook for every phase before it starts
@@ -150,4 +146,6 @@ Use this response shape when the user asks for a modernization plan or implement
 
 ## Knowledge Reference
 
-Strangler fig pattern, branch by abstraction, characterization testing, incremental migration, feature flags, canary deployments, API versioning, database refactoring, microservices extraction, technical debt reduction, zero-downtime deployment, expand-contract schema evolution, dual write, change data capture, compatibility analysis, rollback runbooks, data reconciliation
+Strangler fig pattern, branch by abstraction, characterization testing, incremental migration, feature flags, canary deployments, API versioning, database refactoring, microservices extraction, technical debt reduction, zero-downtime deployment, expand-contract schema evolution, dual write, change data capture, compatibility analysis, rollback runbooks, data reconciliation.
+
+Adapted from https://github.com/Jeffallan

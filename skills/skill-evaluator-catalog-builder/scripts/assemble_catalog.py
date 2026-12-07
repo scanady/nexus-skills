@@ -374,11 +374,11 @@ def build_skill_entry(scan_entry: dict, eval_entry: dict | None, source_id: str,
 
     # Enrich structure with computed fields
     structure = dict(scan_entry.get("structure", {}))
-    tokens = structure.get("estimated_tokens", 0)
+    tokens = structure.get("skill_md_tokens", 0)
     if "complexity_class" not in structure:
-        if tokens < 800:
+        if tokens < 1500:
             structure["complexity_class"] = "compact"
-        elif tokens <= 1200:
+        elif tokens <= 3000:
             structure["complexity_class"] = "detailed"
         else:
             structure["complexity_class"] = "comprehensive"

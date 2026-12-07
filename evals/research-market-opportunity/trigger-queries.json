@@ -1,0 +1,8 @@
+[
+  {"query": "I'm a solo dev and want a few niche software businesses I could build in six months. Find ones with real signals behind them.", "should_trigger": true},
+  {"query": "What are people complaining about in forums where a small SaaS could fill the gap right now?", "should_trigger": true},
+  {"query": "Scan what's changed in edge AI over the last quarter and tell me where there might be a startup opening.", "should_trigger": true},
+  {"query": "Come up with distinctive ideas that combine cheap microcontrollers with subscription software.", "should_trigger": true},
+  {"query": "I have an idea for an app that matches dog walkers with owners. Should I build it? Score it.", "should_trigger": false, "expected_skill": "strategy-planning-opportunity"},
+  {"query": "Let's transplant ideas from biology into logistics and see what novel concepts come out.", "should_trigger": false, "expected_skill": "strategy-innovation-catalyst"}
+]

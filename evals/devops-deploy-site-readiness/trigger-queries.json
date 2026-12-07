@@ -1,0 +1,8 @@
+[
+  {"query": "We go live on Friday. Can you check that the site is actually ready: redirects, email, search stuff, everything?", "should_trigger": true},
+  {"query": "Google says it couldn't fetch my sitemap and my favicon never shows up in results. What's wrong?", "should_trigger": true},
+  {"query": "Visitors get different results at example.com and www.example.com, and our share previews look broken. Sort out the plumbing.", "should_trigger": true},
+  {"query": "Set up DMARC and SPF so our emails stop going to spam, and add the security headers while you're there.", "should_trigger": true},
+  {"query": "Run a full SEO audit: crawl, indexation, Core Web Vitals and why traffic dropped.", "should_trigger": false, "expected_skill": "marketing-seo-audit"},
+  {"query": "Design the GA4 event plan for signups and purchases.", "should_trigger": false, "expected_skill": "marketing-analytics-tracking-plan"}
+]

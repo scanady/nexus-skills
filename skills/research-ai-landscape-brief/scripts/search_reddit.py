@@ -48,7 +48,7 @@ def search_subreddit(subreddit: str, query: str, time_filter: str, limit: int) -
     })
     url = f"https://www.reddit.com/r/{quote(subreddit)}/search.json?{params}"
     req = Request(url, headers={
-        "User-Agent": "ai-landscape-brief/1.0 (research tool; not a bot)",
+        "User-Agent": "ai-landscape-brief/1.0 (research tool)",
     })
 
     with urlopen(req, timeout=15) as resp:

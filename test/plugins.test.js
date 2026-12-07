@@ -33,14 +33,14 @@ function tempPackagesDir() {
 
 test('matchSkills expands exact names and prefix patterns', () => {
   const available = [
-    'content-copy-humanizer',
+    'content-copy-clear-writing',
     'content-technical-doc-coauthoring',
     'marketing-content-engine',
     'research-analyst'
   ];
 
   assert.deepEqual(matchSkills(['content-*'], available), [
-    'content-copy-humanizer',
+    'content-copy-clear-writing',
     'content-technical-doc-coauthoring'
   ]);
   assert.deepEqual(matchSkills(['research-analyst'], available), ['research-analyst']);
@@ -48,9 +48,9 @@ test('matchSkills expands exact names and prefix patterns', () => {
 });
 
 test('matchSkills deduplicates skills claimed by several patterns', () => {
-  const available = ['content-copy-humanizer', 'content-meta-design'];
-  assert.deepEqual(matchSkills(['content-*', 'content-copy-humanizer'], available), [
-    'content-copy-humanizer',
+  const available = ['content-copy-clear-writing', 'content-meta-design'];
+  assert.deepEqual(matchSkills(['content-*', 'content-copy-clear-writing'], available), [
+    'content-copy-clear-writing',
     'content-meta-design'
   ]);
 });

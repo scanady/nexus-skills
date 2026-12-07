@@ -1,0 +1,19 @@
+[
+  {"query": "This onboarding email we send new users is way too long and nobody reads past the first paragraph. Can you cut it down so it gets to the point?", "should_trigger": true},
+  {"query": "Tighten up this paragraph from our API docs, it's wordy.", "should_trigger": true},
+  {"query": "Write the error message our app shows when a file upload is over 25 MB.", "should_trigger": true},
+  {"query": "Can you write a commit message for these changes? git diff is below.", "should_trigger": true},
+  {"query": "Rewrite the install section of my README so a newcomer can follow it.", "should_trigger": false, "expected_skill": "content-technical-project-docs"},
+  {"query": "What should the button and the confirmation text say when a user cancels their subscription?", "should_trigger": false, "expected_skill": "design-ux-application"},
+  {"query": "Edit this release note so it's plain and specific, no marketing fluff.", "should_trigger": true},
+  {"query": "My PR description rambles. Make it short and clear for reviewers.", "should_trigger": true},
+  {"query": "This blog post was obviously written by ChatGPT. Go through it and fix everything that sounds like AI wrote it so it reads like a person.", "should_trigger": true},
+  {"query": "Set up the docs for my new open-source library: a README with quickstart, a CONTRIBUTING guide, and an architecture overview.", "should_trigger": false, "expected_skill": "content-technical-project-docs"},
+  {"query": "Turn this incident write-up into a one-page briefing for our CEO and board.", "should_trigger": false, "expected_skill": "content-copy-executive-writing"},
+  {"query": "Write a 1,500-word explainer on why vector databases are overhyped, with data to back it.", "should_trigger": false, "expected_skill": "content-copy-critical-writing"},
+  {"query": "Write landing page copy for our new invoicing app that converts.", "should_trigger": false, "expected_skill": "marketing-content-brand-copywriter"},
+  {"query": "Draft a five-email welcome sequence for new trial users.", "should_trigger": false, "expected_skill": "content-copy-email-sequences"},
+  {"query": "From now on answer me in as few tokens as possible.", "should_trigger": false, "expected_skill": "content-copy-caveman"},
+  {"query": "Does this LinkedIn post sound AI-written? Be honest.", "should_trigger": true},
+  {"query": "My English is not native. Can you make this email to a client sound natural?", "should_trigger": true}
+]

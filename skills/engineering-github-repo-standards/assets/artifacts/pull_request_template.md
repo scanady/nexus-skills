@@ -32,6 +32,6 @@ Closes #<!-- issue number, or delete this line -->
 <!-- only:regulated -->
 - [ ] Security impact assessed: no new data exposure or privilege escalation
 - [ ] No hardcoded credentials, secrets, or PII
-- [ ] Complies with NYDFS 23 NYCRR 500 requirements (if in scope)
+- [ ] Complies with REPLACE_WITH_REGULATION requirements (if in scope)
 - [ ] Code scanning results reviewed; every alert resolved or documented
 <!-- end:only -->

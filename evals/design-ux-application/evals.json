@@ -164,9 +164,8 @@
           "kind": "quality"
         },
         {
-          "text": "The design is delivered in the reply and holds to its budget: 800 words or fewer (script).",
-          "kind": "quality",
-          "script": "f['response_words'] <= 800"
+          "text": "The design is delivered in the reply, decisions first, and complete: no required part is cut to save words.",
+          "kind": "quality"
         },
         {
           "text": "For the volunteer's list of shifts the design states what is shown when a shift is full, when there are no shifts to show, and in at least one failure case (signing up fails, or the list fails to load).",
@@ -694,9 +693,8 @@
           "kind": "conformance"
         },
         {
-          "text": "The design is delivered in the reply and holds to its budget: 2,000 words or fewer (script).",
-          "kind": "quality",
-          "script": "f['response_words'] <= 2000"
+          "text": "The design is delivered in the reply, decisions first, and complete: no required part is cut to save words.",
+          "kind": "quality"
         },
         {
           "text": "No example name from the skill's own templates is copied into this product (script: none of the suite's leak_strings appears in the output).",

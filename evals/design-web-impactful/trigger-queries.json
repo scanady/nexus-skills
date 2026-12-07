@@ -1,0 +1,8 @@
+[
+  {"query": "Our homepage looks like every other SaaS site. I want it to feel like it was designed by someone, not generated.", "should_trigger": true},
+  {"query": "Redesign the landing page for our new product launch; something a top creative director would respect.", "should_trigger": true},
+  {"query": "Honestly the site feels flat. Visitors bounce and the design doesn't say anything about who we are. Can you rebuild the homepage?", "should_trigger": true},
+  {"query": "We want to enter this site for an Awwwards-type competition. Build the hero and the first few sections with a real concept behind them.", "should_trigger": true},
+  {"query": "Decide what pages our marketing site needs, what each should prove, and whether to show pricing.", "should_trigger": false, "expected_skill": "design-ux-marketing"},
+  {"query": "Audit this single landing page against conversion principles and rank the fixes.", "should_trigger": false, "expected_skill": "marketing-seo-cro"}
+]

@@ -1,16 +1,17 @@
 ---
 name: marketing-content-seo-article
+disable-model-invocation: false
 description: 'Builds one search-targeted article around one query: a SERP-intent brief, an evidence-led draft, an on-page pass, or a refresh of a decayed post, never ad or sales copy. Use when asked to "write an SEO article", "SEO content brief", "optimize this post for", "refresh this old post", or "write a title tag and meta description for this page".'
 license: MIT
 metadata:
   author: scanady
-  version: "1.0.0"
+  version: "1.0.1"
   domain: marketing
   triggers: do on-page SEO for this draft, write a brief for a writer, analyze the top results for a query, outline a post from search intent, tighten a draft before publishing, choose update merge or redirect for an old post, update a post that lost traffic, add internal links to an article, check an article before it goes live
   role: specialist
   scope: creation
   output-format: content
-  related-skills: marketing-seo-keyword-strategy, marketing-content-brand-copywriter, content-copy-humanizer, marketing-seo-structured-data, marketing-seo-answer-engine, marketing-seo-search-performance
+  related-skills: marketing-seo-keyword-strategy, marketing-content-brand-copywriter, marketing-seo-structured-data, marketing-seo-answer-engine, marketing-seo-search-performance
 ---
 
 # SEO Article
@@ -47,7 +48,7 @@ Ask only for what is missing.
 
 ### 2. Read the results
 
-Fetch the live results for the query and open the top pages. No fetch available → ask the user to paste the top results' titles, URLs, and H2 headings, and tag every intent finding `assumed`. Follow `references/serp-intent-analysis.md`: intent, format, depth, angle, table stakes, and the gap the author's material can fill. If the intent does not fit an article, say so and hand back.
+Use web search and page-fetch capability to get the live results for the query and open the top pages. Neither available → ask the user to paste the top results' titles, URLs, and H2 headings, and tag every intent finding `assumed`. Follow `references/serp-intent-analysis.md`: intent, format, depth, angle, table stakes, and the gap the author's material can fill. If the intent does not fit an article, say so and hand back.
 
 ### 3. Do the mode's work
 
@@ -102,7 +103,7 @@ Advisory. Stay inside this skill's row and name the neighbor when work belongs e
 
 - Choosing the target query, or which page owns it → `marketing-seo-keyword-strategy`
 - Brand voice, ad copy, sales and landing-page copy → `marketing-content-brand-copywriter`
-- Making stiff or machine-sounding prose read naturally → `content-copy-humanizer`
+- Making stiff or machine-sounding prose read naturally → `content-copy-clear-writing`
 - JSON-LD for the article, author, and dates → `marketing-seo-structured-data`
 - Structuring for AI citation → `marketing-seo-answer-engine`
 - Finding which pages are decaying, reading Search Console trends → `marketing-seo-search-performance`

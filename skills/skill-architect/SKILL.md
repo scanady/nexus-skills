@@ -1,11 +1,11 @@
 ---
 name: skill-architect
 disable-model-invocation: false
-description: Full lifecycle management for Agent Skills — scaffold a new skill, review an existing SKILL.md for spec compliance and routing quality, or refine metadata. Use when asked to "create a skill", "build a skill", "scaffold a skill", "review a skill", "audit a skill", "improve a skill", "optimize skill triggers", "fix skill description", or "update skill frontmatter". Covers archetype classification, description and trigger optimization, collision detection against neighbor skills, and metadata routing. Use whenever the user is authoring or editing a SKILL.md file.
+description: "Scaffold, review, or refine an Agent Skill: archetype classification, SKILL.md spec compliance, description and trigger optimization, and metadata. Use when asked to create, build, audit, or improve a skill, or to fix a skill description or frontmatter. Not for running evals."
 license: MIT
 metadata:
-  version: "1.0.0"
-  domain: meta
+  version: "1.0.1"
+  domain: agents
   triggers: create skill, review skill, audit skill, scaffold skill, optimize skill triggers, fix skill description, refine skill metadata, update skill frontmatter, validate SKILL.md, skill collision check
   role: skill-architect
   scope: design
@@ -48,7 +48,7 @@ Delegate to `agents/archetype-classifier.md` for structured analysis, or load `r
 | **Specification/Contract** | api-architecture, workflow | `specification` | Model → Specify → Evolve |
 | **Workflow/Conversational** | workflow, product | `document` | Interview → Document → Validate |
 | **Content/Writing** | marketing, communications | `content` | Brief → Draft → Refine |
-| **Research/Analysis** | data-ml, strategy | `report` | Frame → Gather → Synthesize |
+| **Research/Analysis** | data, strategy | `report` | Frame → Gather → Synthesize |
 
 ### B2: Build the Frontmatter
 

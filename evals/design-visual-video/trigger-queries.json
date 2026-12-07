@@ -1,0 +1,8 @@
+[
+  {"query": "Can you turn our onboarding flow into a one-minute narrated video I can post on LinkedIn?", "should_trigger": true},
+  {"query": "Record a walkthrough of our app's reporting feature with a voiceover. The staging site is up and I'll give you a demo login.", "should_trigger": true},
+  {"query": "I need something that explains how our payment routing works so a non-technical buyer gets it, ideally a short animated clip with a voice.", "should_trigger": true},
+  {"query": "We're launching Thursday. Put together a 90 second announcement video from the README and a few screens.", "should_trigger": true},
+  {"query": "Build a product overview page with screenshots and a tabbed feature tour from our URL.", "should_trigger": false, "expected_skill": "design-product-overview-builder"},
+  {"query": "Write the narrative arc and key messages for our launch story, no production needed yet.", "should_trigger": false, "expected_skill": "content-story-brief"}
+]

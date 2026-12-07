@@ -4,14 +4,14 @@ disable-model-invocation: false
 description: Build traceable OKR cascades from company strategy through product and team goals, including alignment scoring and contribution targets. Use when asked to "cascade company OKRs", "align team goals", "score OKR alignment", or "plan quarterly objectives". Not for standalone KPI contracts or performance analysis.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: product
   triggers: translate strategy to objectives, create product key results, distribute team contributions, map parent child goals, balance team objective load, generate goal cascade dashboard, link company and product goals, audit quarterly goal coverage
   anti-triggers: write metric contracts, specify KPI formulas, analyze business performance, define dashboard measures, reconcile metric definitions, set monitoring thresholds
   role: product-strategist
   scope: planning
   output-format: document
-  related-skills: data-analysis-kpi-designer, data-analysis-business-performance
+  related-skills: product-strategy-vision, data-analysis-kpi-designer, data-analysis-business-performance
 ---
 
 # Product Strategy OKR Specialist
@@ -30,16 +30,15 @@ Gather inputs before generating. Ask if missing.
 
 Required inputs:
 - Strategy type: `growth` | `retention` | `revenue` | `innovation` | `operational`
-- Baseline metrics (MAU, revenue, NPS — whatever applies to chosen strategy)
-- Target metrics for current quarter
-- Team structure (default: Growth, Platform, Mobile, Data)
+- A baseline (`current`) and target for each key-result template of the chosen strategy (`--show-krs` lists them in order)
+- Team structure (the script's default is Growth, Platform, Mobile, Data; ask for the user's real teams)
 
-Do not fill `{placeholder}` templates with invented values. Collect real metrics first.
+Do not fill `{placeholder}` templates with invented values. Collect real metrics first. The script refuses to run without them.
 
 ### Phase 2: Company OKR Generation
 
-Generate 3 company-level objectives from strategy template.
-Each objective gets 3 KRs filled with actual intake metrics.
+Generate 3 company-level objectives from the strategy template, then reword them to the user's own priorities; the templates are generic scaffolding, not the company's strategy.
+Each objective gets 3 KRs filled with actual intake metrics (the 5 templates are spread across the 3 objectives).
 
 Labels: `CO-{n}` (objective), `CO-{n}-KR{m}` (key result). Owner: CEO.
 
@@ -84,16 +83,20 @@ Offer JSON export on request.
 `scripts/okr_cascade_generator.py` automates Phases 2–6.
 
 ```bash
-# Text dashboard
-python scripts/okr_cascade_generator.py growth
+# List the key-result templates (the order metrics are supplied in)
+python scripts/okr_cascade_generator.py growth --show-krs
 
-# JSON export included
-python scripts/okr_cascade_generator.py retention json
+# Text dashboard from real metrics: one {current, target} per template
+# (current only where the template says {current})
+python scripts/okr_cascade_generator.py growth --metrics '[{"current":12000,"target":18000},{"target":8},{"target":3},{"target":20},{"target":35}]'
+
+# Metrics from a file, custom teams, JSON export included
+python scripts/okr_cascade_generator.py retention --metrics metrics.json --teams "Core,Platform,Data" --json
 ```
 
 Strategies: `growth` | `retention` | `revenue` | `innovation` | `operational`
 
-Default: `growth` (used when strategy arg omitted or unrecognized).
+Default: `growth` when the strategy argument is omitted. An unrecognized strategy prints a warning on stderr and falls back to `growth`; tell the user.
 
 ## Constraints
 
@@ -102,7 +105,7 @@ Default: `growth` (used when strategy arg omitted or unrecognized).
 - Maintain parent-child ID links across all cascade levels
 - Apply alignment scoring weights exactly: vertical 40%, horizontal 20%, coverage 20%, balance 20%
 - Report alignment score with all four dimension values
-- Default to `growth` strategy when input unrecognized; warn user
+- When the strategy is unrecognized the script warns and falls back to `growth`; relay that warning and confirm the strategy
 - Platform team participates in all team cascades
 - Keep per-level objective count at 3; KRs at 3 per objective
 

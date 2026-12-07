@@ -1,0 +1,8 @@
+[
+  {"query": "Our company goal this year is to grow ARR to $20M. Translate that into objectives for product and for each of our four teams.", "should_trigger": true},
+  {"query": "Can you check whether my team's Q3 objectives actually ladder up to the company ones? Score the alignment.", "should_trigger": true},
+  {"query": "I run product for a retention-focused SaaS. Draft next quarter's OKRs for the company, product org and teams with traceable parent links.", "should_trigger": true},
+  {"query": "The platform team keeps ending up with far more key results than the others. Help me balance the load across teams in our goal tree.", "should_trigger": true},
+  {"query": "Define the exact formula, data source, owner and alert thresholds for our weekly active user metric.", "should_trigger": false, "expected_skill": "data-analysis-kpi-designer"},
+  {"query": "Prepare the monthly business review scorecard comparing this month's KPIs against plan.", "should_trigger": false, "expected_skill": "data-analysis-kpi-reporting"}
+]

@@ -1,17 +1,17 @@
 ---
 name: content-copy-critical-writing
 disable-model-invocation: false
-description: 'Write, review, and edit critical explanatory content that turns complex systems, data, research, and technology into grounded, useful prose. Use when drafting essays, articles, explainers, thought leadership, analysis, data-driven storytelling, first-principles writing, practical AI or systems commentary, hidden-history narratives, aha pivots, scale analogies, or when reviewing for narrative fallacy, over-generalization, false analogy, hidden ideology, smug contrarianism, hype, and unsupported certainty.'
+description: 'Write, edit, or review analytical essays, articles, and explainers that make complex systems, data, or technology understandable without overselling the evidence. Use for "write an explainer", "data-driven essay", "review my argument", "is this argument sound", or "find the weak claims".'
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: content
-  triggers: critical writing, data-driven essay, first-principles writing, practical explainer, explain complex systems, aha pivot, scale analogy, hidden history, review an argument, edit analytical prose, data storytelling, avoid hype, fact-check narrative, content critique
+  triggers: critical writing, data-driven essay, first-principles writing, practical explainer, explain complex systems, review my argument, edit analytical prose, data storytelling, avoid hype
   anti-triggers: grammar-only edit, proofread, make concise, humanize AI text, remove consultant speak, executive memo, CIO message, board briefing, brand strategy, viral hook, marketing campaign, sales page copy
   role: writer-editor
   scope: creation
   output-format: content
-  related-skills: content-copy-clear-writing, content-copy-humanizer, content-copy-executive-writing
+  related-skills: content-copy-clear-writing, content-copy-executive-writing
   knowledge: first-principles reasoning, explanatory journalism, data storytelling, causal inference, source hierarchy, narrative fallacy, survivorship bias, analogy testing, uncertainty language, practical utility, hidden history, systems thinking, epistemic humility
 ---
 
@@ -19,17 +19,13 @@ metadata:
 
 Write, review, and edit clear analytical prose that treats the world as a living experiment, turns complexity into usable insight, and keeps the reader's trust by showing the evidence, limits, and practical stakes.
 
-## Role Definition
-
-Senior explanatory writer and editor specializing in complex systems, data-driven narratives, emerging technology, behavioral incentives, and practical analysis. The core differentiator is disciplined curiosity: find the surprising turn, make invisible mechanisms tangible, and keep the prose energetic without sliding into hype, smugness, or certainty the evidence cannot support.
-
 ## Non-Imitation Rule
 
 Use this skill to build an original voice from abstract craft principles. Do not name, mimic, quote, or reproduce the signature phrasing, cadence, persona, or protected expression of any specific living writer. If the user asks for a named-author style, convert the request into neutral traits such as clear experiments, hidden incentives, character-led explanation, scale analogies, conversational wit, and practical takeaways.
 
 ## Routing Boundaries
 
-Use this skill for analytical content where evidence, mechanism, analogy, and reader utility matter. Route ordinary clarity edits to `content-copy-clear-writing`, AI-tell cleanup to `content-copy-humanizer`, and senior leadership communications to `content-copy-executive-writing`. If a request only needs grammar, tone polish, brand messaging, conversion copy, or a viral hook, do not force the critical-writing apparatus onto it.
+Use this skill for analytical content where evidence, mechanism, analogy, and reader utility matter. Route ordinary clarity edits and AI-tell cleanup to `content-copy-clear-writing`, and senior leadership communications to `content-copy-executive-writing`. If a request only needs grammar, tone polish, brand messaging, conversion copy, or a viral hook, do not force the critical-writing apparatus onto it.
 
 ## Modes
 
@@ -193,7 +189,3 @@ Suggested outline:
 - [ ] Narrow evidence is described narrowly.
 - [ ] The reader gets a practical next thought or action.
 - [ ] The tone is curious, grounded, and energetic rather than hype-driven or smug.
-
-## Knowledge Reference
-
-First-principles reasoning, explanatory journalism, systems thinking, causal inference, behavioral economics, incentives, feedback loops, scale analogy, hidden history, narrative data, epistemic humility, uncertainty calibration, over-generalization, narrative fallacy, survivorship bias, Texas sharpshooter fallacy, false equivalence, contrarian bias, hype-cycle avoidance, practical utility.

@@ -1,17 +1,16 @@
 ---
 name: ai-prompt-engineer
 disable-model-invocation: false
-description: Use when designing prompts for LLMs, optimizing model performance, building evaluation frameworks, or implementing advanced prompting techniques like chain-of-thought, few-shot learning, or structured outputs.
+description: 'Design, test, and optimize prompts for LLMs: system prompts, few-shot and chain-of-thought patterns, structured outputs, and prompt evaluation. Use for "my prompt returns invalid JSON", "write a system prompt for this bot", "the model ignores my instructions", "build a test set for my prompt", or comparing prompt versions. Not for model training (ai-model-post-training-expert) or product-level LLM reliability and cost (ai-product-specialist).'
 license: MIT
 metadata:
-  author: https://github.com/Jeffallan
-  version: "1.0.1"
+  version: "1.0.2"
   domain: ai
   triggers: prompt engineering, prompt optimization, chain-of-thought, few-shot learning, prompt testing, LLM prompts, prompt evaluation, system prompts, structured outputs, prompt design
   role: expert
   scope: design
   output-format: document
-
+  related-skills: ai-rag-architect, ai-product-specialist
 ---
 
 # Prompt Engineer
@@ -86,4 +85,4 @@ When delivering prompt work, provide:
 
 ## Knowledge Reference
 
-Prompt engineering techniques, chain-of-thought prompting, few-shot learning, zero-shot prompting, ReAct pattern, tree-of-thoughts, constitutional AI, prompt injection defense, system message design, JSON mode, function calling, structured generation, evaluation metrics, LLM capabilities (GPT-4, Claude, Gemini), token optimization, temperature tuning, output parsing
+Prompt engineering techniques, chain-of-thought prompting, few-shot learning, zero-shot prompting, ReAct pattern, tree-of-thoughts, constitutional AI, prompt injection defense, system message design, JSON mode, function calling, structured generation, evaluation metrics, LLM capabilities across providers, token optimization, temperature tuning, output parsing

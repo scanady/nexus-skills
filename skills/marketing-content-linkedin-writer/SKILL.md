@@ -4,63 +4,43 @@ disable-model-invocation: false
 description: Creates LinkedIn-native authority posts for founders, operators, and professional audiences using save-worthy story arcs, insight framing, and voice matching. Use when asked for 'LinkedIn thought leadership', 'a founder LinkedIn update', 'a professional LinkedIn narrative', or polished LinkedIn copy rather than tweets or thread-first content.
 license: MIT
 metadata:
-   version: "1.0.0"
+   version: "1.0.1"
    domain: marketing
-   triggers: LinkedIn thought leadership, founder LinkedIn update, professional LinkedIn narrative, LinkedIn authority post, LinkedIn carousel caption, polished LinkedIn copy
+   triggers: LinkedIn thought leadership, founder LinkedIn update, professional LinkedIn narrative, LinkedIn authority post, polished LinkedIn copy
    anti-triggers: tweetstorm, X thread, tweet draft, viral one-liner, short hot take
    role: writer
    scope: creation
    output-format: content
    priority: specific
-   related-skills: marketing-content-x-thread-builder, marketing-content-viral-hook, marketing-content-lead-magnet
+   related-skills: marketing-content-x-thread-builder, marketing-content-viral-hook, marketing-content-engine
 ---
 
 # LinkedIn Writer
 
 ## Purpose
-Generate 2 viral LinkedIn posts in different proven formats, matched to the founder's voice, using battle-tested templates and patterns that drive engagement on LinkedIn.
+Generate 2 LinkedIn-native authority posts in different proven formats, matched to the author's voice, using tested templates that earn saves and comments without engagement bait.
 
 ---
 
-## Execution Logic
+## Inputs
 
-**Check $ARGUMENTS first to determine execution mode:**
-
-### If $ARGUMENTS is empty or not provided:
-Respond with:
-"linkedin-writer loaded, proceed with your topic or idea"
-
-Then wait for the user to provide their requirements in the next message.
-
-### If $ARGUMENTS contains content:
-Proceed immediately to Task Execution (skip the "loaded" message).
-
----
+Topic or idea and, if known, the goal and a preferred format. Topic missing → ask for it before drafting.
 
 ## Task Execution
 
-When user requirements are available (either from initial $ARGUMENTS or follow-up message):
+When the topic is known:
 
-### 1. MANDATORY: Read Reference Files FIRST
-**BLOCKING REQUIREMENT — DO NOT SKIP THIS STEP**
+### 1. Load References by Step
 
-Before doing ANYTHING else, you MUST use the Read tool to read ALL reference files. This is non-negotiable:
+Load each file when its step starts, not before.
 
-```
-Read: ./references/linkedin-formats.md
-Read: ./references/linkedin-posts.md
-```
+| Step | Load |
+|---|---|
+| 3. Auto-Select Formats | `./references/linkedin-formats.md`: 7 formats with structure templates, psychology, rules, and when-to-use logic |
+| 4. Generate | `./references/linkedin-posts.md`: one original skeleton per format with annotated structure |
 
-**What you will find:**
-- **linkedin-formats.md**: 7 proven LinkedIn post formats with structure templates, psychology, rules, and when-to-use matching logic
-- **linkedin-posts.md**: 8+ proven viral LinkedIn posts organized by format type — the example and voice library
-
-**DO NOT PROCEED** to Step 2 until you have read all files and have their content in context.
-
-### 2. Check for Business Context
-Check if `FOUNDER_CONTEXT.md` exists in the project root.
-- **If it exists:** Read it and use the business context to personalize output (industry terminology, audience pain points, brand voice, company name, products, achievements).
-- **If it doesn't exist:** Proceed using defaults from "Defaults & Assumptions."
+### 2. Check for Business Context and Facts
+If the project has a `FOUNDER_CONTEXT.md` or the user supplies equivalent context, use it to personalize the posts (industry terminology, audience pain points, brand voice, company name, products, real achievements). Otherwise ask for the facts the formats need: the author's real credential or experience, and any numbers or results they can state. Do not proceed to invent them.
 
 ### 3. Analyze Input & Auto-Select Formats
 From the user's requirements, extract:
@@ -87,18 +67,18 @@ If the user did NOT specify a format, auto-select 2 different formats based on t
 **Always select 2 DIFFERENT formats.** Choose the primary format based on the strongest topic match, then select a complementary second format that gives the user a different angle on the same topic.
 
 ### 4. Generate 2 Viral LinkedIn Posts
-Using the formats and posts you loaded in Steps 1-3:
+Using the formats and skeletons loaded in Steps 1-3:
 
-1. **Study the example posts** in linkedin-posts.md for your selected formats — internalize the rhythm, structure, hook style, and length
-2. **Extract the voice DNA** from the reference posts — match the writing style:
+1. **Study the skeletons** in `linkedin-posts.md` for your selected formats: internalize rhythm, structure, hook style, and length
+2. **Apply the voice DNA:**
    - Conversational and direct, like talking to a peer
    - Short paragraphs (1-3 sentences each)
    - Heavy line breaks for readability
    - Mixes professional insight with personality
-   - Uses specific numbers and data
+   - Uses specific numbers and data the author supplied
    - First-person perspective with real examples
    - No corporate jargon
-3. **If FOUNDER_CONTEXT.md exists**, blend the founder's brand voice with the voice DNA from the reference posts
+3. **If brand context was supplied**, blend the author's brand voice with the voice DNA above
 4. **Draft each post** following the format's structure template, the voice DNA, and all Writing Rules below
 5. **Run each post through the Engagement Test:** "Would someone save this post or leave a comment?" If no → rewrite before continuing
 
@@ -107,7 +87,7 @@ Using the formats and posts you loaded in Steps 1-3:
 - Each post must match the voice DNA from the reference posts
 - Each post must be about the user's SPECIFIC topic (not generic advice)
 - Each post must follow the format's structure template from linkedin-formats.md
-- Each post must be ready to copy-paste and post immediately — no placeholders, no [brackets], no instructions
+- Each post must be ready to post once the author fills its `[bracketed]` slots. Credentials, numbers, results, and names come from the author. Unknown → ask first, otherwise leave a `[bracketed]` slot. Never invent a metric, team size, client, or result.
 - The first 2 lines of each post must work as a compelling hook above LinkedIn's "see more" fold
 
 ### 5. Format and Verify
@@ -124,25 +104,25 @@ Hard constraints. No interpretation.
 - **First 2 lines are everything.** LinkedIn cuts off at ~210 characters with "see more." Your hook must compel the click. Make it the strongest part of the post.
 - Use frequent line breaks. On LinkedIn, white space = readability = engagement. One idea per paragraph.
 - Short paragraphs only — 1-3 sentences max per paragraph. Wall of text = scroll past.
-- Specific numbers > vague claims ("52% increase" not "significant increase", "23-person agency" not "large agency").
+- Specific numbers the author supplied > vague claims. No number supplied → state the claim without one or leave a `[number]` slot.
 - Active voice only. Never passive.
 - Present tense preferred.
 - Conversational tone — write like you're talking to one person, not presenting to a boardroom.
 - No hashtags in the body of the post. If used at all, maximum 3 at the very end below a line break.
-- No engagement bait ("Like if you agree", "Share this with someone who needs it"). It kills credibility on LinkedIn.
+- No engagement bait ("Like if you agree", "Share this with someone who needs it", "Comment YES"). It kills credibility on LinkedIn.
 - Every sentence must earn its place. If you can cut it without losing value, cut it.
 - Use emojis strategically and sparingly — numbered emojis (1️⃣ 2️⃣ 3️⃣), arrows (↳ →), checkmarks (✅), and pointers (👉) are functional. Decorative emojis are fine but don't overdo them.
 - Opinions > generic facts. LinkedIn rewards bold, specific takes from experience.
 - No "I think" or "In my opinion" — state opinions as earned truths from experience.
-- End with engagement drivers: direct questions, invitations to share experiences, or specific CTAs — but make them specific to the topic, not generic.
+- Allowed closer: one specific question tied to this post's content, or one concrete next step. Not a generic "thoughts?" and not a request for likes, shares, or reposts.
 
 ### Voice-Matching Rules
-- Study the reference posts in linkedin-posts.md to absorb the writing DNA — the rhythm, the sentence length, the way ideas are paced.
+- Study the skeletons in linkedin-posts.md to absorb the rhythm, the sentence length, the way ideas are paced.
 - Match the conversational, peer-to-peer tone. Not guru-to-student. Not corporate-to-employee. Founder-to-founder.
 - Use the same structural patterns: short opener → context → value → engaging closer.
-- If FOUNDER_CONTEXT.md exists, weave in the founder's specific terminology, industry language, and brand voice.
+- If brand context was supplied, weave in the author's specific terminology, industry language, and brand voice.
 - The posts should sound like they were written by a real person sharing real experience — never like AI-generated content.
-- Do NOT copy phrases or examples directly from the reference posts. Create original content that matches the voice structurally.
+- Do NOT copy phrases from the skeletons. Create original content that matches the structure.
 
 ### Format-Specific Rules
 - **Lessons Learned:** Lead with credential. Each numbered item needs 2-4 lines of context, not just a title. End with a question.
@@ -179,7 +159,7 @@ Present exactly 2 posts, each labeled with its format:
 [Full post text, ready to copy and paste]
 ```
 
-**Example:**
+**Example:** (`[bracketed]` slots are facts the author supplies; never fill them with invented figures)
 
 ```markdown
 ## Your 2 LinkedIn Posts
@@ -190,73 +170,57 @@ Present exactly 2 posts, each labeled with its format:
 
 ### Post 1 — Industry Hot Take
 
-We've officially entered an era where anyone can build a SaaS overnight.
+Building a SaaS product is easier than it has ever been.
 
-Lovable. Cursor. Replit. Bolt.
+Getting anyone to trust it is not.
 
-19-year-olds are going from idea to working prototype in 48 hours.
+If anyone can ship a prototype in a weekend, why should a buyer pick yours?
 
-So here's the real question:
+The answer isn't your feature list. It's not your pricing.
 
-If anyone can build it, why should anyone buy YOURS?
+It's whether they believe the person behind it.
 
-The answer isn't your feature set. It's not your pricing.
-
-It's you.
-
-Your personal brand is the only unfakeable moat left.
-
-When someone sees your product for the first time, they're not evaluating the tech.
-
-They're evaluating the founder.
-
-The game has changed.
-
-It's not about who can build it.
-
-It's about who can distribute it.
+When someone sees a product for the first time, they're not evaluating the tech. They're evaluating the founder.
 
 —
 
-Trust the founder = trust the SaaS.
+Trust the founder, and you trust the product.
 
 ---
 
 ### Post 2 — Lessons Learned
 
-I run a 23-person software development agency.
+I [credential: role and years or team size].
 
-Here are 3 things that moved the needle more than any feature we ever built:
+Here are 3 things that moved the needle more than any feature we built:
 
 1️⃣ Building in public
 
-↳ We started sharing our process, wins, and failures online. Within 6 months, 40% of our inbound leads mentioned our content. Trust was already built before the first call.
+↳ We started sharing our process, wins, and failures online. [Real result the author can state, e.g. how inbound changed.]
 
 2️⃣ Showing up as a founder, not a company
 
-↳ People don't follow logos. They follow people. The day I started posting as myself instead of the company brand, engagement went up 5x.
+↳ People follow people. [What changed when the author posted as themselves.]
 
 3️⃣ Owning a specific niche
 
-↳ We stopped trying to be "the agency for everyone" and focused on Marketing, Healthcare, and Fintech. Referrals tripled because people could finally describe what we do in one sentence.
+↳ [What the author narrowed to, and what that made easier to explain.]
 
 —
 
-What's the one thing that moved the needle most in your business?
+Which of these would change your pipeline most, and why?
 ```
 
 ---
 
 ## References
 
-**These files MUST be read using the Read tool before generating any posts (see Step 1):**
-
 | File | Purpose |
 |------|---------|
-| `./references/linkedin-formats.md` | 7 proven LinkedIn post formats with structure templates, psychology, rules, and when-to-use matching logic |
-| `./references/linkedin-posts.md` | 8+ proven viral LinkedIn posts organized by format — the example and voice library |
+| `./references/linkedin-formats.md` | 7 LinkedIn post formats with structure templates, psychology, rules, and when-to-use matching logic |
+| `./references/linkedin-posts.md` | One original annotated skeleton per format showing rhythm, length, and structure |
 
-**Why both matter:** Formats provide the structural blueprint — when to use each format, how to build it, and what rules to follow. Posts show those formats executed with a real voice — the rhythm, personality, and style that makes LinkedIn content feel authentic instead of AI-generated. Formats alone = correct structure. Formats + Posts = viral content with a human voice.
+Formats give the structure and the selection logic. Skeletons show each structure executed with placeholders, so voice comes from the author's own material.
 
 ---
 
@@ -264,10 +228,9 @@ What's the one thing that moved the needle most in your business?
 
 Before finalizing output, verify ALL of the following:
 
-### Pre-Execution Check
-- [ ] I read `./references/linkedin-formats.md` before generating posts
-- [ ] I read `./references/linkedin-posts.md` before generating posts
-- [ ] I have all format definitions and example posts in context
+### Reference Check
+- [ ] I loaded `linkedin-formats.md` before choosing formats and `linkedin-posts.md` before drafting
+- [ ] I have the format definitions and skeletons in context
 
 ### Format Verification
 - [ ] Each post uses a DIFFERENT format from linkedin-formats.md (no repeats)
@@ -276,18 +239,16 @@ Before finalizing output, verify ALL of the following:
 - [ ] Format-specific rules are followed
 
 ### Voice Verification
-- [ ] Both posts match the voice DNA from the reference posts
-- [ ] Posts sound conversational and authentic — not AI-generated or corporate
-- [ ] FOUNDER_CONTEXT.md brand voice is blended in (if it exists)
-- [ ] Short paragraphs, frequent line breaks, specific numbers throughout
+- [ ] Brand voice from supplied context is blended in (if any)
+- [ ] Short paragraphs, frequent line breaks
 
 ### Content Verification
 - [ ] Both posts are about the user's specific topic (not generic filler)
-- [ ] Each post contains specific details, numbers, or examples (nothing vague)
+- [ ] Each post contains specific details; every number, credential, and result is the author's own or a `[bracketed]` slot
 - [ ] First 2 lines of each post work as a compelling hook above the "see more" fold
 - [ ] No hashtags in body text, no engagement bait, emojis used sparingly and functionally
-- [ ] Each post is ready to copy-paste and post immediately — no placeholders
-- [ ] Posts end with engagement drivers (questions, CTAs) specific to the topic
+- [ ] Each post is ready to post once its `[bracketed]` slots are filled; nothing invented
+- [ ] Each post ends with one specific question or next step tied to its content; no engagement bait
 
 ### The Engagement Test
 - [ ] Would someone save Post 1 or leave a comment? If no → rewrite
@@ -304,8 +265,8 @@ Use these unless the user overrides:
 - **Number of posts:** 2 (each in a different format)
 - **Format selection:** Auto-selected based on topic (see Step 3)
 - **Goal:** Maximize engagement (saves, comments, profile visits)
-- **Audience:** Founders, entrepreneurs, marketers (unless FOUNDER_CONTEXT specifies otherwise)
-- **Tone:** Conversational, peer-to-peer, experienced (matched from reference posts)
+- **Audience:** Founders, entrepreneurs, marketers (unless the supplied context specifies otherwise)
+- **Tone:** Conversational, peer-to-peer, experienced
 - **Post length:** 600-1,500 characters (LinkedIn sweet spot for engagement)
 - **Hook style:** Compelling enough to click "see more" — first 2 lines must stand alone
 - **Topic specificity:** Use the user's exact topic — never drift to generic business advice

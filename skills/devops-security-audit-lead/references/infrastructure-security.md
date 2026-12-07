@@ -12,9 +12,10 @@ jobs:
   security:
     runs-on: ubuntu-latest
     steps:
-      - uses: returntocorp/semgrep-action@v1
-      - uses: gitleaks/gitleaks-action@v2
-      - uses: aquasecurity/trivy-action@master
+      - uses: actions/checkout@<full-commit-sha>        # pin every action to a reviewed release's commit SHA
+      - run: pipx run semgrep scan --config p/security-audit --error
+      - uses: gitleaks/gitleaks-action@<full-commit-sha>
+      - uses: aquasecurity/trivy-action@<full-commit-sha>
         with:
           scan-type: 'fs'
           severity: 'CRITICAL,HIGH'

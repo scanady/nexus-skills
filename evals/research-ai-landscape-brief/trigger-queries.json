@@ -1,0 +1,11 @@
+[
+  {"query": "I'm briefing my CTO on where the AI ecosystem stands. Pull together what's been shipping on GitHub, the notable arXiv papers, and the chatter on Reddit and HN over the past month.", "should_trigger": true},
+  {"query": "Which AI repos blew up in the last two weeks, and are any from people worth paying attention to?", "should_trigger": true},
+  {"query": "what happened in AI this week? quick bullets with links please", "should_trigger": true},
+  {"query": "Can you do a short morning rundown of the AI announcements from the last day or two?", "should_trigger": true},
+  {"query": "I've been offline for a month. What did I miss in AI, and which of it actually matters for the agents we're building?", "should_trigger": true},
+  {"query": "Anything big drop from OpenAI, Google or Anthropic since Monday?", "should_trigger": true},
+  {"query": "What's the latest press coverage on NVIDIA's new partnerships and any leadership changes?", "should_trigger": false, "expected_skill": "research-analyst"},
+  {"query": "What's been happening with Tesla's robotaxi program lately? Any recent press?", "should_trigger": false, "expected_skill": "research-analyst"},
+  {"query": "Give me a monthly roundup of what's moving in the direct-to-consumer life insurance market: carrier launches and NAIC activity.", "should_trigger": false, "expected_skill": "research-dtc-insurance-market-intelligence"}
+]

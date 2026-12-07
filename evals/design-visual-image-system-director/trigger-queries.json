@@ -1,0 +1,8 @@
+[
+  {"query": "The hero, services and about page images we generated all look like they came from different brands. Fix that before we make more.", "should_trigger": true},
+  {"query": "We need about 12 images for the new consulting site. Don't just start prompting; work out what the set should look like first.", "should_trigger": true},
+  {"query": "Our AI images look like stock photos and every one has the same laptop-on-desk composition. How do we make them feel premium and different from each other?", "should_trigger": true},
+  {"query": "Write a coordinated prompt pack for the launch campaign: one flagship visual, four supporting ones, all consistent.", "should_trigger": true},
+  {"query": "Make a single watercolor image of a fox reading a newspaper.", "should_trigger": false, "expected_skill": "design-visual-image-generator"},
+  {"query": "Create an icon and avatar set for our support chatbot.", "should_trigger": false, "expected_skill": "agents-design-visual-identity"}
+]

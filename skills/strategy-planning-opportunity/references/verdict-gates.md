@@ -21,7 +21,7 @@ Weights = compensatory layer. Gates = non-compensatory layer. Both needed.
 | 40–54 | Pivot if pain ≥6 (core insight real), else Park |
 | <40 | Kill; Remove if portfolio ≤3 |
 
-Weights per profile live in `scoring-rubric.md`. Script mirrors them. Change one, change both.
+Weights per profile live in the script; `python3 scripts/opportunity_verdict.py --weights` prints them.
 
 ## Layer 2 — Veto gates
 

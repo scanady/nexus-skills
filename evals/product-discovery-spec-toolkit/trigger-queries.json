@@ -1,0 +1,8 @@
+[
+  {"query": "I've got 14 feature ideas from the roadmap review and no good way to rank them. I have rough reach numbers per quarter and t-shirt sizes for effort. Can you score them and tell me what fits in Q1 with a team of 4?", "should_trigger": true},
+  {"query": "Here are notes from 5 customer calls. What are the top pain points across all of them and which should we build first?", "should_trigger": true},
+  {"query": "We have a CSV of our backlog with impact and confidence guesses. Which items are quick wins and which are big bets that will eat the whole team?", "should_trigger": true},
+  {"query": "Our PMs keep arguing over what to do next quarter, and nobody can show their working. I want a ranking with the formula visible so people can challenge the inputs.", "should_trigger": true},
+  {"query": "Write a full product requirements document for our new referral program, with personas, a launch plan, and an API spec for the coding assistant.", "should_trigger": false, "expected_skill": "product-spec-prd-generator"},
+  {"query": "Is it a good idea to build a mobile app for my plant-watering reminders? I'm a solo dev and don't know if I should spend the summer on it.", "should_trigger": false, "expected_skill": "product-strategy-validator"}
+]

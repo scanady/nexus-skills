@@ -1,0 +1,8 @@
+[
+  {"query": "I just read a 20-page paper on remote work productivity and can't tell whether the argument holds up. Walk me through it critically.", "should_trigger": true},
+  {"query": "Use the Six Thinking Hats on this essay and give me study notes at the end.", "should_trigger": true},
+  {"query": "Here are three articles on microservices vs monoliths. Compare what they agree and disagree on.", "should_trigger": true},
+  {"query": "I want to actually learn from this book chapter instead of skimming it. Pull out the core argument, the hidden assumptions, and what I should do with it.", "should_trigger": true},
+  {"query": "Edit my blog draft so it stays grounded and doesn't over-generalize or lean on false analogies.", "should_trigger": false, "expected_skill": "content-copy-critical-writing"},
+  {"query": "Build a board-ready issue tree and recommendation for why our margins are collapsing.", "should_trigger": false, "expected_skill": "strategy-frameworks-mckinsey-brief"}
+]

@@ -1,0 +1,8 @@
+[
+  {"query": "We charge $19 a month flat and sales keeps saying we're leaving money on the table. How do I figure out what to charge and how to tier it?", "should_trigger": true},
+  {"query": "I surveyed users on the price where our tool feels too cheap, a bargain, getting expensive and too expensive. Here's the CSV. What range should we price in?", "should_trigger": true},
+  {"query": "We haven't touched our prices in three years and our costs are up. Can we raise them without a revolt? Walk me through the rollout.", "should_trigger": true},
+  {"query": "Should we charge per seat or by API calls? Our heaviest users cost us twenty times what our light users do.", "should_trigger": true},
+  {"query": "Our pricing page isn't turning visitors into trials. Tear the page apart and tell me what to change.", "should_trigger": false, "expected_skill": "marketing-seo-cro"},
+  {"query": "Write ad copy for our campaign that uses anchoring and decoy effects to make the premium plan look like the obvious choice.", "should_trigger": false, "expected_skill": "marketing-campaign-psychology"}
+]

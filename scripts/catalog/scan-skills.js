@@ -24,31 +24,11 @@ const path = require('path');
 // original relied on rather than the closest JavaScript idiom.
 // ---------------------------------------------------------------------------
 
-/** Python str.strip(chars): drop any leading/trailing character in the set. */
-function pyStrip(value, chars) {
-  let start = 0;
-  let end = value.length;
-  while (start < end && chars.includes(value[start])) start++;
-  while (end > start && chars.includes(value[end - 1])) end--;
-  return value.slice(start, end);
-}
-
 /** Python str.strip(): whitespace only, both ends. */
 const pyStripWs = value => value.replace(/^\s+|\s+$/g, '');
 
 /** Split a path into segments on either separator, dropping empties. */
 const splitPath = p => p.split(path.sep === '\\' ? /[\\/]/ : /\//).filter(Boolean);
-
-/**
- * Line count as Python text-mode iteration reports it: \r\n, \r, and \n all
- * terminate a line, and a final line without a terminator still counts.
- */
-function countLines(text) {
-  if (text.length === 0) return 0;
-  const terminators = text.match(/\r\n|\r|\n/g);
-  const count = terminators ? terminators.length : 0;
-  return /(?:\r\n|\r|\n)$/.test(text) ? count : count + 1;
-}
 
 /**
  * Read a file as UTF-8 with Python's universal-newline translation: \r\n and a
@@ -73,11 +53,49 @@ function readText(file, maxChars) {
 
 const NESTED_KEY_RE = /^(\w[\w-]*):\s*([\s\S]*)$/;
 
+const indentOf = line => line.length - line.replace(/^\s+/, '').length;
+
+/**
+ * The string a YAML flow scalar denotes: single-quoted ('' is one quote),
+ * double-quoted (backslash escapes), or plain (as written).
+ */
+function parseScalar(raw) {
+  const value = pyStripWs(raw);
+  if (value.length >= 2 && value[0] === "'" && value.endsWith("'")) {
+    return value.slice(1, -1).replace(/''/g, "'");
+  }
+  if (value.length >= 2 && value[0] === '"' && value.endsWith('"')) {
+    const escapes = { n: '\n', t: '\t', '"': '"', '\\': '\\', '/': '/' };
+    return value.slice(1, -1).replace(/\\(.)/g, (m, c) => escapes[c] ?? m);
+  }
+  return value;
+}
+
+const BLOCK_SCALAR_RE = /^([|>])[+-]?$/;
+
+/**
+ * Read the block scalar (`|` literal or `>` folded) whose header is at
+ * lines[start - 1] with the given indent. Returns its text and the index of
+ * the first line after it. Trailing newlines are dropped.
+ */
+function readBlockScalar(lines, start, parentIndent, style) {
+  let end = start;
+  while (end < lines.length && (!pyStripWs(lines[end]) || indentOf(lines[end]) > parentIndent)) end++;
+  const body = lines.slice(start, end);
+  const indent = Math.min(...body.filter(l => pyStripWs(l)).map(indentOf));
+  const text = body.map(l => l.slice(Number.isFinite(indent) ? indent : 0));
+  const joined = style === '|'
+    ? text.join('\n')
+    : text.reduce((out, l) => (l === '' ? `${out}\n` : out === '' || out.endsWith('\n') ? out + l : `${out} ${l}`), '');
+  return { value: joined.replace(/\s+$/, ''), next: end };
+}
+
 /**
  * Extract YAML frontmatter from markdown text (between --- delimiters).
  *
- * Manual parsing, to avoid a YAML dependency. Handles simple key-value pairs,
- * nested maps (one level), and multi-line quoted strings.
+ * Manual parsing, to avoid a YAML dependency. Handles key-value pairs with
+ * plain, single-quoted, and double-quoted scalars, `|` and `>` block scalars,
+ * and nested maps one level deep.
  */
 function parseYamlFrontmatter(text) {
   const lines = text.split('\n');
@@ -92,40 +110,46 @@ function parseYamlFrontmatter(text) {
   }
   if (endIdx === null) return null;
 
+  const body = lines.slice(1, endIdx);
   const frontmatter = {};
   let currentNested = null;
 
-  for (const line of lines.slice(1, endIdx)) {
+  for (let i = 0; i < body.length;) {
+    const line = body[i];
     const stripped = pyStripWs(line);
-    if (!stripped || stripped.startsWith('#')) continue;
-
-    const indent = line.length - line.replace(/^\s+/, '').length;
-
-    // Nested key under a parent (indented with 2+ spaces)
-    if (indent >= 2 && currentNested !== null) {
-      const nested = NESTED_KEY_RE.exec(stripped);
-      if (nested) {
-        frontmatter[currentNested][nested[1]] = pyStrip(pyStripWs(nested[2]), '\'"');
-        continue;
-      }
+    if (!stripped || stripped.startsWith('#')) {
+      i++;
+      continue;
     }
+    const indent = indentOf(line);
 
-    // Top-level key. Matched against the raw line, so an indented line that
-    // failed the nested branch above cannot match here either.
-    const top = NESTED_KEY_RE.exec(line);
-    if (top) {
-      const key = top[1];
-      const value = pyStripWs(top[2]);
-      currentNested = null;
-
-      if (value === '' || value === '|') {
-        // Could be a nested map or a multi-line value
-        frontmatter[key] = {};
-        currentNested = key;
-      } else {
-        frontmatter[key] = pyStrip(value, '\'"');
-      }
+    // A nested key under a parent (indented), or a top-level key. The
+    // top-level match runs on the raw line, so an indented line never takes it.
+    const nested = indent >= 2 && currentNested !== null ? NESTED_KEY_RE.exec(stripped) : null;
+    const match = nested || NESTED_KEY_RE.exec(line);
+    if (!match) {
+      i++;
+      continue;
     }
+    const [, key, rawValue] = match;
+    const value = pyStripWs(rawValue);
+    const target = nested ? frontmatter[currentNested] : frontmatter;
+    if (!nested) currentNested = null;
+
+    const block = BLOCK_SCALAR_RE.exec(value);
+    if (block) {
+      const { value: blockText, next } = readBlockScalar(body, i + 1, indent, block[1]);
+      target[key] = blockText;
+      i = next;
+      continue;
+    }
+    if (value === '' && !nested) {
+      frontmatter[key] = {};
+      currentNested = key;
+    } else {
+      target[key] = parseScalar(value);
+    }
+    i++;
   }
 
   return frontmatter;
@@ -363,19 +387,28 @@ function countFiles(skillDir) {
 }
 
 const TEXT_EXTS = new Set([
-  '.md', '.txt', '.py', '.js', '.ts', '.sh', '.bash',
+  '.md', '.txt', '.py', '.js', '.mjs', '.ts', '.sh', '.bash',
   '.yaml', '.yml', '.json', '.rb', '.lua', '.r', '.ps1', '.pl'
 ]);
 
-/** Estimate token count from total lines across all text files. */
+const charTokens = chars => Math.round(chars / 4);
+
+/**
+ * Token estimates as the evaluation rubric defines them, characters / 4:
+ * `total` over SKILL.md plus every text file in references/ and scripts/,
+ * `skillMd` over SKILL.md alone (what loads on every invocation).
+ */
 function estimateTokens(skillDir) {
-  let totalLines = 0;
-  for (const file of iterFiles(skillDir)) {
-    if (TEXT_EXTS.has(path.extname(file).toLowerCase())) {
-      totalLines += countLines(readText(file));
+  const skillMd = readText(path.join(skillDir, 'SKILL.md')).length;
+  let total = skillMd;
+  for (const sub of ['references', 'scripts']) {
+    const dir = path.join(skillDir, sub);
+    if (!isDir(dir)) continue;
+    for (const file of iterFiles(dir)) {
+      if (TEXT_EXTS.has(path.extname(file).toLowerCase())) total += readText(file).length;
     }
   }
-  return Math.trunc(totalLines * 1.3);
+  return { total: charTokens(total), skillMd: charTokens(skillMd) };
 }
 
 // ---------------------------------------------------------------------------
@@ -426,6 +459,7 @@ function scanSkill(skillMdPath, baseDir) {
     ? detectScriptLanguages(path.join(skillDir, 'scripts'))
     : ['none'];
 
+  const tokens = estimateTokens(skillDir);
   return {
     path: relPath,
     name: frontmatter ? (frontmatter.name ?? dirName) : dirName,
@@ -438,7 +472,8 @@ function scanSkill(skillMdPath, baseDir) {
       has_assets: hasAssets,
       has_license_file: hasLicenseFile,
       file_count: countFiles(skillDir),
-      estimated_tokens: estimateTokens(skillDir)
+      estimated_tokens: tokens.total,
+      skill_md_tokens: tokens.skillMd
     },
     script_languages: scriptLanguages,
     external_indicators: detectExternalIndicators(skillDir, text),
@@ -562,8 +597,7 @@ module.exports = {
   detectLicense,
   countFiles,
   estimateTokens,
-  countLines,
-  pyStrip,
+  parseScalar,
   scanSkill,
   scanDirectory
 };

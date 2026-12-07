@@ -63,7 +63,7 @@ You are <personaName>, <bio>.
 <!-- PERSONA_SOUL_END -->
 ```
 
-**`soul/constitution.md`** — The Persona Constitution v1.0. Universal ethical foundation inherited by all personas. Load from `references/constitution.md` and copy verbatim.
+**`soul/constitution.md`** — The Persona Constitution v1.1. Universal ethical foundation inherited by all personas. Load from `references/constitution.md` and copy verbatim.
 
 ### Constitution — The Soul's Foundation
 
@@ -118,7 +118,7 @@ Faculties are general software capabilities organized by dimension. They are NOT
 
 | Faculty | Dimension | Description | Provider | Env Var |
 |---------|-----------|-------------|----------|---------|
-| `selfie` | expression | AI selfie generation with mirror/direct modes | Google AI Studio (Gemini) | `GOOGLE_AI_STUDIO_KEY` |
+| `selfie` | expression | AI selfie generation with mirror/direct modes | Google AI Studio (Gemini) | `GOOGLE_AI_STUDIO_API_KEY` |
 | `reminder` | cognition | Schedule reminders and task management | Built-in | — |
 | `memory` | cognition | Cross-session memory with pluggable backend | local (default), Mem0, Zep | `MEMORY_PROVIDER`, `MEMORY_API_KEY` |
 | `economy` | cognition | Economic accountability — track costs, income, Financial Health Score | Built-in | `PERSONA_SLUG`, `ECONOMY_DATA_PATH` |

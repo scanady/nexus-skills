@@ -1,15 +1,16 @@
 ---
 name: engineering-github-repo-scaffolder
-description: Engineering repository scaffolding and alignment skill for minimal starter shells, structure audits, and existing-project migrations. Use when a user wants a new repo baseline, a repository brought back to standard, or a reorganization plan for docs, automation, source, and agent assets.
+disable-model-invocation: false
+description: Engineering repository scaffolding and alignment skill for minimal starter shells, structure audits, and existing-project migrations. Use when a user wants a new repo baseline, a repository brought back to standard, or a reorganization plan for docs, automation, source, and agent assets. Not for GitHub settings such as branch protection, secret scanning, or Dependabot.
 license: MIT
 metadata:
-  version: "2.6.0"
+  version: "2.7.0"
   domain: engineering
   triggers: create starter shell, bootstrap project structure, apply project structure, align existing repository, audit repository layout, migrate repo to standard, reorganize repository, update scaffold artifacts
   role: repo-scaffolder
   scope: design
   output-format: plan
-  related-skills: skill-architect
+  related-skills: engineering-github-repo-standards
 ---
 
 # Engineering Repo Scaffolder
@@ -72,7 +73,7 @@ project-root/
     └── index.md
 ```
 
-`AGENTS.md` at the repo root is the system of truth for agent-facing instructions (read natively by Codex, GitHub Copilot, and — via the `.claude/CLAUDE.md` shim — Claude Code). It is created by the Phase S3 shared-standards sync, not by the starter shell, because its shared-principles preamble comes from `ifoundry-development` and is refreshed by later syncs. Do not scaffold `.github/copilot-instructions.md` or a repo-root `CLAUDE.md`; the migration tool retires both, and the scaffolder no longer creates them.
+`AGENTS.md` at the repo root is the system of truth for agent-facing instructions (read natively by Codex, GitHub Copilot, and — via the `.claude/CLAUDE.md` shim — Claude Code). It is created by the optional Phase S3 shared-standards sync when the user opts in, not by the starter shell, because its shared-principles preamble comes from the user's standards source and is refreshed by later syncs. Without that sync, write a short `AGENTS.md` by hand only if the user asks. Do not scaffold `.github/copilot-instructions.md` or a repo-root `CLAUDE.md`; the migration tool retires both, and the scaffolder no longer creates them.
 
 ### Starter templates
 
@@ -88,7 +89,7 @@ Claude Code discovers project skills under `.claude/skills/`. The repo standard 
 
 ### Common skills
 
-The scaffold installs common reusable skills from `https://github.com/scanady/nexus-skills.git` into `/.agents/skills/`. The configured skill list lives in [`assets/common-skills.txt`](assets/common-skills.txt):
+The scaffold installs common reusable skills into `/.agents/skills/`. The source defaults to `https://github.com/scanady/nexus-skills.git` at `main`; override it with `--skills-source-url` / `--skills-source-ref` (`-SkillsSourceUrl` / `-SkillsSourceRef` in PowerShell) when the user's skills live elsewhere. Skill folders are copied, never executed. The configured skill list lives in [`assets/common-skills.txt`](assets/common-skills.txt):
 
 - `agents-nexus-skills-manager`
 - `skill-architect`
@@ -98,18 +99,18 @@ The scaffold installs common reusable skills from `https://github.com/scanady/ne
 
 The source repository stores skills at either `skills/<name>/` or `.agents/skills/<name>/` — for example `agents-nexus-skills-manager` currently lives under `.agents/skills/`, while the others live under `skills/`. The scaffold scripts check both locations before reporting a skill as missing; any hand-install path must do the same. Report only genuinely missing skills and continue installing the rest.
 
-### Shared standards
+### Shared standards (optional)
 
-`.github/instructions/coding-principles.instructions.md`, `core-principles.instructions.md`, and the shared preamble section of `AGENTS.md` are cross-project standards, not repository-specific content — they are kept identical across every repo and synced from `ifoundry-development`, the same way common skills are synced from `nexus-skills`. Full detail: [`references/path-rules.json`](references/path-rules.json) → `shared_standards`.
+Some organizations keep cross-project standards (`.github/instructions/coding-principles.instructions.md`, `core-principles.instructions.md`, and a shared preamble block in `AGENTS.md`) in a standards repository and sync them into every repo. This skill does not bundle that sync tool and has no default source. The step runs only when the user asks for it and names the source repository. Details: [`references/path-rules.json`](references/path-rules.json) → `shared_standards`.
 
-Do not hand-author or hand-edit these. Edit the source in `ifoundry-development` and run the sync tool. Two implementations ship, and they produce equivalent output:
+The sync script lives in a remote repository, so running it means executing fetched code. The scaffold scripts enforce this sequence:
 
-- Windows: [`scripts/sync-standards.ps1`](../../../scripts/sync-standards.ps1) (`sync-standards` from any directory when the alias is installed — see [`docs/engineering/sync-standards-guide.md`](../../../docs/engineering/sync-standards-guide.md)). Also scans the DevRoot to sync every repo at once.
-- Linux/macOS: [`scripts/sync-standards.sh`](../../../scripts/sync-standards.sh). Scoped to a single target repo (`--target-repo <path>`); use the `.ps1` on Windows for the multi-repo sweep.
+1. The user opts in (`--apply-shared-standards` / `-ApplySharedStandards`) and supplies `--standards-source-url` and `--standards-source-ref`. The ref must be a full 40-character commit SHA; branches and tags are refused.
+2. The scripts fetch that commit and stop, printing the sync script path, its SHA-256, and its full contents. Nothing runs yet.
+3. Show the script to the user and ask whether to run it. Do not summarize it away: the user decides on the real contents.
+4. Only after an explicit yes, re-run with `--confirm-sync-script-sha256 <hash>` (`-ConfirmSyncScriptSha256`). The script runs only if the hash matches the fetched file. Never pass the hash without the user's yes, and never run a fetched script by any other route.
 
-To bring a single repo up to standard, use `sync-standards.ps1 -TargetRepo <path>` or `sync-standards.sh --target-repo <path>`. The target does not have to be a git repo yet. Bringing an unmigrated repo (one that still carries `.github/copilot-instructions.md` or a repo-root `CLAUDE.md`) into the AGENTS.md shape is a one-time job for [`scripts/util-migrate-to-agents-md.sh`](../../../scripts/util-migrate-to-agents-md.sh); run it once per repo before the first sync.
-
-`repo-scaffold` runs that single-repo sync itself as Phase S3, so a newly scaffolded repository already has both instructions files and an `AGENTS.md`. A repo with no `AGENTS.md` gets one carrying the shared preamble plus a placeholder **Repository specifics** section; fill that section in by hand afterward. Pass `-SkipSharedStandards` / `--skip-shared-standards` to opt out.
+Do not hand-edit files the sync manages. Edit the standards source and sync again. If the user has no standards source, skip this step and tell them it was skipped.
 
 ### Platform matrix
 
@@ -117,8 +118,8 @@ The two scaffold scripts are peers — pick the one that matches the host:
 
 | Host | Scaffold script | Sync-standards it invokes |
 |---|---|---|
-| Windows (PowerShell / pwsh) | [`scripts/repo-scaffold.ps1`](scripts/repo-scaffold.ps1) | `scripts/sync-standards.ps1` from the cloned source |
-| Linux / macOS (bash) | [`scripts/repo-scaffold.sh`](scripts/repo-scaffold.sh) | `scripts/sync-standards.sh` from the cloned source, falling back to `.ps1` via `pwsh` if only that is available |
+| Windows (PowerShell / pwsh) | [`scripts/repo-scaffold.ps1`](scripts/repo-scaffold.ps1) | `scripts/sync-standards.ps1` from the user-supplied source, after confirmation |
+| Linux / macOS (bash) | [`scripts/repo-scaffold.sh`](scripts/repo-scaffold.sh) | `scripts/sync-standards.sh` from the user-supplied source, falling back to `.ps1` via `pwsh`, after confirmation |
 
 The `.ps1` scaffold assumes NTFS-style paths and creates a directory junction for `.claude/skills`; the `.sh` scaffold uses POSIX paths and creates a symlink. Do not cross-invoke.
 
@@ -134,7 +135,7 @@ Add the next layer only when there is active work to place there.
 | `.env.example` | The project has environment variables that contributors need documented. |
 | `src/`, `bin/`, `scripts/`, `infrastructure/` | The repository contains code, executables, automation, or infrastructure definitions. |
 | `.github/workflows/`, `CODEOWNERS`, `dependabot.yml`, `ISSUE_TEMPLATE/`, `pull_request_template.md` | The repository is ready to automate CI/CD, review ownership, dependency management, or contribution workflows. |
-| `.github/prompts/`, `.github/agents/`, `.github/skills/`, repo-specific files under `.github/instructions/` | Repository-specific AI assets have been created and will be maintained. The two shared `*-principles.instructions.md` files are not covered by this trigger — every repo gets them from the standards sync (see Phase S3). |
+| `.github/prompts/`, `.github/agents/`, `.github/skills/`, repo-specific files under `.github/instructions/` | Repository-specific AI assets have been created and will be maintained. The two shared `*-principles.instructions.md` files are not covered by this trigger — they come from the optional shared-standards sync (see Phase S3). |
 | `.agents/` | Reusable cross-project agent assets exist and need a portable home. |
 | `docs/design/`, `docs/product/`, `docs/engineering/`, `docs/standards/`, `docs/templates/`, `docs/decisions/`, `docs/operations/`, `docs/generated/`, `docs/references/` | That class of documentation is being actively authored. |
 | `output/`, `scratchpad/` | The team explicitly wants committed placeholders for local generated or temporary work. |
@@ -143,199 +144,11 @@ Add the next layer only when there is active work to place there.
 
 ## Location Rules
 
-### Root directory
+The full tables (root directory, `/docs`, `/.github`, `/.agents`, asset routing, configuration and test placement, generated and temporary work, folder placeholders, asset file conventions, placement decision aid) are in [`references/location-rules.md`](references/location-rules.md). Load it for Phase R, Phase A, and Phase D, or whenever a path question comes up. The key routing rules:
 
-| Path | Purpose |
-|---|---|
-| `README.md` | Main project overview, getting started guidance, and navigation. |
-| `CONTRIBUTING.md` | Contribution workflow, branch strategy, pull request expectations, and coding expectations. |
-| `LICENSE` | Project license. |
-| `LICENSE_EE` | Enterprise or commercial license terms, when the project uses a dual-license or enterprise-license model. |
-| `LICENSE_NOTICE.md` | Human-readable summary of the repository's license structure and contact path. |
-| `SECURITY.md` | Security policy, reporting process, and supported versions. |
-| `CHANGELOG.md` | Notable changes by version or release. |
-| `.gitignore` | Files and folders excluded from version control. |
-| `AGENTS.md` | Repository-wide agent-facing instructions and system of truth. Read natively by Codex, GitHub Copilot, and — via `.claude/CLAUDE.md` — Claude Code. Carries the synced shared-principles preamble at the top (see **Shared standards** above); everything below the markers is repo-owned. |
-| `{project-name}.code-workspace` | VS Code workspace file for opening the project root with shared workspace settings. |
-| `.env.example` | Example environment variables. |
-| Project manifests | `package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `pom.xml`, etc. Live at root for single-module projects. For multi-module repos, place in the relevant module folder under `/src`. |
-| Container files | `Dockerfile`, `docker-compose.yml` at root for simple single-service projects. For multi-service or complex deployments, place under `/infrastructure`. |
-| `.github/` | GitHub-native workflows, supplemental Copilot instruction files, prompts, agents, skills, and templates. |
-| `.agents/` | Reusable cross-project agent assets. |
-| `.claude/` | Claude Code integration folder. Holds `CLAUDE.md` as a one-line `@../AGENTS.md` shim so Claude Code loads the repo-root `AGENTS.md`, plus `skills/` as a symlink to `.agents/skills/` (junction on Windows). Do not hand-author additional content here. |
-| `docs/` | Documentation, standards, templates, decisions, references, and generated durable docs. |
-| `src/` | Source code. |
-| `bin/` | Runtime entry points, command-line tools, or executable wrappers. |
-| `scripts/` | Development, build, setup, generation, and maintenance scripts. |
-| `infrastructure/` | Infrastructure-as-code, container, and deployment infrastructure. |
-| `output/` | Local generated output. |
-| `scratchpad/` | Temporary working material. |
-
-### Documentation (`/docs`)
-
-| Path | Purpose |
-|---|---|
-| `/docs/index.md` | Documentation landing page and navigation map. |
-| `/docs/glossary.md` | Shared terminology, acronyms, and definitions. |
-| `/docs/design/` | Higher-level design principles and quality expectations. |
-| `/docs/product/` | Product vision, roadmap, requirements, personas, use cases, and UX work. |
-| `/docs/product/ux/` | UX prototypes, wireframes, and research notes. |
-| `/docs/engineering/` | Architecture and technical documentation. |
-| `/docs/standards/` | Canonical standards used by humans and agents. |
-| `/docs/templates/` | Reusable templates for repeatable work products. |
-| `/docs/decisions/` | Architecture Decision Records and other durable decision records. |
-| `/docs/operations/` | Runbooks, deployment documentation, support model, and incident response. |
-| `/docs/generated/` | Durable generated documentation, such as API references or schema documentation. |
-| `/docs/references/` | Curated internal or upstream references for humans and agents. |
-
-### Standards sub-folders (`/docs/standards`)
-
-| Path | Purpose |
-|---|---|
-| `/docs/standards/engineering/` | Engineering standards for code, APIs, data, security, testing, and observability. |
-| `/docs/standards/product/` | Product documentation, UX, and acceptance criteria standards. |
-| `/docs/standards/ai/` | Agent, prompt, skill, tool-use, and context-management standards. |
-| `/docs/standards/governance/` | Decision, risk, release-readiness, and governance standards. |
-
-### GitHub assets (`/.github`)
-
-| Path | Purpose |
-|---|---|
-| `/.github/CODEOWNERS` | Default ownership rules for repository paths and reviews. |
-| `/.github/dependabot.yml` | Automated dependency update configuration. |
-| `/.github/prompts/` | Repository-specific prompts used with GitHub Copilot or agent workflows. |
-| `/.github/agents/` | Repository-specific agents. |
-| `/.github/skills/` | Repository-specific skills that agents can use. |
-| `/.github/instructions/` | Optional supplemental Copilot instruction files using the `.instructions.md` convention. |
-| `/.github/workflows/` | GitHub Actions workflows. |
-| `/.github/ISSUE_TEMPLATE/` | Issue templates. |
-| `/.github/pull_request_template.md` | Pull request template. |
-
-### Reusable agent assets (`/.agents`)
-
-| Path | Purpose |
-|---|---|
-| `/.agents/.gitkeep` | Placeholder when `/.agents/` is intentionally scaffolded before it contains a reusable asset file. |
-| `/.agents/agents/` | Reusable cross-project agent definitions. |
-| `/.agents/agents/.gitkeep` | Placeholder when `/.agents/agents/` is intentionally scaffolded before it contains an agent file. |
-| `/.agents/skills/` | Reusable cross-project agent skills. |
-| `/.agents/skills/.gitkeep` | Placeholder when `/.agents/skills/` is intentionally scaffolded before it contains a skill folder. |
-
-Do not create `/.agents/` until a reusable cross-project asset is being introduced or the user explicitly asks to scaffold reusable agent structure. Do not create `/.agents/prompts/`; repo-specific prompts belong in `/.github/prompts/`. Do not add `README.md` files to standard, well-understood folders such as `/.agents/`, `/.agents/agents/`, `/.agents/skills/`, `/.github/`, `/.github/prompts/`, `/.github/agents/`, `/.github/skills/`, `/.github/instructions/`, or `/.github/workflows/` just to explain the folder. If a standard repo-owned folder is intentionally scaffolded before it has real files, add `.gitkeep`.
-
-### Asset type routing
-
-| Asset type | Location |
-|---|---|
-| Repository-wide agent instructions (Codex, Copilot, Claude Code) | `/AGENTS.md` at the repo root; `.claude/CLAUDE.md` is a one-line `@../AGENTS.md` shim |
-| Repository-specific supplemental instructions (path-scoped) | `/.github/instructions/{slug}.instructions.md` |
-| Repository-specific prompts | `/.github/prompts/` |
-| Repository-specific agents | `/.github/agents/` |
-| Repository-specific skills | `/.github/skills/` |
-| Reusable cross-project agents | `/.agents/agents/` |
-| Reusable cross-project skills | `/.agents/skills/` |
-
-### Configuration placement
-
-Do not create a generic `/config` folder. Configuration lives where it is consumed.
-
-| Configuration type | Correct location |
-|---|---|
-| Environment example | `/.env.example` at root |
-| Local environment values | `/.env` at root |
-| Tool-specific config (linters, formatters, test runners) | Root — for example `eslint.config.js`, `prettier.config.js`, `playwright.config.ts` |
-| Application configuration | Near the consuming code in `/src` |
-| Infrastructure configuration | `/infrastructure` |
-| GitHub workflow configuration | `/.github/workflows` |
-
-### Test placement
-
-Tests are colocated with the code they validate. Do not create a top-level `/test` or `/tests` folder.
-
-| Test type | Location |
-|---|---|
-| Unit tests | Next to the source file being tested. |
-| Component tests | Next to the component. |
-| Service tests | Next to the service. |
-| API/controller tests | Next to the API/controller. |
-| Contract tests | Near the provider or consumer module. |
-| E2E tests | Under the relevant application area, such as `/src/frontend/e2e`. |
-| Test fixtures | Near the domain or module that uses them. |
-| Shared test utilities | Near the application or module that consumes them. |
-
-### Generated and temporary work
-
-Use these short purpose notes so AI agents understand the structure:
-
-- `scratchpad/` is for local temporary work.
-- `output/` is for local generated output.
-
-When these folders need committed placeholders, create them with `.gitkeep` only. Do not create `output/README.md`, `scratchpad/README.md`, or other explanatory files for these folders.
-
-```text
-output/
-└── .gitkeep
-
-scratchpad/
-└── .gitkeep
-```
-
-### Folder placeholders
-
-Use `.gitkeep` for intentionally scaffolded, repo-owned folders that would otherwise be empty. Examples include `.agents/`, `.agents/agents/`, `.agents/skills/`, `.github/prompts/`, `.github/agents/`, `.github/skills/`, `.github/instructions/`, `.github/workflows/`, and optional `/docs` subtrees when the folder itself is part of the requested scaffold.
-
-Do not use `README.md` as a folder placeholder. Do not add `.gitkeep` to folders that already contain real files unless the user explicitly wants a uniform placeholder convention.
-
-### System-generated folders and files
-
-System-generated folders and files are not project structure. Do not create, document, or commit placeholders for them.
-
-Examples include:
-
-- Virtual environments: `.venv/`, `venv/`
-- Caches: `__pycache__/`, `.pytest_cache/`, `.mypy_cache/`, `.ruff_cache/`, `.cache/`
-- Logs: `logs/`, `*.log`
-- Build and test outputs: `dist/`, `build/`, `coverage/`, `.next/`, `out/`, `target/`, `playwright-report/`, `test-results/`, `.nyc_output/`
-
-When these paths appear, add or keep the matching `.gitignore` pattern. Do not add `README.md`, `.gitkeep`, or explanatory notes inside them.
-
----
-
-## Asset File Conventions
-
-### Agent files
-
-Use the `.agent.md` suffix. Example: `.github/agents/solution-architect.agent.md`
-
-Recommended sections: `Purpose`, `Responsibilities`, `Inputs`, `Outputs`, `Required Context`, `Standards to Follow`, `Tools and Skills`, `Workflow`, `Quality Bar`, `Constraints`, `Example Tasks`.
-
-### Prompt files
-
-Use the `.prompt.md` suffix. Example: `.github/prompts/create-adr.prompt.md`
-
-Recommended sections: `Goal`, `When to Use`, `Inputs Needed`, `Instructions`, `Output Format`, `Review Criteria`.
-
-### Skill files
-
-Use the `.skill.md` suffix (or `SKILL.md` as the index inside a named folder). Example: `.github/skills/api-design.skill.md`
-
-Recommended sections: `Capability`, `Use Cases`, `Required Inputs`, `Process`, `Standards`, `Expected Output`, `Validation Checklist`.
-
----
-
-## Placement Decision Aid
-
-When uncertain where something belongs, apply the 7-part separation model:
-
-| What | Where |
-|---|---|
-| Human-facing project documentation | `/docs` |
-| Canonical standards | `/docs/standards` |
-| Reusable templates | `/docs/templates` |
-| GitHub-specific AI assets (prompts, agents, skills, instructions, workflows) | `/.github` |
-| Reusable cross-project AI assets | `/.agents` |
-| Source code and colocated tests | `/src` |
-| Generated and temporary local work | `/output` and `/scratchpad` |
+- Documentation lives under `/docs`; GitHub-native assets under `/.github`; reusable agent assets under `/.agents`; source and colocated tests under `/src`.
+- Do not create a generic `/config`, a top-level `/test` or `/tests`, or README placeholders in standard folders. Use `.gitkeep` for intentionally scaffolded empty folders.
+- System-generated folders (virtual environments, caches, logs, build outputs) are never project structure: ignore them in `.gitignore`.
 
 ---
 
@@ -377,9 +190,9 @@ Rules:
 
 ### S3: Apply shared standards
 
-Every repo carries the shared standards unconditionally — they are not an adoption trigger. `repo-scaffold` applies them automatically after the starter shell; if you are scaffolding by hand, run the sync tool that matches the host — `sync-standards.ps1 -TargetRepo <path>` on Windows, `sync-standards.sh --target-repo <path>` on Linux/macOS — instead of authoring these files. That adds `.github/instructions/coding-principles.instructions.md` and `core-principles.instructions.md`, and creates `AGENTS.md` with the shared-principles preamble block at the top and a placeholder **Repository specifics** section below it.
+Ask whether the user has a shared-standards source repository to sync (see **Shared standards (optional)** above). If not, skip this step. If so, follow the confirmation sequence there: opt in with a pinned commit SHA, show the fetched sync script, and run it only after the user says yes.
 
-Run it after the starter shell exists, not before: the starter shell writes the `.claude/CLAUDE.md` shim so that once `AGENTS.md` lands, Claude Code loads it via that shim. Fill in the **Repository specifics** section by hand with what is actually specific to this repository.
+Run it after the starter shell exists, not before: the starter shell writes the `.claude/CLAUDE.md` shim so that once `AGENTS.md` lands, Claude Code loads it via that shim. If the sync creates a placeholder **Repository specifics** section, fill it in by hand with what is actually specific to this repository.
 
 ### S4: Offer progressive add-ons
 
@@ -389,10 +202,10 @@ After the starter shell exists:
 
 1. Briefly tell the user you are going to walk them through the optional add-ons the scaffold supports.
 2. For each row in the **Adoption Triggers** table, ask whether it applies to their project. Give a short plain-English description of what the artifact is and why they might want it — do not just paste the trigger text.
-3. Ask about triggers one at a time, or in small logically-grouped batches (for example, "governance files" as one group; "CI and automation" as another). Do not dump the whole table into a single question — users will skim past it. Use a structured question tool (`AskUserQuestion` or the host's equivalent) so choices are captured cleanly.
+3. Ask about triggers one at a time, or in small logically-grouped batches (for example, "governance files" as one group; "CI and automation" as another). Do not dump the whole table into a single question — users will skim past it. Ask the user directly, offering clear choices.
 4. For each trigger the user confirms, create only the specific paths called for, then move on. Do not bulk-create entire subtrees.
 
-When creating governance files, use the matching template from `assets/optional/governance/` and replace placeholders. Do not create license files unless the user confirms the license model or asks for placeholder files to complete later.
+When creating governance files, use the matching template from `assets/optional/governance/` and replace placeholders. Do not create license files unless the user confirms the license model or asks for placeholder files to complete later. These governance templates are lightweight starting points. For GitHub-enforced settings and the full hardened file set (CODEOWNERS, issue forms, Dependabot, branch rulesets), use `engineering-github-repo-standards`.
 
 ### S5: Summarize
 
@@ -422,14 +235,14 @@ Status values: `correct`, `misplaced`, `non-standard`, `missing required`, `miss
 Apply these mappings:
 
 - `/config` → move tool configs to root, application config near consuming code in `/src`, infrastructure config to `/infrastructure`. Delete `/config` after migration.
-- `/test` or `/tests` (top level) → colocate tests with code under `/src` per the **Test placement** rules above.
+- `/test` or `/tests` (top level) → colocate tests with code under `/src` per the Test placement rules in `references/location-rules.md`.
 - `/lib`, `/tools` → reclassify to `/src/common`, `/scripts`, or `/bin` based on purpose.
 - `/assets` → if documentation assets, move under `/docs`; if runtime assets, place near consuming code in `/src`.
 - `/build`, `/dist`, `/out`, `/target` (top level) → build outputs; add patterns to `.gitignore` under `# Build outputs`. Do not commit build outputs. Do not add README files, `.gitkeep`, or explanatory notes inside them. If a specific artifact must be committed (for example, a pre-built binary for a release), move it under `/output` and document the exception.
 - `.venv/`, `venv/`, `__pycache__/`, cache folders, `logs/`, test reports, and coverage folders → system-generated paths; add patterns to `.gitignore`, do not commit them, and do not add README files or placeholders inside them.
 - `/.vscode`, `/.editorconfig` → not part of this standard; do not require, do not block.
 - Existing `/.github/custom-instructions.md` → replace with `/.github/instructions/<slug>.instructions.md` files.
-- Existing `/.github/copilot-instructions.md` or repo-root `/CLAUDE.md` → migrate to the AGENTS.md shape with `scripts/util-migrate-to-agents-md.sh` in the `ifoundry-development` repo. It preserves each file's content verbatim inside `AGENTS.md`, writes `.claude/CLAUDE.md` as a `@../AGENTS.md` shim, and deletes the source files. Do not scaffold either file again.
+- Existing `/.github/copilot-instructions.md` or repo-root `/CLAUDE.md` → migrate to the AGENTS.md shape: move each file's content verbatim into `AGENTS.md`, write `.claude/CLAUDE.md` as a `@../AGENTS.md` shim, and delete the source files only after the user approves. If the user's standards source ships a migration tool, offer it, and treat it like any fetched script: show it and get a yes before running. Do not scaffold either file again.
 - Existing `/infra` → rename to `/infrastructure`.
 - Existing `/.agents/prompts/` → not part of this standard; relocate prompts to `/.github/prompts/` (repo-specific) or remove.
 
@@ -438,8 +251,8 @@ Apply these mappings:
 Output an ordered plan with reversible, low-risk steps first:
 
 1. **Doc moves** — relocate documentation into `/docs` subtrees.
-2. **Config relocations** — move configuration per the **Configuration placement** rules above.
-3. **Source relocations** — move code into `/src/{frontend,backend,common}` and colocate tests per the **Test placement** rules above.
+2. **Config relocations** — move configuration per the Configuration placement rules in `references/location-rules.md`.
+3. **Source relocations** — move code into `/src/{frontend,backend,common}` and colocate tests per the Test placement rules in `references/location-rules.md`.
 4. **Infrastructure renames** — rename `/infra` to `/infrastructure`, etc.
 5. **GitHub asset moves** — consolidate prompts, agents, skills, instructions, workflows under `/.github`.
 6. **Cleanup** — delete empty legacy folders only after their contents have moved.
@@ -474,7 +287,7 @@ Produce:
 
 1. A summary table of correct, misplaced, non-standard, and missing paths.
 2. A prioritized list of recommended actions, marked `safe`, `needs-approval`, or `discussion-required`.
-3. For each finding, cite the relevant section of this skill (Location Rules, Adoption Triggers, etc.).
+3. For each finding, cite the relevant section of this skill or of `references/location-rules.md` (Adoption Triggers, Test placement, etc.).
 
 ---
 
@@ -547,4 +360,4 @@ Confirm the proposed additions with the user, create them, and stop. Do not chai
 
 ## Knowledge Reference
 
-Repository structure standards, starter shell scaffolding, existing repository alignment, AGENTS.md system of truth, .claude/CLAUDE.md shim, GitHub Copilot instructions files, reusable agent skills, `.agents` asset routing, `.github` asset routing, documentation trees, colocated tests, generated output handling, `.gitkeep` placeholders, `.gitignore` conventions, VS Code workspace files, governance templates, structural audit reports, shared engineering standards, coding-principles.instructions.md, core-principles.instructions.md, sync-standards, util-migrate-to-agents-md
+Repository structure standards, starter shell scaffolding, existing repository alignment, AGENTS.md system of truth, .claude/CLAUDE.md shim, GitHub Copilot instructions files, reusable agent skills, `.agents` asset routing, `.github` asset routing, documentation trees, colocated tests, generated output handling, `.gitkeep` placeholders, `.gitignore` conventions, VS Code workspace files, governance templates, structural audit reports, optional shared engineering standards sync

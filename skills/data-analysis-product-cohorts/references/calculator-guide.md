@@ -50,7 +50,7 @@ python3 scripts/cohort_calculator.py funnel steps.csv \
 
 - Activity grain is the calendar date. Time of day is ignored in cohort commands.
 - Cohort sizes count users present in the file. Users with no rows are invisible. Include the anchor event as a row.
-- Labels are thresholds on rates, not statistical tests. For significance on a cohort difference, hand off to a statistics skill.
+- Labels are thresholds on rates, not statistical tests. For significance on a cohort difference, hand off to `data-analysis-statistical-methods`.
 - Errors go to stderr with exit code 1. Fix the named column or date and re-run.
 
 ## Verify before trusting
@@ -58,3 +58,5 @@ python3 scripts/cohort_calculator.py funnel steps.csv \
 1. Run `matrix` and check each cohort size against a known signup count.
 2. Check that `p0` is near 100%. A low `p0` means anchor rows are missing.
 3. Spot-check one cell by hand from the raw file.
+
+Self-check: `python3 scripts/test_cohort_calculator.py` runs hand-computed fixtures for the matrix, censoring, and funnel order.

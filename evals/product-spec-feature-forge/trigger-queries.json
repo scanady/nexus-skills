@@ -1,0 +1,10 @@
+[
+  {"query": "We're adding bulk CSV import to our admin panel. Interview me and then write a spec the devs can build straight from.", "should_trigger": true, "expected_skill": "product-spec-feature-forge"},
+  {"query": "Can you turn these meeting notes about the new two-factor login flow into requirements with 'when X happens the system shall Y' wording and testable pass/fail checks?", "should_trigger": true, "expected_skill": "product-spec-feature-forge"},
+  {"query": "The ticket says 'support SSO for enterprise customers' and that's all it says. I'm about to start. Anything I should pin down first?", "should_trigger": true, "expected_skill": "product-spec-feature-forge"},
+  {"query": "My manager asked me to 'clean up the permissions model' and left for two weeks. It could mean three different things and a wrong guess means a migration. How should I approach this?", "should_trigger": true, "expected_skill": "product-spec-feature-forge"},
+  {"query": "Before we code the notification system, compare two or three approaches with trade-offs and recommend one.", "should_trigger": true, "expected_skill": "product-spec-feature-forge"},
+  {"query": "Generate a complete PRD for my habit tracker app idea, including personas, success metrics and launch strategy.", "should_trigger": false, "expected_skill": "product-spec-prd-generator"},
+  {"query": "Here's the repo. Write a functional spec and technical design from it so another team can rebuild the system.", "should_trigger": false, "expected_skill": "product-spec-reverse-engineer"},
+  {"query": "I'm stuck on whether to quit my job to work on this startup idea. Help me think it through.", "should_trigger": false, "expected_skill": "strategy-decision-unstuck"}
+]

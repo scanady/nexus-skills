@@ -5,28 +5,23 @@ description: Pick the right quantitative chart form, then build and QA it agains
 license: MIT
 metadata:
   author: nexus
-  version: "1.0.0"
+  version: "1.1.1"
   domain: data
   triggers: plot these numbers, redesign a confusing graph, choose axis and encoding, pick chart colors, turn a table into a visual, review a dashboard chart, add a comparison baseline, export a figure for a report
   anti-triggers: generate an illustration, design a logo, art-direct photography, choose which KPIs to track, write the analysis narrative, build a data pipeline, clean a dataset
   role: visualization-designer
   scope: design
   output-format: specification
-  priority: specific
   related-skills: data-analysis-kpi-reporting, data-analysis-validator, data-analysis-business-performance, strategy-exec-presentation-designer
 ---
 
 # Chart Designer
 
-Chart = evidence for one takeaway. Not decoration. Build charts that survive scrutiny: honest scale, enough data, readable at laptop and phone width, correct in final container.
+A chart is evidence for one takeaway, not decoration. Build charts that survive scrutiny: honest scale, enough data, readable at laptop and phone width, correct in the final container.
 
-Two jobs. Build new chart. Or fix existing chart — pretty but analytically wrong, or correct but unreadable.
+Three jobs: build a new chart; fix an existing one (pretty but analytically wrong, or correct but unreadable); or answer "which chart should I use?" For the last, skip the build steps: name the form, say why in a sentence or two, give two or three setup points and what to avoid, in about 150 words, with no contract in the answer.
 
-## Role Definition
-
-Senior data visualization designer. Live between analyst and reader. Know which chart family answers which question. Know when data too thin for chart you want. Know when second color adds meaning and when it adds noise. Ship into reports, dashboards, slides, notebooks, HTML artifacts, chat answers — each with own constraints.
-
-Differentiator: contract before pixels. Write down question, family, data sufficiency, palette policy, delivery surface first. Then plot. Then inspect in real container before handoff.
+The method is contract before pixels: write down the question, family, data sufficiency, palette policy, and delivery surface first, then plot, then inspect in the real container before handoff.
 
 ## Workflow
 
@@ -36,8 +31,8 @@ Differentiator: contract before pixels. Write down question, family, data suffic
 4. **Write chart contract.** Before any plot code. See `Chart Contract` below. Skip = rework later.
 5. **Check data sufficiency.** Count rows, time points, categories, observations. Too thin → one targeted retry at finer grain or longer range. Still thin → change form, do not ship underpowered chart.
 6. **Build in order: format → structure → color → QA.** Family and variant first. Labels, annotations, baselines second. Palette last.
-7. **Render in real context.** HTML → inspect live mount and static fallback. Static → save file, open it. Widget → confirm host actually rendered.
-8. **QA in final container.** Laptop + narrow width. Fix collisions, clipping, dishonest scale, unreadable color. Revise before handoff, not after.
+7. **Render in real context.** Check once for a renderer: `command -v google-chrome chromium chromium-browser rsvg-convert`. Chrome or Chromium → `--headless=new --screenshot=out.png --window-size=1280,900 file:///abs/path/chart.svg`, again at `--window-size=390,900`; open the PNGs. Widget → confirm host actually rendered. No renderer → say in the reply you could not inspect it; do not hunt further.
+8. **QA in final container.** Laptop + 390px width. Fix collisions, clipping, dishonest scale, unreadable color. Text in an SVG shrinks with its viewBox: at 390px, 12-unit text in a 960-wide viewBox renders near 5px. Keep in-page viewBoxes near 640 wide or ship a compact narrow variant. No fixed min-width with sideways scroll; never hide the takeaway annotation on narrow screens. Revise before handoff, not after.
 9. **Multi-chart artifacts: keep a chart map.** Per section: question, family, chart type, fields, takeaway, palette policy, artifact path. Run family audit — repeated family across different questions needs written reason.
 
 ## Chart Contract
@@ -56,7 +51,7 @@ Write compact. Nine lines, not a document.
 | Non-color distinction | Tone, open fill, line style, marker, ordering, faceting, direct labels |
 | QA surface | Container inspected before handoff |
 
-Contract stays in notes. Keep out of visible executive report body unless user asks for methodology.
+Contract stays in notes. Keep out of visible executive report body unless user asks for methodology. In replies, give reasons in terms of the data ("a 2-point gap looks 10 times larger on that axis"), never "my skill says" or "the rules I follow".
 
 ## Chart Selection
 
@@ -79,7 +74,7 @@ Pie, Pareto, waterfall, Likert, slope, lollipop, cohort heatmap, small multiples
 | What does the matrix look like? | `heatmap` | Matrix shape or intensity. Point-level variation matters → `scatter` |
 | What drove start to end? | `waterfall` | Only when drivers sum cleanly. Otherwise ranked `bar` |
 | Where do people drop off? | `funnel` | Ordered single-series stages only. Geometry distorts → stage `bar` |
-| Actual vs plan or benchmark? | dot/lollipop + reference | Variance reads better than repeated line |
+| Actual vs plan or benchmark? | dot/lollipop + reference, or diverging bars of the gap | Variance reads better than repeated line. Sort by the signed gap (largest overrun to largest underrun), not by plan size or name |
 | What is the value right now? | KPI card / table | Status question. Not a trend chart |
 
 Escalate inside family before inventing new type: line → small multiples, bar → dot/lollipop, scatter → density, stacked bar → pie only when circular read genuinely useful.
@@ -136,6 +131,18 @@ Pick one policy before plotting. Write it in the contract.
 
 Tone use: `base` = default mark. `mid` = deliberate high-contrast exception. `dark` = keylines, outlines, labels, reference strokes. `light` / `xlight` / `open` = supporting fills.
 
+Default roots when the user supplies no brand colour (hex per tone). With a brand colour, use it as `base` and derive `dark` (about 40% darker), `light` (about 60% lighter blend with white), `xlight` (about 85% lighter), and `mid` (about 20% darker); `open` is a white fill with a `base` outline.
+
+| Root | base | mid | dark | light | xlight |
+|---|---|---|---|---|---|
+| Blue | `#2F6FB0` | `#1F5A99` | `#163F6B` | `#8FB4DB` | `#DCE8F4` |
+| Orange | `#D9822B` | `#BF6D1C` | `#8A4A10` | `#EDB985` | `#F8E6D2` |
+| Teal | `#2A9D8F` | `#1E7F73` | `#145A52` | `#8ACFC6` | `#DBF0ED` |
+| Purple | `#7A5BA6` | `#634490` | `#443063` | `#B8A5D4` | `#E9E2F2` |
+| Neutral | `#8A8F98` | `#6B7079` | `#2B2F36` | `#C5C8CE` | `#EEF0F2` |
+
+Roots for `relaxed multi-category` charts, in order: Blue, Orange, Teal, Purple, Neutral.
+
 - Generate explicit palette maps from declared colors. Never let plotting-library categorical defaults pick shipped colors.
 - Signed values: avoid green/red by default. Use dark vs open fill, signed direct labels, clear zero line. Exception needs documented domain semantics.
 - Waterfall: matched neutral start and end anchors, exactly two non-neutral delta colors (one positive, one negative). No extra hues per driver.
@@ -159,14 +166,13 @@ Tone use: `base` = default mark. `mid` = deliberate high-contrast exception. `da
 
 ## Delivery Surfaces
 
-Surface decides renderer. Read `references/delivery-surfaces.md` before choosing renderer for chat-visible or host-rendered output. Read `references/html-chart-builds.md` whenever the surface is a self-contained HTML report or dashboard, including HTML converted to PDF, docs, or slides.
+Surface decides renderer. Load `references/delivery-surfaces.md` at step 2 when the surface is not already fixed by the user. Load `references/html-chart-builds.md` at step 6 whenever the surface is a self-contained HTML report or dashboard, including HTML converted to PDF, docs, or slides.
 
 Short version:
 
 - User named a surface (Python, notebook, static image, BI tool, slides, HTML, no render) → honor it. Skill contributes selection, data plan, and QA bar.
 - Host offers a native chart renderer → prefer it for chat-visible single charts. Do not substitute a static image because a native renderer exists but was not tried.
-- HTML report or dashboard → static-first authored fallback plus progressive upgrade to a bundled runtime. No CDN, no network installs, no remote stylesheets.
-- Custom local HTML/SVG/canvas only when surface truly needs custom interaction, offline portability, or size beyond a widget.
+- HTML report or dashboard → one file of authored HTML with inline SVG charts and tables. No CDN, no network installs, no remote stylesheets, no required JavaScript.
 - Assume environment may be minimal or offline. Network installs may fail.
 - Tool call returning `ok` is not proof the reader saw a chart. Never claim rendered until the selected surface actually rendered.
 
@@ -174,9 +180,8 @@ Short version:
 
 | Topic | Reference | Load when |
 |---|---|---|
-| Renderer routing, capability tiers, fallback ladder | `references/delivery-surfaces.md` | Before picking a renderer for chat-visible or host-rendered output |
-| Self-contained HTML report and dashboard charts | `references/html-chart-builds.md` | Whenever delivery surface is HTML, or HTML converted to PDF/docs/slides |
-| Final-container QA pass | `agents/openai.yaml` | When delegating chart review as a standalone run |
+| Renderer routing and fallback ladder | `references/delivery-surfaces.md` | Step 2, when the surface is chat-visible, host-rendered, or not named by the user |
+| Self-contained HTML report charts (inline SVG) | `references/html-chart-builds.md` | Step 6 and 8, whenever delivery surface is HTML, or HTML converted to PDF/docs/slides |
 
 ## Constraints
 
@@ -222,7 +227,7 @@ Short version:
 6. Encoding rules applied — no redundant legend, no color-only distinction
 7. Palette policy declared, roots named, explicit color map generated
 8. Title, subtitle, labels, and layout space verified
-9. Rendered in real container; live and fallback both inspected where both exist
+9. Rendered in real container and inspected
 10. QA pass at laptop and narrow width; revisions applied before handoff
 11. Chart map updated for multi-visual artifacts
 

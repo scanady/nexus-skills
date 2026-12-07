@@ -12,10 +12,12 @@ The Google AI Studio API requires an API key. The key must be available via:
 ## API Endpoint
 
 ```
-POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent?key={API_KEY}
+POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image:generateContent?key={API_KEY}
 ```
 
-**Model identifier:** `gemini-2.0-flash-exp` (Nano Banana)
+**Model identifier:** `gemini-3-pro-image` (Nano Banana). If it is unavailable, retry with `gemini-3.1-flash-image`. This is the same model pair the `design-visual-image-generator` skill uses; check that skill if the ids change.
+
+The API has no size or aspect-ratio parameter, so state the square format in the prompt and enforce size afterwards (see Resize and verify).
 
 ## Image Generation Request
 
@@ -129,7 +131,7 @@ Distinctive mark, scalable, professional quality, production-ready.
 
 ```bash
 curl -s -X POST \
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent?key=${GOOGLE_AI_STUDIO_API_KEY}" \
+  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image:generateContent?key=${GOOGLE_AI_STUDIO_API_KEY}" \
   -H "Content-Type: application/json" \
   -d '{
     "contents": [
@@ -157,6 +159,31 @@ for part in resp['candidates'][0]['content']['parts']:
         break
 "
 ```
+
+## Resize and verify
+
+Generated images come back at a model-chosen size. After saving the largest file:
+
+1. **Check squareness.** Read the width and height. If they differ, crop to the centered square of the shorter side (or pad with the background color if cropping would cut the subject).
+2. **Resize down** to each size in the sizing table.
+
+```bash
+# ImageMagick (use `convert` on v6)
+magick identify -format "%wx%h\n" icon-src.png
+magick icon-src.png -gravity center -crop "%[fx:min(w,h)]x%[fx:min(w,h)]+0+0" +repage -resize 512x512 icon-512.png
+```
+
+```python
+# Pillow fallback
+from PIL import Image
+im = Image.open("icon-src.png"); s = min(im.size)
+l, t = (im.width - s) // 2, (im.height - s) // 2
+sq = im.crop((l, t, l + s, t + s))
+for n in (512, 256, 128, 64, 32):
+    sq.resize((n, n), Image.LANCZOS).save(f"icon-{n}.png")
+```
+
+If neither tool is installed, tell the user and deliver the single generated size with its real dimensions.
 
 ## Error Handling
 

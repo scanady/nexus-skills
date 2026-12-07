@@ -1,0 +1,8 @@
+[
+  {"query": "We're a team of six shipping weekly to production. Should we stay on GitFlow or move to something simpler?", "should_trigger": true},
+  {"query": "Our git history is a mess of merge bubbles and 'fix typo' commits. What conventions should we adopt so the log is readable and releases are easy to cut?", "should_trigger": true},
+  {"query": "When is it OK to rebase a feature branch versus merging main into it? New hires keep force-pushing and breaking each other's work.", "should_trigger": true},
+  {"query": "Write down our branching and release rules for the engineering handbook: protected main, short-lived branches, semver tags.", "should_trigger": true},
+  {"query": "I'm done with my changes, commit them with a good message and push.", "should_trigger": false, "expected_skill": "engineering-dev-git-commit"},
+  {"query": "Turn on branch protection and require two approvals on all our service repos in the org.", "should_trigger": false, "expected_skill": "engineering-github-repo-standards"}
+]

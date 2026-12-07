@@ -1,0 +1,8 @@
+[
+  {"query": "Put together a monthly watch on the direct-to-consumer term life space: new carrier launches, regulatory moves, who raised money.", "should_trigger": true},
+  {"query": "What are people on Reddit saying about no-exam life insurance lately, and is any regulator circling it?", "should_trigger": true},
+  {"query": "We sell term policies online and I need to know what competitors and the NAIC did this quarter.", "should_trigger": true},
+  {"query": "insurtech funding and carrier product changes this week please", "should_trigger": true},
+  {"query": "Check whether the new state DOI bulletin on testimonials changes what claims our emails can make, and update our standards register.", "should_trigger": false, "expected_skill": "legal-compliance-regulatory-monitor"},
+  {"query": "Explain the difference between term and whole life for a 35-year-old with two kids.", "should_trigger": false, "expected_skill": "none"}
+]

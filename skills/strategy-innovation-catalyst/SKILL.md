@@ -4,14 +4,14 @@ disable-model-invocation: false
 description: 'Cross-domain innovation engine — extracts structural patterns from existing ideas and technologies and transplants them into new domains to generate novel, feasibility-assessed concept cards. Use when asked to "innovate in", "invent something for", "apply X to Y", "cross-domain ideas", "what if we combined", "novel application of", "generate innovation ideas", or "think like an innovator". Distinct from brainstorming: produces structured concept cards with stress testing, not raw idea lists.'
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: strategy
   triggers: generate innovation ideas, cross-domain innovation, invent something for, apply concept to new domain, novel application of existing technology, think like an innovator, what if we combined, innovate in, cross-pollinate ideas, recombine technologies
   role: specialist
   scope: design
   output-format: document
-  related-skills: design-product-overview-builder, product-spec-brainstorming, strategy-decision-interrogator, product-spec-game-changing-features
-  anti-triggers: write product spec, generate PRD, brainstorm feature list, run market research, competitive analysis report, build roadmap
+  related-skills: product-spec-feature-forge, strategy-planning-opportunity, product-strategy-validator, strategy-decision-interrogator, research-market-opportunity
+  anti-triggers: evaluate this idea, find startup ideas from market trends, write product spec, generate PRD, brainstorm feature list, run market research, competitive analysis report, build roadmap
   priority: specific
 ---
 
@@ -33,9 +33,10 @@ Good fits:
 - User wants to pressure-test a promising concept before investing in a full product spec
 
 Use neighbor instead:
-- `product-spec-brainstorming` for collaborative feature ideation on an existing product
-- `product-spec-game-changing-features` for differentiation within a known product category
-- `design-product-overview-builder` when a concept card is selected and needs to become a full product overview
+- `product-spec-feature-forge` for feature ideation on an existing product, or to turn a selected concept card into a spec
+- `product-strategy-validator` for differentiation and validation within a known product category
+- `strategy-planning-opportunity` to judge whether an idea (including a selected concept card) is worth pursuing
+- `research-market-opportunity` to find startup ideas from market trends and underserved needs
 - `strategy-decision-interrogator` to pressure-test a plan or design through live Socratic questioning
 
 ## Feasibility Modes
@@ -71,7 +72,7 @@ Do not show this analysis to the user unless asked. Use it as the internal scaff
 Find where the same underlying constraint or friction exists in the target domain. The transplant works when:
 - The constraint in the target domain is structurally equivalent to the one the source idea solves
 - The mechanism can operate in the new context, even if the implementation looks different
-- The result is genuinely novel — not something already attempted in the target domain
+- The result looks novel — not something already attempted in the target domain. Novelty is unverified unless checked: if search tools are available, run a quick prior-art search per concept; otherwise say so
 
 Discard combinations that are surface-level (same words, different thing) or already well-established in the target domain.
 
@@ -97,6 +98,8 @@ Write each card in this format:
 
 **Closest existing thing:** [What would this displace, improve on, or be compared to?]
 
+**Novelty confidence:** [Checked by prior-art search / Unchecked, from model knowledge only — and how likely it is that something similar already exists: low / medium / high]
+
 ---
 
 After all cards, offer: *"Pick a number to stress-test, or say 'all' to get a quick take on each."*
@@ -120,7 +123,7 @@ When the user selects a concept for deeper examination, run the stress test befo
 
 ---
 
-After stress test, offer: *"Want to go deeper into a build plan? Or take this concept to `design-product-overview-builder` to build it out fully?"*
+After stress test, offer: *"Want to go deeper into a build plan? Or take this concept to `product-spec-feature-forge` to write it up as a spec, or `strategy-planning-opportunity` for a go/no-go call?"*
 
 ### 6. Build Plan on Offer
 
@@ -141,6 +144,7 @@ If user requests a build plan after the stress test, produce:
 - Apply emerging-tech plausible feasibility by default unless user specifies otherwise
 - Generate 3–5 cards that are genuinely distinct from each other
 - Name the kill shot — do not soften it
+- Label each card's novelty confidence; never claim a concept is novel without saying whether it was checked
 
 **MUST NOT:**
 - Generate concept cards with no visible recombination lineage — "Inspired by" is not optional

@@ -6,7 +6,7 @@ Scope: audit existing JSON-LD and decide what a page should carry. To write or f
 
 ## Always verify the live status
 
-Google changes which types earn rich results. Before calling a type "missing opportunity", confirm it in Google's current structured data gallery and the Rich Results Test. The notes below were true at writing and have moved before.
+Google changes which types earn rich results. Before calling a type "missing opportunity", confirm it in Google's current structured data gallery and the Rich Results Test.
 
 ## Types worth checking
 
@@ -23,12 +23,7 @@ Google changes which types earn rich results. Before calling a type "missing opp
 
 ## Reduced or retired features
 
-| Type | Status | Action |
-|---|---|---|
-| FAQPage | Rich result no longer shown in Google Search since May 2026 (limited to government and health sites from Aug 2023) | Keep only if the FAQ is real page content. It earns no rich result |
-| HowTo | Rich result removed from Google Search in 2023 | Leave or remove. Do not sell it as a win |
-| QAPage | Applies to single-question community pages, not FAQs | Check it is not misused |
-| Course info, ClaimReview, estimated salary, learning video, SpecialAnnouncement, vehicle listing, practice problems | Retired from Google Search during 2025 | Earns nothing. Remove, or leave as harmless |
+Which types still earn a rich result (FAQPage, HowTo, and others retired from Google Search) is tracked once, with a last-verified date, in `marketing-seo-structured-data`. Use that skill for status; do not report a retired type as a missing opportunity.
 
 ## Validation checklist
 

@@ -1,0 +1,8 @@
+[
+  {"query": "When I ask Perplexity about my SaaS category, competitors get quoted and we never do. What can I change on our site?", "should_trigger": true},
+  {"query": "Should I block OpenAI's and Anthropic's crawlers in robots.txt? I don't want training use but I still want to show up in AI answers.", "should_trigger": true},
+  {"query": "Is there a way to tell how much traffic ChatGPT sends to my site in GA4?", "should_trigger": true},
+  {"query": "Rewrite the intro of this pricing page so an AI assistant can lift a clean, accurate answer from it.", "should_trigger": true},
+  {"query": "Add FAQ schema markup to my product page.", "should_trigger": false, "expected_skill": "marketing-seo-structured-data"},
+  {"query": "Write a 1,500-word article targeting 'best CRM for freelancers' with a title tag and meta description.", "should_trigger": false, "expected_skill": "marketing-content-seo-article"}
+]

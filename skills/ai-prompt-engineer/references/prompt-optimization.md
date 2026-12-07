@@ -314,9 +314,9 @@ Sentiment:
 ```python
 import tiktoken
 
-def compare_token_usage(prompt_v1: str, prompt_v2: str, model: str = "gpt-4") -> dict:
+def compare_token_usage(prompt_v1: str, prompt_v2: str, model: str = "<model-id>") -> dict:
     """Compare token usage between two prompt versions."""
-    enc = tiktoken.encoding_for_model(model)
+    enc = tiktoken.encoding_for_model(model)  # or tiktoken.get_encoding(name)
 
     v1_tokens = len(enc.encode(prompt_v1))
     v2_tokens = len(enc.encode(prompt_v2))

@@ -2,13 +2,13 @@
 type: session-handover
 plan: "{{plan_name}}"        # omit for standalone handovers
 session_date: "{{YYYY-MM-DD}}"
-phase: {{phase}}             # omit for standalone handovers
+phase: "{{phase}}"           # omit for standalone handovers
 ---
 
 # Session Handover — {{YYYY-MM-DD}}
 
 <!-- Plan-bound only; delete this line for standalone handovers -->
-> Plan: [{{plan_name}}](../plan.md) · Phase {{phase}}
+> Plan: [{{plan_name}}]({{path_to_plan_file}}) · Phase {{phase}}
 
 ## Summary
 
@@ -59,4 +59,4 @@ Uncommitted changes: {{yes_no_details}}
 ## Context for Next Session
 
 <!-- Anything that would otherwise be lost: assumptions made, workarounds applied,
-     error messages hit, "watch out for" notes, half-formed reasoning. -->
+     error messages hit (redact credentials), "watch out for" notes, half-formed reasoning. -->

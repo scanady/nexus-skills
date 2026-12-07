@@ -1,0 +1,8 @@
+[
+  {"query": "Here are two CSV exports from Search Console, last month and the month before. What changed?", "should_trigger": true},
+  {"query": "Which of my pages get lots of impressions but almost nobody clicks?", "should_trigger": true},
+  {"query": "My organic clicks fell off a cliff around the 14th. Help me figure out where the loss is concentrated.", "should_trigger": true},
+  {"query": "Put together my monthly SEO report from these Search Console and Bing exports.", "should_trigger": true},
+  {"query": "Check whether our recent redesign introduced noindex tags and broken canonicals across the site.", "should_trigger": false, "expected_skill": "marketing-seo-audit"},
+  {"query": "Set up GA4 events for my newsletter signup form.", "should_trigger": false, "expected_skill": "marketing-analytics-tracking-plan"}
+]

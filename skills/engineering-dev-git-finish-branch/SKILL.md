@@ -1,10 +1,10 @@
 ---
 name: engineering-dev-git-finish-branch
 disable-model-invocation: true
-description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work - guides completion of development work by presenting structured options for merge, PR, or cleanup
+description: Finish a feature branch by verifying tests, then merging locally, opening a pull request, keeping the branch, or discarding it. Use when the user says 'finish this branch', 'open a PR', 'merge this branch', 'I'm done with this feature', 'ship this', or 'wrap up this work'. Not for starting a branch or writing a commit.
 metadata:
-  version: "1.0.0"
-  domain: tech
+  version: "1.0.1"
+  domain: engineering
   triggers: finish branch, merge branch, open PR, create pull request, complete work, done with feature, ship this, integrate branch
   anti-triggers: start a branch, create branch, commit changes, push work, branching strategy
   role: developer
@@ -50,11 +50,11 @@ Stop. Don't proceed to Step 2.
 ### Step 2: Determine Base Branch
 
 ```bash
-# Try common base branches
-git merge-base HEAD main 2>/dev/null || git merge-base HEAD master 2>/dev/null
+# Default branch name, e.g. origin/main
+git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null
 ```
 
-Or ask: "This branch split from main - is that correct?"
+Strip the `origin/` prefix to get `<base-branch>`. If the command prints nothing, ask: "Which branch should this merge into?"
 
 ### Step 3: Present Options
 
@@ -132,11 +132,11 @@ git push -u origin <feature-branch>
 
 5. Create the PR with the fully-populated body:
    ```bash
-   gh pr create --title "<title>" --body-file /tmp/pr-body.md
+   gh pr create --title "<title>" --body-file "$body_file"
    ```
-   Write the filled-out body to `/tmp/pr-body.md` first, then pass it via `--body-file` to avoid shell escaping issues.
+   Create a temp file first (`body_file=$(mktemp)`; on Windows use a file under the project's temp folder), write the filled-out body to it, then pass it via `--body-file` to avoid shell escaping issues. Delete the file afterwards.
 
-Then: Cleanup worktree (Step 5)
+Keep the worktree: the branch is still needed until the PR merges.
 
 #### Option 3: Keep As-Is
 
@@ -168,7 +168,7 @@ Then: Cleanup worktree (Step 5)
 
 ### Step 5: Cleanup Worktree
 
-**For Options 1, 2, 4:**
+**For Options 1 and 4:**
 
 Check if in worktree:
 ```bash
@@ -223,11 +223,7 @@ git worktree remove <worktree-path>
 - Get typed confirmation for Option 4
 - Clean up worktree for Options 1 & 4 only
 
-## Integration
+## Related skills
 
-**Called by:**
-- **subagent-driven-development** (Step 7) - After all tasks complete
-- **executing-plans** (Step 5) - After all batches complete
-
-**Pairs with:**
-- **using-git-worktrees** - Cleans up worktree created by that skill
+- `engineering-dev-git-start-branch` creates the branch (and optional worktree) this skill finishes.
+- `engineering-dev-git-commit` makes any last commit before finishing.

@@ -32,7 +32,7 @@ test('parseArgs defaults to install target agent skills for project scope', () =
 test('parseArgs collects repeatable skills, plugins, and agents', () => {
   const args = parseArgs([
     'install',
-    '--skill', 'content-copy-humanizer',
+    '--skill', 'content-copy-clear-writing',
     '-s', 'research-analyst',
     '--plugin', 'marketing',
     '-P', 'engineering',
@@ -47,7 +47,7 @@ test('parseArgs collects repeatable skills, plugins, and agents', () => {
 
   assert.deepEqual(args, {
     ...DEFAULTS,
-    skills: ['content-copy-humanizer', 'research-analyst'],
+    skills: ['content-copy-clear-writing', 'research-analyst'],
     plugins: ['marketing', 'engineering'],
     agents: ['github-copilot', 'claude-code'],
     global: true,
@@ -97,7 +97,7 @@ test('parseArgs rejects unknown commands and options', () => {
 });
 
 test('parseArgs rejects a bare word instead of silently installing everything', () => {
-  usage(['install', 'content-copy-humanizer'], /Unexpected argument.*--skill content-copy-humanizer/);
+  usage(['install', 'content-copy-clear-writing'], /Unexpected argument.*--skill content-copy-clear-writing/);
   usage(['list', 'extra'], /Unexpected argument "extra"/);
 });
 

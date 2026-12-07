@@ -1,5 +1,7 @@
 # Gemini AI Client + Batch Pipeline
 
+Model IDs and free-tier limits change often. They live in `config.yaml` (`ai.models`, ordered fastest/cheapest first). Check the current Gemini model list and quotas before you set them.
+
 ## ai/client.py — Gemini REST Client with Model Fallback
 
 ```python
@@ -8,16 +10,9 @@ import os, json, time, requests
 
 _last_call = 0.0
 
-MODEL_FALLBACK = [
-    "gemini-2.0-flash-lite",
-    "gemini-2.0-flash",
-    "gemini-2.5-flash",
-    "gemini-flash-lite-latest",
-]
-
-
-def generate(prompt: str, model: str = "", rate_limit: float = 7.0) -> dict:
-    """Call Gemini with auto-fallback on 429. Returns parsed JSON or {}."""
+def generate(prompt: str, models: list[str], rate_limit: float = 7.0) -> dict:
+    """Call Gemini, trying `models` (from config.yaml ai.models) in order on 429/404.
+    Returns parsed JSON or {}."""
     global _last_call
 
     api_key = os.environ.get("GEMINI_API_KEY", "")
@@ -28,7 +23,6 @@ def generate(prompt: str, model: str = "", rate_limit: float = 7.0) -> dict:
     if elapsed < rate_limit:
         time.sleep(rate_limit - elapsed)
 
-    models = [model] + [m for m in MODEL_FALLBACK if m != model] if model else MODEL_FALLBACK
     _last_call = time.time()
 
     for m in models:
@@ -84,7 +78,7 @@ from ai.client import generate
 def analyse_batch(items: list[dict], context: str = "", preference_prompt: str = "") -> list[dict]:
     """Analyse items in batches. Returns items enriched with AI fields."""
     config = yaml.safe_load((Path(__file__).parent.parent / "config.yaml").read_text())
-    model = config.get("ai", {}).get("model", "gemini-2.5-flash")
+    models = config["ai"]["models"]
     rate_limit = config.get("ai", {}).get("rate_limit_seconds", 7.0)
     min_score = config.get("ai", {}).get("min_score", 0)
     batch_size = config.get("ai", {}).get("batch_size", 5)
@@ -96,7 +90,7 @@ def analyse_batch(items: list[dict], context: str = "", preference_prompt: str =
     for i, batch in enumerate(batches):
         print(f"  [AI] Batch {i + 1}/{len(batches)}...")
         prompt = _build_prompt(batch, context, preference_prompt, config)
-        result = generate(prompt, model=model, rate_limit=rate_limit)
+        result = generate(prompt, models=models, rate_limit=rate_limit)
 
         analyses = result.get("analyses", [])
         for j, item in enumerate(batch):

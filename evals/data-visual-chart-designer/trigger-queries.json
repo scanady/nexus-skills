@@ -1,0 +1,14 @@
+[
+  {"query":"Make a bar chart of monthly revenue from this CSV.","should_trigger":true},
+  {"query":"What's the best way to visualize how response times are distributed across our 40 API endpoints?","should_trigger":true},
+  {"query":"This dashboard chart has 14 colours and nobody can read it. Fix it.","should_trigger":true},
+  {"query":"Should this be a pie chart or a bar chart?","should_trigger":true},
+  {"query":"Plot actual vs budget for each team so the CFO can see who's over.","should_trigger":true},
+  {"query":"Turn this table of cohort retention into something people can read at a glance.","should_trigger":true},
+  {"query":"My y-axis starts at 90 and my boss says that's cheating. Is it?","should_trigger":true},
+  {"query":"Which KPIs should our customer support team track each week?","should_trigger":false,"expected_skill":"data-analysis-kpi-designer"},
+  {"query":"Write this month's business review: revenue, churn, pipeline, and what we should do about each.","should_trigger":false,"expected_skill":"data-analysis-kpi-reporting"},
+  {"query":"Generate an illustration for our blog header: a stylised rising graph made of glowing city lights.","should_trigger":false,"expected_skill":"design-visual-image-generator"},
+  {"query":"Profile this dataset: column types, missing values, outliers.","should_trigger":false,"expected_skill":"data-analysis-dataset-profiler"},
+  {"query":"Build me a 10-slide deck for the board on Q4 results.","should_trigger":false,"expected_skill":"strategy-exec-presentation-designer"}
+]

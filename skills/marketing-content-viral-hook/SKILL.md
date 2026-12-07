@@ -1,123 +1,135 @@
 ---
 name: marketing-content-viral-hook
 disable-model-invocation: false
-description: Creates viral social media hooks using proven psychological patterns and trigger words. Use when user needs attention-grabbing openings for posts, threads, videos, or content.
+description: 'Writes the opening line of a social post, thread, or video from proven hook patterns, and writes comment-to-get giveaway posts that offer a free resource for a comment. Use when asked to "write a hook", "first line for my post", "stop-the-scroll opening", "opening for my video", "lead magnet post", or "give-away post, comment a word to get it". Not for full posts, threads, or LinkedIn narratives.'
+metadata:
+  version: "1.1.0"
+  domain: marketing
+  triggers: write a hook, first line for my post, stop-the-scroll opening, opening line for a video, hook options for a thread, lead magnet post, comment WORD to get the resource, free resource giveaway post
+  anti-triggers: write the full LinkedIn post, write an X thread, tweetstorm, content calendar, repurpose this article, email sequence
+  role: writer
+  scope: creation
+  output-format: content
+  related-skills: marketing-content-linkedin-writer, marketing-content-x-thread-builder, marketing-content-engine
 ---
 
 # Viral Hook Creator
 
 ## Purpose
-Generate 3-5 viral hook options using proven psychological patterns that create curiosity, provide value, and drive engagement. Hooks are optimized for social platforms (X/Twitter, LinkedIn, Instagram, TikTok).
+Two modes:
+- **Hook mode (default):** 3-5 hook options for the opening of a post, thread, or video, each from a different proven psychological pattern. Optimized for X, LinkedIn, Instagram, TikTok.
+- **Lead-magnet post mode:** two ready-to-edit posts (quick and detailed) that open with a hook and offer a free resource to readers who comment a trigger word.
+
+Request asks for a giveaway of a free resource in exchange for a comment, or says "lead magnet post" → lead-magnet post mode. Everything else → hook mode. Request asks for a full post or thread → write the hook, then name `marketing-content-linkedin-writer` or `marketing-content-x-thread-builder` for the rest.
 
 ---
 
-## Execution Logic
+## Facts Rule (both modes)
+Never assert a credential, analysis, result, price, or named endorsement the user did not state. Patterns that need a credential or number ("I analyzed [N] ...", "I run a [N]-person ...", "[Name] uses this ...") are filled only from facts the user supplied. If the fact is missing, ask for it, switch to a pattern that needs none, or leave a bracketed slot such as `[N]`. Every example in the references is an illustrative template, not a real claim.
 
-**Check $ARGUMENTS first to determine execution mode:**
-
-### If $ARGUMENTS is empty or not provided:
-Respond with:
-"viral-hook-creator loaded, proceed with additional instructions"
-
-Then wait for the user to provide their requirements in the next message.
-
-### If $ARGUMENTS contains content:
-Proceed immediately to Task Execution (skip the "loaded" message).
+A hook must be delivered by the content under it. If the post does not contain the secret, mistake, or number the hook promises, rewrite the hook.
 
 ---
 
-## Task Execution
+## Hook Mode
 
-When user requirements are available (either from initial $ARGUMENTS or follow-up message):
+### 1. Check for Business Context (Optional)
+If the project has a `FOUNDER_CONTEXT.md` or the user supplies equivalent context, use it (industry terms, audience pain points, brand voice, real authority metrics). Otherwise ask for the topic and any real proof the hook can use, and apply "Defaults & Assumptions".
 
-### 1. MANDATORY: Read Reference Files FIRST
-**BLOCKING REQUIREMENT - DO NOT SKIP THIS STEP**
-
-Before doing ANYTHING else, you MUST use the Read tool to read BOTH reference files. This is non-negotiable:
-
-```
-Read: ./references/hook-patterns.md
-Read: ./references/trigger_words.md
-```
-
-**What you will find:**
-- **hook-patterns.md**: 18 proven hook patterns with templates, psychology explanations, and the Pattern Selection Matrix
-- **trigger_words.md**: Four categories of viral trigger words (Insider, Helper, Thinker, Amplifiers)
-
-**DO NOT PROCEED** to step 2 until you have read both files and have the patterns and trigger words loaded in context.
-
-### 2. Check for Business Context (Optional)
-Check if `FOUNDER_CONTEXT.md` exists in the project root.
-- **If it exists:** Read it and use the business context to personalize your output (industry terminology, audience pain points, brand voice, authority metrics).
-- **If it doesn't exist:** Proceed using defaults from the "Defaults & Assumptions" section.
-
-### 3. Analyze Input
-From the user's requirements, extract:
+### 2. Analyze Input
+Extract:
 - Content topic/theme
 - Target platform (X, LinkedIn, Instagram, TikTok, general)
 - Goal (awareness, education, engagement, conversion)
-- Target audience demographics and psychographics
-- Available social proof (stats, achievements, research)
+- Target audience
+- Available real social proof (stats, achievements, research the user gave you)
 
-For any missing information, apply defaults from the **"Defaults & Assumptions"** section.
+For missing information, apply the defaults below.
 
-### 4. Generate Viral Hooks
-Using the patterns and trigger words you read in Step 1, create hooks:
+### 3. Load References and Generate
+Load at this step:
 
-1. **Select patterns** from hook-patterns.md using the Pattern Selection Matrix (match user's goal + platform)
-2. **Draft each hook** using the pattern template as your starting point
-3. **Integrate 1-2 trigger words** from trigger_words.md into each hook as you write:
-   - **Insider words** (secretly, revealed, hidden, uncovered, etc.) → exclusivity patterns
-   - **Helper words** (losing, wasting, bleeding, stealing, etc.) → problem/urgency patterns
-   - **Thinker words** (backwards, myth, counterintuitive, paradox, etc.) → contrarian patterns
-   - **Amplifiers** (literally, every, zero, completely, etc.) → any pattern for intensity
+| Need | Load |
+|---|---|
+| Choosing and filling patterns (always) | `./references/hook-patterns.md`: 19 patterns with templates and the Pattern Selection Matrix |
+| Adding intensity words | `./references/trigger_words.md`: four trigger-word categories with usage rules |
 
-4. **Follow all Writing Rules** (Core Rules, Pattern-Specific Rules, Platform-Specific Adaptations)
-5. **Ensure differentiation** - each hook must use a unique pattern
-6. **Verify natural integration** - trigger words should enhance, not distract
+1. **Select patterns** using the Pattern Selection Matrix (goal + platform).
+2. **Draft each hook** from the pattern template, using only facts from the Facts Rule.
+3. **Add a trigger word** (1-2 at most) where it fits naturally and the content delivers on it. Skip it when it would sound forced.
+4. **Make each hook use a different pattern.**
+5. Follow the Writing Rules below.
 
-### 5. Format and Verify
-- Structure output according to **Output Format** section
-- Complete **Quality Checklist** self-verification
-- Verify each hook contains trigger words from the reference file
+### 4. Format and Verify
+Output per "Output Format", then run the Quality Checklist.
+
+---
+
+## Lead-Magnet Post Mode
+
+A comment-to-get post offers a free resource (framework, checklist, template, guide) to readers who comment a trigger word, then sends it by DM or reply.
+
+**Policy note (say it once in the output):** LinkedIn and Meta reduce reach for posts that gate a resource behind comments, likes, or reposts, and this conflicts with the no-engagement-bait stance of `marketing-content-linkedin-writer` and `marketing-content-x-thread-builder`. The user asking for a comment-to-get post is the opt-in. Do not add extra gates (like, repost, follow, connect) unless the user asks for them.
+
+### 1. Gather Inputs
+Ask for what is missing:
+- **Resource:** what is given away, and its format
+- **What is inside:** 3-5 specific contents or benefits (for the detailed version)
+- **Credibility:** the real effort, research, or experience behind it, in the user's words. None given → open on the problem or the result instead.
+- **Value anchor:** a price or deadline the user actually has. None → omit the line.
+- **Trigger word:** default is the resource type in caps (FRAMEWORK, CHECKLIST, TEMPLATE)
+- **Platform:** X or LinkedIn (default X)
+- **Delivery:** how the resource reaches commenters (DM, reply with link). State "follow/connect so I can DM you" only if the user's account needs it.
+
+### 2. Load References
+Load `./references/lead-magnet-posts.md` (structures, CTA patterns, value anchors, trigger word selection) and `./references/hook-patterns.md` (for the opening hooks).
+
+### 3. Write
+1. Write exactly 2 opening hooks from 2 different patterns in `hook-patterns.md`, using only facts from the Facts Rule.
+2. Build **Version 1: Quick** (hook, what it is, optional value anchor, CTA; 4-5 short paragraphs) and **Version 2: Detailed** (hook, what it is, "Inside you'll find:" with 3-5 `→` lines, CTA).
+3. Apply the platform CTA from `lead-magnet-posts.md`.
+
+### 4. Lead-Magnet Rules
+- Open with the real credibility or the specific result, with the user's own numbers.
+- Value anchor only from a price or deadline the user stated.
+- Trigger word is relevant, memorable, and in caps.
+- Conversational, generous tone, not salesy. No emojis, no hashtags in the main copy.
+- CTA is one clear action.
 
 ---
 
 ## Writing Rules
-Hard constraints. No interpretation.
 
 ### Core Rules
-- Maximum 120 characters for X/Twitter hooks.
-- Maximum 1-2 lines (40-60 characters) for video hooks.
+- X/Twitter hooks: 120 characters max.
+- Video hooks: 1-2 lines (40-60 characters).
 - Lead with the most interesting element.
-- Create a curiosity gap (promise value but withhold details).
-- Use specific numbers when possible (not "many" but "17").
-- Avoid clickbait that doesn't deliver.
-- Use power words: steal, secret, mistake, never, proven, blueprint.
-- No emojis unless platform-specific (Instagram/TikTok OK, LinkedIn/X avoid).
-- No fluff or filler words.
-- Active voice only.
-- Present tense preferred.
+- Create a curiosity gap: promise value, withhold the detail, and deliver it in the content.
+- Use specific numbers when the user supplied them (not "many" but the real count).
+- No clickbait the content does not deliver.
+- Power words (steal, secret, mistake, never, proven, blueprint) only when the content backs them.
+- No emojis unless the platform suits them (Instagram/TikTok OK, LinkedIn/X avoid).
+- No fluff or filler words. Active voice. Present tense preferred.
 
 ### Pattern-Specific Rules
-- For authority hooks: Lead with credible metric.
-- For list hooks: Use odd numbers (7 > 6, 5 > 4).
-- For story hooks: Start with unexpected outcome.
-- For data hooks: Lead with surprising stat.
-- For cautionary hooks: Lead with mistake/lesson.
+- Authority hooks: lead with a credible metric the user gave you.
+- List hooks: odd numbers (7 > 6, 5 > 4).
+- Story hooks: start with the unexpected outcome.
+- Data hooks: lead with a surprising stat the user can source.
+- Cautionary hooks: lead with the mistake or lesson.
 
 ### Platform-Specific Adaptations
-- **X/Twitter**: Punchy, contrarian, data-driven, 120 char max.
-- **LinkedIn**: Professional, achievement-oriented, thought leadership, 40-60 char first line.
-- **Instagram**: Visual promise, lifestyle-oriented, aspirational, 125 char before "more" cutoff.
-- **TikTok**: Fast-paced, relatable, trend-aware, 20-30 char on-screen text.
-- **General**: Versatile, platform-agnostic.
+- **X/Twitter:** punchy, contrarian, data-driven, 120 char max.
+- **LinkedIn:** professional, achievement-oriented, 40-60 char first line.
+- **Instagram:** visual promise, aspirational, 125 chars before "more".
+- **TikTok:** fast-paced, relatable, 20-30 char on-screen text.
+- **General:** versatile, platform-agnostic.
 
 ---
 
 ## Output Format
-Clean and simple. Just hooks with their pattern type as a headline.
 
+### Hook mode
 ```markdown
 ### [Pattern Name]
 [Hook text]
@@ -129,75 +141,72 @@ Clean and simple. Just hooks with their pattern type as a headline.
 [Hook text]
 ```
 
-**Example:**
+Example (slots are for the user's real facts):
 ```markdown
 ### Authority Credibility
-I run a 23-person software agency. Here are 5 things I would never do again.
+I run a [N]-person [business type]. Here are [N] things I would never do again.
 
-### Data-Driven Insight
-I analyzed 1,000 LinkedIn posts. Here are the top 5 patterns that drove engagement.
+### Analysis-Based Insight
+I analyzed [N] [items]. Here are the [N] patterns that mattered.
 
 ### Contrarian
-Everyone tells you to post daily. I posted 3x per week and got 10x more engagement.
+Everyone tells you to [common advice]. I did [opposite] and [real result].
+```
+
+### Lead-magnet post mode
+```markdown
+## Lead Magnet Brief
+**Lead magnet:** [what is given away]
+**Credibility:** [real effort or experience, or "none given"]
+**Value anchor:** [stated price or deadline, or "none"]
+**Trigger word:** [WORD]
+**Platform:** [X or LinkedIn]
+**Policy note:** [one line, see above]
+
+## Opening Hook Options
+### Hook 1: [Pattern Name]
+[1-2 lines]
+### Hook 2: [Pattern Name]
+[1-2 lines]
+
+## Version 1: Quick
+[full post]
+
+## Version 2: Detailed
+[full post]
 ```
 
 ---
 
 ## Defaults & Assumptions
 
-Use these unless overridden.
+- Mode: hook mode. Hooks: 3. Platform: X/Twitter (most restrictive length).
+- Goal: engagement. Audience: general business/entrepreneurship audience.
+- Tone: professional but conversational. Emotion: curiosity.
+- Format: thread/post opener, not video hook.
+- Lead-magnet mode: platform X, 4 bullets in the detailed version. Missing resource contents → ask for 3-5 before writing the detailed version.
 
-- Number of hooks: 3
-- Platform: X/Twitter (most restrictive character limit).
-- Goal: Maximize engagement (likes, comments, shares).
-- Audience: General business/entrepreneurship audience.
-- Tone: Professional but conversational (matches most founders).
-- Emotion: Curiosity (safest default for viral content).
-- Format: Thread/post opener (not video hook).
+State any assumption made in the output.
 
 ---
 
-## References
+## Quality Checklist
 
-**These files MUST be read using the Read tool before generating any hooks (see Step 1 of Task Execution):**
+### Both modes
+- [ ] Every number, credential, price, and name came from the user; unknowns are bracketed slots or omitted
+- [ ] Each hook uses a different pattern from `hook-patterns.md`
+- [ ] Hooks create curiosity the content actually delivers
+- [ ] Character limits respected for the platform
+- [ ] Specific numbers, active voice, no filler
 
-| File | Purpose |
-|------|---------|
-| `./references/hook-patterns.md` | 18 proven hook patterns with templates, psychology, and Pattern Selection Matrix |
-| `./references/trigger_words.md` | Viral trigger word categories (Insider, Helper, Thinker, Amplifiers) |
+### Hook mode
+- [ ] Trigger words (if any) fit the pattern and read naturally; no more than 2 per hook
 
-**Why both matter:** Hook patterns provide psychological structure. Trigger words amplify emotional impact. Patterns alone = good hook. Patterns + trigger words = viral hook (~10x more engagement).
+### Lead-magnet post mode
+- [ ] Exactly 2 hooks, then both versions complete
+- [ ] Quick version is 4-5 short paragraphs; detailed version uses `→` for 3-5 specific items
+- [ ] CTA is one action and the trigger word matches
+- [ ] Policy note stated; no gates the user did not ask for
+- [ ] No emojis, no hashtags in the main copy
 
----
-
-## Quality Checklist (Self-Verification)
-
-Before finalizing, verify ALL of the following:
-
-### Pre-Generation Check
-- [ ] I read `./references/hook-patterns.md` before generating hooks
-- [ ] I read `./references/trigger_words.md` before generating hooks
-- [ ] I have the 18 patterns and 4 trigger word categories in context
-
-### Pattern & Structure Verification
-- [ ] Each hook uses a proven pattern from hook-patterns.md (not made-up patterns)
-- [ ] Each hook uses a DIFFERENT pattern (no repetition)
-- [ ] Pattern templates were adapted to user context
-- [ ] Hooks create genuine curiosity without being misleading
-
-### Trigger Word Integration Verification
-- [ ] Each hook contains 1-2 trigger words FROM THE FILE I READ
-- [ ] Trigger words match pattern types appropriately
-- [ ] Trigger words are integrated naturally (not forced)
-- [ ] Trigger words enhance emotional impact
-
-### Writing Rules Compliance
-- [ ] Character limits respected for platform
-- [ ] Specific numbers used (not "many" or "some")
-- [ ] Active voice throughout
-- [ ] No fluff or overused phrases
-
-### Final Check
-If ANY hook is missing trigger words from the reference file or uses patterns not from hook-patterns.md → revise before presenting.
-
----
+**If ANY check fails → revise before presenting.**

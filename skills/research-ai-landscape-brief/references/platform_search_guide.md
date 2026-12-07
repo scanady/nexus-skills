@@ -1,8 +1,8 @@
 # Platform Search Guide
 
-AI-specific search query templates and strategy for each platform. Replace `[30d_ago]` with the date 30 days before the current date in YYYY-MM-DD format.
+AI-specific search query templates and strategy for each platform. Replace `[window_start]` with the first day of the brief's window (24–48 hours, 7 days, or 30 days before the current date) in YYYY-MM-DD format.
 
-**Tool Resolution Order**: For each platform, use MCP tool (if connected) → bundled script (if available) → web search fallback. See the Tool Discovery section in SKILL.md.
+**Tool Resolution Order**: For each platform, use MCP tool (if connected) → bundled script (if available) → web search fallback. See `brief-engine.md`, section 1.
 
 ---
 
@@ -25,21 +25,22 @@ https://github.com/trending?since=daily   ← highest velocity; daily breakouts
 https://github.com/trending?since=weekly  ← weekly view; broader signal
 ```
 
-**Script shortcut** (proxies trending via recently-updated AI topic repos):
+**Script** (measures velocity only for repos created inside the window):
 ```
-python scripts/search_github.py "AI" --days 7 --min-stars 10 --trending
+python scripts/search_github.py "AI" --days 7 --min-stars 10
 ```
+The main results are repos created in the last 7 days, so `stars_per_day` (stars divided by age in days) is a real velocity. `--trending` adds established AI-topic repos that were pushed in the window; their `stars_per_day` is `null` because the search API does not report when the stars arrived. It does not replace the two `github.com/trending` views above.
 
 **What to look for in trending results**:
 - Repos from known researchers (check `references/frontier_researchers.md`) — auto-qualify as `[FRONTIER]`
-- New repos (created < 7 days ago) with `stars_per_day ≥ 100` — high-velocity; `≥ 500` — breakout
+- New repos (created < 7 days ago) with `stars_per_day ≥ 100` — high-velocity; `≥ 500` — breakout. Velocity is valid only for repos created in the window.
 - Repos from major lab GitHub orgs (`openai`, `anthropic`, `google-deepmind`, `meta-llama`, `mistralai`)
 
 ### Standard Repository Searches
 
 **New AI repos by topic (last 30 days)**:
 ```
-github trending AI machine learning LLM after:[30d_ago]
+github trending AI machine learning LLM after:[window_start]
 ```
 ```
 github trending repositories "artificial intelligence" OR "language model" OR "diffusion" this month
@@ -47,12 +48,12 @@ github trending repositories "artificial intelligence" OR "language model" OR "d
 
 **New releases from major AI projects**:
 ```
-site:github.com release "v" (pytorch OR tensorflow OR transformers OR langchain OR llamaindex OR vllm OR ollama) after:[30d_ago]
+site:github.com release "v" (pytorch OR tensorflow OR transformers OR langchain OR llamaindex OR vllm OR ollama) after:[window_start]
 ```
 
 **Agent frameworks & MCP servers**:
 ```
-site:github.com (MCP OR "model context protocol" OR "agent framework" OR "agentic") after:[30d_ago]
+site:github.com (MCP OR "model context protocol" OR "agent framework" OR "agentic") after:[window_start]
 ```
 
 ### What to Extract
@@ -90,13 +91,13 @@ Reddit is the practitioner signal. It's where developers, researchers, and power
 
 ### Search Queries
 ```
-site:reddit.com (r/MachineLearning OR r/LocalLLaMA OR r/artificial) AI announcement OR release OR breakthrough after:[30d_ago]
+site:reddit.com (r/MachineLearning OR r/LocalLLaMA OR r/artificial) AI announcement OR release OR breakthrough after:[window_start]
 ```
 ```
-site:reddit.com r/MachineLearning "new paper" OR "just released" OR "state of the art" after:[30d_ago]
+site:reddit.com r/MachineLearning "new paper" OR "just released" OR "state of the art" after:[window_start]
 ```
 ```
-site:reddit.com r/LocalLLaMA "new model" OR "just dropped" OR benchmark OR GGUF after:[30d_ago]
+site:reddit.com r/LocalLLaMA "new model" OR "just dropped" OR benchmark OR GGUF after:[window_start]
 ```
 
 ### What to Extract
@@ -116,20 +117,20 @@ site:reddit.com r/LocalLLaMA "new model" OR "just dropped" OR benchmark OR GGUF 
 X is the breaking news wire for AI. Researchers announce papers, companies post launches, and founders share roadmaps here before anywhere else. High-engagement posts (likes, reposts) from known AI voices carry strong signal.
 
 ### Key Accounts to Watch
-AI researchers: @ylecun, @kaborimaneesh, @sama, @AndrewYNg, @demaborsky
-Companies: @OpenAI, @AnthropicAI, @GoogleDeepMind, @Meta, @xaborimaneesh
-Developers: @swaborimaneesh, @karpborimaneesh, accounts posting code + demos
-VCs/Analysts: @aaborimaneesh, accounts posting funding/market analysis
+Researchers and lab leaders: see the Notable Voices table in `references/frontier_researchers.md`
+Companies: @OpenAI, @AnthropicAI, @GoogleDeepMind, @AIatMeta
+Developers: accounts posting code and demos
+VCs and analysts: accounts posting funding and market analysis
 
 ### Search Queries
 ```
-site:x.com OR site:twitter.com AI model release OR launch OR announcement after:[30d_ago]
+site:x.com OR site:twitter.com AI model release OR launch OR announcement after:[window_start]
 ```
 ```
-site:x.com "just released" OR "now available" (AI OR LLM OR model OR GPT OR Claude) after:[30d_ago]
+site:x.com "just released" OR "now available" (AI OR LLM OR model OR GPT OR Claude) after:[window_start]
 ```
 ```
-site:x.com "open source" (AI OR LLM OR "language model") release OR weights after:[30d_ago]
+site:x.com "open source" (AI OR LLM OR "language model") release OR weights after:[window_start]
 ```
 
 ### What to Extract
@@ -151,10 +152,10 @@ HN is the developer skepticism filter. The community is technically sophisticate
 
 ### Search Queries
 ```
-site:news.ycombinator.com AI OR LLM OR "machine learning" OR "language model" after:[30d_ago]
+site:news.ycombinator.com AI OR LLM OR "machine learning" OR "language model" after:[window_start]
 ```
 ```
-site:news.ycombinator.com "Show HN" (AI OR LLM OR model OR agent) after:[30d_ago]
+site:news.ycombinator.com "Show HN" (AI OR LLM OR model OR agent) after:[window_start]
 ```
 
 ### API Alternative
@@ -194,10 +195,10 @@ python scripts/search_arxiv.py "alignment" --days 7 --categories cs.AI,cs.LG
 site:arxiv.org cs.AI OR cs.LG OR cs.CL after:[7d_ago]
 ```
 ```
-arxiv "language model" OR "large language model" OR "foundation model" submitted:2025 after:[7d_ago]
+arxiv "language model" OR "large language model" OR "foundation model" after:[7d_ago]
 ```
 ```
-paperswithcode.com "state of the art" AI after:[30d_ago]
+paperswithcode.com "state of the art" AI after:[window_start]
 ```
 
 ### Auto-Qualify Rule (Single-Source Exception)
@@ -267,7 +268,7 @@ TikTok is the mainstream adoption signal. When AI tools go viral on TikTok, it m
 
 ### Search Queries
 ```
-site:tiktok.com AI tool OR AI app OR "ChatGPT" OR "AI generated" after:[30d_ago]
+site:tiktok.com AI tool OR AI app OR "ChatGPT" OR "AI generated" after:[window_start]
 ```
 
 ### What to Extract
@@ -288,7 +289,7 @@ Instagram signals AI adoption by creative professionals. When photographers, des
 
 ### Search Queries
 ```
-site:instagram.com AI art OR AI tool OR "AI generated" OR "made with AI" after:[30d_ago]
+site:instagram.com AI art OR AI tool OR "AI generated" OR "made with AI" after:[window_start]
 ```
 
 ### What to Extract
@@ -309,7 +310,7 @@ Several prominent AI safety researchers and academics migrated from X to Bluesky
 
 ### Search Queries
 ```
-site:bsky.app AI OR "language model" OR "machine learning" OR safety OR alignment after:[30d_ago]
+site:bsky.app AI OR "language model" OR "machine learning" OR safety OR alignment after:[window_start]
 ```
 
 ### What to Extract
@@ -329,7 +330,7 @@ Truth Social is a narrow political-signal source. Relevant only when AI intersec
 
 ### Search Queries
 ```
-site:truthsocial.com "artificial intelligence" OR AI policy OR AI regulation after:[30d_ago]
+site:truthsocial.com "artificial intelligence" OR AI policy OR AI regulation after:[window_start]
 ```
 
 ### What to Extract
@@ -352,14 +353,31 @@ site:truthsocial.com "artificial intelligence" OR AI policy OR AI regulation aft
 
 ### Search Queries
 ```
-AI news OR announcement OR release OR breakthrough this month after:[30d_ago]
+AI news OR announcement OR release OR breakthrough this month after:[window_start]
 ```
 ```
-"AI model" OR "language model" release OR launch OR benchmark after:[30d_ago]
+"AI model" OR "language model" release OR launch OR benchmark after:[window_start]
 ```
 ```
-AI funding OR acquisition OR partnership OR investment after:[30d_ago]
+AI funding OR acquisition OR partnership OR investment after:[window_start]
 ```
 ```
-AI regulation OR policy OR legislation OR executive order after:[30d_ago]
+AI regulation OR policy OR legislation OR executive order after:[window_start]
+```
+
+### Queries for Digest mode
+
+Use `after:[window_start]` with a 24–48 hour or 7-day start date, one query per area:
+
+```
+"AI news" OR "artificial intelligence" announcement OR breakthrough after:[window_start]
+```
+```
+"AI research paper" OR "machine learning" breakthrough OR benchmark after:[window_start]
+```
+```
+"AI startup" funding OR acquisition OR partnership after:[window_start]
+```
+```
+"new AI tool" OR "AI launch" OR "model release" after:[window_start]
 ```

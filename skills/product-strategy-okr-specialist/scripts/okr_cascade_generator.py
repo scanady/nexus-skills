@@ -6,18 +6,25 @@ Translates company strategy into aligned OKRs across company, product,
 and team levels. Calculates alignment scores and renders a cascade dashboard.
 
 Usage:
-    python okr_cascade_generator.py [strategy] [json]
+    python okr_cascade_generator.py [strategy] --metrics JSON_OR_FILE [--teams A,B] [--json]
 
     strategy: growth | retention | revenue | innovation | operational
-              Defaults to 'growth' when omitted or unrecognized.
-    json:     Include full JSON export in output.
+              Defaults to 'growth' when omitted; an unrecognized value prints
+              a warning and falls back to 'growth'.
+    --metrics: inline JSON list or JSON file: one {"current", "target"} object per
+               key-result template (print them with --show-krs). Exits with an
+               error when a needed value is missing; nothing is assumed.
+    --show-krs: print the key-result templates for the strategy and exit.
+    --teams:  comma-separated team names (default Growth,Platform,Mobile,Data).
+    --json:   include the full JSON export in output.
 
 Examples:
-    python okr_cascade_generator.py
-    python okr_cascade_generator.py retention
-    python okr_cascade_generator.py revenue json
+    python okr_cascade_generator.py growth --show-krs
+    python okr_cascade_generator.py growth --metrics '[{"current":12000,"target":18000},{"target":8},{"target":3},{"target":20},{"target":35}]'
+    python okr_cascade_generator.py retention --metrics metrics.json --json
 """
 
+import argparse
 import json
 import sys
 from datetime import datetime
@@ -178,7 +185,7 @@ class OKRCascadeGenerator:
     # ------------------------------------------------------------------
 
     def generate_full_cascade(
-        self, strategy: str, metrics: dict[str, float]
+        self, strategy: str, metrics: list[dict[str, float]]
     ) -> dict:
         """
         Build full OKR cascade: company -> product -> teams.
@@ -186,12 +193,15 @@ class OKRCascadeGenerator:
         Args:
             strategy: One of the five strategy types. Defaults to 'growth'
                       when unrecognized.
-            metrics:  Dict with 'current' and 'target' keys at minimum.
+            metrics:  One {'current', 'target'} dict per key-result template of
+                      the strategy, in template order (see --show-krs). 'current'
+                      is required only where the template contains {current}.
 
         Returns:
             Dict with keys 'company', 'product', 'teams'.
         """
         resolved = self._resolve_strategy(strategy)
+        self._validate_metrics(resolved, metrics)
         company = self._build_company_okrs(resolved, metrics)
         product = self._cascade_to_product(company)
         teams = self._cascade_to_teams(product)
@@ -268,21 +278,25 @@ class OKRCascadeGenerator:
     # OKR construction
     # ------------------------------------------------------------------
 
-    def _build_company_okrs(self, strategy: str, metrics: dict[str, float]) -> dict:
+    def _build_company_okrs(self, strategy: str, metrics: list[dict[str, float]]) -> dict:
         template = STRATEGY_TEMPLATES[strategy]
+        kr_count = len(template["key_results"])
         objectives = []
         for i in range(self.MAX_OBJECTIVES):
             obj_id = f"CO-{i + 1}"
+            # Each objective takes the next three templates (wrapping), so the
+            # five key results are spread across the three objectives.
+            slots = [(i + j) % kr_count for j in range(self.KRS_PER_OBJECTIVE)]
             key_results = [
                 {
                     "id": f"{obj_id}-KR{j + 1}",
-                    "title": self._fill_metrics(template["key_results"][j], metrics),
-                    "current": metrics.get("current", 0),
-                    "target": metrics.get("target", 100),
-                    "unit": self._infer_unit(template["key_results"][j]),
+                    "title": self._fill_metrics(template["key_results"][slot], metrics[slot]),
+                    "current": metrics[slot].get("current"),
+                    "target": metrics[slot]["target"],
+                    "unit": self._infer_unit(template["key_results"][slot]),
                     "status": "not_started",
                 }
-                for j in range(self.KRS_PER_OBJECTIVE)
+                for j, slot in enumerate(slots)
             ]
             objectives.append(
                 {
@@ -482,11 +496,31 @@ class OKRCascadeGenerator:
         return "growth"
 
     @staticmethod
+    def _validate_metrics(strategy: str, metrics: list[dict[str, float]]) -> None:
+        """Require a real target (and current where used) for every key-result template."""
+        templates = STRATEGY_TEMPLATES[strategy]["key_results"]
+        if not isinstance(metrics, list) or len(metrics) != len(templates):
+            raise ValueError(
+                f"strategy '{strategy}' needs {len(templates)} metric entries, one per key "
+                "result in template order (run with --show-krs to list them)"
+            )
+        problems = []
+        for n, (tpl, entry) in enumerate(zip(templates, metrics), start=1):
+            needed = ["target"] + (["current"] if "{current}" in tpl else [])
+            for key in needed:
+                value = entry.get(key) if isinstance(entry, dict) else None
+                if isinstance(value, bool) or not isinstance(value, (int, float)):
+                    problems.append(f"KR{n} ({tpl!r}) needs numeric {key!r}")
+        if problems:
+            raise ValueError("; ".join(problems))
+
+    @staticmethod
     def _fill_metrics(template: str, metrics: dict[str, float]) -> str:
-        """Replace {key} placeholders with values from metrics dict."""
+        """Replace {current} and {target} with the real values for this key result."""
         result = template
-        for key, value in metrics.items():
-            result = result.replace(f"{{{key}}}", str(value))
+        for key in ("current", "target"):
+            if key in metrics:
+                result = result.replace(f"{{{key}}}", str(metrics[key]))
         return result
 
     @staticmethod
@@ -532,22 +566,69 @@ class OKRCascadeGenerator:
 # CLI entry point
 # ---------------------------------------------------------------------------
 
+def load_metrics(source: str) -> list[dict[str, float]]:
+    """Parse metrics from inline JSON or a JSON file: a list of {current, target} objects."""
+    text = source.strip()
+    if not text.startswith("["):
+        with open(source, encoding="utf-8") as fh:
+            text = fh.read()
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"metrics is not valid JSON: {exc}") from exc
+    if not isinstance(data, list) or not all(isinstance(e, dict) for e in data):
+        raise ValueError("metrics must be a JSON list of {current, target} objects")
+    return data
+
+
 def main() -> None:
-    strategy = sys.argv[1] if len(sys.argv) > 1 else "growth"
-    export_json = len(sys.argv) > 2 and sys.argv[2].lower() == "json"
+    parser = argparse.ArgumentParser(
+        description="Generate an OKR cascade (company -> product -> teams) from real metrics."
+    )
+    parser.add_argument(
+        "strategy",
+        nargs="?",
+        default="growth",
+        help="growth | retention | revenue | innovation | operational "
+        "(default growth; an unrecognized value warns and falls back to growth)",
+    )
+    parser.add_argument(
+        "--metrics",
+        help="Inline JSON list or path to a JSON file: one {current, target} object per "
+        "key-result template of the strategy, in order (list them with --show-krs).",
+    )
+    parser.add_argument(
+        "--show-krs",
+        action="store_true",
+        help="Print the strategy's key-result templates, in the order metrics are expected, and exit.",
+    )
+    parser.add_argument(
+        "--teams",
+        help="Comma-separated team names (default: Growth,Platform,Mobile,Data). "
+        "Platform and any team without a keyword list join every cascade.",
+    )
+    parser.add_argument("--json", action="store_true", help="Include the full JSON export.")
+    args = parser.parse_args()
 
-    # Sample metrics — replace with real values when invoking programmatically
-    metrics: dict[str, float] = {
-        "current": 100_000,
-        "target": 150_000,
-        "current_revenue": 10,
-        "target_revenue": 15,
-        "current_nps": 40,
-        "target_nps": 60,
-    }
+    if args.show_krs:
+        if args.strategy not in STRATEGY_TEMPLATES:
+            parser.error(f"unrecognized strategy '{args.strategy}'")
+        for n, tpl in enumerate(STRATEGY_TEMPLATES[args.strategy]["key_results"], start=1):
+            print(f"{n}. {tpl}")
+        return
+    if not args.metrics:
+        parser.error("--metrics is required (real values from the user; none are assumed)")
+    try:
+        metrics = load_metrics(args.metrics)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
 
-    generator = OKRCascadeGenerator()
-    cascade = generator.generate_full_cascade(strategy, metrics)
+    teams = [t.strip() for t in args.teams.split(",") if t.strip()] if args.teams else None
+    generator = OKRCascadeGenerator(teams)
+    try:
+        cascade = generator.generate_full_cascade(args.strategy, metrics)
+    except ValueError as exc:
+        parser.error(str(exc))
 
     print(generator.render_dashboard(cascade))
 
@@ -558,7 +639,7 @@ def main() -> None:
         label = metric.replace("_", " ").title()
         print(f"{label}: {score}%")
 
-    if export_json:
+    if args.json:
         print("\nJSON OUTPUT:")
         print(json.dumps(cascade, indent=2))
 

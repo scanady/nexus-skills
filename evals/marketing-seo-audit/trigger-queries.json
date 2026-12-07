@@ -1,0 +1,8 @@
+[
+  {"query": "Our organic traffic has been flat for a year and I have no idea what's wrong with the site. Can you go through it and tell me what to fix first?", "should_trigger": true},
+  {"query": "We're moving from WordPress to Next.js next month. What could break for search?", "should_trigger": true},
+  {"query": "Search Console says 'Crawled - currently not indexed' for half my pages. Why?", "should_trigger": true},
+  {"query": "Several pages on my site have nothing linking to them. How do I find those and fix it?", "should_trigger": true},
+  {"query": "Which queries am I sitting at positions 8-15 for in Search Console that I could push onto page one? Here are my exports.", "should_trigger": false, "expected_skill": "marketing-seo-search-performance"},
+  {"query": "Will my site get approved for Google AdSense?", "should_trigger": false, "expected_skill": "marketing-seo-adsense-readiness"}
+]

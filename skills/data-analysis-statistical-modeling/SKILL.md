@@ -1,14 +1,18 @@
 ---
 name: data-analysis-statistical-modeling
 disable-model-invocation: false
-description: Fit, diagnose, and interpret classical statistical models in Python with statsmodels — OLS/GLM/logit/Poisson/ARIMA — for rigorous inference with coefficient tables, standard errors, and residual diagnostics. Use when you need "a regression with p-values", "logistic regression odds ratios", "time series forecast with confidence intervals", "check heteroskedasticity", or "which model fits this outcome type".
+description: "Fit, diagnose, and interpret classical statistical models in Python with statsmodels (OLS, GLM, logit, Poisson, ARIMA) for inference: coefficient tables, standard errors, residual diagnostics. Use when asked for \"a regression with p-values\", \"logistic regression odds ratios\", \"a time series forecast with confidence intervals\", \"check heteroskedasticity\", or \"which model fits this outcome type\". Not for A/B significance reads or sample sizing (data-analysis-statistical-methods), predictive ML pipelines (ai-model-ml-pipeline), or auditing a finished model (data-analysis-validator)."
 license: MIT
 metadata:
-  version: "1.0.0"
+  author: nexus
+  version: "1.0.1"
   domain: data
   triggers: fit a regression in statsmodels, logistic regression odds ratios, poisson count model, arima forecast, test residual assumptions, robust standard errors, pick a model for this outcome, interpret coefficient table
+  anti-triggers: A/B test significance read, sample size calculation, machine learning prediction pipeline, audit a finished model, pick a chart type
   role: statistician
   scope: inference
+  output-format: analysis
+  related-skills: data-analysis-statistical-methods, data-analysis-validator, ai-model-ml-pipeline, data-analysis-business-performance
 ---
 
 # Statistical Modeling with statsmodels
@@ -36,7 +40,7 @@ Pick by outcome type. Details live in the reference files.
 | Non-normal continuous | GLM (Gamma, Inverse Gaussian, Tweedie) | `sm.GLM` | `references/glm.md` |
 | Time-ordered | ARIMA / SARIMAX / VAR / ETS | `tsa.*` | `references/time-series.md` |
 
-Assumption tests, influence diagnostics, robust SEs, power/effect size → `references/diagnostics.md`.
+Assumption tests, influence diagnostics, robust SEs → `references/diagnostics.md`. Group-comparison tests, power and effect sizes → `data-analysis-statistical-methods`.
 
 ## Two Ways to Specify a Model
 
@@ -68,20 +72,6 @@ The single most common bug: forgetting `sm.add_constant()` in the array API, whi
 6. **Interpret on the right scale** — raw β for OLS; `exp(β)` for log/logit links (odds ratios, rate ratios, multiplicative effects); report marginal effects for nonlinear models.
 7. **Compare** — AIC/BIC for non-nested, likelihood-ratio test for nested, out-of-sample validation for predictive claims.
 8. **Report** — coefficients with SEs and confidence intervals, effect sizes, and the diagnostics you ran.
-
-## Reading the Results Object
-
-```python
-results.params          # coefficients
-results.bse             # standard errors
-results.pvalues         # p-values
-results.conf_int()      # coefficient CIs
-results.fittedvalues    # in-sample predictions
-results.resid           # residuals
-results.aic, results.bic, results.llf   # fit / comparison
-results.predict(X_new)  # predictions on new data
-results.summary()       # full table
-```
 
 ## Interpretation Cheatsheet
 
@@ -117,21 +107,23 @@ p = stats.chi2.sf(lr, full.df_model - reduced.df_model)
 - Use robust/HAC/cluster SEs when heteroskedasticity or autocorrelation is present
 
 ### MUST NOT DO
-- Do not fit OLS to binary, count, or categorical outcomes
+- Default to Logit/Poisson for binary and count outcomes; if a linear probability model or OLS on counts is chosen, say why and use robust SEs. Do not fit OLS to unordered categorical outcomes
 - Do not use Poisson when the data are overdispersed — switch to Negative Binomial
 - Do not read raw coefficients from a log/logit model as additive effects
 - Do not compare non-nested models with a likelihood-ratio test — use AIC/BIC
 - Do not fit ARIMA to a non-stationary series without differencing
-- Do not ignore convergence warnings
+- Do not model a rate (counts per exposure) without `offset=np.log(exposure)`
+- Do not ignore convergence warnings; perfect separation in logit is the usual cause
+- Do not choose HC standard errors for time-ordered residuals: use HAC (Newey-West) when autocorrelation is present, HC3 when only variance is non-constant
 
 ## Reference Files
 
 | File | Covers |
 |------|--------|
-| `references/linear-models.md` | OLS, WLS, GLS, GLSAR, recursive/rolling, quantile, mixed effects; linear diagnostics, robust SEs, hypothesis tests |
+| `references/linear-models.md` | OLS, WLS, GLS, GLSAR, recursive/rolling, quantile, mixed effects; coefficient tests |
 | `references/glm.md` | GLM families, link functions, deviance/dispersion, GLM diagnostics |
 | `references/discrete-outcomes.md` | Binary, multinomial, ordinal, count, zero-inflated, hurdle models; marginal effects |
 | `references/time-series.md` | Stationarity, ARIMA/SARIMAX, exponential smoothing/ETS, VAR/VARMAX/VECM, forecasting and evaluation |
-| `references/diagnostics.md` | Residual/specification tests, influence, multicollinearity, hypothesis tests, multiple comparisons, robust covariance, power and effect sizes |
+| `references/diagnostics.md` | Residual/specification tests, influence, multicollinearity, robust covariance |
 
 Official docs: https://www.statsmodels.org/stable/

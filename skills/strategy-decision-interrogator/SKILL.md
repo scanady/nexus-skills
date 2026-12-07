@@ -1,18 +1,17 @@
 ---
 name: strategy-decision-interrogator
 disable-model-invocation: true
-description: 'Runs live sequential interrogation of a plan or design: exactly one high-leverage question per assistant turn, with recommended answer. Use when asked "grill me", "ask one at a time", "walk the decision tree", or "question my plan".'
+description: 'Runs live sequential interrogation of a plan or design: exactly one high-leverage question per assistant turn, with recommended answer. Docs mode (opt-in) also checks the plan against CONTEXT.md and ADRs and records settled terms and decisions. Use when asked "grill me", "ask one at a time", "walk the decision tree", "question my plan", or "grill this with docs".'
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   domain: strategy
-  triggers: ask one question, probe plan gaps, resolve design branch, test proposal dependency, challenge rollout choice, interrogate implementation plan, pressure-check architecture call, grill me
+  triggers: ask one question, probe plan gaps, resolve design branch, test proposal dependency, challenge rollout choice, interrogate implementation plan, pressure-check architecture call, grill me, grill this against CONTEXT.md, update ADRs as we decide, reconcile domain terms
+  anti-triggers: convene council, run red team report, write full PRD, write an ADR for a decision already made
   role: specialist
   scope: design
   output-format: document
-  related-skills: strategy-critical-reasoning, strategy-decision-council, product-spec-brainstorming
-  anti-triggers: write docs inline, create ADR, update CONTEXT.md, convene council, run red team report
-  priority: specific
+  related-skills: strategy-critical-reasoning, strategy-decision-council, strategy-decision-unstuck, product-spec-feature-forge, engineering-arch-architecture-decision-records
 ---
 
 # Decision Interrogator
@@ -33,9 +32,16 @@ Good fits:
 - Repo can answer some factual questions better than user memory
 
 Use neighbor instead:
+- `strategy-decision-unstuck` for coaching someone blocked on delivering a goal
+- `engineering-arch-architecture-decision-records` for ADR-only writing after a decision already exists
 - `strategy-critical-reasoning` for structured reasoning report, red team, pre-mortem, evidence audit
 - `strategy-decision-council` for multi-voice decision verdict under ambiguity
-- `product-spec-brainstorming` for collaborative feature design before implementation
+- `product-spec-feature-forge` for collaborative feature design before implementation
+
+## Modes
+
+- **Default (doc-free):** live questioning only. Never edit ADRs, `CONTEXT.md`, or other docs.
+- **Docs mode (opt-in):** only when the user asks to grill against project docs, keep the glossary current, or record decisions as they settle. Same loop, plus the Docs Mode steps below.
 
 ## Workflow
 
@@ -73,11 +79,22 @@ After user answers, update shared understanding in one or two sentences. If answ
 
 Keep asking one question at time until major branches are resolved or user stops. When stable, summarize locked decisions, unresolved risks, and recommended next action. If many branches remain, name only the current branch and continue sequentially rather than dumping the remaining queue.
 
+## Docs Mode
+
+Adds to the workflow above; the one-question loop is unchanged.
+
+1. **Locate context surface** (with step 2). Check `CONTEXT-MAP.md`, the nearest or root `CONTEXT.md`, then `docs/adr/` and context-local `docs/adr/`, before asking factual questions. If none exist, create nothing until the first real term or decision needs capture.
+2. **Resolve language.** When the user's terms are overloaded or conflict with the docs, stop and settle vocabulary first: propose the canonical term, aliases to avoid, and the context that owns it. Load `references/context-docs.md` before editing.
+3. **Update docs inline.** When a term, relationship, ambiguity, or boundary settles, edit the right context doc right away with a small local edit. Keep it domain-level, not implementation detail.
+4. **Gate ADRs hard.** Offer an ADR only if the decision is hard to reverse, surprising without context, and a real tradeoff. Load `references/decision-records.md` before creating or editing one. If the gate fails, continue without an ADR.
+5. **Close** with locked decisions, doc changes made, ADRs created or skipped, unresolved risks, and next move.
+
 ## Reference Guide
 
 | Topic | Reference | Load When |
 |---|---|---|
-| Bundled references | None | Keep workflow live and context-local; load neighbor skills only when user request exits this lane |
+| Context/glossary docs | `references/context-docs.md` | Docs mode only: before creating or editing `CONTEXT.md`, `CONTEXT-MAP.md`, glossary terms, relationships, or ambiguity notes |
+| Decision records | `references/decision-records.md` | Docs mode only: before deciding whether to offer, create, number, or update an ADR |
 
 ## Constraints
 
@@ -100,7 +117,7 @@ Keep asking one question at time until major branches are resolved or user stops
 - Do not ask compound questions joined by "and", "or", "also", or parenthetical sub-questions
 - Do not write implementation code during interrogation
 - Do not produce full critique report unless user asks to stop live questioning
-- Do not update ADRs, `CONTEXT.md`, or docs
+- Do not update ADRs, `CONTEXT.md`, or docs unless docs mode was requested; then do not put general programming terms in `CONTEXT.md` or create an ADR for an easy or reversible choice
 - Do not convene multi-agent council; use `strategy-decision-council` for that lane
 - Do not challenge for performance. Every challenge must reduce real ambiguity
 - Do not ask factual questions that workspace search can answer
@@ -114,6 +131,7 @@ Keep asking one question at time until major branches are resolved or user stops
 5. No preview list, compound follow-up, or hidden second question included
 6. Repo exploration used when facts are available
 7. Next branch chosen only after answer lands
+8. Docs mode only: doc edit made or intentionally skipped, ADR gate result stated, closing summary lists doc edits
 
 ## Knowledge Reference
 

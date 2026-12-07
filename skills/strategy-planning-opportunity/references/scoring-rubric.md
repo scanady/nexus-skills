@@ -1,20 +1,22 @@
 # Scoring Rubric
 
-Use this rubric to produce a scale-aware opportunity score. Score each dimension from 0–10, then apply weights based on the opportunity type and user goal. A score is a decision aid, not a substitute for judgment.
+Use this rubric to produce a scale-aware opportunity score. Score each dimension from 0–10, then apply the profile weights (see below) based on the opportunity type and user goal. A score is a decision aid, not a substitute for judgment.
 
-## Default Weights
+## Dimensions and Weights
 
-| Dimension | Venture-Scale | Bootstrapped / Cash Flow | Micro / Side Project | What Good Looks Like |
-|-----------|--------------:|-------------------------:|---------------------:|----------------------|
-| Customer pain and urgency | 15% | 15% | 15% | Frequent, painful, budgeted, actively searched-for problem |
-| Market structure and upside | 15% | 10% | 5% | Enough reachable demand for the user's goal; favorable fragmentation or growth |
-| Distribution advantage | 15% | 15% | 20% | Clear path to customers through owned audience, network, channel, SEO, partnerships, or sales motion |
-| Monetization and unit economics | 15% | 20% | 20% | Buyer can pay; margins and payback work; pricing is plausible |
-| Defensibility and compounding | 10% | 5% | 5% | Data, workflow lock-in, brand, network effects, switching costs, scale, or compounding distribution |
-| Timing and tailwinds | 10% | 10% | 10% | Enabling technology, regulation, behavior shift, platform change, or budget movement supports now |
-| Founder/opportunity fit | 10% | 15% | 15% | User has domain insight, network, credibility, skill, motivation, or unfair access |
-| Execution complexity | 5% | 5% | 5% | Build, operations, legal, sales, and support complexity fit available resources |
-| Portfolio fit and opportunity cost | 5% | 5% | 5% | Complements current portfolio and beats alternatives for time/capital allocation |
+Weights per profile (venture, bootstrapped, micro) live only in `scripts/opportunity_verdict.py`. Run `python3 scripts/opportunity_verdict.py --weights` to print the table. Without Python, use the weights the user agrees to and state them.
+
+| Dimension | What Good Looks Like |
+|---|---|
+| Customer pain and urgency | Frequent, painful, budgeted, actively searched-for problem |
+| Market structure and upside | Enough reachable demand for the user's goal; favorable fragmentation or growth |
+| Distribution advantage | Clear path to customers through owned audience, network, channel, SEO, partnerships, or sales motion |
+| Monetization and unit economics | Buyer can pay; margins and payback work; pricing is plausible |
+| Defensibility and compounding | Data, workflow lock-in, brand, network effects, switching costs, scale, or compounding distribution |
+| Timing and tailwinds | Enabling technology, regulation, behavior shift, platform change, or budget movement supports now |
+| Founder/opportunity fit | User has domain insight, network, credibility, skill, motivation, or unfair access |
+| Execution complexity | Build, operations, legal, sales, and support complexity fit available resources |
+| Portfolio fit and opportunity cost | Complements current portfolio and beats alternatives for time/capital allocation |
 
 ## Score Bands
 
@@ -26,7 +28,7 @@ Use this rubric to produce a scale-aware opportunity score. Score each dimension
 | 40–54 | Weak | Park, pivot, or run only if it has special non-financial value |
 | 0–39 | Poor | Kill or remove unless new evidence changes the thesis |
 
-Band sets the **base** decision only. Veto gates in `verdict-gates.md` can lower it, never raise it. Weights here and in `scripts/opportunity_verdict.py` must match — change one, change both.
+Band sets the **base** decision only. Veto gates in `verdict-gates.md` can lower it, never raise it.
 
 ## Dimension Scoring Anchors
 

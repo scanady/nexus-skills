@@ -66,7 +66,7 @@ See: `references/database-selection.md`
 
 ## 5. Key Decisions
 
-Write a full ADR for each. Summary here:
+Record each in an ADR (use engineering-arch-architecture-decision-records). Summary here:
 
 | Decision | Choice | Why |
 |---|---|---|
@@ -75,7 +75,7 @@ Write a full ADR for each. Summary here:
 | Auth strategy | {choice} | {one-line reason} |
 | {other significant choice} | {choice} | {one-line reason} |
 
-See: `references/adr-template.md`
+Hand decisions to engineering-arch-architecture-decision-records for ADR format and lifecycle.
 
 ---
 

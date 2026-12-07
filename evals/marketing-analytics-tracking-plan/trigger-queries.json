@@ -1,0 +1,8 @@
+[
+  {"query": "The GTM tag for our signup button never fires in preview mode. Where should I look first?", "should_trigger": true},
+  {"query": "We launch a SaaS free trial next month. What should we be tracking, and what should each event be called?", "should_trigger": true},
+  {"query": "GA4 reports about twice the pageviews that Plausible shows for the same Next.js site. Why?", "should_trigger": true},
+  {"query": "I want newsletter signups and clicks on the pricing page counted as goals in Plausible.", "should_trigger": true},
+  {"query": "Which changes on my landing page would raise the demo request rate? Here is the page copy and layout.", "should_trigger": false, "expected_skill": "marketing-seo-cro"},
+  {"query": "Define the KPIs and thresholds for our weekly business review scorecard.", "should_trigger": false, "expected_skill": "data-analysis-kpi-designer"}
+]

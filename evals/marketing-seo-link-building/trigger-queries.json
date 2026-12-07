@@ -1,0 +1,8 @@
+[
+  {"query": "I've got 400 referring domains exported from Search Console. Do they look healthy or is something off?", "should_trigger": true},
+  {"query": "We just published original salary data for developers. How do we get other sites to link to it without paying anyone?", "should_trigger": true},
+  {"query": "A competitor has way more links than we do. Which sites link to them but not us?", "should_trigger": true},
+  {"query": "An SEO tool shows 60 'toxic' links pointing at my site. Do I need to do anything about them?", "should_trigger": true},
+  {"query": "Write a cold email to the editor of this blog asking if they'd add a link to our guide.", "should_trigger": false, "expected_skill": "sales-outreach-specialist"},
+  {"query": "Fix the internal links and orphan pages on my site.", "should_trigger": false, "expected_skill": "marketing-seo-audit"}
+]

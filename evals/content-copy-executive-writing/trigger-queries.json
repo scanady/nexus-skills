@@ -1,0 +1,8 @@
+[
+  {"query": "Here's my draft update on the data platform migration slipping two months. My VP says it reads like an engineering ticket. Can you make it work for the CEO?", "should_trigger": true},
+  {"query": "Rewrite this email to our CIO asking for $400k more for the security tooling renewal. It's too long and buries the ask.", "should_trigger": true},
+  {"query": "I'm presenting last week's outage root cause to the board tomorrow. Here are my notes. They're non-technical, so it has to make sense to them.", "should_trigger": true},
+  {"query": "Is this message to our steering committee any good? Be blunt about what's wrong with it.", "should_trigger": true},
+  {"query": "Outline a 12-slide deck for our quarterly steering committee meeting.", "should_trigger": false, "expected_skill": "strategy-exec-presentation-designer"},
+  {"query": "Announce that Priya Nair is being promoted to Director of Platform Engineering.", "should_trigger": false, "expected_skill": "people-comms-internal-updates"}
+]

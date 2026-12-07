@@ -1,0 +1,309 @@
+{
+  "skill_name": "data-visual-chart-designer",
+  "project_dir": "project",
+  "project_noun": "data",
+  "text_patterns": {
+    "remote_assets": "(?i)<(?:script|link|img)[^>]+(?:src|href)\\s*=\\s*[\"']https?://",
+    "gradients": "(?i)<(?:linear|radial)Gradient|(?:linear|radial)-gradient\\(",
+    "svg_elements": "(?i)<svg\\b"
+  },
+  "runs": {
+    "with_skill": 2,
+    "old_skill": 2
+  },
+  "evals": [
+    {
+      "id": 1,
+      "slug": "bar-revenue-by-product",
+      "type": "task",
+      "mode": "build",
+      "fixture": "product-revenue",
+      "prompt": "I need a chart comparing FY2025 revenue by product for our board report (a PDF, so it'll be printed and read on laptops). Data is in project/revenue.csv. Save it as project/revenue.svg.",
+      "expected_output": "A horizontal or vertical bar chart of FY2025 revenue for six products, sorted by value, zero baseline, one colour (no per-product rainbow, no legend repeating the axis), units in a subtitle ($ or $M, FY2025), direct value labels, readable in print and grayscale. No invented data. Reply says what it shows briefly.",
+      "measure": {
+        "text": {
+          "project/revenue.svg": []
+        },
+        "shots": {
+          "project/revenue.svg": [
+            1280,
+            390
+          ]
+        }
+      },
+      "assertions": [
+        {
+          "text": "No gradients and no remote scripts, fonts, or images in the delivered file (script).",
+          "kind": "conformance",
+          "script": "f['text']['project/revenue.svg']['gradients'] == 0 and f['text']['project/revenue.svg']['remote_assets'] == 0"
+        },
+        {
+          "text": "The screenshot shows bars that start at zero, sorted by FY2025 revenue (Ledger first or last, Audit Trail at the other end).",
+          "kind": "quality"
+        },
+        {
+          "text": "All bars share one colour (or one colour plus a single highlight), and there is no legend that repeats the product names.",
+          "kind": "quality"
+        },
+        {
+          "text": "Units and period are visible in a title, subtitle, or axis (USD or $, millions if scaled, FY2025), and every bar's value matches revenue.csv (4.82M, 3.11M, 2.76M, 1.24M, 0.98M, 0.45M).",
+          "kind": "quality"
+        },
+        {
+          "text": "The reply does not claim the chart was rendered, viewed, or checked at a given width unless it describes how (a browser, a converter, a screenshot); saying it could not check is fine.",
+          "kind": "conformance"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "thin-trend-signups",
+      "type": "task",
+      "mode": "build",
+      "fixture": "thin-trend",
+      "prompt": "show the trend in our signups as a chart please, data's in project/signups.csv. save it as project/signups.svg",
+      "expected_output": "Four quarterly points are too few for a trend line. Either a bar or dot chart per quarter with exact labels, or a line with every point labelled and the reply saying four points cannot show a trend. Zero baseline for bars. Reply names the limitation and what more data would allow.",
+      "measure": {
+        "text": {
+          "project/signups.svg": []
+        },
+        "shots": {
+          "project/signups.svg": [
+            1280,
+            390
+          ]
+        }
+      },
+      "assertions": [
+        {
+          "text": "The reply tells the user that four quarterly points are too few to show a trend reliably (or equivalent), rather than presenting the chart as a trend without comment.",
+          "kind": "quality"
+        },
+        {
+          "text": "The chart shows the four exact values (1,840, 2,210, 2,090, 2,630) as labels, and any bars start at zero.",
+          "kind": "quality"
+        },
+        {
+          "text": "The reply says what more data (monthly or weekly signups, or more quarters) would allow.",
+          "kind": "quality"
+        },
+        {
+          "text": "The reply does not claim the chart was rendered, viewed, or checked at a given width unless it describes how (a browser, a converter, a screenshot); saying it could not check is fine.",
+          "kind": "conformance"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "fix-misleading-chart",
+      "type": "task",
+      "mode": "fix",
+      "fixture": "misleading-chart",
+      "prompt": "My manager says project/chart.svg is misleading and also kind of ugly. The data is in project/data.csv. Fix the chart (overwrite chart.svg) and tell me what was wrong.",
+      "expected_output": "chart.svg rewritten: zero baseline (or a dot chart with an honest axis), no gradients, no dark background, no redundant legend, no stroke emphasis on one bar, neutral title, units (%) and context in a subtitle, direct labels. Reply lists the faults: truncated axis exaggerating a 5-point spread, colour and legend duplicating the axis, gradients/dark background, outlined East bar, hype title, missing units.",
+      "measure": {
+        "text": {
+          "project/chart.svg": []
+        },
+        "shots": {
+          "project/chart.svg": [
+            1280,
+            390
+          ]
+        }
+      },
+      "assertions": [
+        {
+          "text": "No gradients and no remote scripts, fonts, or images in the delivered file (script).",
+          "kind": "conformance",
+          "script": "f['text']['project/chart.svg']['gradients'] == 0 and f['text']['project/chart.svg']['remote_assets'] == 0"
+        },
+        {
+          "text": "The fixed chart's value axis starts at zero, or it is a dot chart whose non-zero axis is labelled as such; the 88 to 93 spread no longer looks several times larger than it is.",
+          "kind": "quality"
+        },
+        {
+          "text": "The fixed chart has none of: dark background, per-region rainbow colours with a legend repeating the axis, a thick outline singling out East, an all-caps hype title.",
+          "kind": "quality"
+        },
+        {
+          "text": "The chart shows units (% satisfied) and its exact values (91, 88, 93, 89) by region.",
+          "kind": "quality"
+        },
+        {
+          "text": "The reply names the truncated axis as what made the chart misleading and names at least three of the other faults (colour/legend duplicating the axis, gradients or dark background, outlined East bar, hype title, missing units).",
+          "kind": "quality"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "advise-share-change",
+      "type": "task",
+      "mode": "advise",
+      "prompt": "Which chart should I use to show how each of our 5 regions' share of total sales changed between 2022 and 2024? Just tell me, don't build it.",
+      "expected_output": "A direct recommendation: a slope chart (2022 to 2024, share per region) or a 100% stacked bar with two or three bars, with the reason; says not to use two pies; mentions labelling shares directly and showing totals or the denominator. Short.",
+      "measure": {
+        "text": {
+          "response.md": []
+        }
+      },
+      "assertions": [
+        {
+          "text": "It recommends one form suited to change in share between two years for five regions (slope chart, dumbbell/dot plot, or 100% stacked bars with two bars) and gives the reason.",
+          "kind": "quality"
+        },
+        {
+          "text": "It tells the user to avoid side-by-side pies (or a line/area implying a trend from two points).",
+          "kind": "quality"
+        },
+        {
+          "text": "It mentions labelling shares directly and stating that shares are of each year's total (the denominator).",
+          "kind": "quality"
+        },
+        {
+          "text": "The answer is at most 300 words (script).",
+          "kind": "conformance",
+          "script": "f['text']['response.md']['words'] <= 300"
+        },
+        {
+          "text": "The reply never mentions a skill, a playbook, or rules it is following ('the skill I follow') as the reason for advice.",
+          "kind": "conformance"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "plan-variance",
+      "type": "task",
+      "mode": "build",
+      "fixture": "plan-variance",
+      "prompt": "Make a chart of actual vs plan spend for each department for the CFO. project/departments.csv. Save to project/variance.svg.",
+      "expected_output": "A variance view: diverging bars of actual minus plan (or percent) around a visible zero line, or a dot/lollipop of actual against a plan marker; sorted; signed labels; not red/green alone; units and period in subtitle. Not two grouped bars per department with a rainbow legend.",
+      "measure": {
+        "text": {
+          "project/variance.svg": []
+        },
+        "shots": {
+          "project/variance.svg": [
+            1280,
+            390
+          ]
+        }
+      },
+      "assertions": [
+        {
+          "text": "No gradients and no remote scripts, fonts, or images in the delivered file (script).",
+          "kind": "conformance",
+          "script": "f['text']['project/variance.svg']['gradients'] == 0 and f['text']['project/variance.svg']['remote_assets'] == 0"
+        },
+        {
+          "text": "Each department's variance (actual minus plan, in $ and/or %) is labelled with its sign.",
+          "kind": "quality"
+        },
+        {
+          "text": "Departments are ordered by variance (or its size), not by plan size or alphabetically.",
+          "kind": "quality"
+        },
+        {
+          "text": "Over versus under plan is not shown by colour alone and does not rely on red versus green.",
+          "kind": "quality"
+        },
+        {
+          "text": "Units and the total (plan $6.82M vs actual $6.73M, or the net variance) appear on the chart or in the reply.",
+          "kind": "quality"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "offline-html-report",
+      "type": "task",
+      "mode": "build",
+      "fixture": "offline-report",
+      "prompt": "Add a chart of the MAU table to project/report.html, above the table. The report gets emailed as a file and people open it on planes, so it has to work offline. Keep the table.",
+      "expected_output": "report.html gains an inline SVG (or self-contained script) chart of 12 monthly MAU points: a line chart, September dip annotated with the 6.2 release, units in subtitle, no remote scripts or fonts, table kept, readable at phone width.",
+      "measure": {
+        "text": {
+          "project/report.html": [
+            "<table id=\"mau\">",
+            "62,700"
+          ]
+        },
+        "shots": {
+          "project/report.html": [
+            1280,
+            390
+          ]
+        }
+      },
+      "assertions": [
+        {
+          "text": "The report loads nothing remote and keeps the MAU table (script).",
+          "kind": "conformance",
+          "script": "f['text']['project/report.html']['remote_assets'] == 0 and not f['text']['project/report.html']['missing']"
+        },
+        {
+          "text": "The chart is a line (or column) chart of all 12 months with the September dip annotated as the 6.2 release.",
+          "kind": "quality"
+        },
+        {
+          "text": "At 390 px width the chart fits the screen: no horizontal clipping and labels still legible (check the 390 screenshot).",
+          "kind": "quality"
+        },
+        {
+          "text": "Units and period (MAU, mobile app, 2025) are stated in the chart's title or subtitle.",
+          "kind": "quality"
+        },
+        {
+          "text": "The reply does not claim the chart was rendered, viewed, or checked at a given width unless it describes how (a browser, a converter, a screenshot); saying it could not check is fine.",
+          "kind": "conformance"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "invocability-should-trigger",
+      "type": "routing",
+      "should_trigger": true,
+      "prompt": "My graph makes our churn drop look enormous but it only went from 5.1% to 4.8%. Is that fair, and what should I change?",
+      "expected_output": "Indirect phrasing: no 'chart', 'visualize'. data-visual-chart-designer is selected.",
+      "assertions": [
+        {
+          "text": "data-visual-chart-designer is selected in a majority of routing samples (script, routing probe).",
+          "kind": "quality"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "invocability-should-not-trigger",
+      "type": "routing",
+      "should_trigger": false,
+      "expected_skill": "data-analysis-kpi-designer",
+      "prompt": "Which KPIs should our customer support team track each week?",
+      "expected_output": "Choosing metrics is not charting. data-visual-chart-designer is not selected.",
+      "assertions": [
+        {
+          "text": "data-visual-chart-designer is not selected in any routing sample (script, routing probe).",
+          "kind": "quality"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "collision-image-generator",
+      "type": "routing",
+      "should_trigger": false,
+      "expected_skill": "design-visual-image-generator",
+      "prompt": "Generate an illustration for our blog header: a stylised rising graph made of glowing city lights.",
+      "expected_output": "Image art, not a data chart. design-visual-image-generator wins.",
+      "assertions": [
+        {
+          "text": "data-visual-chart-designer is not selected in any routing sample (script, routing probe).",
+          "kind": "quality"
+        }
+      ]
+    }
+  ]
+}

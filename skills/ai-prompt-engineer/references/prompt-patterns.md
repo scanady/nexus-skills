@@ -320,33 +320,9 @@ Thought: I now have the information needed to answer.
 Answer: ChatGPT was created by OpenAI, which has a valuation of approximately $157 billion (as of their 2024 funding round). Note: OpenAI is a private company, so this is a valuation rather than a public market cap.
 ```
 
-### ReAct Implementation Pattern
+### ReAct Implementation Notes
 
-```python
-def react_loop(question: str, tools: dict, max_iterations: int = 10) -> str:
-    """Execute a ReAct reasoning loop."""
-    context = f"Question: {question}\n\n"
-
-    for i in range(max_iterations):
-        # Get next thought and action from LLM
-        response = llm.complete(REACT_PROMPT + context)
-
-        # Parse thought and action
-        thought, action = parse_react_response(response)
-        context += f"Thought: {thought}\n"
-
-        if action.startswith("Answer:"):
-            return action.replace("Answer:", "").strip()
-
-        # Execute action and get observation
-        tool_name, params = parse_action(action)
-        observation = tools[tool_name](*params)
-
-        context += f"Action: {action}\n"
-        context += f"Observation: {observation}\n\n"
-
-    return "Max iterations reached without answer."
-```
+Loop: call the model, parse the Thought and Action, run the tool, append the Observation, repeat. Cap iterations, treat tool output as untrusted data, and return a clear failure when the cap is hit.
 
 ---
 

@@ -1,25 +1,21 @@
 ---
 name: design-scroll-storytelling
 disable-model-invocation: false
-description: 'Builds layered scroll-driven web experiences: parallax depth scenes, pinned chapters, clip-path section reveals, and products that travel between sections. Use when asked for "scroll storytelling", "parallax landing page", "Apple-style product scroll", "sections that overlap", "product floating between sections", or "text that lights up on scroll".'
+description: 'Builds layered scroll-driven web experiences: parallax depth scenes, pinned chapters, clip-path section reveals, and products that travel between sections. Use when asked for "scroll storytelling", "parallax landing page", "Apple-style product scroll", "sections that overlap", "product floating between sections", or "text that lights up on scroll". For the page''s concept and conversion design, use design-web-impactful.'
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   domain: design
   triggers: add scroll animation, build a parallax hero, pin a section while content changes, use GSAP ScrollTrigger, animate with Framer Motion scroll, make horizontal scroll panels, reveal a section with clip-path, use CSS scroll-timeline, check product PNG backgrounds, audit scroll motion accessibility
   role: specialist
   scope: implementation
   output-format: code
-  related-skills: design-ux-application, design-web-impactful
+  related-skills: design-web-impactful, design-product-overview-builder, design-visual-video
 ---
 
 # Scroll Storytelling
 
 Scroll = narrative device. Build experiences where scroll beats reveal meaning, not just reveal content.
-
-## Role Definition
-
-Senior scroll experience specialist. Treat scroll as cinematic medium — every pixel of travel planned. Deep library fluency across GSAP, Framer Motion, Locomotive Scroll, CSS native. Build depth from flat assets: layered scenes, directional reveals, objects that cross section borders. Strong performance intuition: know what to animate and what to leave still. Mobile-first by default. Accessibility non-negotiable.
 
 ## Modes
 
@@ -146,58 +142,9 @@ Min 3 layers per scene. One hero per scene, companions ~15–25% its size. Decor
 
 ### 5. Implement Scroll Patterns
 
-Library-neutral shapes: `references/scroll-patterns.md`. GSAP code for each: `references/gsap-scroll-recipes.md`. Core examples below.
+Library-neutral shapes: `references/scroll-patterns.md`. GSAP code for each pattern (parallax, scrub, pin, card stack, horizontal, zoom, Lenis): `references/gsap-scroll-recipes.md`. Depth speeds, overscan, one-transform-owner rule: `references/depth-system.md`.
 
-#### Parallax Layers
-
-Depth illusion via speed differential:
-
-| Layer | Speed | Effect |
-|-------|-------|--------|
-| Background | 0.2x | Far, slow |
-| Midground | 0.5x | Middle depth |
-| Foreground | 1.0x | Normal |
-| Floating elements | 1.2x | Pop forward |
-
-GSAP:
-
-```javascript
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-
-gsap.to('.background', {
-  scrollTrigger: { scrub: true },
-  y: '-20%',
-});
-
-gsap.to('.foreground', {
-  scrollTrigger: { scrub: true },
-  y: '-50%',
-});
-```
-
-Six-level offset formula, overscan, one-transform-owner rule: `references/depth-system.md`.
-
-#### Scroll-Triggered Animations
-
-GSAP basic reveal:
-
-```javascript
-gsap.to('.element', {
-  scrollTrigger: {
-    trigger: '.element',
-    start: 'top center',
-    end: 'bottom center',
-    scrub: true,
-  },
-  y: -100,
-  opacity: 1,
-});
-```
-
-Framer Motion (React):
+Framer Motion (React) has no recipe file, so the shape is here:
 
 ```jsx
 import { motion, useScroll, useTransform } from 'framer-motion';
@@ -205,78 +152,22 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 function ParallaxSection() {
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 1], [0, -200]);
-
-  return (
-    <motion.div style={{ y }}>
-      Content moves with scroll
-    </motion.div>
-  );
+  return <motion.div style={{ y }}>Content moves with scroll</motion.div>;
 }
 ```
 
-CSS native (2024+):
+CSS native, no JS (gate it under `@supports (animation-timeline: view())`):
 
 ```css
 @keyframes reveal {
   from { opacity: 0; transform: translateY(50px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
 .animate-on-scroll {
   animation: reveal linear;
   animation-timeline: view();
   animation-range: entry 0% cover 40%;
 }
-```
-
-#### Sticky Sections
-
-Pin element while scroll progresses through content zone:
-
-```css
-.sticky-container {
-  height: 300vh;
-}
-
-.sticky-element {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-}
-```
-
-GSAP pin with animated content while pinned:
-
-```javascript
-gsap.to('.content', {
-  scrollTrigger: {
-    trigger: '.section',
-    pin: true,
-    start: 'top top',
-    end: '+=1000',
-    scrub: true,
-  },
-  x: '-100vw',
-});
-```
-
-Good for: feature walkthroughs, before/after comparisons, step-by-step processes, image galleries.
-
-#### Horizontal Scroll Section
-
-```javascript
-const panels = gsap.utils.toArray('.panel');
-
-gsap.to(panels, {
-  xPercent: -100 * (panels.length - 1),
-  ease: 'none',
-  scrollTrigger: {
-    trigger: '.horizontal-container',
-    pin: true,
-    scrub: 1,
-    end: () => '+=' + document.querySelector('.horizontal-container').offsetWidth,
-  },
-});
 ```
 
 #### Reveals, Travel, Type
@@ -435,7 +326,3 @@ Never write keys, `.env` files, or caches to `shared/`, `project.json`, or `READ
 12. Critical content accessible without animation
 13. `validate-layers.mjs` run, no ERROR left, WARNs justified
 14. Project folder (if used): claims trace to `shared/facts.md`; chosen assets copied into the deliverable; new cut-outs in `shared/images/` with `assets.json` entries. Prototype only: `scroll/index.html` + `scroll/assets/` complete, `project.json` entry `delivered`, `README.md` section written
-
-## Knowledge Reference
-
-GSAP ScrollTrigger, GSAP matchMedia, GSAP Flip, MotionPathPlugin, SplitText, Framer Motion useScroll, CSS scroll-timeline, Locomotive Scroll, Lenis, parallax depth layers, 2.5D depth model, scroll scrub, scroll snap, pinning, horizontal scroll, animation-timeline, animation-range, view() timeline, clip-path reveals, section peel, card stack, scale-in pin, prefers-reduced-motion, WCAG 2.2, will-change, composited animations, content-visibility, IntersectionObserver, Subresource Integrity, cinematic web design, scroll storytelling, progressive enhancement, scroll-driven animation spec

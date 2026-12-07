@@ -1,0 +1,8 @@
+[
+  {"query": "We're launching self-serve onboarding next month. What should we measure to know whether it works, and how do we stop people gaming the numbers?", "should_trigger": true},
+  {"query": "Our support lead wants a few numbers to review every Monday to decide whether to add headcount. Write the formulas and say who owns each one.", "should_trigger": true},
+  {"query": "Write the spec for 'time to first value' so engineering and analytics compute it identically.", "should_trigger": true},
+  {"query": "We track dozens of metrics and nobody can say which ones change a decision. Help us keep the few that matter and set alert levels.", "should_trigger": true},
+  {"query": "Cascade our company OKRs down to the product and growth teams and score how well they align.", "should_trigger": false, "expected_skill": "product-strategy-okr-specialist"},
+  {"query": "Set up GA4 events and a tracking plan for the signup funnel.", "should_trigger": false, "expected_skill": "marketing-analytics-tracking-plan"}
+]

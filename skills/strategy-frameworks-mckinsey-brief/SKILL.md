@@ -1,7 +1,16 @@
 ---
 name: strategy-frameworks-mckinsey-brief
 disable-model-invocation: false
-description: Build executive-ready, board-level strategic problem-solving briefs using SCQ, MECE issue trees, hypothesis-driven analysis, and pyramid-structured recommendations. Use when asked for McKinsey-style strategy memos, root-cause diagnostics, turnaround plans, market-entry decisions, profitability fixes, steering committee briefs, or implementation roadmaps for complex business problems.
+description: "Build a board-ready strategic problem-solving brief: SCQ framing, a MECE issue tree of testable hypotheses, an evidence plan, a pyramid-structured recommendation and a 0-30/30-90/90+ day plan. Use for \"why is our margin falling\", \"should we enter this market\", \"turnaround plan for the board\", root-cause diagnostics and profitability fixes. Not for writing a CIO/CTO briefing (strategy-tech-exec-narrative) or designing a meeting (strategy-exec-presentation-designer)."
+metadata:
+  version: "1.0.1"
+  domain: strategy
+  triggers: McKinsey-style memo, SCQ brief, issue tree, MECE breakdown, root-cause diagnostic, turnaround plan, market-entry decision, profitability fix, why is our margin falling, should we enter this market, steering committee brief
+  anti-triggers: write a technology briefing for the CEO, outline a leadership meeting, rewrite my memo
+  role: strategist
+  scope: analyze
+  output-format: document
+  related-skills: strategy-exec-presentation-designer, strategy-tech-exec-narrative, strategy-outcome-design, research-market-researcher
 ---
 
 # McKinsey Problem-Solving Brief
@@ -11,27 +20,12 @@ Produce a concise, board-ready strategic brief that diagnoses the root cause of 
 
 ---
 
-## Execution Logic
-
-**Check $ARGUMENTS first to determine execution mode:**
-
-### If $ARGUMENTS is empty or not provided:
-Respond with:
-"strategy-frameworks-mckinsey-brief loaded, share the client context, core challenge, and constraints"
-
-Then wait for the user to provide requirements in the next message.
-
-### If $ARGUMENTS contains content:
-Proceed immediately to Task Execution (skip the "loaded" message).
-
----
-
 ## Task Execution
 
-When user requirements are available (either from initial $ARGUMENTS or follow-up message):
+If the user has not yet supplied the client context, core challenge and constraints, ask for them first.
 
-### 1. Check for Project Context
-Check for project context files relevant to strategy work (for example: `README.md`, proposal docs, notes in prompt folders) and incorporate any domain constraints, stakeholder context, or known facts.
+### 1. Gather Context
+Ask the user which documents or notes to use (proposals, financials, prior analyses) and incorporate any domain constraints, stakeholder context or known facts they supply.
 
 ### 2. Extract Core Inputs
 From the user input, identify:
@@ -52,10 +46,21 @@ Create the problem frame using SCQ:
 ### 4. Decompose the Problem with MECE Logic
 Construct a diagnostic issue tree with mutually exclusive and collectively exhaustive branches.
 
+Use 2-5 branches, as many as the problem needs and no more. Pick the tree by problem type:
+
+| Problem | Starting tree |
+|---|---|
+| Profit or margin decline | Profitability tree: revenue (volume x price x mix) vs cost (fixed, variable) |
+| Market entry or growth | 3Cs (customer, competitor, company), market attractiveness, ability to win |
+| Turnaround | Stabilize cash, fix the core, reposition; or operations / commercial / organization |
+| Competitive threat | Porter Five Forces, 4Ps |
+| Execution or capability gap | Operating model, org effectiveness |
+
+Adapt the tree rather than force a framework that does not fit.
+
 For each branch:
 - Write a **governing thought** (testable hypothesis)
 - Define what must be true for the hypothesis to hold
-- Identify relevant framework(s): 3Cs, 4Ps, Porter Five Forces, profitability tree, operating model, org effectiveness
 
 ### 5. Define Analytic Tests and Evidence Needs
 For each hypothesis branch, specify:
@@ -68,7 +73,7 @@ Use explicit distinctions between facts, inferences, and assumptions.
 ### 6. Synthesize with Pyramid Structure
 Build answer-first synthesis:
 - **Executive recommendation first** (one clear strategic answer)
-- Group support into **three action-title pillars** that each state an insight as a sentence
+- Group support into action-title pillars (three by default; two to five if the argument needs it) that each state an insight as a sentence
 - Ensure pillars are non-overlapping and jointly sufficient to justify the recommendation
 
 ### 7. Create Implementation Roadmap
@@ -138,7 +143,7 @@ Use this structure exactly:
 - **Governing thought:** [testable hypothesis]
 - **Evidence to test:** [data needed]
 
-## [Action title branch 3]
+## [Action title branch 3, and further branches up to 5 if needed]
 - **Governing thought:** [testable hypothesis]
 - **Evidence to test:** [data needed]
 
@@ -153,7 +158,7 @@ Use this structure exactly:
 - [supporting fact/inference]
 - [implication]
 
-## [Action title pillar 3]
+## [Action title pillar 3, and further pillars if needed]
 - [supporting fact/inference]
 - [implication]
 
@@ -183,8 +188,8 @@ Before finalizing output, verify ALL of the following:
 ### Structure Check
 - [ ] Output follows all 5 required sections in the exact order
 - [ ] Recommendation is stated before supporting detail
-- [ ] Diagnostic issue tree is MECE
-- [ ] Recommendation pillars are exactly 3 and non-overlapping
+- [ ] Diagnostic issue tree is MECE, with 2-5 branches sized to the problem
+- [ ] Recommendation pillars (default 3) are non-overlapping and jointly sufficient
 
 ### Rigor Check
 - [ ] Each branch has a governing thought and test evidence

@@ -213,12 +213,18 @@ class DataQualityValidator:
 
     # ── Run all ──────────────────────────────────────────────────────────────
 
-    def run(self, expected_columns: Optional[List[str]] = None) -> QualityReport:
+    def run(
+        self,
+        expected_columns: Optional[List[str]] = None,
+        ranges: Optional[List[tuple]] = None,
+    ) -> QualityReport:
         self.report.checks.append(self.check_row_count())
         self.report.checks.extend(self.check_null_rates())
         self.report.checks.append(self.check_duplicates())
         if expected_columns:
             self.report.checks.append(self.check_schema(expected_columns))
+        for column, lo, hi in ranges or []:
+            self.report.checks.append(self.check_value_range(column, lo, hi))
         return self.report
 
 
@@ -243,6 +249,10 @@ def main() -> None:
         "--min-rows", "-m", type=int, default=1,
         help="Minimum expected row count (default: 1)",
     )
+    parser.add_argument(
+        "--range", "-r", action="append", default=[], metavar="COL:MIN:MAX",
+        help="Numeric range check for a column (repeatable)",
+    )
     parser.add_argument("--output", "-o", help="Write report JSON to file (stdout if omitted)")
     parser.add_argument("--verbose", "-v", action="store_true")
     args = parser.parse_args()
@@ -258,6 +268,14 @@ def main() -> None:
     rows = load_csv(path)
     log.info("Loaded %d rows from '%s'", len(rows), path.name)
 
+    ranges = []
+    for spec in args.range:
+        try:
+            col, lo, hi = spec.rsplit(":", 2)
+            ranges.append((col, float(lo), float(hi)))
+        except ValueError:
+            parser.error(f"--range expects COL:MIN:MAX, got '{spec}'")
+
     validator = DataQualityValidator(
         rows=rows,
         dataset_name=path.name,
@@ -265,7 +283,7 @@ def main() -> None:
         null_threshold=args.null_threshold,
         min_rows=args.min_rows,
     )
-    report = validator.run(expected_columns=args.expected_columns)
+    report = validator.run(expected_columns=args.expected_columns, ranges=ranges)
     report_dict = report.to_dict()
 
     # Log summary to stderr

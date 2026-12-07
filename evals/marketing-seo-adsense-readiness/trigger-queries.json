@@ -1,0 +1,8 @@
+[
+  {"query": "Google rejected my blog for AdSense saying the site has little unique value. What should I change before applying again?", "should_trigger": true},
+  {"query": "I run a free unit-converter site with about 40 pages. Is it worth applying for ads yet or will they just say no?", "should_trigger": true},
+  {"query": "My site's been stuck in 'getting ready' for AdSense for three weeks and a few pages are still placeholder text. Go through the repo and tell me what would get us rejected.", "should_trigger": true},
+  {"query": "Before I paste the ad code into my Astro templates, review the project for anything Google's publisher policies would object to.", "should_trigger": true},
+  {"query": "Do a full SEO audit of my site and tell me why I'm not ranking.", "should_trigger": false, "expected_skill": "marketing-seo-audit"},
+  {"query": "I need a cookie consent banner, www-to-apex redirects and DNS fixed before we launch next week.", "should_trigger": false, "expected_skill": "devops-deploy-site-readiness"}
+]

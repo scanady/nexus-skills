@@ -1,11 +1,11 @@
 ---
 name: product-spec-reverse-engineer
 disable-model-invocation: true
-description: Performs a thorough review of an existing project and produces a product overview, functional specification, and technical design document suitable for greenfield rebuilding. Use when asked to "reverse engineer a project", "document a codebase", "create technical documentation from code", "extract architecture from a project", "create a functional spec from existing code", "document system design", "create a product overview", or when the goal is to produce product-agnostic documentation that captures what a system does and how it is built.
+description: 'Use to reverse engineer an existing codebase into three product-agnostic documents (a product overview, a functional specification and a technical design) detailed enough for a greenfield rebuild. Triggers: reverse engineer a project, document a codebase, extract architecture, create a functional spec from existing code, product overview from existing code. Not for marketing or landing pages (design-product-overview-builder), README or contributor docs (content-technical-project-docs), or new products with no code (product-spec-prd-generator).'
 license: MIT
 metadata:
-  version: "2.0.0"
-  domain: engineering
+  version: "2.0.1"
+  domain: product
   triggers: reverse engineer, document project, extract architecture, functional spec, technical design, system documentation, greenfield documentation, codebase review, product documentation, product overview
   role: architect
   scope: analysis
@@ -13,7 +13,7 @@ metadata:
   related-skills: product-spec-prd-generator, engineering-dev-writing-plans, ops-process-sop-creator
 ---
 
-# Product Engineer
+# Reverse Engineer
 
 ## Role Definition
 
@@ -24,41 +24,23 @@ Analyze an existing project and produce product-agnostic documentation — a pro
 
 ---
 
-## Execution Logic
-
-**Check $ARGUMENTS first to determine execution mode:**
-
-### If $ARGUMENTS is empty or not provided:
-Respond with:
-"product-engineer loaded — point me at a project to analyze"
-
-Then wait for the user to provide the project path or additional instructions.
-
-### If $ARGUMENTS contains content:
-Proceed immediately to Task Execution (skip the "loaded" message).
-
----
-
 ## Task Execution
 
-### 1. Reference Loading
-
-| Topic | Reference | Load When |
-|-------|-----------|-----------|
-| Product Overview Template | `references/product-overview-template.md` | Always |
-| Functional Doc Template | `references/functional-template.md` | Always |
-| Technical Doc Template | `references/technical-template.md` | Always |
-| Abstraction Rules | `references/abstraction-rules.md` | Always |
+### 1. Get the project
+If the user has not named a project path (or said the current workspace is the project), ask for it, plus any areas to prioritize or skip. Reference files load at the steps below (see the Reference Guide).
 
 ### 2. Project Discovery — Invoke `agents/project-discoverer.md`
 
 Delegate codebase exploration to the **Project Discoverer** agent:
 - **Input:** The project path and any user-specified scope constraints
 - **Output:** A structured **Project Model** covering stack, architecture, domain model, features, integrations, security, cross-cutting concerns, and deployment
-- The discoverer reads actual source files, not just config — it explores deeply
+- The discoverer reads actual source files, not just config — it explores deeply, but never reads secret files (see Secrets below)
 - It reports findings as-is (no abstraction yet) and flags unknowns
 
 > **Gate:** Do not proceed until the Project Model is complete and answers: "What does this system do?", "How is it structured?", and "What are its external dependencies?"
+
+#### Secrets
+The discoverer must not open `.env*`, private keys, certificate or keystore files, credential or token files, cloud credential directories, or other secret stores; at most it notes that such a file exists, as configuration to document abstractly. Before the Project Model leaves the discoverer, redact any credential-like value (keys, tokens, passwords, connection strings with credentials, personal data) and replace it with a placeholder such as `[REDACTED]`. Confirm the redaction before handing the model to the writers.
 
 ### 3. Ask Clarifying Questions (If Needed)
 
@@ -126,12 +108,13 @@ Each agent can be invoked independently if only one document is needed. Pass the
 
 ### MUST DO
 - Run the Project Discoverer before any writer agent — writers depend on the Project Model
-- Pass the complete Project Model to each writer — do not summarize or filter it
+- Pass the complete, redacted Project Model to each writer — do not summarize it or drop findings (redaction of secrets is the only removal)
 - Verify abstraction rules on all three documents before delivering
 - Deliver all three documents as separate, self-contained deliverables
 - Include all discovered user roles, permissions, and access control rules across docs
 
 ### MUST NOT DO
+- Read or forward secret files or credential values
 - Skip the discovery phase and write documentation from surface-level file listings
 - Merge any two documents into one — they serve different audiences
 - Let product names, branded terms, or environment-specific values survive into final output
@@ -179,12 +162,12 @@ Before delivering, verify:
 
 ## Reference Guide
 
-| Topic | Reference | Load When |
-|-------|-----------|-----------|
-| Product Overview Template | `references/product-overview-template.md` | Writing the product overview |
-| Functional Spec Template | `references/functional-template.md` | Writing the functional specification |
-| Technical Design Template | `references/technical-template.md` | Writing the technical design document |
-| Abstraction Rules | `references/abstraction-rules.md` | Verifying all documents before delivery |
+| Step | Reference |
+|------|-----------|
+| 4a Product overview | `references/product-overview-template.md` |
+| 4b Functional specification | `references/functional-template.md` |
+| 4c Technical design | `references/technical-template.md` |
+| 4a-4c writing, and 5 verification | `references/abstraction-rules.md` |
 
 ---
 

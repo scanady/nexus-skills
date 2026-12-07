@@ -1,0 +1,12 @@
+[
+  {"query": "Give me 10 opening lines for a post about my failed startup that people can't scroll past.", "should_trigger": true},
+  {"query": "My short videos lose viewers in the first second. What should the first line say?", "should_trigger": true},
+  {"query": "How do I start a post about pricing mistakes so people read to the end?", "should_trigger": true},
+  {"query": "Rewrite the first line, it's boring: 'Today I want to talk about customer success.'", "should_trigger": true},
+  {"query": "I made a free Notion template pack. Write a post where people comment a keyword and I DM it to them.", "should_trigger": true},
+  {"query": "Write a giveaway post for my 30-page SEO checklist that gets people to comment on it.", "should_trigger": true},
+  {"query": "I want to hand out my prompt library in exchange for engagement on X. Two versions please, a short one and a detailed one.", "should_trigger": true},
+  {"query": "Write the full seven-tweet thread about pricing mistakes.", "should_trigger": false, "expected_skill": "marketing-content-x-thread-builder"},
+  {"query": "Design the landing page and email capture form for a gated PDF.", "should_trigger": false, "expected_skill": "design-ux-marketing"},
+  {"query": "Write a LinkedIn thought-leadership post about lessons from scaling my agency.", "should_trigger": false, "expected_skill": "marketing-content-linkedin-writer"}
+]

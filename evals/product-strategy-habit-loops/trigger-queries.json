@@ -1,0 +1,8 @@
+[
+  {"query": "People sign up for our meditation app, use it twice, and never open it again. How do we get them coming back on their own?", "should_trigger": true},
+  {"query": "Design a streak and reward system for our language-learning app so that learners return daily.", "should_trigger": true},
+  {"query": "Is it okay to send three push notifications a day to bring users back? Where's the line between engaging and manipulative?", "should_trigger": true},
+  {"query": "Our B2B dashboard has high signups but nobody builds a routine around it. What would make checking it a reflex?", "should_trigger": true},
+  {"query": "Here's our event data for the last 6 months. Build cohort retention tables and tell me where the funnel leaks.", "should_trigger": false, "expected_skill": "data-analysis-product-cohorts"},
+  {"query": "Write a landing page headline that uses scarcity and social proof to push sign-ups.", "should_trigger": false, "expected_skill": "marketing-campaign-psychology"}
+]

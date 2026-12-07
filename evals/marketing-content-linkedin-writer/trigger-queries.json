@@ -1,0 +1,8 @@
+[
+  {"query": "I need a LinkedIn post about why I left my VP role to start a company. Personal but professional.", "should_trigger": true},
+  {"query": "Turn these three lessons from scaling my agency into a LinkedIn post people will save.", "should_trigger": true},
+  {"query": "I'm a CFO who has never posted. Help me write something that builds credibility with industry peers.", "should_trigger": true},
+  {"query": "Draft a post announcing our Series A that doesn't read like a press release.", "should_trigger": true},
+  {"query": "Write an X thread on the same topic, punchy and tweet-sized.", "should_trigger": false, "expected_skill": "marketing-content-x-thread-builder"},
+  {"query": "Edit my LinkedIn post to remove the AI-sounding phrases.", "should_trigger": false, "expected_skill": "content-copy-clear-writing"}
+]

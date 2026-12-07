@@ -1,0 +1,8 @@
+[
+  {"query": "I've posted about 40 times on LinkedIn and my video posts seem to get way more impressions than text. Is that real or am I fooling myself?", "should_trigger": true},
+  {"query": "My reach fell off a cliff in mid-March and I changed nothing. Here's my analytics export, what happened?", "should_trigger": true},
+  {"query": "If I can only post three times a week, how many posts do I need before I can tell whether carousels beat text posts?", "should_trigger": true},
+  {"query": "Here's my Instagram insights CSV. Which format and posting day actually work best for me?", "should_trigger": true},
+  {"query": "Write five LinkedIn posts announcing our new pricing, founder voice, one with a story.", "should_trigger": false, "expected_skill": "marketing-content-linkedin-writer"},
+  {"query": "Is the lift in our checkout A/B test significant? Control had 4,812 visitors and 311 conversions, variant 4,790 and 352.", "should_trigger": false, "expected_skill": "data-analysis-statistical-methods"}
+]

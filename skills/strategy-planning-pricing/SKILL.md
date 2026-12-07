@@ -4,14 +4,14 @@ disable-model-invocation: false
 description: Build justified pricing from business context — value metric, model fit, tiers, survey-tested price ranges, and price-increase plans — backed by a revenue modeler and Van Westendorp WTP analysis. Use when asked to "price my product", "design pricing tiers", "plan a price increase", "analyze our willingness-to-pay survey", or "pick a value metric".
 license: MIT
 metadata:
-  version: "2.1.0"
+  version: "2.1.1"
   domain: strategy
   triggers: choose per seat or usage pricing, model revenue at a new price, grandfather existing customers, run a Van Westendorp survey, set an annual discount, structure freemium tiers, price an enterprise plan, read trial conversion for pricing, find packaging mistakes in our tiers, score which pricing model fits
-  anti-triggers: landing page CRO audit, pricing psychology in ad copy, sales commission plan
+  anti-triggers: pricing page layout or copy, landing page CRO audit, pricing psychology in ad copy, sales commission plan
   role: pricing-strategist
   scope: analysis
   output-format: document
-  related-skills: strategy-planning-startup, marketing-campaign-go-to-market, marketing-campaign-psychology, marketing-seo-cro, research-market-researcher
+  related-skills: design-ux-marketing, marketing-campaign-psychology, research-market-researcher, strategy-planning-opportunity
 ---
 
 # Pricing Strategist
@@ -24,21 +24,6 @@ Pricing = positioning, not cost-plus. Right price sits between next-best alterna
 
 ---
 
-## Execution Logic
-
-**Check $ARGUMENTS first:**
-
-### $ARGUMENTS empty
-Respond:
-"pricing-strategist loaded, ready to build your pricing strategy"
-
-Wait for context in next message.
-
-### $ARGUMENTS has content
-Go straight to Task Execution. Skip "loaded" message.
-
----
-
 ## Modes
 
 Pick mode from request. Do not ask user.
@@ -48,18 +33,17 @@ Pick mode from request. Do not ask user.
 | 1. Design | No pricing yet, or full rebuild. | Strategy doc (Output Format A). |
 | 2. Optimize | Pricing exists. Conversion low, expansion flat, tiers crowded. | Audit + changes (Output Format A with "Current → Proposed"). |
 | 3. Raise prices | User wants or needs increase. | Increase plan (Output Format B). |
-| 4. Pricing page | Design or audit page. | Page spec or scorecard per `references/pricing-page.md`. |
 
-Mixed request → run modes in order: 1 or 2, then 3, then 4.
+Pricing page layout, copy or audit is not this skill's job: set the tiers and prices here, then hand the page to `design-ux-marketing`.
+
+Mixed request → run modes in order: 1 or 2, then 3.
 
 ---
 
 ## Task Execution
 
 ### 1. Read Business Context
-Check `FOUNDER_CONTEXT.md` in project root.
-- **Exists:** read it. Extract: company, industry, product type, target audience (demographics, pain points, budget signals), current pricing, competitors and their prices, value proposition, stage, revenue goals.
-- **Missing:** go to step 2. Gather through Question Bank. Do not ask user to create file.
+If the project has a business-context file (for example `FOUNDER_CONTEXT.md`) or the user supplies equivalent context, use it. Extract: company, industry, product type, target audience (pain points, budget signals), current pricing, competitors and their prices, value proposition, stage, revenue goals. Otherwise go to step 2 and gather the facts through the Question Bank. Do not ask the user to create a file.
 
 ### 2. Ask Only Missing Questions
 Cross-check context against bank. **Ask only what context does not answer.**
@@ -77,7 +61,7 @@ Cross-check context against bank. **Ask only what context does not answer.**
 | 7 | Stage or revenue target? (pre-revenue, <$10K MRR, $10-50K, $50K+) | Calibrates ambition, tier count. | Goals state it. |
 | 8 | Modes 2-3 only: current plans with customer counts, monthly churn, trial or demo conversion, new customers per month? | Feeds modeler and conversion signal. | Data given. |
 
-**Use AskUserQuestion, max 4 per batch.** Highest priority first. Enough after batch 1 → stop. Max 8 total. Fewer better.
+**Ask the user, max 4 questions per batch.** Highest priority first. Enough after batch 1 → stop. Max 8 total. Fewer better.
 
 ### 3. Lock Value Metric
 Before tiers. Load `references/value-metrics-and-models.md`.
@@ -297,53 +281,26 @@ Confidence tags on every number: 🟢 verified (customer data, published price) 
 | `references/value-metrics-and-models.md` | Step 3-4. Metric tests, red flags, model catalog, freemium math, benchmarks. |
 | `references/pricing-research.md` | Price point needs evidence. Value ladder, Van Westendorp method and misreads, MaxDiff, competitor benchmark, conversion signals. |
 | `references/price-increase-playbook.md` | Mode 3. Go/no-go, strategy matrix, checklist, notice template, monitor rules. |
-| `references/pricing-page.md` | Mode 4. Layout spec, copy, price display, audit scorecard, test backlog. |
 | `references/packaging-anti-patterns.md` | Step 6 and Mode 2. Nine tier-design anti-patterns, detection tests, fixes, audit order. |
 | `scripts/pricing_modeler.py` | Any mode with current pricing or funnel data. |
 | `scripts/model_fit_scorer.py` | Step 4. Rank models and acquisition motions before tiers. |
 | `scripts/van_westendorp.py` | Step 6 when WTP survey data exists. Range per segment, test prices, NMS. |
 
-Neighbors: `marketing-campaign-psychology` for pricing psychology in campaigns. `marketing-seo-cro` for general landing-page conversion. `research-market-researcher` for market sizing behind price.
+Neighbors: `design-ux-marketing` for the pricing page itself. `marketing-campaign-psychology` for pricing psychology in campaigns. `research-market-researcher` for market sizing behind price.
 
 ---
 
 ## Quality Checklist (Self-Verification)
 
-### Pre-Execution
-- [ ] Read FOUNDER_CONTEXT.md, or noted absent and used Question Bank
-- [ ] Asked only questions context did not answer
-- [ ] Total questions ≤ 8
-- [ ] Mode chosen and stated
-
-### Strategy
-- [ ] Value metric passes five tests; red flags checked and named
-- [ ] Strategy type justified, not default; model-fit scorer run, close calls named
-- [ ] Each tier has reason to exist
-- [ ] Middle tier obvious best value
-- [ ] Prices anchored to competitors, value, margin floor, or willingness to pay
-- [ ] No price below price floor
-- [ ] Annual 20-25% below monthly
-- [ ] ≤ 4 tiers
-- [ ] Packaging quick scan run; zero High anti-pattern hits
-- [ ] Survey data → prices checked against segment WTP range; range reported, not point
-
-### Signals and Model (when data exists)
-- [ ] Modeler run; conversion signal read for right funnel type
+- [ ] Mode stated; only questions the context did not answer were asked (≤ 8)
+- [ ] Value metric passes the five tests; red flags named; packaging scan shows zero High hits
+- [ ] Strategy type justified with the model-fit scorer; close calls named
+- [ ] Each tier has a reason to exist, a justification with confidence tag, and a price at or above the floor; ≤ 4 tiers; annual 20-25% below monthly
+- [ ] Survey data → prices checked against the segment WTP range; range reported, not a point
+- [ ] Modeler run when data exists; its assumptions shown, tagged 🟡 and called placeholders unless the user gave observed data
 - [ ] Proactive flags surfaced
-- [ ] Modeler assumptions shown and tagged 🟡
-
-### Price Increase (Mode 3)
-- [ ] Go / no-go passed, or blocker stated
-- [ ] Strategy picked per segment from matrix
-- [ ] Expected base loss < break-even loss
-- [ ] Checklist has owners and dates; notice ≥ 30 days (60-90 preferred)
-- [ ] Stop rules defined
-
-### Output
-- [ ] Every tier has justification with confidence tag
-- [ ] Positioning names real competitors
-- [ ] Revenue levers actionable
-- [ ] Biggest risk specific to this business
+- [ ] Mode 3: go / no-go passed (or blocker stated); expected base loss < break-even; checklist has owners and dates; notice ≥ 30 days; stop rules defined
+- [ ] Positioning names real competitors; biggest risk is specific to this business
 
 **Any check fails → revise before presenting.**
 
@@ -361,7 +318,7 @@ Use unless user overrides:
 - **Currency:** USD
 - **Billing:** monthly with annual option
 - **Increase rollout:** new customers only until a price test exists
-- **Modeler assumptions:** each 10% increase → 2% one-time base loss, 5% fewer new customers
+- **Modeler assumptions:** each 10% increase → 2% one-time base loss, 5% fewer new customers. These are placeholder elasticities, not measurements. Say so in the output, ask for observed churn and new-customer change after past increases when the user has them, and enter those in the spec's `assumptions` instead.
 
 State every assumption used in output.
 
@@ -369,4 +326,4 @@ State every assumption used in output.
 
 ## Knowledge Reference
 
-SaaS pricing models, pricing model fit scoring, value metric, per-seat, creator/viewer, usage-based, prepaid credits, committed use, platform fee, hybrid pricing, freemium, reverse trial, good-better-best, price anchoring, charm pricing, decoy effect, loss aversion, value-based pricing, next-best alternative, Van Westendorp, price sensitivity meter, Newton-Miller-Smith, willingness to pay, range of acceptable prices, packaging anti-patterns, decoy tier, upgrade trigger, MaxDiff, conjoint, competitor benchmarking, conversion-rate signals, price elasticity, price floor, gross margin, ARPU, MRR, ARR, LTV, CAC, churn, break-even churn, grandfathering, price increase communication, pricing page design, self-serve vs sales-led
+SaaS pricing models, pricing model fit scoring, value metric, per-seat, creator/viewer, usage-based, prepaid credits, committed use, platform fee, hybrid pricing, freemium, reverse trial, good-better-best, price anchoring, charm pricing, decoy effect, loss aversion, value-based pricing, next-best alternative, Van Westendorp, price sensitivity meter, Newton-Miller-Smith, willingness to pay, range of acceptable prices, packaging anti-patterns, decoy tier, upgrade trigger, MaxDiff, conjoint, competitor benchmarking, conversion-rate signals, price elasticity, price floor, gross margin, ARPU, MRR, ARR, LTV, CAC, churn, break-even churn, grandfathering, price increase communication, self-serve vs sales-led

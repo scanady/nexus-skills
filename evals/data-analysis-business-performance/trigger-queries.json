@@ -1,0 +1,8 @@
+[
+  {"query": "Here's our Q3 P&L against budget. Gross margin fell three points and nobody can say why. Walk me through what drove it.", "should_trigger": true},
+  {"query": "Is it worth hiring two more support reps? Cost them against the churn we'd avoid and show me a base, upside and downside case.", "should_trigger": true},
+  {"query": "Revenue is growing but cash is getting tighter and CAC payback keeps stretching. Can you work out what's going on in the economics of this business?", "should_trigger": true},
+  {"query": "Compare actual revenue to plan by region and split the gap into volume, price and mix effects.", "should_trigger": true},
+  {"query": "Write this week's operating readout for the leadership team with a status for every metric against its target.", "should_trigger": false, "expected_skill": "data-analysis-kpi-reporting"},
+  {"query": "Build a board brief using SCQ and an issue tree on whether we should enter the German market.", "should_trigger": false, "expected_skill": "strategy-frameworks-mckinsey-brief"}
+]

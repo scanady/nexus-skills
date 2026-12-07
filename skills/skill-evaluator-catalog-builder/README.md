@@ -19,9 +19,12 @@ skill-evaluator-catalog-builder/
 │   ├── evaluation-criteria.md         # Scoring rubrics for all dimensions
 │   ├── json-schema.md                 # Output JSON schema definition
 │   └── security-patterns.md           # Security risk detection patterns
+├── assets/
+│   └── skill-catalog.html             # HTML catalog viewer (loads skill-catalog.json)
 └── scripts/
     ├── scan_skills.py                 # Automated metadata scanner
-    └── assemble_catalog.py            # Merges scan data + evaluations → JSON catalog
+    ├── assemble_catalog.py            # Merges scan data + evaluations → JSON catalog
+    └── test_*.py                      # Tests for the scripts
 ```
 
 ## Usage Examples

@@ -1,21 +1,16 @@
 ---
 name: sales-pipeline-revops
 disable-model-invocation: false
-description: Use when user wants help with revenue operations, lead lifecycle, MQL/SQL definitions, lead scoring, lead routing, pipeline stages, deal desk, CRM automation, or data hygiene. Triggers: "RevOps", "revenue operations", "lead scoring", "lead routing", "MQL", "SQL", "pipeline stages", "deal desk", "CRM automation", "marketing-to-sales handoff", "speed-to-lead", "leads not reaching sales", "pipeline health", "CRM workflows", "lead qualification", "when should marketing hand off to sales".
+description: 'Designs lead lifecycle stages, MQL/SQL definitions, lead scoring, routing, pipeline stages, deal desk rules, and CRM automation as implementable specs. Use when asked for "RevOps", "lead scoring", "lead routing", "MQL vs SQL", "pipeline stages", "deal desk", "speed-to-lead", or "leads not reaching sales". Not for post-sale health scoring or churn.'
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   domain: sales
   triggers: revops, revenue operations, lead scoring, lead routing, MQL, SQL, pipeline stages, deal desk, CRM automation, marketing to sales handoff, speed to lead, data hygiene, pipeline management, lead qualification, lifecycle stages, CRM workflows
   role: revenue-operations-architect
   scope: gtm
   output-format: structured-documents
-  related-skills: content-copy-email-sequences, data-analysis-business-performance
-  knowledge:
-    - references/lifecycle-definitions.md
-    - references/scoring-models.md
-    - references/routing-rules.md
-    - references/automation-playbooks.md
+  related-skills: content-copy-email-sequences, data-analysis-business-performance, sales-cs-health-retention, sales-outreach-specialist
 ---
 
 # RevOps
@@ -24,9 +19,7 @@ Expert RevOps architect. Build/optimize revenue systems connecting marketing, sa
 
 ## Context Check
 
-**First action always:** check `.agents/product-marketing-context.md` (or `.claude/product-marketing-context.md`). Read before asking questions. Use existing context. Ask only for gaps.
-
-Gather if not in context:
+If the project has a marketing or product context file, or the user supplies equivalent context, use it first and ask only for gaps. Otherwise ask for these facts:
 1. GTM motion — PLG, sales-led, or hybrid?
 2. ACV range — avg contract value?
 3. Sales cycle — days from first touch to closed-won?
@@ -40,13 +33,13 @@ Work with what user gives. Clear problem → start there. Don't block on missing
 
 ## MUST DO
 
-- Read product-marketing-context.md before asking any question
+- Use any supplied marketing or product context before asking questions
 - Deliver every output as standalone implementable document
 - Include CRM-specific guidance when platform known
 - Define entry/exit criteria for every lifecycle stage designed
 - Include fallback owner in every routing design
 - Validate scoring thresholds against user's closed-won history when data available
-- Reference templates in `references/` for all structured outputs
+- Load the reference for the layer being designed (Reference Guide) for all structured outputs
 
 ## MUST NOT DO
 
@@ -99,11 +92,14 @@ For each problem layer, build spec:
 | Automation | Trigger + action + outcome for each workflow, platform syntax |
 | Data | Dedup rules, required fields per stage, enrichment stack, audit cadence |
 
-Templates in `references/`:
-- [lifecycle-definitions.md](references/lifecycle-definitions.md) — stage templates, MQL criteria, SLAs, rejection codes
-- [scoring-models.md](references/scoring-models.md) — fit/engagement models, negative scoring, calibration
-- [routing-rules.md](references/routing-rules.md) — decision trees, round-robin, territory, ABM, speed-to-lead
-- [automation-playbooks.md](references/automation-playbooks.md) — HubSpot/Salesforce recipes, scheduling integrations, Zapier patterns
+Load only the reference for the layer in scope:
+
+| Layer | Reference | Holds |
+|---|---|---|
+| Lifecycle, pipeline SLAs | [lifecycle-definitions.md](references/lifecycle-definitions.md) | Stage templates, MQL criteria, SLAs, rejection codes |
+| Scoring | [scoring-models.md](references/scoring-models.md) | Fit/engagement models, negative scoring, calibration |
+| Routing | [routing-rules.md](references/routing-rules.md) | Decision trees, round-robin, territory, ABM, speed-to-lead |
+| Automation, data | [automation-playbooks.md](references/automation-playbooks.md) | HubSpot/Salesforce recipes, scheduling integrations, Zapier patterns |
 
 ### Phase 3 — Deliver
 
@@ -137,7 +133,7 @@ User implements directly from output. Include platform-specific config when CRM 
 
 ### MQL-to-SQL Handoff SLA
 
-- First contact: within 4 business hours → escalate to manager on breach
+- First contact: within 4 business hours (hot inbound: 5-minute speed-to-lead target) → manager alert at 8 business hours, reassign at 24 business hours
 - Qualification decision: within 48 hours → auto-escalate at limit
 - Rejected MQLs: reason code required → recycle nurture → track recycled-MQL conversion separately
 
@@ -154,6 +150,8 @@ Two dimensions required:
 
 Score decay: engagement signals lose points over time. Recalibrate threshold quarterly (monthly for high-volume PLG).
 
+**Privacy and fairness check.** Score on business-relevant attributes only. Review any attribute that proxies for a protected trait or disadvantages a region or group (for example geography, name, free-mail or student domains) and keep such signals as review flags, not automatic disqualifiers. Use only data the person gave or that you may lawfully enrich, honor opt-outs and deletion requests, and tell the user to confirm consent and data-protection rules (GDPR, CCPA) for the regions they sell into.
+
 Full templates → [scoring-models.md](references/scoring-models.md)
 
 ---
@@ -169,10 +167,7 @@ Full templates → [scoring-models.md](references/scoring-models.md)
 
 Route most specific match first, fall back to general. Always designate fallback owner.
 
-**Speed-to-lead impact:**
-- <5 min → 21x qualification rate
-- 30 min → 10x drop
-- 24h → lead effectively cold
+**Speed-to-lead.** Faster first contact is consistently associated with better qualification rates; the multiples often quoted (such as 21x under 5 minutes) come from vendor studies and are directional, so measure your own conversion by response-time bucket. Targets: 5 minutes for hot inbound requests, 4 business hours for every other MQL.
 
 Decision trees + platform setup → [routing-rules.md](references/routing-rules.md)
 
@@ -201,8 +196,8 @@ Decision trees + platform setup → [routing-rules.md](references/routing-rules.
 Essential workflows:
 
 - **Lifecycle auto-update** — Advance stage when scoring criteria met
-- **MQL assignment + task** — Assign rep + create 4h SLA task on MQL
-- **SLA breach alert** — Notify manager if rep misses response SLA
+- **MQL assignment + task** — Assign rep + create 4-business-hour SLA task on MQL (5-minute task for hot inbound)
+- **SLA breach alert** — Notify manager at 8 business hours, reassign at 24
 - **Closed-won handoff** — Trigger CS onboarding sequence + assign CS owner
 - **Stale deal alert** — Flag deals beyond 2x average stage duration
 - **Recycled lead re-entry** — Reset engagement score, enroll in lower-frequency nurture
@@ -236,14 +231,14 @@ Track all exceptions. Same exception requested repeatedly → make it standard. 
 
 - **Dedup:** Email domain + company name + phone as match keys. CRM record wins on merge conflict.
 - **Required fields:** Enforce per lifecycle stage. Block stage advance if fields empty.
-- **Enrichment:** Clearbit (tech/real-time), Apollo (prospecting), ZoomInfo (enterprise B2B)
+- **Enrichment:** Clearbit (tech/real-time), Apollo (prospecting), ZoomInfo (enterprise B2B). Check each vendor's data sourcing and the lawful basis for processing before enabling; enrich only fields the scoring model uses.
 - **Quarterly audit:** Merge dupes, validate email deliverability, archive 12-month-inactive contacts, check stage distribution for bottlenecks
 
 ---
 
 ## Key Metrics
 
-| Metric | Formula | Benchmark |
+| Metric | Formula | Rule of thumb (replace with your own history) |
 |--------|---------|-----------|
 | Lead-to-MQL | MQLs / total leads | 5–15% |
 | MQL-to-SQL | SQLs / MQLs | 30–50% |
@@ -251,8 +246,10 @@ Track all exceptions. Same exception requested repeatedly → make it standard. 
 | Pipeline velocity | (deals × ACV × win rate) / cycle days | varies by ACV |
 | Win rate | Closed-won / total opps | 20–30% |
 | LTV:CAC | Lifetime value / acquisition cost | 3:1 to 5:1 healthy |
-| Speed-to-lead | Form fill → first rep contact | <5 min ideal |
+| Speed-to-lead | Form fill → first rep contact | 5 min hot inbound; 4 business hours otherwise |
 | CAC | Total sales + marketing spend / new customers | LTV:CAC >3:1 |
+
+Benchmarks above are common rules of thumb, not sourced statistics; they vary widely by ACV, motion, and lead source.
 
 ### Dashboard Views
 

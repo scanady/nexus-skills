@@ -20,15 +20,7 @@ Use when the skill already has a metadata block or when you are materially impro
 
 Choose the primary operating domain of the skill.
 
-Common values in this repo include:
-- `meta`
-- `quality`
-- `workflow`
-- `marketing`
-- `data-ml`
-- `api-architecture`
-- `infrastructure`
-- `backend`
+Use the top-level domain prefix from the governing taxonomy (see `agent-taxonomy.md`): `marketing`, `sales`, `content`, `design`, `engineering`, `devops`, `data`, `ai`, `agents`, `product`, `strategy`, `research`, `knowledge`, `project`, `people`, `ops`, `legal`, `finance`, `financial-analysis`, `productivity`. Skills about building or evaluating skills, personas, plugins, or catalogs use `agents`.
 
 Derive from:
 - subject matter of the workflow

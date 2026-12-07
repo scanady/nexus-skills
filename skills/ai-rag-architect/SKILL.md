@@ -1,16 +1,16 @@
 ---
 name: ai-rag-architect
 disable-model-invocation: false
-description: Design, evaluate, and optimize RAG systems including vector databases, chunking pipelines, retrieval strategies, and semantic search. Use when building or debugging knowledge-grounded AI applications, selecting embedding models, comparing vector stores, or improving retrieval quality.
+description: 'Design, evaluate, and optimize RAG systems: vector databases, chunking, embedding models, retrieval and reranking. Use for "which vector database should I use", "how should I chunk these PDFs", "my RAG answers miss obvious documents", "pick an embedding model", or measuring retrieval quality. Not for the product layer around an LLM feature (ai-product-specialist) or prompt writing (ai-prompt-engineer).'
 license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   domain: ai
   triggers: RAG, retrieval-augmented generation, vector search, embeddings, semantic search, vector database, document retrieval, knowledge base, context retrieval, similarity search
   role: architect
   scope: system-design
   output-format: architecture
-  related-skills: data-eng-database-optimizer
+  related-skills: data-eng-database-optimizer, ai-product-specialist, knowledge-context-curator
 ---
 
 # RAG Architect
@@ -60,7 +60,7 @@ Load detailed guidance based on context:
 - Store raw documents without preprocessing/cleaning
 - Use cosine similarity alone for complex domains
 - Deploy without testing on production-like data volume
-- Nexust to handle edge cases (empty results, malformed docs)
+- Forget to handle edge cases (empty results, malformed docs)
 - Couple embedding model tightly to application code
 
 ## Output Templates

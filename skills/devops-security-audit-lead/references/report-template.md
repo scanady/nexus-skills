@@ -145,7 +145,7 @@ const isValid =
 - Manual code review
 
 ### References
-- OWASP Top 10 2021
+- OWASP Top 10 2025
 - CWE Database
 - CVSS Calculator
 ```

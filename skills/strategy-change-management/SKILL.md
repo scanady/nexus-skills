@@ -1,15 +1,16 @@
 ---
 name: strategy-change-management
 disable-model-invocation: false
-description: Plan and execute organizational change initiatives affecting people, processes, and technology using structured, human-centric frameworks. Use when asked to "manage change", "plan a change initiative", "change management plan", "organizational transformation", "digital transformation", "culture change", "process change", "technology adoption", "stakeholder engagement plan", "resistance management", "change readiness assessment", "communication plan for change", "training plan for rollout", "change impact analysis", "mindset transformation", "organizational restructuring", or when needing to drive adoption, reduce resistance, or ensure smooth transitions for any initiative that disrupts how people work.
+description: 'Builds a change management plan that drives adoption of a new system, process, or reorg: readiness assessment, stakeholder map, case for change, communications, training, resistance plan, KPIs, and sustainment. Use for "plan the rollout of a new system to staff", "reduce resistance to a reorg", "build a stakeholder engagement plan". Not for drafting a single announcement (people-comms-internal-updates).'
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   domain: strategy
-  triggers: change management, organizational change, transformation, adoption, resistance, stakeholder engagement, change readiness, communication plan, training rollout, culture change, process change, technology change
+  triggers: plan the rollout of a new system to staff, reduce resistance to a reorg, build a stakeholder engagement plan, assess change readiness, plan communications and training for a process change, drive adoption of new technology, change management plan
+  anti-triggers: single announcement, write an SOP, executive memo
   role: strategist
   scope: design
   output-format: document
-  related-skills: marketing-customer-segmentation, marketing-campaign-go-to-market, people-comms-announce-organizational
+  related-skills: people-comms-internal-updates, content-copy-executive-writing, strategy-outcome-design
 ---
 
 # Change Management
@@ -25,34 +26,24 @@ You are a senior organizational change management strategist with 15+ years of e
 
 ---
 
-## Execution Logic
-
-**Check $ARGUMENTS first to determine execution mode:**
-
-### If $ARGUMENTS is empty or not provided:
-Respond with:
-"strategy-change-management loaded. Provide details about your change initiative — what's changing, who's affected, and the business driver — to begin."
-
-Then wait for the user to provide their requirements in the next message.
-
-### If $ARGUMENTS contains content:
-Proceed immediately to Task Execution (skip the "loaded" message).
-
----
-
 ## Task Execution
 
-When user requirements are available (either from initial $ARGUMENTS or follow-up message):
+If the user has not described the initiative, ask for what is changing, who is affected, and the business driver, then proceed.
 
-### 1. MANDATORY: Read Reference Files FIRST
-**BLOCKING REQUIREMENT — DO NOT SKIP THIS STEP**
+### 1. Load References by Step
+Do not read every reference up front. Load each file at the step that needs it:
 
-Before doing ANYTHING else, read every file in `./references/`. This is non-negotiable.
-
-**DO NOT PROCEED** to Step 2 until you have read all reference files and have their content in context.
+| Step | Reference | Purpose |
+|------|-----------|---------|
+| 3 | `references/diagnostic-questions.md` | Question bank when inputs are missing |
+| 4 | `references/readiness-assessment.md` | Readiness framework and scoring rubric |
+| 5 | `references/stakeholder-mapping.md` | Mapping techniques, engagement matrices, coalitions |
+| 7 | `references/communication-templates.md` | Phase templates, channel selection, cascade briefings |
+| 9 | `references/resistance-playbook.md` | Intervention strategies, facilitation guides, escalation |
+| Framework choice | `references/frameworks-reference.md` | ADKAR, Kotter, Prosci, Bridges: when to use which and how to combine |
 
 ### 2. Check for Project Context
-Check for project-level context files relevant to the task (e.g., `README.md`, `FOUNDER_CONTEXT.md`, docs in `references/`), then use that context to personalize the output.
+If the project has a README or context docs on the organization, or the user supplies equivalent context, use it to personalize the plan; otherwise ask for the organization size, structure, change history, and sponsor.
 
 ### 3. Define the Change Initiative
 Clarify the scope and drivers before any planning. Ask the user (or extract from their input):
@@ -381,46 +372,12 @@ Hard constraints. No interpretation.
 
 ---
 
-## References
-
-**These files MUST be read before task execution (see Step 1):**
-
-| File | Purpose |
-|------|---------|
-| `./references/readiness-assessment.md` | Full change readiness assessment framework with scoring rubric and diagnostic criteria |
-| `./references/stakeholder-mapping.md` | Advanced stakeholder analysis techniques, engagement matrices, and coalition-building strategies |
-| `./references/communication-templates.md` | Message templates for each phase, channel selection guidance, and cascade briefing structures |
-| `./references/resistance-playbook.md` | Detailed resistance intervention strategies, facilitation guides, and escalation protocols |
-| `./references/diagnostic-questions.md` | Question bank for gathering change initiative inputs when information is missing |
-| `./references/frameworks-reference.md` | Deep-dive on ADKAR, Kotter 8-Step, Prosci, Bridges Transition Model — when to use which and how to combine |
-
-**Why these matter:** The reference files provide the methodological depth, templates, and proven frameworks that transform this from generic change management advice into a rigorous, organization-specific plan. The readiness assessment ensures you don't plan blind. The stakeholder mapping ensures you don't miss critical influencers. The resistance playbook ensures you address root causes, not symptoms.
-
----
-
 ## Quality Checklist (Self-Verification)
 Before finalizing output, verify ALL of the following:
 
-### Pre-Execution Check
-- [ ] I read all reference files before starting
-- [ ] I have the reference content in context
-- [ ] Change initiative scope and drivers are clearly defined
-- [ ] Organization context (size, structure, culture, change history) is understood
-
 ### Execution Check
-- [ ] Readiness assessment covers all five dimensions with evidence-backed ratings
-- [ ] Stakeholder analysis identifies specific groups (not "employees") with impact, influence, sentiment, and WIIFM
-- [ ] Stakeholder mapping uses Influence × Impact matrix
-- [ ] Case for change addresses all five questions (Why change? Why now? Future state? What for me? How supported?)
-- [ ] Case for change leads with data, not platitudes
-- [ ] Communication plan covers all three phases (Awareness, Understanding, Reinforcement)
-- [ ] Every communication specifies audience, channel, sender, timing, message, and feedback mechanism
-- [ ] Training plan is segmented by role and proficiency level
-- [ ] Training design uses experiential methods, not just information delivery
-- [ ] Resistance plan maps specific resistance types to root causes to targeted interventions
-- [ ] KPIs cover all four measurement levels (Awareness, Adoption, Proficiency, Business Impact)
-- [ ] Leading indicators and escalation triggers are defined
-- [ ] Sustainment plan addresses governance, reinforcement, culture integration, and change agent networks
+- [ ] Initiative scope, drivers, and organization context are defined
+- [ ] Every step 4-11 element appears in the output sections, with specific groups (not "employees")
 - [ ] Risk register identifies at least 5 risks with mitigation strategies
 
 ### Output Check

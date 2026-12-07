@@ -1,11 +1,10 @@
 ---
 name: content-technical-project-docs
 disable-model-invocation: false
-description: Write the docs that turn a repository visitor into a user or contributor: a README that hooks a stranger and shows the project working, goal-based quickstart guides, a contributing guide, and a technical overview. Use when asked to "write a README", "make the README more engaging", "create quickstart guides", "write a contributing guide", or "write a technical overview".
+description: 'Write the docs that turn a repository visitor into a user or contributor: a README that hooks a stranger and shows the project working, goal-based quickstart guides, a contributing guide, and a technical overview. Use when asked to "write a README", "make the README more engaging", "create quickstart guides", "write a contributing guide", or "write a technical overview".'
 license: MIT
 metadata:
-  author: scanady
-  version: "1.4.1"
+  version: "1.4.2"
   domain: content
   triggers: improve project readme, fix readme first impression, add screenshots to readme, build onboarding docs, design getting started flow, document onboarding paths, onboard new contributors, generate getting started docs, refresh project docs
   role: technical-documentation-architect

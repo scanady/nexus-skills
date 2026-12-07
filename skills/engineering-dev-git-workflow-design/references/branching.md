@@ -18,6 +18,7 @@ main (protected, always deployable)
 - Open Pull Request when ready for review
 - After approval and CI passes, merge to `main`
 - Deploy immediately after merge
+- Prefer squash merge so each PR lands as one commit on the default branch (this matches the squash-only rule `engineering-github-repo-standards` enforces). Substitute `master` or your repo's default branch name for `main` where it differs.
 
 ## Trunk-Based Development (High-Velocity Teams)
 

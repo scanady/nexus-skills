@@ -1,21 +1,17 @@
 {
   "skills": [
-    "content-narrative-story-brief",
+    "content-story-brief",
     "strategy-change-management",
     "strategy-critical-reasoning",
-    "strategy-decision",
     "strategy-decision-council",
-    "strategy-decision-documenter",
     "strategy-decision-interrogator",
+    "strategy-decision-unstuck",
     "strategy-exec-presentation-designer",
     "strategy-frameworks-mckinsey-brief",
     "strategy-innovation-catalyst",
     "strategy-outcome-design",
     "strategy-planning-opportunity",
     "strategy-planning-pricing",
-    "strategy-planning-startup",
-    "strategy-tech-exec-briefing",
-    "strategy-tech-roadmap-narrator",
-    "strategy-tech-vision-builder"
+    "strategy-tech-exec-narrative"
   ]
 }

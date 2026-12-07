@@ -1,0 +1,8 @@
+[
+  {"query": "From now on talk to me like a cave dweller who only says the important words. Keep every technical detail exact though.", "should_trigger": true},
+  {"query": "I'm paying per token and your replies are way too chatty. For the rest of this session cut the pleasantries and filler, but don't lose accuracy.", "should_trigger": true},
+  {"query": "Can you stop with the 'Sure! Happy to help' stuff and just give me stripped-down fragments from here on?", "should_trigger": true},
+  {"query": "Switch to the lightest version of that terse style: full sentences are fine, I just want the fluff gone.", "should_trigger": true},
+  {"query": "Summarize this five-page report in three bullet points.", "should_trigger": false, "expected_skill": "none"},
+  {"query": "Rewrite this paragraph so it's tighter and sounds like a person wrote it. Keep all the facts.", "should_trigger": false, "expected_skill": "content-copy-clear-writing"}
+]

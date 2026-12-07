@@ -1,5 +1,6 @@
 {
   "skills": [
+    "agents-design-digital-twin",
     "agents-design-persona-creator",
     "agents-design-visual-identity",
     "agents-skill-plugin-builder",
@@ -8,7 +9,6 @@
     "engineering-doc-agents-md-curator",
     "knowledge-context-curator",
     "knowledge-context-session-handover",
-    "knowledge-ops",
     "skill-architect",
     "skill-evaluator",
     "skill-evaluator-catalog-builder",

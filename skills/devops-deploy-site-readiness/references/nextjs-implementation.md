@@ -210,7 +210,7 @@ import { join } from "node:path";
 export const alt = "Example — tagline";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-// No `export const runtime = "edge"` — deprecated for metadata images in Next 16.
+// No `export const runtime = "edge"` — deprecated for metadata images in Next 16 (as of 2026-09).
 
 export default async function Image() {
   const font = await readFile(join(process.cwd(), "src/app/fonts/Display-Bold.ttf"));
@@ -341,6 +341,8 @@ export async function submitContact(_: unknown, form: FormData) {
 - Path redirects: `next.config.ts` `redirects()` with `permanent: true`; host-scoped ones via `has: [{ type: "host", value: "old.example.com" }]` when the old domain is attached to the same project.
 - Next 16 renamed `middleware.ts` → `proxy.ts`; prefer config redirects over proxy logic for anything static.
 
-## Other frameworks
+## Other frameworks (generic fallback)
+
+The templates above are Next.js-specific. On any other stack, do the same checks (checklist IDs) and set each item where that framework puts it:
 
 Astro (`@astrojs/sitemap`, `site` in `astro.config`, `<link rel=canonical>` from `Astro.url`), SvelteKit (`+layout.svelte` head, `hooks.server.ts` for headers), static hosts (`_headers`/`_redirects` on Netlify/Cloudflare Pages). The checks are identical; only the place you set them differs.

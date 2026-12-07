@@ -162,6 +162,25 @@ const SHARED_REFERENCES = {
   'narrative-craft.md': [
     'design-visual-video',
     'design-scroll-storytelling'
+  ],
+  'agent-taxonomy.md': [
+    'agents-skill-plugin-builder',
+    'agents-skill-spec-builder',
+    'skill-architect',
+    'skill-evaluator',
+    'skill-reinterpreter'
+  ],
+  'evaluation-criteria.md': [
+    'skill-evaluator-catalog-builder',
+    'skill-evaluator'
+  ],
+  'description-and-triggers.md': [
+    'skill-architect',
+    'skill-evaluator'
+  ],
+  'brief-engine.md': [
+    'research-ai-landscape-brief',
+    'research-dtc-insurance-market-intelligence'
   ]
 };
 

@@ -4,6 +4,8 @@ Intent decides the page type. A modifier gives a first guess; the live results p
 
 ## Intent classes
 
+These five classes are the canonical intent taxonomy for the SEO skills. `marketing-content-seo-article` applies them to one query's page; use the same class names when handing a query to it.
+
 | Class | The searcher wants | Typical page that wins |
 |---|---|---|
 | Informational | To learn, fix, or understand | Guide, how-to, explainer, definition, video |

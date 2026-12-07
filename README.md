@@ -24,7 +24,7 @@ Install any skill once and invoke it in your AI agent by name. Skills work with 
 
 ## Features & Capabilities
 
-- **142 production-ready skills** organized by domain: marketing, strategy, product, design, tech, and more
+- **151 production-ready skills** organized by domain: marketing, strategy, product, design, tech, and more
 - **Multi-platform support** — install to GitHub Copilot, Claude Code, or Codex
 - **Project or global scope** — install skills for a single project or system-wide
 - **CLI installer** — install, list, and upgrade skills from the command line
@@ -78,10 +78,9 @@ Skills are installed into an AI agent's skills directory (e.g., `.github/skills/
 │   └── validation/             # Repository validation scripts
 ├── skills/                     # Source skill registry
 │   ├── engineering-doc-agents-md-curator/
-│   ├── content-copy-humanizer/
 │   ├── engineering-quality-tdd/
 │   ├── product-spec-prd-generator/
-│   └── ...                     # 144 skills total
+│   └── ...                     # 151 skills total
 ├── plugin-packages/            # Plugin definitions (manifest + membership + optional MCP)
 │   ├── content/
 │   ├── data/
@@ -118,7 +117,7 @@ node bin/nxa.js install
 Install one skill for one agent:
 
 ```bash
-node bin/nxa.js install --skill content-copy-humanizer -a github-copilot
+node bin/nxa.js install --skill content-copy-clear-writing -a github-copilot
 ```
 
 Install to several agents at once:
@@ -148,14 +147,14 @@ node bin/nxa.js upgrade --global
 Refresh one installed skill:
 
 ```bash
-node bin/nxa.js upgrade --skill content-copy-humanizer
+node bin/nxa.js upgrade --skill content-copy-clear-writing
 ```
 
 See what is installed globally, and remove a skill:
 
 ```bash
 node bin/nxa.js list --installed --global --full
-node bin/nxa.js remove --skill content-copy-humanizer --global
+node bin/nxa.js remove --skill content-copy-clear-writing --global
 ```
 
 ### Without a clone
@@ -172,7 +171,7 @@ Inside this repo use `node bin/nxa.js`. Outside it use `npx nxa`. The command co
 
 The CLI is strict, so a typo never turns into a large or partial install:
 
-- An unknown command, unknown option, or stray word is an error. `nxa install content-copy-humanizer` fails and tells you to use `--skill`.
+- An unknown command, unknown option, or stray word is an error. `nxa install content-copy-clear-writing` fails and tells you to use `--skill`.
 - An option that does not apply to the command is an error, for example `list --global`.
 - An option that needs a value and has none is an error, for example `--skill` at the end of the line.
 - An unknown skill, plugin, or agent stops the command before it writes anything.
@@ -303,7 +302,7 @@ These still work but are not in the built-in help: `--pack` for `--plugin`, `--r
 node bin/nxa.js list --full
 node bin/nxa.js list --count
 node bin/nxa.js install --plugin engineering,data -a claude-code
-node bin/nxa.js install -a github-copilot --skill content-copy-humanizer -p
+node bin/nxa.js install -a github-copilot --skill content-copy-clear-writing -p
 node bin/nxa.js upgrade --global --yes
 node bin/nxa.js upgrade -a claude-code --plugin marketing
 node bin/nxa.js install --source-url https://github.com/scanady/nexus-skills.git --source-ref main
@@ -405,7 +404,7 @@ Outputs:
 | Path | Source of truth | Committed? |
 |------|------|------|
 | `skill-catalog-scan.json` | `npm run scan` | no |
-| `skill-catalog.json` | `npm run catalog` (merges scan + `skill-catalog-evaluations.json` + `scripts/catalog/new-evaluations.json`) | yes |
+| `skill-catalog.json` | `npm run catalog` (merges the scan with the authored evaluations in `scripts/catalog/evaluations.json`) | yes |
 | `dist/plugins/<plugin>/` | `npm run build:plugins` (self-contained plugin bundles) | no |
 | `dist/skills/<skill>.zip` | `npm run build:skills` (one archive per source skill) | no |
 | `dist/plugins/manifest.json` | `npm run build:plugins` (machine-readable index of `plugin-packages/`) | no |

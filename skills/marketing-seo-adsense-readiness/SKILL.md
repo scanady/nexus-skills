@@ -5,7 +5,7 @@ description: 'Review a site or project against Google AdSense approval criteria 
 license: MIT
 metadata:
   author: scanady
-  version: "1.0.0"
+  version: "1.0.1"
   domain: marketing
   triggers: check AdSense eligibility, diagnose a site rejection, audit ad placement against policy, review a privacy policy for ads, plan an AdSense resubmission, fix a publisher policy violation, assess content for monetization, check Better Ads compliance
   role: analyst
@@ -83,7 +83,6 @@ Templates: `references/report-templates.md`.
 | Low value content red flags and the fix sequence | `references/low-value-content-signals.md` | Rejection for low value content, or thin-content findings |
 | Rejection reasons and resubmission checklist | `references/common-rejections.md` | The user supplies a rejection email or status |
 | Publisher policy categories and privacy rules | `references/policies.md` | A finding needs the exact policy |
-| Google's quality guidance for monetized sites | `references/quality-guidelines.md` | Content-value or navigation questions |
 | Better Ads Standards by device | `references/better-ads-standards.md` | Ad placement or intrusive-element findings |
 | ads.txt format and troubleshooting | `references/ads-txt-guide.md` | An ads.txt finding or fix |
 | Privacy policy disclosures and ad-section text | `references/privacy-policy-template.md` | A privacy finding or fix |

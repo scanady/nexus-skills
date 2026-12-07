@@ -1,0 +1,8 @@
+[
+  {"query": "Here's our CRM export of 12k customers. Find the natural groups and tell me which are worth going after.", "should_trigger": true},
+  {"query": "Who should we actually be selling to? We have SMB and enterprise accounts and churn looks very different between them.", "should_trigger": true},
+  {"query": "Describe the ideal customer for our payroll product based on our best 50 accounts: size, what triggers a purchase, what they object to.", "should_trigger": true},
+  {"query": "Score my customers by recency, frequency and spend and group them into campaign audiences.", "should_trigger": true},
+  {"query": "Plan a user research study with interviews so we can build personas.", "should_trigger": false, "expected_skill": "design-research-ux-researcher"},
+  {"query": "Size the market for our product with TAM, SAM and SOM, and plan the survey sample.", "should_trigger": false, "expected_skill": "research-market-researcher"}
+]

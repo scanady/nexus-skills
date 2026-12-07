@@ -1,4 +1,6 @@
-# Field Lessons
+# Field Lessons (Next.js on Vercel, with Resend for email)
+
+The examples below come from one stack. The failure patterns carry over to other hosts; the exact settings do not.
 
 Failure patterns observed across real production sites (Next.js on Vercel: a consultancy site, a data/reference product with ads, a consumer web app with auth/payments/email, a personal profile site, a coaching-firm site, a waitlist landing page). Use them to prioritize: each one recurred or cost real time.
 

@@ -7,7 +7,7 @@ Templates for three depth levels and three cadences. Choose based on user prefer
 ## Standard Format (Default) — Monthly Cadence
 
 ```markdown
-# 🛡️ DTC Life Insurance Landscape Brief
+# 🛡️ DTC Life Insurance Market Intelligence Brief
 
 **Period**: [Start Date] – [End Date] ([N]-day lookback)
 **Cadence**: [Weekly | Monthly | Quarterly]
@@ -112,7 +112,7 @@ Stories corroborated across 3+ independent sources — the strongest signals in 
 
 ## 💬 Consumer Sentiment Snapshot
 
-*What real buyers, applicants, and policyholders are saying on Reddit and social — this period.*
+*What real buyers, applicants, and policyholders are saying on Reddit and social — this period. Quote the text only: no usernames or personal details.*
 
 **Where consumers are expressing friction**:
 > "[Direct quote from top Reddit comment]" — r/LifeInsurance, [N] upvotes
@@ -170,11 +170,11 @@ Stories corroborated across 3+ independent sources — the strongest signals in 
 
 ---
 
-[STATS BLOCK — see SKILL.md for format]
+[STATS BLOCK — see SKILL.md, Stats block]
 
 ---
 
-[FOLLOW-UP INVITATION — see SKILL.md for format]
+[FOLLOW-UP INVITATION — see SKILL.md, follow-up invitation]
 ```
 
 ---

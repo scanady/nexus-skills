@@ -1,413 +1,199 @@
-# LinkedIn Post Library
+# LinkedIn Post Skeletons
 
-Proven viral LinkedIn posts organized by format type. Use these as templates and inspiration — study the structure, rhythm, hook, tone, and length, then adapt to any topic.
+One original skeleton per format. Study the structure, rhythm, hook, and length, then write the author's own post. Every `[slot]` is a fact only the author can supply (credential, number, result, name). Unknown → ask, or leave the slot. Never invent one.
 
-## How to Add New Posts
-
-1. Find the format section that matches your post
-2. Use the next sequential number after the last post in that section
-3. Paste the full post text exactly as it should appear on LinkedIn
-4. Separate with `---`
+Skeleton wording is deliberately plain. Do not reuse its phrases; reuse its shape.
 
 ---
 
 ## Lessons Learned
 
-### Post #1
+Shape: credential line → promise with a number → numbered items with 2-4 lines each → closing question.
 
-I run a 23-person software development agency.
+```
+I [credential: role, years, or team size].
 
-Here are 5 things I would never do again:
+Here are [odd number] things I would never do again:
 
-1️⃣ Start hiring only when it's urgent
+1️⃣ [Mistake as a short title]
 
-When your sales side starts popping off, it's too late to start searching for high quality engineers.
+[What happened, one line.]
+[Why it cost something, one line.]
+[What I do now, one line.]
 
-Most likely you'll end up with a bad hire.
+2️⃣ [Mistake as a short title]
 
-This is why we hire when it's low season.
+[Same three beats.]
 
-Be prepared.
+3️⃣ [Mistake as a short title]
 
-2️⃣ Lowering the price to win the deal
-
-While it might seem simple to just lower your price a little, it can bring more harm than good.
-
-People and their skills grow overtime.
-
-And after a while it's much harder to raise the price.
-
-3️⃣ Not using automation
-
-Automate everything that saves you time.
-
->Client onboarding
->Employee onboarding
->Auto sales responder
->Content distribution
-
-You'll wish you started sooner.
-
-4️⃣ Not firing fast enough
-
-We've kept people in our agency for way longer than we should.
-
-When there's no room for someone, cut them.
-
-It might seem brutal, but at the end that revenue could have been directed into growth.
-
-5️⃣ Not building a personal brand
-
-Key takeaway.
-
-If you're not building a personal brand as a founder, you are ALREADY behind.
-
-Start posting your journey online.
+[Same three beats.]
 
 —
 
-What's your number 1 takeaway from running your business?
+[One question tied to these mistakes, e.g. "Which one have you made?"]
+```
+
+Length: 800-1,500 characters. Note how each item changes direction (what happened, cost, fix) instead of restating the title.
 
 ---
 
 ## Actionable Blueprint
 
-### Post #2
+Shape: credibility hook → numbered steps with specific tools or numbers → arithmetic that makes the outcome concrete → push to act.
 
-I've built and scaled SaaS MVPs to $10,000,000 ARR.
+```
+I [achievement the author really has].
 
-If I had a working SaaS MVP right now, this is the exact blueprint I would follow to get it to $1k MRR:
+Here is the plan I would follow to [specific outcome]:
 
-1) Start Sharing in Public
+1) [Action verb] [specific thing]
 
-For the next 30 days, I would record myself showcasing the features I've added, or what I did to promote my SaaS and what results it brought in.
+[Tool, number, or frequency. One line on why.]
 
-This helps build trust and recognition early on.
+2) [Action verb] [specific thing]
 
-Post on X, LinkedIn and Instagram.
+[Tool, number, or frequency. One line on why.]
 
-2) Email Marketing
+3) [Action verb] [specific thing]
 
-Add an email sequence when a new customer:
-
-- Creates an account
-- Completes his first action
-- Doesn't log in for 3 days
-- Stays with you for 1 month
-
-Send out emails that:
-
-- Showcase how you use your platform
-- Push the user to upgrade to a higher plan
-- Get the user familiar with your most powerful feature
-- Showcase the ROI you're generating for that specific user
-
-3) Start Posting on Reddit
-
-Block out 1 hour of your day to scroll Reddit communities where your ICP is the most active in.
-
-Post questions or insights 2 times per week in these subreddits:
-
-r/SaaS
-r/startup
-r/indiebiz
-r/startups
-r/MicroSaaS
-r/SideProject
-r/Entrepreneur
-r/smallbusiness
-r/growmybusiness
-
-+ find the ones where your ICP is.
-
-4) Product Hunt Launch
-
-1 month before your PH launch, upvote the top 5 products and DM the founders saying you upvoted.
-
-Ask them if they'll support your launch next month.
-
-You'll build connections this way and a pretty good growth trajectory for your own launch day.
-
-When the time comes, post your product on Product Hunt.
-
-5) Give Out Lifetime Deals
-
-When you're just starting out feedback is more important than revenue.
-
-Give out lifetime deals to 20 people in return for a product feedback.
-
-This will help you understand your ICP in the best possible way.
-
-6) Send 30 DMs Daily
-
-Connect with 30 people daily on LinkedIn and X.
-
-Send a 1-sentence pitch about what you're building and if they'll be willing to try it out for free for 1 month.
-
-7) Launch an Affiliate Program
-
-Let others work for you by promoting your product.
-
-Keep in mind that your product is new, so it's not recognizable, meaning that you'll probably have to give out 40-50% in affiliate commissions.
-
-This can help you replace your sales agent and bring in customers while you sleep.
+[Tool, number, or frequency. One line on why.]
 
 —
 
-There are many more strategies that you can utilize, and I'm going to write about them, but this should be more than enough to acquire your first 50 users.
+[Simple math the reader can check: step result × step result = outcome.]
 
-50 * $25/mo = $1,250/mo
+[One line pushing the reader to do step 1 this week.]
+```
 
-Now this gives you a good starting point to move into SEO, ads, and influencer marketing.
-
-Give it a try.
+Length: 1,000-2,000 characters. Every step starts with a verb the reader can act on today.
 
 ---
 
 ## Personal Story
 
-### Post #3
+Shape: emotional opening → short-sentence tension → turning point → earned lesson → invitation to share.
 
-Recently a potential client chose another agency to work with and it broke my heart.
+```
+[A moment, stated plainly, with the feeling in it.]
 
-I was pissed off at first.
+[What I expected.]
 
-Perfect sales pitch.
+[What actually happened.]
 
-Tailor-made presentation.
+[Short line.]
 
-Every objection handled like a freakin' wolf of wall street.
+[Short line.]
 
-Then a follow up email came - "We really enjoyed the conversation and were impressed by the clarity and structure of your presentation."
+[The turning point: what I saw or realized.]
 
-"Nailed it", I thought.
-
-I still knew they were speaking to 2 other agencies, so we had to bring our A game.
-
-Radio silence followed.
-
-Then the "Unfortunately" email came.
-
-My heart sank.
-
-I immediately started searching for the agency they went with.
-
-And boy did I have something to see.
-
-A perfect case study.
-
-100% match with what they were trying to build.
-
-And I said, you know what, it's fair. They deserve it.
-
-What's crazy is that we could have done an amazing job on this software, however deep down, I can understand their decision as I make them the exact same way myself as well.
-
-I always start by looking at previous work.
-
-If it doesn't resonate, I have nothing else to look at.
-
-So it was a quick reality check for me and for the team at Nortik, to get back in the lab, and focus on top 3 industries we're proficient in.
-
-For now my picks are Marketing, Healthcare and Fintech.
-
-On to the next one.
+[The lesson, one or two lines, earned by the story above.]
 
 —
 
-💔 Do you have a "client heartbreak" story?
+[A question that invites the reader's own story.]
+```
 
-Share the story below!
+Length: 800-1,500 characters. Use real names, dates, and details from the author's story. Show the feeling through events; do not just name it.
 
 ---
 
 ## Strategy Breakdown
 
-### Post #4
+Shape: surprising result or claim → what the strategy is → numbered reasons it works with `↳` explanations → how to improve it.
 
-This is one of the coolest strategies I've seen in a while.
+```
+[A specific result or claim, with its source if it is not the author's own.]
 
-Have to give credit to Tom from Marketing Ideas for this one!
+The strategy: [one-sentence description].
 
-Apparently, putting a blurry background of your product on your signup page,
+Why it works:
 
-Can lead to a 52% increase in signups on average.
+1️⃣ [Reason]
 
-MyCase saw a whopping 94%!
+↳ [One-line explanation.]
 
-Why this works?
+2️⃣ [Reason]
 
-1️⃣ Curiosity trigger
+↳ [One-line explanation.]
 
-↳ Users feel like they're "almost there" and are curious to see what's behind the curtain.
+3️⃣ [Reason]
 
-2️⃣ Increased trust
+↳ [One-line explanation.]
 
-↳ Hints that something valuable and tangible lies underneath, it's not just a fancy landing page, but an actual product.
+How to make it stronger:
 
-3️⃣ Attention focus
+👉 [One practical next step.]
+```
 
-↳ A clear and detailed product UI might distract users from your main CTA, this fits in perfectly as your UI background.
-
-How to make this strategy more effective?
-
-👉 Add a video instead of an image.
-
-Interactivity is a huge performance booster.
-
-You're inducing FOMO that something is happening behind the signup wall.
-
-And you just need to complete this 1 simple step to unlock it.
-
----
-
-### Post #5
-
-Here's a SaaS UX hack that will increase your engagement rate.
-
-(works best in onboarding or checkouts)
-
-I call it the "visual tangible result".
-
-The goal is to present specific options or labels as tangible results in the real world.
-
-Ditch the dropdowns, selects and inputs.
-
-Replace them with groupings and sliders.
-
-This can be a great strategy to utilize in your multistep forms.
-
-Personally I never like it when I have to fill out a big form with a lot of inputs or dropdowns.
-
-With this strategy you're allowing your user to use your platform faster.
-
-Instead of 3 clicks, you're cutting down to only 1.
-
-All while making the experience much more engaging & unique.
-
-Tangible all the way!
+Length: 600-1,200 characters. Each reason is distinct. Credit the source of any stat.
 
 ---
 
 ## Case Study
 
-### Post #6
+Shape: counterintuitive fact about a named company → what they do differently → why it works → what most do instead → takeaway and question.
 
-Duolingo's push notifications have a 4x higher open rate than the industry average.
+```
+[Named company] [verifiable, counterintuitive fact, with source].
 
-And they break every "best practice" in the book.
+What they do differently: [one or two lines].
 
-They're guilt-trippy. Passive-aggressive. Weird.
+Why it works: [analysis in two or three short lines].
 
-"These reminders don't seem to be working. We'll stop sending them."
+What most [companies/teams] do instead: [contrast].
 
-That notification alone became a meme.
+The takeaway for your [business/product]: [one specific action].
 
-But here's the thing:
+[Question to the reader.]
+```
 
-It works because it sounds like a person, not a product.
-
-Most SaaS notifications read like they were written by a legal team.
-
-"You have 3 pending tasks awaiting your attention."
-
-Nobody talks like that.
-
-Duolingo talks like a friend who's slightly disappointed in you.
-
-And that emotional texture is why people screenshot their notifications and share them online for free.
-
-Your push notifications are free marketing real estate.
-
-However most companies waste it on robotic copy.
-
-The next time you skip something simple like notification copy, just remember that everything reflects on your brand.
-
-—
-
-🎯 Does your product sound like a human or a system notification?
-
-Be honest.
+Length: 600-1,200 characters. Use only facts you can source for a real company. Never write "Company X".
 
 ---
 
 ## Industry Hot Take
 
-### Post #7
+Shape: bold declaration → evidence built progressively → scenario that drives the point → quotable closer.
 
-We've officially entered an era of "fast-fashion" SaaS products.
+```
+[A clear claim about a trend. No hedging.]
 
-Anyone with a Lovable + Cursor subscription can now ship SaaS-es like there's no tomorrow.
+[Evidence or observation 1.]
 
-Even Sam Altman talked about this.
+[Evidence or observation 2.]
 
-So you know the topic is HOT right now. 🔥
+[A scenario that makes the claim concrete: "Picture [situation]."]
 
-Ok I'll say it: building a SaaS prototype isn't something that's considered hard anymore.
+[What follows from it.]
 
-All over my timeline I'm seeing 19-yo kids go from idea to a working prototype in 48 hours.
+—
 
-However the question stays: How do you trust those products?
+[One quotable line that sums up the take.]
+```
 
-Newsflash: You don't.
-
-You trust the founder.
-
-Trust is now more important than ever, and your personal brand is the only way to do it.
-
-Let's say you build & launch a SaaS.
-
-You do everything right.
-
-Clean codebase.
-
-Product Hunt launch.
-
-Landing that clearly explains the benefit.
-
-And…crickets.
-
-Now what about if Alex Hormozi launched the exact same thing?
-
-See what I'm talking about?
-
-The game has changed.
-
-It's not about who can build it.
-
-It's about who can distribute it.
-
-SaaS is easier to start than ever.
-
-But building something worth sticking around still takes taste, depth, and time.
-
-And your biggest leverage is becoming known in your circle for a problem that's worth solving.
-
-Or as I like to say:
-
-Trust the founder = trust the SaaS.
+Length: 800-1,500 characters. Challenge ideas and patterns, not individuals. The closer should stand alone.
 
 ---
 
 ## Quick Hack
 
-### Post #8
+Shape: signal → before → after → two or three reasons → push to test.
 
-Quick hack to optimize your pricing page.
+```
+Quick hack to [outcome].
 
-Instead of Basic / Pro / Enterprise,
+Instead of [what people usually do],
 
-Show cards like:
+Try [what to do instead].
 
-👉 Personal
-👉 For Startups (1-10)
-👉 For Scaleups (10-50)
+Why it works:
 
-Why this works?
+✅ [Reason]
+✅ [Reason]
+✅ [Reason]
 
-✅ Removes the guesswork around what "Pro" means.
-✅ Helps you get familiar with the tier you belong to instantly.
-✅ Shortens the buy-in process, resulting in increased opt-ins.
+[One line inviting the reader to try it this week.]
+```
 
-You can literally go & A/B test it right now.
-
-Let me know the results!
+Length: 300-600 characters. The shortest format. Brevity is the point.

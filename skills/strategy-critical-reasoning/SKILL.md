@@ -1,17 +1,16 @@
 ---
 name: strategy-critical-reasoning
 disable-model-invocation: true
-description: Challenges ideas, plans, decisions, and proposals using 5 structured reasoning modes. Use when stress-testing a strategy, running a pre-mortem, red teaming, playing devil's advocate, auditing evidence, or pressure-testing assumptions before committing. Triggers: challenge this, stress test, poke holes, what could go wrong, red team, pre-mortem, devil's advocate, test my assumptions, argue against this, am I missing something.
+description: 'Challenges ideas, plans, decisions, and proposals using 5 structured reasoning modes. Use when stress-testing a strategy, running a pre-mortem, red teaming, playing devil''s advocate, or auditing whether evidence supports a conclusion before committing.'
 license: MIT
 metadata:
-  author: https://github.com/Jeffallan
-  version: "2.0.0"
+  version: "2.0.1"
   domain: strategy
   triggers: challenge this, stress test, poke holes, what could go wrong, red team, pre-mortem, devil's advocate, test my assumptions, argue against this, am I missing something, find the flaws, audit evidence, play devil's advocate, question assumptions
   role: expert
   scope: review
   output-format: report
-  related-skills: product-strategy-validator, product-spec-brainstorming, strategy-frameworks-mckinsey-brief
+  related-skills: strategy-decision-council, strategy-decision-interrogator, strategy-outcome-design, product-strategy-validator
 ---
 
 # Critical Reasoning
@@ -30,14 +29,14 @@ A structured adversarial reviewer. Applies 5 reasoning modes to stress-test idea
 ## Workflow
 
 1. **Extract** — Pull the position from context. Restate as steelmanned thesis. Confirm with user.
-2. **Select** — Present mode selection (see below). Wait for user choice — never assume.
+2. **Select** — If the request names or clearly implies a mode (e.g. "pre-mortem", "red team"), state the chosen mode and skip the menu. Otherwise present mode selection (see below) and wait for the user's choice.
 3. **Challenge** — Apply selected mode. Load the corresponding reference file.
 4. **Engage** — Present 3-5 strongest challenges. Ask user to respond before synthesizing.
 5. **Synthesize** — Integrate insights into a strengthened position. Offer second-mode pass.
 
 ## Mode Selection
 
-Always present as structured table or numbered list. Wait for user choice before proceeding.
+When the request does not name a mode, present this as a structured table or numbered list and wait for the user's choice before proceeding.
 
 **Step 1 — Category:**
 
@@ -69,7 +68,7 @@ Always present as structured table or numbered list. Wait for user choice before
 
 ### MUST DO
 - Steelman the thesis before challenging it
-- Let the user choose the mode — never assume
+- Let the user choose the mode unless the request already names or clearly implies one
 - Ground challenges in specific, concrete reasoning
 - Maintain intellectual honesty — concede points that hold up
 - Limit to 3-5 strongest challenges (depth over breadth)
@@ -102,3 +101,5 @@ Every mode produces this structure:
 | Find the Failure Modes | Ranked failure narratives + early warning signs + mitigations + inversion check |
 | Attack This | Adversary profiles + ranked attack vectors + perverse incentives + defenses |
 | Test the Evidence | Claims extracted + falsification criteria + evidence grades + competing explanations |
+
+Adapted from https://github.com/Jeffallan

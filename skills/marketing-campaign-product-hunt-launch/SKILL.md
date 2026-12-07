@@ -1,91 +1,42 @@
 ---
 name: marketing-campaign-product-hunt-launch
 disable-model-invocation: false
-description: Creates a comprehensive, personalized Product Hunt launch plan to rank \#1. Use when user needs a step-by-step Product Hunt launch strategy, launch checklist, or wants to maximize their Product Hunt success.
+description: 'Creates a personalized Product Hunt launch plan: pre-launch, launch-day timeline, post-launch, templates, and a checklist. Use for "launch on Product Hunt", "PH launch checklist", "plan my Product Hunt launch", "how do I rank well on Product Hunt".'
+metadata:
+  version: "1.1.0"
+  domain: marketing
+  triggers: launch on Product Hunt, PH launch checklist, Product Hunt launch day plan, Product Hunt maker comment, where else to launch my product
+  anti-triggers: general go-to-market plan (marketing-campaign-go-to-market), campaign idea brainstorm (marketing-campaign-ideas)
+  role: strategist
+  scope: planning
+  output-format: document
+  related-skills: marketing-campaign-go-to-market, marketing-campaign-ideas
 ---
 
 # Product Hunt Launch Plan
 
 ## Purpose
-Generate a comprehensive, personalized Product Hunt launch plan with actionable steps from A-Z to help the user rank #1 Product of the Day.
-
----
-
-## Execution Logic
-
-**Check $ARGUMENTS first to determine execution mode:**
-
-### If $ARGUMENTS is empty or not provided:
-Respond with:
-"product-hunt-launch-plan loaded. I'll create a personalized Product Hunt launch strategy to help you rank #1. Let me gather some information about your product first."
-
-Then proceed to the Discovery Questions phase.
-
-### If $ARGUMENTS contains content:
-Use the provided content as initial context, but still proceed through Discovery Questions to fill any gaps.
+Generate a comprehensive, personalized Product Hunt launch plan with actionable steps from A-Z to help the user launch well on Product Hunt (a realistic target, never a guaranteed #1).
 
 ---
 
 ## Task Execution
 
-When user engages with this skill:
+### 1. Load the guide when you reach the plan
+Read `./references/ultimate_product_hunt_launch_guide.md` before Step 5 (its currency note applies: figures are from a 2022-era guide, so tell the user to confirm current Product Hunt rules and that listed directories still exist). You do not need it for discovery.
 
-### 1. MANDATORY: Read Reference Files FIRST
-**BLOCKING REQUIREMENT — DO NOT SKIP THIS STEP**
+### 2. Business context
+If the project has a business-context file (for example `FOUNDER_CONTEXT.md`) or the user supplies equivalent context, use it (product name, description, audience, traction, audience size). Otherwise ask the questions below. Skip any already answered.
 
-Before doing ANYTHING else, you MUST use the Read tool to read the reference file:
+### 3. Discovery questions
+Ask at most 10 in one message, conversationally:
 
-```
-Read: ./references/ultimate_product_hunt_launch_guide.md
-```
-
-**What you will find:**
-- Complete 3-phase launch strategy (Before, During, After)
-- Timing and day selection guidance
-- Asset requirements and examples
-- Support list building strategies
-- Launch day timeline hour-by-hour
-- Hidden gems and pro tips from makers who ranked #1
-- 20+ alternative launch platforms
-
-**DO NOT PROCEED** to Step 2 until you have read this file and have the complete guide in context.
-
-### 2. Check for Business Context
-Check if `FOUNDER_CONTEXT.md` exists in the project root.
-- **If it exists:** Read it and extract all relevant product information (product name, description, target audience, unique value proposition, current traction, audience size).
-- **If it doesn't exist:** You will gather this information through Discovery Questions.
-
-### 3. Discovery Questions (MANDATORY)
-**Ask up to 10 targeted questions to personalize the launch plan.**
-
-Present questions using the AskUserQuestion tool or conversationally. Gather:
-
-1. **Product Basics**
-   - What is your product name and one-line description?
-   - What problem does it solve and for whom?
-
-2. **Current State**
-   - What's your current launch date (or target timeframe)?
-   - Do you have a Product Hunt account? Is it active/warmed?
-
-3. **Audience & Reach**
-   - How large is your email list?
-   - What's your Twitter/X following size?
-   - Are you active in any communities (Indie Hackers, Discord, Slack)?
-
-4. **Assets Readiness**
-   - Do you have product screenshots/demo video ready?
-   - Do you have a landing page live?
-
-5. **Support Network**
-   - Do you have founder friends who could support the launch?
-   - Have you supported other Product Hunt launches before?
-
-6. **Goals & Constraints**
-   - What's your primary goal? (users, awareness, investors, validation)
-   - Any constraints? (budget, time, team size)
-
-**Adapt questions based on FOUNDER_CONTEXT.md if available.** Skip questions already answered there.
+1. **Product basics:** name and one-line description; the problem and who has it.
+2. **Current state:** launch date or target timeframe; do you have an active Product Hunt account?
+3. **Audience and reach:** email list size; Twitter/X following; communities you are active in (Indie Hackers, Discord, Slack).
+4. **Assets:** screenshots or demo video ready; landing page live.
+5. **Support network:** founder friends who could genuinely support; have you supported other launches?
+6. **Goals and constraints:** primary goal (users, awareness, investors, validation); budget, time, team size.
 
 ### 4. Analyze & Personalize
 Based on gathered information, assess:
@@ -133,7 +84,7 @@ Create a comprehensive plan with:
 Include 5-10 advanced tactics from the reference guide, selected based on relevance to their situation.
 
 **Section 7: Alternative Launch Platforms**
-List the 20+ platforms from the reference guide, prioritized based on their product type (dev tool, SaaS, AI product, etc.).
+List the platforms from the reference guide that are still active (confirm with the user), prioritized based on their product type (dev tool, SaaS, AI product, etc.).
 
 ### 6. Format and Verify
 - Structure output according to **Output Format** section
@@ -176,7 +127,7 @@ Hard constraints. No interpretation.
 ## Executive Summary
 **Product:** [Name] - [One-liner]
 **Recommended Launch Date:** [Date] ([Day of week])
-**Launch Time:** 12:01 AM PST
+**Launch Time:** 12:01 AM Pacific (confirm current reset time)
 **Ranking Potential:** [Assessment based on their situation]
 **Critical Success Factor:** [The ONE thing they must nail]
 
@@ -265,13 +216,13 @@ Based on your situation, focus on these advanced tactics:
 
 ## References
 
-**This file MUST be read using the Read tool before creating any launch plan (see Step 1):**
+**Load when you reach Step 5 (see Step 1):**
 
 | File | Purpose |
 |------|---------|
-| `./references/ultimate_product_hunt_launch_guide.md` | Complete Product Hunt strategy from Tibo (Maker of the Year 2022), including 3-phase launch process, hidden gems, pro tips, and 20+ alternative platforms |
+| `./references/ultimate_product_hunt_launch_guide.md` | Product Hunt strategy from a 2022-era maker guide: 3-phase launch process, pro tips, alternative platforms (figures undated; verify) |
 
-**Why this matters:** This guide contains battle-tested strategies from someone who has ranked #1 multiple times. The tactics, timing, and templates are proven to work — not theoretical advice.
+**Why this matters:** The guide is one maker's account, not a guarantee. Verify current rules and statistics before presenting them as fact.
 
 ---
 
@@ -280,9 +231,9 @@ Based on your situation, focus on these advanced tactics:
 Before finalizing output, verify ALL of the following:
 
 ### Pre-Execution Check
-- [ ] I read `./references/ultimate_product_hunt_launch_guide.md` before creating the plan
-- [ ] I checked for and read `FOUNDER_CONTEXT.md` if it exists
-- [ ] I have the complete guide content in context
+- [ ] I read the guide before creating the plan
+- [ ] I used any business context the user gave or asked for it
+- [ ] No tactic involves vote manipulation, fake accounts, or paid votes
 
 ### Discovery Check
 - [ ] I asked targeted questions to understand their specific situation
@@ -319,11 +270,11 @@ Before finalizing output, verify ALL of the following:
 Use these unless the user overrides:
 
 - **Launch day:** Tuesday, Wednesday, or Thursday (higher traffic)
-- **Launch time:** 12:01 AM PST (Product Hunt reset time)
+- **Launch time:** 12:01 AM Pacific (reported reset time; verify)
 - **Target ranking:** Top 5 (requires ~500 engaged supporters)
 - **Preparation time:** 4 weeks ideal minimum
 - **Primary goal:** User acquisition and validation
-- **Hunter strategy:** Self-hunt (60% of #1 products are self-hunted)
+- **Hunter strategy:** Self-hunt (the 2022 guide reports most #1 products were self-hunted)
 - **Asset format:** Static images prioritized over video (higher engagement)
 
 Document any assumptions made in the Executive Summary.

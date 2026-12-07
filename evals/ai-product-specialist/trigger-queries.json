@@ -1,0 +1,10 @@
+[
+  {"query": "We're adding an AI assistant to our SaaS dashboard. What do we need beyond the API call so it doesn't embarrass us in production?", "should_trigger": true},
+  {"query": "Review our plan for a customer-facing summarization feature: what happens on timeouts, provider outages, and made-up claims?", "should_trigger": true},
+  {"query": "How should the UI show confidence and sources for AI answers so users trust them without over-trusting?", "should_trigger": true},
+  {"query": "Our LLM bill tripled after launch. How do we bring cost per request under control without hurting quality?", "should_trigger": true},
+  {"query": "What eval gates should block a prompt or model change from shipping on our AI feature?", "should_trigger": true},
+  {"query": "Which vector database should we use for 5M documents, and how should we chunk the PDFs?", "should_trigger": false, "expected_skill": "ai-rag-architect"},
+  {"query": "Write the system prompt for our support bot and a test set to evaluate it.", "should_trigger": false, "expected_skill": "ai-prompt-engineer"},
+  {"query": "Fine-tune Llama on our support tickets with LoRA.", "should_trigger": false, "expected_skill": "ai-model-post-training-expert"}
+]

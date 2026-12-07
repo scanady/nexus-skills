@@ -17,12 +17,14 @@
     Git repository for common skills.
 .PARAMETER SkillsSourceRef
     Git branch, tag, or commit for common skills.
-.PARAMETER SkipSharedStandards
-    Do not apply the shared engineering standards (.github/instructions files and AGENTS.md).
+.PARAMETER ApplySharedStandards
+    Opt in: fetch shared standards from StandardsSourceUrl and run its sync script. The script is shown first and runs only after ConfirmSyncScriptSha256 matches it.
 .PARAMETER StandardsSourceUrl
-    Git repository holding the shared standards and the sync script.
+    Git repository you supply that holds the shared standards and the sync script. No default.
 .PARAMETER StandardsSourceRef
-    Git branch, tag, or commit for the shared standards.
+    Full 40-character commit SHA to fetch. Branches and tags are refused.
+.PARAMETER ConfirmSyncScriptSha256
+    SHA-256 of the sync script you reviewed. Without it the script is not run.
 .EXAMPLE
     .\repo-scaffold.ps1 -TargetPath C:\new-repo -ProjectName "my-project"
 .EXAMPLE
@@ -37,9 +39,10 @@ param(
     [switch]$SkipCommonSkills,
     [string]$SkillsSourceUrl = 'https://github.com/scanady/nexus-skills.git',
     [string]$SkillsSourceRef = 'main',
-    [switch]$SkipSharedStandards,
-    [string]$StandardsSourceUrl = 'https://github.com/scanady/ifoundry-development.git',
-    [string]$StandardsSourceRef = 'main'
+    [switch]$ApplySharedStandards,
+    [string]$StandardsSourceUrl = '',
+    [string]$StandardsSourceRef = '',
+    [string]$ConfirmSyncScriptSha256 = ''
 )
 
 $scriptDir = Split-Path $MyInvocation.MyCommand.Path -Parent
@@ -265,25 +268,37 @@ function Install-ClaudeSkillsLink {
     return $result
 }
 
+# Shared standards are opt-in. The sync script comes from a repository the user names, so it is
+# fetched at a pinned commit and run only after the user has reviewed it and passed its SHA-256
+# with -ConfirmSyncScriptSha256. Without that confirmation the script is shown, not run.
 function Install-SharedStandards {
     param(
         [string]$TargetPath,
         [string]$SourceUrl,
         [string]$SourceRef,
+        [string]$ConfirmSha256,
         [switch]$DryRun,
-        [switch]$Skip
+        [switch]$Apply
     )
 
-    if ($Skip) {
-        Write-Host '  -- Skip shared standards' -ForegroundColor Gray
+    if (-not $Apply) {
+        Write-Host '  -- Skip shared standards (opt in with -ApplySharedStandards)' -ForegroundColor Gray
         return @{ warnings = 0 }
     }
 
+    if ((-not $SourceUrl) -or (-not $SourceRef)) {
+        Write-Host '  !! -ApplySharedStandards needs -StandardsSourceUrl and -StandardsSourceRef (a full 40-character commit SHA)' -ForegroundColor Yellow
+        return @{ warnings = 1 }
+    }
+
+    if ($SourceRef -notmatch '^[0-9a-f]{40}$') {
+        Write-Host ('  !! -StandardsSourceRef must be a full 40-character commit SHA, not a branch or tag: {0}' -f $SourceRef) -ForegroundColor Yellow
+        return @{ warnings = 1 }
+    }
+
     if ($DryRun) {
-        Write-Host ('  >> Apply shared standards from {0}#{1}' -f $SourceUrl, $SourceRef) -ForegroundColor Cyan
-        Write-Host '     - .github/instructions/coding-principles.instructions.md' -ForegroundColor Cyan
-        Write-Host '     - .github/instructions/core-principles.instructions.md' -ForegroundColor Cyan
-        Write-Host '     - AGENTS.md' -ForegroundColor Cyan
+        Write-Host ('  >> Fetch shared standards from {0} at {1}' -f $SourceUrl, $SourceRef) -ForegroundColor Cyan
+        Write-Host '     - show scripts/sync-standards.ps1 and its SHA-256; run it only with -ConfirmSyncScriptSha256' -ForegroundColor Cyan
         return @{ warnings = 0 }
     }
 
@@ -293,19 +308,43 @@ function Install-SharedStandards {
     }
 
     $tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ([System.Guid]::NewGuid().ToString())
+    New-Item -ItemType Directory -Path $tempRoot -Force | Out-Null
 
     try {
-        & git clone --depth 1 --branch $SourceRef $SourceUrl $tempRoot *> $null
+        & git -C $tempRoot init -q *> $null
+        & git -C $tempRoot remote add origin $SourceUrl *> $null
+        & git -C $tempRoot fetch -q --depth 1 origin $SourceRef *> $null
         if ($LASTEXITCODE -ne 0) {
-            Write-Host ('  !! Failed to clone shared standards source: {0}#{1}' -f $SourceUrl, $SourceRef) -ForegroundColor Yellow
+            Write-Host ('  !! Failed to fetch shared standards source: {0} at {1}' -f $SourceUrl, $SourceRef) -ForegroundColor Yellow
+            return @{ warnings = 1 }
+        }
+        & git -C $tempRoot checkout -q FETCH_HEAD *> $null
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host ('  !! Failed to check out {0}' -f $SourceRef) -ForegroundColor Yellow
             return @{ warnings = 1 }
         }
 
-        # The standards repo owns the sync logic; run its script rather than reimplementing it here,
-        # so the two never drift.
         $syncScript = Join-Path $tempRoot 'scripts\sync-standards.ps1'
         if (-not (Test-Path $syncScript -PathType Leaf)) {
             Write-Host ('  !! Sync script missing in standards source: {0}' -f $syncScript) -ForegroundColor Yellow
+            return @{ warnings = 1 }
+        }
+
+        $actualSha = (Get-FileHash -Path $syncScript -Algorithm SHA256).Hash.ToLowerInvariant()
+
+        if (-not $ConfirmSha256) {
+            Write-Host ('  !! Not run: confirmation needed. This script from {0} at {1} would run on this machine.' -f $SourceUrl, $SourceRef) -ForegroundColor Yellow
+            Write-Host '     Script : scripts/sync-standards.ps1'
+            Write-Host ('     SHA-256: {0}' -f $actualSha)
+            Write-Host '     ---- script contents ----'
+            Get-Content -Path $syncScript | ForEach-Object { Write-Host $_ }
+            Write-Host '     ---- end of script ----'
+            Write-Host ('     After reviewing it, re-run with -ConfirmSyncScriptSha256 {0}' -f $actualSha)
+            return @{ warnings = 1 }
+        }
+
+        if ($ConfirmSha256.ToLowerInvariant() -ne $actualSha) {
+            Write-Host ('  !! Not run: -ConfirmSyncScriptSha256 does not match the fetched script ({0})' -f $actualSha) -ForegroundColor Yellow
             return @{ warnings = 1 }
         }
 
@@ -390,7 +429,7 @@ $warnings += $linkResult.warnings
 
 # Runs after the starter shell so the sync tool creates AGENTS.md with the shared preamble on
 # top of a directory that already has the .claude/CLAUDE.md shim pointing at it.
-$standardsResult = Install-SharedStandards -TargetPath $TargetPath -SourceUrl $StandardsSourceUrl -SourceRef $StandardsSourceRef -DryRun:$DryRun -Skip:$SkipSharedStandards
+$standardsResult = Install-SharedStandards -TargetPath $TargetPath -SourceUrl $StandardsSourceUrl -SourceRef $StandardsSourceRef -ConfirmSha256 $ConfirmSyncScriptSha256 -DryRun:$DryRun -Apply:$ApplySharedStandards
 $warnings += $standardsResult.warnings
 
 Write-Host ''

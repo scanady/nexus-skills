@@ -1,6 +1,8 @@
 # Viral Hook Patterns Reference
 
-This document contains 19 proven hook patterns with templates and examples. Use these as inspiration when generating hooks.
+This document contains 19 hook patterns with templates and examples. Use these as inspiration when generating hooks.
+
+> Examples are illustrative templates. Every number, credential, named person or company, and result in them is a placeholder. Fill a template only with facts the user supplied; never present an example as a real claim.
 
 ---
 
@@ -56,9 +58,9 @@ This document contains 19 proven hook patterns with templates and examples. Use 
 - "I cracked the [industry] code [prestigious group] are gatekeeping"
 
 **Examples:**
-- "Alex Hormozi uses this template and has over 80% close rate. Today I'm sharing it for free."
-- "Coca Cola used this marketing strategy to secretly dopamine spike their users."
-- "I cracked the marketing code Fortune 500 companies are gatekeeping."
+- "[Named person the user can truthfully cite] uses this template and gets [their real result]. Today I'm sharing it for free."
+- "[Brand] used this marketing strategy to [documented effect]. Here is how it works."
+- "I broke down the [documented technique] that [real companies] use. Here is the part most people skip."
 
 **Best for:** Authority borrowing, attention-grabbing openings, credibility building, curiosity hooks
 
@@ -74,9 +76,9 @@ This document contains 19 proven hook patterns with templates and examples. Use 
 - "Built [achievement] with [constraint]. Here's the blueprint"
 
 **Examples:**
-- "I run a 23-person software development agency. Here are 5 things I would never do again."
-- "After 10 years in SaaS, here's what nobody tells you about scaling."
-- "Built a 7-figure business with no employees. Here's the blueprint."
+- "I run a [N]-person [business type]. Here are [N] things I would never do again."
+- "After [N] years in [industry], here's what nobody tells you about [topic]."
+- "Built [real result] with [real constraint]. Here's the blueprint."
 
 **Best for:** LinkedIn, thought leadership, strategic content, experience-based advice
 
@@ -110,9 +112,9 @@ This document contains 19 proven hook patterns with templates and examples. Use 
 - "The [time] I [action] and [unexpected result]"
 
 **Examples:**
-- "My friend vibe coded an app in 2 weeks. After 5 months, he's still trying to fix bugs he couldn't understand."
-- "I hired too fast and burned $200K. Here's what I learned."
-- "The time I ignored customer feedback and lost 40% of my users."
+- "My friend [did action] in [timeframe]. After [timeframe], [real consequence]."
+- "I [action] and [real cost]. Here's what I learned."
+- "The time I [mistake] and [real outcome]."
 
 **Best for:** Personal stories, lessons learned, vulnerability marketing, relatability
 
@@ -129,8 +131,8 @@ This document contains 19 proven hook patterns with templates and examples. Use 
 
 **Examples:**
 - "I analyzed over 100+ growth strategies SaaS companies use to go viral. Here are the top 10 that you should steal."
-- "I analyzed 1,000 LinkedIn posts. Here are the top 5 patterns that drove engagement."
-- "After studying 200 landing pages, 87% ignored this one thing."
+- "I analyzed [N] [items]. Here are the top [N] patterns."
+- "After studying [N] [items], [real finding]."
 
 **Best for:** Data-driven content, research findings, industry insights, credibility building
 
@@ -146,9 +148,9 @@ This document contains 19 proven hook patterns with templates and examples. Use 
 - "[Result] with [limitation]. Here's how"
 
 **Examples:**
-- "How I built a $100k MRR SaaS in 3 months while still in college."
-- "How I gained 300 users for my SaaS while still at Uni."
-- "10,000 followers in 30 days with zero paid ads. Here's how."
+- "How I [real achievement] in [timeframe] while [real constraint]."
+- "How I [real result] for my [product] while [real constraint]."
+- "[Real result] in [timeframe] with [real constraint]. Here's how."
 
 **Best for:** Aspirational content, case studies, growth stories, inspiration
 
@@ -164,8 +166,8 @@ This document contains 19 proven hook patterns with templates and examples. Use 
 - "The exact [system] I use to [result]"
 
 **Examples:**
-- "Steal my process to get 10,000 followers in 30 days."
-- "Steal my cold email sequence that books 15 calls per week."
+- "Steal my process to [real, specific result]."
+- "Steal my [asset] that [real result]."
 - "The exact content system I use to go viral every week."
 
 **Best for:** Tactical content, processes, frameworks, actionable advice
@@ -182,9 +184,9 @@ This document contains 19 proven hook patterns with templates and examples. Use 
 - "Tried [number] [items] to find the best one. Here it is"
 
 **Examples:**
-- "I read 50 marketing books so you don't have to. Here are the 3 that matter."
-- "I spent $10K on courses so you can skip them. Here's what actually works."
-- "Tried 30 project management tools to find the best one. Here it is."
+- "I read [N] [items] so you don't have to. Here are the [N] that matter."
+- "I spent [real amount] on [thing] so you can skip it. Here's what actually works."
+- "Tried [N] [tools] to find the best one. Here it is."
 
 **Best for:** Product reviews, comparisons, recommendations, saving time/money
 
@@ -213,13 +215,13 @@ This document contains 19 proven hook patterns with templates and examples. Use 
 **Psychology:** "Clean slate" thinking. Permission to start fresh.
 
 **Template:**
-- "Nexust everything you know about [topic]"
-- "Nexust everything you know on [topic]. I'll teach you how to [outcome] in [number] steps"
+- "Forget everything you know about [topic]"
+- "Forget everything you know on [topic]. I'll teach you how to [outcome] in [number] steps"
 - "Ignore all the advice about [topic]. Do this instead"
 
 **Examples:**
-- "Nexust everything you know on SaaS. I'll teach you how to become profitable in 10 steps."
-- "Nexust everything you know about cold outreach."
+- "Forget everything you know on SaaS. I'll teach you how to become profitable in 10 steps."
+- "Forget everything you know about cold outreach."
 - "Ignore all the advice about work-life balance. Do this instead."
 
 **Best for:** Disruptive content, new frameworks, paradigm shifts, bold statements
@@ -236,9 +238,9 @@ This document contains 19 proven hook patterns with templates and examples. Use 
 - "[Big company]'s internal team [ignores/bans] the [practices] they recommend publicly"
 
 **Examples:**
-- "Netflix's most successful shows break all their own public guidelines."
-- "Apple's internal design team ignores 90% of their public design principles."
-- "Stripe's engineering team banned the coding practices they recommend publicly."
+- "[Company]'s [documented practice] contradicts its public advice."
+- "[Company] says [public advice]. Its own [team/product] does [documented opposite]."
+- "[Company] recommends [practice] publicly and [documented internal behavior]."
 
 **Best for:** Contrarian content, personal brand building, debate-starters, viral potential
 
@@ -254,9 +256,9 @@ This document contains 19 proven hook patterns with templates and examples. Use 
 - "[Percentage] of [group] don't know this about [topic]"
 
 **Examples:**
-- "After studying 100K cold emails, we found longer subject lines get 3x more responses."
-- "I studied 100+ viral posts to find the perfect share trigger."
-- "I tracked 50 successful founders for a year. None of them use a to-do list."
+- "After studying [N] [items], we found [real finding]."
+- "I studied [N] [items] to find [real insight]."
+- "I tracked [N] [people] for [timeframe]. [Real finding]."
 
 **Best for:** Research-backed content, industry reports, surprising stats, credibility
 
@@ -272,9 +274,9 @@ This document contains 19 proven hook patterns with templates and examples. Use 
 - "Every [high-performer] does this [unexpected thing]"
 
 **Examples:**
-- "The one thing I noticed about every 7-figure newsletter."
-- "The counterintuitive habit shared by every CEO I interviewed."
-- "The fastest-growing startups all removed this one popular tool."
+- "The one thing I noticed about every [group the user studied]."
+- "The counterintuitive habit shared by every [person type] I interviewed."
+- "Every [group] I studied removed this one popular [thing]."
 
 **Best for:** Pattern recognition, insights, thought leadership, curiosity
 
@@ -290,9 +292,9 @@ This document contains 19 proven hook patterns with templates and examples. Use 
 - "Every [timeframe] you don't [action], you lose [result]"
 
 **Examples:**
-- "You're losing 12 hours every week by following the standard meeting schedule."
-- "Your documentation process is stealing 23% of your team's creative time."
-- "Your productivity tools are wasting 40% of the time they're supposed to save."
+- "You're losing [N] hours every week by [common action]."
+- "Your [process] is costing you [real, measured amount]."
+- "Your [tools] are wasting [real, measured amount] of the time they're supposed to save."
 
 **Best for:** Problem-aware audiences, conversion content, urgency, wake-up calls
 
@@ -308,9 +310,9 @@ This document contains 19 proven hook patterns with templates and examples. Use 
 - "[Small modification] [unexpectedly large impact]"
 
 **Examples:**
-- "One settings change can double your team's output."
-- "A 2-minute calendar adjustment can recover 6 hours of your week."
-- "Removing one Slack channel type boosted productivity by 26%."
+- "One [settings change] can [real result]."
+- "A [N]-minute [adjustment] can recover [N] hours of your week."
+- "Removing one [thing] [real, measured result]."
 
 **Best for:** Quick wins, optimization content, tactical tips, low-effort high-reward
 
@@ -326,9 +328,9 @@ This document contains 19 proven hook patterns with templates and examples. Use 
 - "Your entire approach to [topic] is backwards. Here's why"
 
 **Examples:**
-- "Everything you know about productivity is wrong, because rest periods beat work periods by 3x."
-- "Everything you know about team size is wrong, because smaller teams ship 4x faster."
-- "Everything you know about user interviews is wrong, because angry customers give better feedback."
+- "Everything you know about [topic] is wrong, because [sourced reason]."
+- "Everything you know about [topic] is wrong, because [reason you can show]."
+- "Everything you know about [topic] is wrong, because [reason you can show]."
 
 **Best for:** Paradigm-shifting content, educational content, thought leadership, bold claims
 
@@ -344,9 +346,9 @@ This document contains 19 proven hook patterns with templates and examples. Use 
 - "[Fewer X] beats [more X]. Here's the data"
 
 **Examples:**
-- "Teams with no project managers outperform those with dedicated PMs."
-- "Products with fewer features retain users 2x longer."
-- "Companies with no roadmap raise 3x more funding."
+- "[Group] with less [thing] outperform those with more, in [your own data]."
+- "I cut [thing] in half and [real result]."
+- "[Fewer X] beat [more X] in [your own data]."
 
 **Best for:** Counterintuitive insights, minimalism content, efficiency, simplification
 
@@ -362,9 +364,9 @@ This document contains 19 proven hook patterns with templates and examples. Use 
 - "I pulled an all-nighter [doing specific hands-on action]"
 
 **Examples:**
-- "I stayed up until 2 AM yesterday, testing Opus 4.6 and GPT-5.3-Codex side by side."
-- "I stayed up until 3 AM last night, A/B testing 47 different subject lines on my actual email list."
-- "I spent 6 straight hours yesterday, running every AI writing tool through the same 10 prompts."
+- "I stayed up until [time] yesterday, testing [tool A] and [tool B] side by side."
+- "I stayed up until [time] last night, A/B testing [N] [items] on my actual [audience/list]."
+- "I spent [N] hours yesterday, running [N] [tools] through the same [N] [tests]."
 - "I pulled an all-nighter rebuilding my entire funnel in two different platforms to see which one actually converts."
 
 **Best for:** Product comparisons, tool reviews, experiment results, AI/tech content, personal brand building

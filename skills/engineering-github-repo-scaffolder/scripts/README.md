@@ -258,7 +258,7 @@ Both platforms implement the same functions via separate language modules:
 
 **Purpose:** Create the starter shell for a new repository using standard templates from `../assets/starter/`.
 
-By default, the scaffold also installs the common skills listed in `../assets/common-skills.txt` from `https://github.com/scanady/nexus-skills.git` into `.agents/skills/`, then applies the shared engineering standards from `https://github.com/scanady/ifoundry-development.git`.
+By default, the scaffold also installs the common skills listed in `../assets/common-skills.txt` into `.agents/skills/`. The default source is `https://github.com/scanady/nexus-skills.git` at `main`; override it with the skills source options below. Shared standards are opt-in and have no default source.
 
 **Parameters / options:**
 
@@ -272,9 +272,10 @@ By default, the scaffold also installs the common skills listed in `../assets/co
 | `-SkipCommonSkills` | `--skip-common-skills` | Do not install common skills into `.agents/skills`. |
 | `-SkillsSourceUrl` | `--skills-source-url` | Git repository for common skills. |
 | `-SkillsSourceRef` | `--skills-source-ref` | Git branch, tag, or commit for common skills. |
-| `-SkipSharedStandards` | `--skip-shared-standards` | Do not apply the shared standards. |
-| `-StandardsSourceUrl` | `--standards-source-url` | Git repository holding the shared standards. |
-| `-StandardsSourceRef` | `--standards-source-ref` | Git branch, tag, or commit for the shared standards. |
+| `-ApplySharedStandards` | `--apply-shared-standards` | Opt in: fetch shared standards from the source below and run its sync script after confirmation. |
+| `-StandardsSourceUrl` | `--standards-source-url` | Git repository you supply that holds the shared standards. No default. |
+| `-StandardsSourceRef` | `--standards-source-ref` | Full 40-character commit SHA to fetch. Branches and tags are refused. |
+| `-ConfirmSyncScriptSha256` | `--confirm-sync-script-sha256` | SHA-256 of the sync script you reviewed. Without it the script is printed and not run. |
 
 **Usage:**
 ```powershell
@@ -287,11 +288,11 @@ By default, the scaffold also installs the common skills listed in `../assets/co
 ./repo-scaffold.sh --dry-run
 ```
 
-**Created files:** `README.md`, `{project-name}.code-workspace`, `.gitignore`, `.agents/.gitkeep`, `.agents/skills/.gitkeep`, `.github/.gitkeep`, `.github/copilot-instructions.md`, `docs/.gitkeep`, `docs/index.md`.
+**Created files:** `README.md`, `{project-name}.code-workspace`, `.gitignore`, `.agents/.gitkeep`, `.agents/skills/.gitkeep`, `.claude/CLAUDE.md`, `.github/.gitkeep`, `docs/.gitkeep`, `docs/index.md`.
 
 **Common skills:** `agents-nexus-skills-manager`, `skill-architect`, `skill-evaluator`, `engineering-github-repo-standards`, and `content-copy-clear-writing`. If a configured skill is missing from the source repository, the scaffold reports a warning and installs the remaining skills.
 
-**Shared standards:** clones the standards repo and runs its `scripts/sync-standards.ps1 -TargetRepo <path>`, which adds `.github/instructions/coding-principles.instructions.md`, `core-principles.instructions.md`, and `CLAUDE.md`. The sync logic lives in that one script rather than being reimplemented here, so the bash scaffold needs `pwsh` on PATH for this step; without it the step warns and the rest of the scaffold still completes. This runs after the starter shell so the generated `CLAUDE.md` points at `.github/copilot-instructions.md`.
+**Shared standards (opt-in):** fetches the repository you name at the commit SHA you give, then locates its `scripts/sync-standards.sh` (or `.ps1` with `pwsh`). That script is code from a remote repository, so it is never run on first contact: the scaffold prints its path, SHA-256, and full contents, and stops with a warning. After you have reviewed it, re-run with the confirm option set to that SHA-256. The script runs only if the hash matches the fetched file. The sync logic lives in the standards repository rather than being reimplemented here. This runs after the starter shell so the `.claude/CLAUDE.md` shim already points at `AGENTS.md`.
 
 **Notes:** Files and skills that already exist are skipped by default. Use `-UpdateExisting` / `--update-existing` when aligning an existing project to the current scaffold standard. Use `-Force` / `--force` for the same overwrite behavior in automation. Run `repo-audit` after scaffolding to verify.
 

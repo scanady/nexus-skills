@@ -56,12 +56,12 @@ jobs:
         run: |
           docker pull $REGISTRY/$IMAGE:${{ inputs.image_tag }}
           docker tag $REGISTRY/$IMAGE:${{ inputs.image_tag }} \
-            $REGISTRY/$IMAGE:${{ inputs.target_env }}-latest
-          docker push $REGISTRY/$IMAGE:${{ inputs.target_env }}-latest
+            $REGISTRY/$IMAGE:${{ inputs.target_env }}-${{ inputs.image_tag }}
+          docker push $REGISTRY/$IMAGE:${{ inputs.target_env }}-${{ inputs.image_tag }}
 
       - name: Sign artifact
         uses: sigstore/cosign-installer@v3
-      - run: cosign sign $REGISTRY/$IMAGE:${{ inputs.target_env }}-latest
+      - run: cosign sign $REGISTRY/$IMAGE:${{ inputs.target_env }}-${{ inputs.image_tag }}
 
       - name: Update GitOps
         run: |
@@ -138,7 +138,7 @@ test:
 
 build:
   stage: build
-  image: docker:latest
+  image: docker:27.3.1
   services: [docker:dind]
   script:
     - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA .
@@ -382,7 +382,7 @@ spec:
     spec:
       containers:
         - name: coordinator
-          image: release-bot:latest
+          image: release-bot:1.0.0   # pin a version tag or digest
           env:
             - name: RELEASE_VERSION
               value: "v2.5.0"

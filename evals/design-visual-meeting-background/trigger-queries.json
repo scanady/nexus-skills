@@ -1,0 +1,8 @@
+[
+  {"query": "Write me a prompt for a Zoom background that actually says something about me instead of a blurry bookshelf.", "should_trigger": true},
+  {"query": "I'm on video calls with clients all day and my wall is boring. Can you design a backdrop with my books, my fishing hobby and my company logo?", "should_trigger": true},
+  {"query": "Help me make a webcam background that gets people to ask me questions about it.", "should_trigger": true},
+  {"query": "Design a virtual office background for my Teams calls. I like golf and I'm an engineering manager.", "should_trigger": true},
+  {"query": "Generate a landscape image of a mountain lake at sunrise for my desktop wallpaper.", "should_trigger": false, "expected_skill": "design-visual-image-generator"},
+  {"query": "Take notes and action items from my meeting transcript.", "should_trigger": false, "expected_skill": "productivity-meetings-minutes"}
+]

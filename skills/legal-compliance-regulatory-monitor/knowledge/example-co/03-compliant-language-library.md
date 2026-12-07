@@ -1,7 +1,7 @@
 # Example Life Insurance Program — Compliant Language Library
 
 **Program:** Example Life Insurance Program (Example Life/Partner Org)  
-**Last Updated:** 2025  
+**Illustrative sample, not legal authority.** This is a fictional program. Citations, statutes, and state rules below were not verified against primary sources and may be out of date. Use it for structure; confirm every legal point on the issuer's page before reuse.  
 **Purpose:** Provides pre-reviewed language patterns for common claims, benefit descriptions, and disclosures. Use as a starting point — all materials still require compliance review before publication. Do not use language from this library without confirming it matches current policy form terms.
 
 ---

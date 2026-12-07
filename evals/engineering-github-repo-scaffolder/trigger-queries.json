@@ -1,0 +1,8 @@
+[
+  {"query": "Starting a brand new project tomorrow. Set up the folder layout and the baseline files so we don't have to think about structure.", "should_trigger": true},
+  {"query": "Our repo root is a junk drawer: config/, tests/, infra/, a dozen loose scripts. Tell me what should live where and how to get there without breaking history.", "should_trigger": true},
+  {"query": "Check whether this repository follows our standard project structure and list everything that's out of place. Don't change anything.", "should_trigger": true},
+  {"query": "Bootstrap a starter shell for 'acme-billing' and then add CONTRIBUTING.md and a CI workflow when we need them.", "should_trigger": true},
+  {"query": "Write a README with a quickstart and a contributing guide that will make strangers want to use this library.", "should_trigger": false, "expected_skill": "content-technical-project-docs"},
+  {"query": "Harden this GitHub repo: squash-only merges, CODEOWNERS, secret scanning and Dependabot.", "should_trigger": false, "expected_skill": "engineering-github-repo-standards"}
+]
