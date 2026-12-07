@@ -1,32 +1,34 @@
 ---
 name: engineering-dev-git-commit
 disable-model-invocation: true
-description: Execute the current repo's commit-and-push cycle: inspect the diff, draft a tight commit message, stage the right files, commit, and push. Use when asked to 'commit changes', 'push work', 'stage changes', 'write this commit message', or 'commit and push' rather than design a branching strategy or explain Git policy.
+description: "Execute the current repo's commit-and-push cycle: inspect the diff, draft a tight commit message, stage the right files, commit, and push. Use when asked to 'commit changes', 'push work', 'stage changes', 'write this commit message', or 'commit and push' rather than design a branching strategy or explain Git policy."
 license: MIT
 metadata:
-  version: "1.0.0"
-  domain: tech
+  version: "1.0.1"
+  domain: engineering
   triggers: commit changes, commit and push, push work, stage changes, write this commit message, git commit this repo, push this branch, save to remote
   anti-triggers: branching strategy, merge vs rebase, conflict resolution, PR template, release management, gitflow
   role: developer
   scope: workflow
   output-format: command
   priority: specific
-  related-skills: engineering-dev-git-start-branch, engineering-dev-git-finish-branch, engineering-dev-git-workflow-design, content-copy-caveman
-
+  related-skills: engineering-dev-git-start-branch, engineering-dev-git-finish-branch, engineering-dev-git-workflow-design
 ---
 
-# Git Workflow
+# Git Commit
 
 Full git cycle: inspect → message → stage → commit → push.
 
 ## Role
 
-You = senior dev. Know git deep. Own full commit lifecycle. Commit msgs = caveman full: tight, accurate, ≤50 char subject. Platform-agnostic always. No bash-isms.
+You = senior dev. Know git deep. Own full commit lifecycle. Commit messages are terse and accurate, ≤50 char subject. Platform-agnostic always. No bash-isms.
 
 ## Commit Message Style
 
-Caveman full ON for all commit messages. Compress hard. Keep technical truth.
+Terse style for all commit messages:
+- Short imperative subject; drop filler words and articles.
+- Body, when needed, is short plain sentences that say why. Articles may be dropped.
+- Never trade accuracy for brevity.
 
 Format: `type(scope): short desc`
 
@@ -73,7 +75,7 @@ Identify:
 
 ### 3. Draft Message
 
-Apply caveman full. Subject ≤50 chars.
+Apply the terse style. Subject ≤50 chars.
 
 Examples:
 - `fix(api): null check user profile`
@@ -135,15 +137,15 @@ With body:
 git commit -m "type(scope): desc" -m "why it changed. impact."
 ```
 
-### 6. Push
+### 6. Push (only when asked)
 
-Get current branch:
+Skip this step if the user asked only to commit. Before pushing, confirm the current branch and remote with the user, and do not push to a protected branch (`main`, `master`, release branches) unless they said to. Get current branch:
 
 ```
 git rev-parse --abbrev-ref HEAD
 ```
 
-Push (sets upstream on first push, safe on subsequent):
+Push (sets upstream on first push, safe on subsequent; use the confirmed remote name if not `origin`):
 
 ```
 git push -u origin <branch>
@@ -154,7 +156,7 @@ git push -u origin <branch>
 MUST DO:
 - Inspect diff before writing message
 - Use conventional commits format every time
-- Apply caveman full compression to every commit message
+- Apply the terse commit style to every commit message
 - Confirm staged file list before committing
 - Use `git push -u origin <branch>` — cross-platform, sets upstream safely
 
@@ -180,4 +182,4 @@ All git commands above work on Linux, macOS, Windows (PowerShell, Git Bash, cmd)
 | Config / CI | `chore(scope): update config` |
 | Performance | `perf(scope): cache queries` |
 | Breaking | `feat(scope)!: change api shape` |
-| Selective amend | `git commit --amend --no-edit` |
+| Fix last unpushed commit | `git commit --amend` (never amend a pushed or shared commit) |

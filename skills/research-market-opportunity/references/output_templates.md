@@ -9,8 +9,8 @@ Use these templates to package opportunity research into decision-ready outputs.
 
 **Date:** [Current Date]
 **Research window:** [Last 7/30/90 days or custom]
-**Focus:** [software / AI / embedded / ESP32 / domain]
-**Source mix:** [X sources across news, startup, research, communities, embedded ecosystems]
+**Focus:** [software / AI / domain / embedded (only if asked)]
+**Source mix:** [X sources across news, startup, research, communities]
 
 ## 1. Search Frame
 [What was researched, why, and any constraints or assumptions.]
@@ -27,10 +27,9 @@ Use these templates to package opportunity research into decision-ready outputs.
 **Target customer:** [specific buyer/user]
 **Pain / job:** [current workaround, frequency, severity]
 **Why now:** [technical, regulatory, cost, platform, behavioral, or market shift]
-**Distinctive wedge:** [non-obvious angle, distribution, data, workflow, embedded, or integration advantage]
-**Solution shape:** [software product, workflow, service-plus-software, embedded device + cloud, data product]
-**Embedded / ESP32 angle:** [None / optional / core — specify device role, sensor/control function, firmware/cloud split]
-**Business model:** [subscription, usage, service, device + SaaS, data, licensing, marketplace]
+**Distinctive wedge:** [non-obvious angle, distribution, data, workflow, or integration advantage]
+**Solution shape:** [software product, workflow, service-plus-software, data product; device + cloud only in embedded mode]
+**Business model:** [subscription, usage, service, data, licensing, marketplace]
 **Evidence:**
 - [Source-backed signal 1]
 - [Source-backed signal 2]
@@ -79,13 +78,12 @@ Use this when the user wants one fully developed idea from the research.
 - **Product:** [what it does]
 - **Workflow:** [where it fits]
 - **Software architecture shape:** [app/API/dashboard/agent/data/workflow]
-- **Embedded/ESP32 component:** [if applicable: device role, connectivity, firmware, cloud, dashboard]
 
 ## Distinctive Wedge
 [Why this approach is novel, overlooked, or newly feasible.]
 
 ## Business Model
-- **Revenue path:** [subscription / usage / service / device + SaaS / data / other]
+- **Revenue path:** [subscription / usage / service / data / other]
 - **Initial pricing hypothesis:** [rough range or pricing logic]
 - **Expansion path:** [how it grows if it works]
 
@@ -102,27 +100,6 @@ Use this when the user wants one fully developed idea from the research.
 
 ## Assessment Handoff
 Use `strategy-planning-opportunity` next to produce a score, financial sketch, and grow/launch/pivot/kill recommendation.
-```
-
-## Embedded Opportunity Matrix
-
-Use this for ESP32, IoT, edge AI, or sensor-heavy asks.
-
-```markdown
-# Embedded Software Opportunity Matrix — [Domain]
-
-| Rank | Opportunity | Customer | Device Role | Software Revenue Layer | Why ESP32 / Edge | Confidence | Key Risk |
-|-----:|-------------|----------|-------------|-------------------------|------------------|------------|----------|
-| 1 | [Name] | [segment] | [sense/control/infer/gateway] | [SaaS/data/service] | [cost/power/connectivity/local] | [H/M/L] | [risk] |
-| 2 | [Name] | [segment] | [role] | [layer] | [reason] | [H/M/L] | [risk] |
-
-## Top Pick
-[Name] — [why it is strongest]
-
-## Validation Sequence
-1. [Customer pain validation]
-2. [Technical feasibility validation]
-3. [Economics validation]
 ```
 
 ## Brief Idea List

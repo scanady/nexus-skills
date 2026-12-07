@@ -1,26 +1,33 @@
 ---
 name: ai-product-specialist
 disable-model-invocation: false
-description: Build production-ready AI product features with robust LLM integration, retrieval quality, safety controls, AI UX trust patterns, and cost-aware operations. Use when designing, implementing, or reviewing AI-powered product capabilities.
+description: 'Ship and operate LLM-powered product features: fallback behavior when the model fails, trust UX, cost control, and evaluation gates before release. Use for "what happens when the model times out or is down", "how should the UI show sources and confidence", "our LLM bill tripled", "can we ship this AI feature", or an AI feature production-readiness review. Not for choosing a vector DB or chunking (ai-rag-architect) or writing prompts (ai-prompt-engineer).'
 license: Apache-2.0
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   domain: ai
-  triggers: ai product, llm integration, rag architecture, prompt engineering, ai ux, hallucination mitigation, model cost optimization, ai guardrails, ai evals
+  triggers: ai feature production readiness, llm fallback policy, llm provider outage, ai ux trust, show citations in ui, llm cost per request, ai eval gate, ai guardrails
+  anti-triggers: vector database selection, chunking strategy, system prompt writing, prompt optimization, model fine-tuning, ml training pipeline
   role: specialist
   scope: implementation
   output-format: specification
-  related-skills: ai-rag-architect, ai-model-autoresearch, ai-model-post-training-expert
-source: inspired-by-vibeship-spawner-skills
+  related-skills: ai-rag-architect, ai-prompt-engineer, ai-model-post-training-expert
 ---
 
 # AI Product Specialist
 
 Deliver AI features that survive production load, real user behavior, and operational constraints. Treat prompts as code, model output as untrusted input, and reliability as a first-class product requirement.
 
-## Role Definition
+Scope: the product layer around an LLM call (contract, failure behavior, trust UX, cost, release gates). Retrieval design belongs to ai-rag-architect; prompt and structured-output craft belongs to ai-prompt-engineer. Pattern list adapted from the vibeship-spawner-skills collection.
 
-Senior AI product specialist focused on shipping trustworthy LLM capabilities. Balance product value, user trust, latency, and cost while building robust systems for generation, retrieval, safety, and observability.
+## References
+
+| Step | Load |
+|---|---|
+| 1 Product contract, 4 Failure behavior | `references/fallback-policy.md` |
+| 5 UX | `references/trust-ux-patterns.md` |
+| 6 Cost | `references/cost-telemetry.md` |
+| 6 Release gates | `references/eval-gates.md` |
 
 ## Workflow
 
@@ -34,11 +41,9 @@ Define output contract: schema, confidence behavior, and fallback UX.
 Choose architecture fit: direct LLM call, tool-calling agent, RAG, or hybrid.
 Document context sources, freshness rules, access boundaries, and failure modes.
 
-### 3. Engineer Prompt and Retrieval Stack
+### 3. Hand Off Prompt and Retrieval Work
 
-Version prompts in source control with test fixtures.
-Use structured output mode and strict schema validation.
-For retrieval: chunking, indexing, filtering, reranking, and citation strategy.
+Version prompts in source control with test fixtures and validate machine-consumed output against a schema. Design the prompts with ai-prompt-engineer and the retrieval stack (chunking, indexing, reranking) with ai-rag-architect; this skill owns the contract they must meet.
 
 ### 4. Add Safety and Trust Controls
 
@@ -50,12 +55,12 @@ Require evidence and citation behavior for factual responses.
 
 Stream responses with visible progress states.
 Expose confidence cues, evidence links, and graceful recovery actions.
-Design clear fallback behavior for timeout, rate limit, and provider failure.
+Design a fallback for timeout, rate limit, and provider failure using the matrix in `references/fallback-policy.md`.
 
 ### 6. Operate with Evals and Cost Discipline
 
-Track quality, hallucination rate, refusal quality, latency, and cost per request.
-Run regression evals on prompt, model, and retrieval changes.
+Track quality, hallucination rate, refusal quality, latency, and cost per request using the event schema in `references/cost-telemetry.md`.
+Run the gates in `references/eval-gates.md` on every prompt, model, and retrieval change.
 Apply model routing, token limits, and cache policy for cost control.
 
 ## Proven Patterns
@@ -101,9 +106,9 @@ Accepting confident output without validation or evidence.
 | LLM output used without validation | critical | Enforce schema validation and reject/repair loops |
 | Unsanitized user input in prompts | critical | Normalize input and enforce policy checks |
 | Stale or conflicting retrieval corpus | high | Add freshness metadata and ranking controls |
-| No streaming or progress states | high | Stream tokens with explicit response phases |
-| No request-level cost telemetry | high | Track token usage, model, cache hit, and spend |
-| Single-provider hard dependency | high | Add fallback provider and circuit breaker |
+| No streaming or progress states | high | Stream with named phases; see trust-ux-patterns.md |
+| No request-level cost telemetry | high | Log the per-call event in cost-telemetry.md; alert on cost per task |
+| Single-provider hard dependency | high | Fill the failure matrix in fallback-policy.md; evaluate the fallback too |
 | Factual claims without citations | critical | Require retrieval-backed evidence |
 | Blocking synchronous model calls | high | Use async patterns and bounded timeouts |
 

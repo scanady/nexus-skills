@@ -1,0 +1,8 @@
+[
+  {"query": "I have to present the cloud cost overrun to the board next week and have no idea how to frame it. Before I touch any slides, help me work out what the story is.", "should_trigger": true},
+  {"query": "My exec team glazes over in my updates. How do I separate what I'm asking them to decide from what's just for their information?", "should_trigger": true},
+  {"query": "Don't write the memo yet. Help me decide whether to lead with the problem or the recommendation for leadership.", "should_trigger": true},
+  {"query": "I need to tell leadership why we're sunsetting the legacy billing system. Work out the arc and what each person in the room needs to hear.", "should_trigger": true},
+  {"query": "Build the slides for the Q3 board review from this outline.", "should_trigger": false, "expected_skill": "strategy-exec-presentation-designer"},
+  {"query": "Here's my finished memo to the CEO. Rewrite it so it lands better.", "should_trigger": false, "expected_skill": "content-copy-executive-writing"}
+]

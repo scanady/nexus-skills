@@ -1,0 +1,8 @@
+[
+  {"query": "I want Claude to be able to query our internal ticketing system. Can you help me write a server that exposes search and update tools over the Model Context Protocol?", "should_trigger": true},
+  {"query": "We have a REST API for our billing product and I'd like an LLM agent to be able to call it through proper tools. What's the best way to wrap it, and can you build it in TypeScript?", "should_trigger": true},
+  {"query": "my fastmcp server keeps returning huge payloads and the model gets confused by the tool names. how should I restructure the tools and add pagination?", "should_trigger": true},
+  {"query": "Build me an MCP server for the Linear API with stdio transport.", "should_trigger": true},
+  {"query": "Design an n8n workflow that receives a webhook from Stripe, enriches the customer in HubSpot and posts a Slack message.", "should_trigger": false, "expected_skill": "engineering-api-n8n-workflow-builder"},
+  {"query": "Our REST API needs versioning and a consistent error format. Review the endpoint design and recommend a structure.", "should_trigger": false, "expected_skill": "engineering-arch-system-designer"}
+]

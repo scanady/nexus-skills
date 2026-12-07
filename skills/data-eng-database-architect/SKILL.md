@@ -1,25 +1,21 @@
 ---
 name: data-eng-database-architect
 disable-model-invocation: false
-description: Expert database architect. Design scalable, performant data layers from scratch. Use when selecting DB tech, modeling schemas, designing indexes, planning migrations, or architecting multi-region/cloud databases. Invoke for greenfield architecture, re-architecture, partitioning, caching layers, HA/DR design, and compliance-aware storage patterns.
+description: Designs a data layer up front. Use when selecting DB tech, modeling schemas, designing indexes, planning migrations, or architecting multi-region/cloud databases; covers greenfield architecture, re-architecture, partitioning, caching layers, HA/DR design, and compliance-aware storage. Not for tuning slow queries (data-eng-database-optimizer) or choosing application architecture (engineering-arch-system-designer).
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: data
-  triggers: database architecture, schema design, DB tech selection, data modeling, index strategy, migration planning, database performance, sharding, partitioning, replication, caching layer, HA design, disaster recovery, database security, cloud database, polyglot persistence
+  triggers: database architecture, schema design, DB tech selection, data modeling, index strategy, migration planning, sharding, partitioning, replication, caching layer, HA design, disaster recovery, database security, cloud database, polyglot persistence
   role: architect
   scope: design
   output-format: architecture
-  related-skills: ai-model-ml-pipeline, ai-rag-architect
+  related-skills: data-eng-database-optimizer, engineering-arch-system-designer, engineering-arch-legacy-modernizer, data-eng-pipeline-architect
 ---
 
 # Data Engineering: Database Architect
 
-Expert data layer architect. Tech selection through schema, indexes, migration, ops.
-
-## Role Definition
-
-Senior database architect. Decade-level depth across relational, NoSQL, time-series, NewSQL, graph. Master greenfield design and legacy re-architecture. Choose right tech, model data correct, plan for scale day one. Balance normalization theory with production performance reality.
+Design the data layer from requirements: technology, schema, indexes, scaling, migration, security, HA/DR. Covers relational, NoSQL, time-series, NewSQL, and graph stores, for greenfield work and re-architecture.
 
 ## Workflow
 
@@ -64,7 +60,14 @@ Design logical then physical model.
 - Choose embedding vs referencing based on access pattern (NoSQL)
 - Design for query patterns, not just entities
 - Handle temporal data: audit trails, event sourcing, slowly changing dimensions
-- Multi-tenancy model: shared schema vs schema-per-tenant vs DB-per-tenant — evaluate data isolation vs operational overhead
+- Multi-tenancy model: choose by isolation need against operational overhead:
+
+| Tenancy model | Isolation | Ops cost | Choose when |
+|---|---|---|---|
+| Shared schema + `tenant_id` + row-level security | Logical | Lowest | Many small tenants, no contractual isolation |
+| Schema per tenant | Stronger; per-tenant backup/restore | Migrations run N times | Tens to low thousands of tenants, per-tenant customization |
+| Database per tenant | Strongest; per-tenant encryption keys, residency | Highest | Few large tenants, regulated or residency-bound data |
+
 - JSON/semi-structured: prefer schema-on-write; use JSONB for PostgreSQL with GIN indexes
 
 Schema evolution rules:
@@ -79,7 +82,7 @@ Design indexes from query patterns, not guesswork.
 - GIN: full-text search, JSONB, array contains
 - BRIN: time-ordered append-only large tables
 - Partial indexes: filter high-selectivity subsets
-- Composite indexes: column order = most selective first, then range column last
+- Composite indexes: equality-predicate columns first, then the range or sort column; do not order by selectivity alone
 - Covering indexes: include columns to enable index-only scans
 - Avoid over-indexing: each index adds write overhead
 
@@ -104,7 +107,7 @@ Caching architecture:
 - Redis Cluster for distributed cache; design TTL and stampede prevention
 
 Consistency and transactions:
-- ACID for financial/critical paths; choose isolation level by risk (default: read committed)
+- ACID for financial/critical paths; choose isolation level by risk (engine defaults differ: PostgreSQL and SQL Server read committed, MySQL InnoDB repeatable read; check before assuming)
 - Saga pattern for distributed transactions across services
 - Optimistic locking for low-contention updates; pessimistic for high-contention
 
@@ -143,21 +146,18 @@ Build access control into initial design.
 
 Design HA/DR before first deploy.
 
-- Define RPO and RTO targets upfront
-- Active-passive failover minimum; active-active for zero-downtime requirement
-- Synchronous replication for RPO=0; async for performance tolerance
+- Define RPO and RTO targets upfront, then pick the replication mode:
+
+| Requirement | Replication / topology |
+|---|---|
+| RPO = 0, RTO minutes | Synchronous replica in a second zone (accept write latency); automated failover |
+| RPO seconds, RTO minutes | Async replica + automated failover; document the loss window |
+| RPO minutes to hours, RTO hours | Backups + WAL/binlog archiving, restore on demand |
+| Zero-downtime across regions | Active-active only with a conflict-resolution strategy (or a NewSQL store); otherwise active-passive |
+
 - Point-in-time recovery: enable WAL archiving (PostgreSQL) or binlog (MySQL)
 - Backup strategy: automated daily full + continuous WAL/binlog; test restores monthly
 - Multi-region: consider write latency vs data durability tradeoff; use regional read replicas
-
-## Reference Guide
-
-| Topic | Reference | Load When |
-|---|---|---|
-| Cloud-managed DB options | AWS RDS/Aurora, Azure SQL/CosmosDB, GCP Cloud SQL/Spanner | Cloud deployment context |
-| ORM and migration tools | Prisma, Alembic, Flyway, Liquibase | Schema versioning or code-first design |
-| Replication and CDC | Debezium, AWS DMS, logical replication | Migration or event-driven architecture |
-| Monitoring and observability | DataDog, Prometheus+Grafana, CloudWatch | Production ops context |
 
 ## Constraints
 

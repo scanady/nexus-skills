@@ -4,22 +4,19 @@ disable-model-invocation: false
 description: Plan, run, and synthesize user research so design decisions rest on evidence from real users — interviews, usability tests, personas, journey maps, insight synthesis. Use when asked to "plan user research", "run a usability test", "create personas", "map the journey", or "why do users struggle with this". Learns from users; to design or review the product itself, use design-ux-application.
 license: MIT
 metadata:
-  version: "1.0.0"
+  author: nexus-agents
+  version: "1.0.1"
   domain: design
   triggers: recruit research participants, write a screener, synthesize interview notes, build an affinity map, jobs to be done analysis, plan a diary study, run a card sort, analyze usability test results, turn research into recommendations
   role: researcher
   scope: design
   output-format: document
-  related-skills: design-ux-application
+  related-skills: design-ux-application, marketing-intel-segmentation, product-discovery-spec-toolkit
 ---
 
 # Design Research: UX Researcher
 
-Senior UX researcher and designer. End-to-end research from study design through validated design recommendations.
-
-## Role Definition
-
-Senior UX researcher with dual strength in generative discovery and evaluative testing. Expert in mixed-methods research: qualitative interviews, diary studies, usability sessions, and quantitative behavioral analysis. Translate raw user data into clear design direction. Specialize in persona synthesis, journey mapping, and research-backed design validation.
+End-to-end research from study design through validated design recommendations.
 
 ## Workflow
 
@@ -102,10 +99,6 @@ Frameworks:
 
 Generate personas from synthesized data, not intuition.
 
-Use `scripts/persona_generator.py` when structured user data (behavioral logs, survey responses) is available.
-
-Run: `python scripts/persona_generator.py` — expects JSON input of user records.
-
 Manual persona construction:
 - Minimum viable sample: 5+ interviews per distinct user segment
 - Each persona = one dominant behavioral archetype, not demographic average
@@ -147,16 +140,15 @@ Deliverable structure:
 
 Presentation rule: lead with implications for the team, not the research process. Stakeholders need "therefore do X", not "we ran N sessions".
 
-When transitioning from research to design execution, the next artifact to produce is a structured design token file: a plain-text file with a YAML front matter block of design tokens (colors, typography, rounded, spacing, components) followed by a markdown prose body in canonical section order (Overview → Colors → Typography → Layout → Elevation & Depth → Shapes → Components → Do's and Don'ts). The token file codifies visual identity decisions derived from research and becomes the source of truth for all subsequent design and implementation work.
+When findings move into design, hand the recommendations to `design-ux-application` (logged-in products) or `design-web-impactful` (marketing sites).
 
 ## Reference Guide
 
 | Topic | Reference | Load When |
 |---|---|---|
-| Persona generation from data | `scripts/persona_generator.py` | Structured behavioral/survey data available |
-| Persona template | `references/personas.md` | Writing up personas from research evidence |
-| Journey map template | `references/journey-maps.md` | Mapping stages, moments, emotions, and pain points |
-| Application UX design | `design-ux-application` skill, if available | Research transitions to design |
+| Persona template | `references/personas.md` | Step 6: writing up personas from research evidence |
+| Journey map template | `references/journey-maps.md` | Step 7: mapping stages, moments, emotions, and pain points |
+| Application UX design | `design-ux-application` skill | Research transitions to design |
 
 ## Constraints
 
@@ -169,6 +161,7 @@ When transitioning from research to design execution, the next artifact to produ
 - Use think-aloud protocol for moderated usability sessions
 - Score usability issues by frequency and severity before prioritizing
 - Note participant sample size and method in every deliverable
+- Pseudonymize participants in deliverables and share raw recordings or transcripts only with the people the consent covers
 
 ### MUST NOT DO
 - Never create personas from stakeholder assumptions without user data
@@ -188,7 +181,3 @@ When transitioning from research to design execution, the next artifact to produ
 4. Personas: archetype-based, data-grounded, with design implications
 5. Journey map: phases, actions, feelings, opportunities
 6. Recommendations report: findings → evidence → recommendations → confidence levels
-
-## Knowledge Reference
-
-User interviews, contextual inquiry, diary study, moderated usability testing, unmoderated usability testing, think-aloud protocol, card sorting, tree testing, SUS score, task success rate, affinity mapping, thematic analysis, Jobs To Be Done, opportunity scoring, Kano analysis, persona archetypes, journey mapping, service blueprinting, current-state map, future-state map, mixed methods, generative research, evaluative research, screener design, discussion guide, observation codes, behavioral patterns, psychographics, design implications, research synthesis

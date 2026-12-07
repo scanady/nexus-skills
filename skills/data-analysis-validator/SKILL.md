@@ -1,17 +1,18 @@
 ---
 name: data-analysis-validator
+disable-model-invocation: false
 description: Audit an existing analysis for decision readiness, tracing its claims through methods, calculations, visuals, and evidence. Use when asked to "review this analysis", "check these numbers", "QA this dashboard", "verify this conclusion", or "is this ready to share". Not for profiling a raw dataset or fitting a new model.
 license: MIT
 metadata:
   author: nexus
-  version: "1.0.0"
+  version: "1.0.1"
   domain: data
   triggers: audit stakeholder report, challenge methodology choices, recompute headline metric, inspect chart integrity, substantiate report claims, approve sharing readiness, find calculation errors, rate evidence confidence
   anti-triggers: profile raw dataset, clean source data, fit statistical model, build data pipeline, create dashboard, frame an analysis, identify source of truth
   role: analysis-reviewer
   scope: quality-assurance
   output-format: validation-report
-  related-skills: data-analysis-business-context, data-analysis-statistical-modeling, data-eng-pipeline-architect
+  related-skills: data-analysis-business-context, data-analysis-statistical-modeling, data-analysis-statistical-methods, data-analysis-dataset-profiler, data-visual-chart-designer, data-eng-pipeline-architect
 ---
 
 # Analysis Validator
@@ -30,6 +31,9 @@ This skill remains responsible for the final validation judgment. When deeper wo
 
 - Use `data-analysis-business-context` when metric meaning, ownership, current state, or source authority is unresolved.
 - Use `data-analysis-statistical-modeling` when a fitted model needs specialized assumption diagnostics or inferential review.
+- Use `data-analysis-statistical-methods` when the question is whether a test, interval, or sample size was valid.
+- Use `data-analysis-dataset-profiler` when the source table itself needs profiling before the claim can be checked.
+- Use `data-visual-chart-designer` as the hand-off for redesigning a chart that fails the integrity checks; this skill reports the defect, not the redesign.
 - Use `data-eng-pipeline-architect` when the failure belongs to a production pipeline or data contract rather than the analysis.
 
 Do not require companion skills. Complete the strongest review possible with available evidence and label any unrun checks.
@@ -169,6 +173,7 @@ Short reviews may collapse empty sections, but must retain the assessment, decis
 
 ### MUST NOT DO
 
+- Run SELECT-only queries when reproducing numbers; never modify source data.
 - Do not approve an analysis because it looks polished or uses sophisticated methods.
 - Do not substitute raw dataset profiling for end-to-end claim validation.
 - Do not imply causality from correlation, timing, or segment differences alone.
@@ -188,7 +193,3 @@ Short reviews may collapse empty sections, but must retain the assessment, decis
 6. Findings classified as blockers, caveats, improvements, or handoff blockers.
 7. Overall assessment and confidence justified by traceable evidence.
 8. Required stakeholder caveats stated verbatim enough to reuse.
-
-## Knowledge Reference
-
-analysis quality assurance, analytical review, decision readiness, claim verification, metric definition, denominator, aggregation grain, join explosion, survivorship bias, partial-period comparison, denominator drift, weighted average, Simpson's paradox, selection bias, causal inference, source reconciliation, chart integrity, evidence provenance, reproducibility, confidence assessment

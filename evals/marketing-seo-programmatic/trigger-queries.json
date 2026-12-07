@@ -1,0 +1,8 @@
+[
+  {"query": "I scraped 8,000 restaurants with ratings and hours. Can I turn each into its own page and rank for 'restaurants in [city]'?", "should_trigger": true},
+  {"query": "Our integrations directory has 300 pages and Google indexes only 40. Most look almost identical. What do we do?", "should_trigger": true},
+  {"query": "Plan how to roll out 12,000 template-generated pages without getting hit for spam.", "should_trigger": true},
+  {"query": "I have a spreadsheet of cocktail recipes. Design the page template and URL pattern for a recipe site.", "should_trigger": true},
+  {"query": "What keywords should my cocktail recipe site target?", "should_trigger": false, "expected_skill": "marketing-seo-keyword-strategy"},
+  {"query": "Add Recipe schema markup to this page.", "should_trigger": false, "expected_skill": "marketing-seo-structured-data"}
+]

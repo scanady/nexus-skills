@@ -501,70 +501,9 @@ Also include a brief explanation for each rating."""
 
 ## Benchmark Suites
 
-```python
-from lm_eval import evaluator
-from lm_eval.models.huggingface import HFLM
+Use public benchmarks (for example MMLU or IFEval-style suites) only as a regression check for general capability and instruction following after adaptation. They do not replace a held-out task set built from the target behavior. Report the base model, the adapted model and the delta on both, and run safety and latency checks alongside.
 
-def run_standard_benchmarks(
-    model,
-    tokenizer,
-    tasks: list[str] = None,
-    num_fewshot: int = 0
-) -> dict:
-    """
-    Run standard LLM benchmarks using lm-evaluation-harness.
-
-    Args:
-        model: HuggingFace model
-        tokenizer: Tokenizer
-        tasks: List of tasks (default: common benchmarks)
-        num_fewshot: Number of few-shot examples
-    """
-    if tasks is None:
-        tasks = [
-            "hellaswag",      # Commonsense reasoning
-            "arc_easy",       # Science questions
-            "arc_challenge",  # Harder science questions
-            "winogrande",     # Commonsense reasoning
-            "mmlu",           # Multi-task language understanding
-            "truthfulqa_mc",  # Truthfulness
-        ]
-
-    # Wrap model for lm-eval
-    lm = HFLM(pretrained=model, tokenizer=tokenizer)
-
-    results = evaluator.simple_evaluate(
-        model=lm,
-        tasks=tasks,
-        num_fewshot=num_fewshot,
-        batch_size="auto"
-    )
-
-    # Extract key metrics
-    summary = {}
-    for task in tasks:
-        if task in results["results"]:
-            task_results = results["results"][task]
-            # Get primary metric (usually accuracy)
-            for key, value in task_results.items():
-                if "acc" in key or "accuracy" in key:
-                    summary[task] = value
-                    break
-
-    return {
-        "full_results": results,
-        "summary": summary
-    }
-
-# Usage with common benchmarks
-BENCHMARK_TASKS = {
-    "reasoning": ["hellaswag", "winogrande", "arc_easy", "arc_challenge"],
-    "knowledge": ["mmlu", "triviaqa"],
-    "code": ["humaneval", "mbpp"],
-    "math": ["gsm8k", "math"],
-    "safety": ["truthfulqa_mc", "toxigen"]
-}
-```
+---
 
 ## Quick Reference
 

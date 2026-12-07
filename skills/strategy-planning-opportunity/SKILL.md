@@ -5,7 +5,7 @@ description: 'Assess one business or startup opportunity and return a gated purs
 license: MIT
 metadata:
   author: iFoundry
-  version: "1.1.0"
+  version: "1.1.1"
   domain: strategy
   triggers: rate business concept, judge venture potential, analyze idea economics, stress-test a business idea, find the riskiest assumption, design a cheapest validation test, rank startup backlog, review side project, assess microbusiness potential, compare opportunity options
   anti-triggers: growth next moves, marketing strategy, sales strategy, feature prioritization, validate a feature idea, write a design hypothesis, write PRD, market research brief, competitor battlecard, generate business ideas
@@ -13,7 +13,7 @@ metadata:
   scope: analysis
   output-format: report
   priority: specific
-  related-skills: research-market-opportunity, research-market-researcher, strategy-planning-startup, product-strategy-validator, data-analysis-business-performance
+  related-skills: research-market-opportunity, research-market-researcher, strategy-innovation-catalyst, product-strategy-validator, data-analysis-business-performance
 ---
 
 # Opportunity Assessment
@@ -199,4 +199,4 @@ This skill evaluates one specific opportunity. It should stay separate from adja
 
 ## Knowledge Reference
 
-Venture capital diligence, Sequoia memo style, a16z market maps, Accel/Lightspeed investment heuristics, YC startup evaluation, Jobs-to-be-Done, customer discovery, TAM/SAM/SOM, bottom-up market sizing, unit economics, LTV/CAC, contribution margin, payback period, break-even analysis, power-law returns, optionality, real options, founder-market fit, wedge strategy, go-to-market motion, channel-market fit, network effects, switching costs, economies of scale, bootstrapping, micro-SaaS, productized services, portfolio prioritization, opportunity cost, assumption testing, smoke tests, concierge MVPs, non-compensatory decision rules, elimination by aspects, O-ring weakest-link theory, veto gates, pre-mortem, dialectical inquiry, tension detection, riskiest-assumption testing, pre-sales, paid pilots, Wizard-of-Oz tests, The Mom Test, bullseye channel testing, falsifiability
+Venture diligence, YC startup evaluation, Jobs-to-be-Done, bottom-up market sizing, unit economics (LTV/CAC, payback, break-even), founder-market fit, wedge strategy, channel-market fit, bootstrapping and micro-SaaS, opportunity cost, assumption testing, non-compensatory decision rules (elimination by aspects), O-ring weakest-link theory, veto gates, pre-mortem. Sources are cited in the references.

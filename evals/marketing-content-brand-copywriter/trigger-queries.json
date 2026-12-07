@@ -1,0 +1,8 @@
+[
+  {"query": "Write a Facebook ad for our meal-prep service aimed at busy parents.", "should_trigger": true},
+  {"query": "Here's my landing page headline and hero copy. Tell me what's weak and fix it.", "should_trigger": true},
+  {"query": "I need a sales page for my $297 course on Notion systems for freelancers.", "should_trigger": true},
+  {"query": "This reads flat and nobody clicks. Go through my draft and tell me why.", "should_trigger": true},
+  {"query": "Write a five-email welcome sequence for new newsletter subscribers.", "should_trigger": false, "expected_skill": "content-copy-email-sequences"},
+  {"query": "This paragraph sounds like ChatGPT wrote it. Make it sound like a person.", "should_trigger": false, "expected_skill": "content-copy-clear-writing"}
+]

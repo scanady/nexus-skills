@@ -1,0 +1,8 @@
+[
+  {"query": "Our CEO wants us to build an AI chatbot for HR. I'm not sure that's even the right thing. Can you help me work out what we're really trying to achieve?", "should_trigger": true},
+  {"query": "I want to double my newsletter subscribers this year. Before I go buy ads, poke at whether the goal makes sense and how I'd know it worked.", "should_trigger": true},
+  {"query": "We've been told to 'modernize the data platform' and nobody can say what success looks like. Turn that into something reviewable I can hand to the architecture team.", "should_trigger": true},
+  {"query": "I'm thinking about leaving my job to start a consultancy. Is that goal actually coherent, and what would have to be true for it to work?", "should_trigger": true},
+  {"query": "Add an export feature to the dashboard.", "should_trigger": false, "expected_skill": "product-spec-feature-forge"},
+  {"query": "Cascade our company OKRs down to the product and platform teams and score how well they align.", "should_trigger": false, "expected_skill": "product-strategy-okr-specialist"}
+]

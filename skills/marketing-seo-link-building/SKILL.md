@@ -1,10 +1,11 @@
 ---
 name: marketing-seo-link-building
+disable-model-invocation: false
 description: 'Reads backlink exports and returns a profile review, link gap, campaign plan, or cleanup verdict, using only link tactics that fit Google''s link policies. Use when asked to "build backlinks", "analyze my backlink profile", "show my link gap", "digital PR for links", "should I disavow", or "find a linkable asset". Not for writing outreach emails.'
 license: MIT
 metadata:
   author: scanady
-  version: "1.0.0"
+  version: "1.0.1"
   domain: marketing
   triggers: review referring domains, compare competitor backlinks, find link prospects, reclaim lost backlinks, plan a link campaign, judge toxic links, earn links for my tool, check for unnatural links
   role: analyst
@@ -104,7 +105,7 @@ Python 3.9+, stdlib only, no network. Both scripts accept `--col-*` overrides, `
 
 Advisory. Stay inside link analysis; when the work belongs to a neighbor, name it and stop.
 
-- Outreach emails and sequences → `sales-outreach-specialist`
+- Outreach emails and sequences → `sales-outreach-specialist` (pass the overrides in `references/outreach-brief.md`)
 - Internal linking, orphan pages, redirects → `marketing-seo-audit`
 - Writing the linkable article → `marketing-content-seo-article`
 - Competitor research beyond links → `research-market-competitor-intel`

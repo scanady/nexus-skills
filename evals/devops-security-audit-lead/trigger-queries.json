@@ -1,0 +1,8 @@
+[
+  {"query": "We have a SOC 2 audit coming up. Can you go through our repo, dependencies and cloud config and give me a prioritized list of what's wrong?", "should_trigger": true},
+  {"query": "Scan this repo for leaked keys and tell me which ones I need to rotate.", "should_trigger": true},
+  {"query": "A firm is doing a pen test on us next month. Help me scope it and write the rules of engagement.", "should_trigger": true},
+  {"query": "I need a vulnerability report for my CTO that covers our Terraform, the CI pipeline and the app code.", "should_trigger": true},
+  {"query": "Look at this login endpoint. Can an attacker bypass auth or inject SQL, and which paths are actually exploitable?", "should_trigger": false, "expected_skill": "devops-security-vulnerability-analyst"},
+  {"query": "Get my site's security headers and SPF/DKIM right before we launch next week.", "should_trigger": false, "expected_skill": "devops-deploy-site-readiness"}
+]

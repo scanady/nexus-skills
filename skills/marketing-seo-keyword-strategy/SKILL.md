@@ -1,10 +1,11 @@
 ---
 name: marketing-seo-keyword-strategy
+disable-model-invocation: false
 description: 'Decides which queries a site should target and which URL owns each, producing a labeled keyword set, clusters, a keyword-to-URL map, conflicts, gaps, and an ordered backlog. Use when asked for "keyword research", "what keywords should I target", "build a keyword map", "topic clusters", or "which page should rank for" a query. Not for writing the page.'
 license: MIT
 metadata:
   author: scanady
-  version: "1.0.0"
+  version: "1.0.1"
   domain: marketing
   triggers: label keywords by search intent, group an Ahrefs or Semrush export, turn Keyword Planner data into a plan, find topics from my Search Console export, compare my keywords to a competitor's, plan content pillars, build a topic backlog, choose a primary keyword for each page
   role: analyst

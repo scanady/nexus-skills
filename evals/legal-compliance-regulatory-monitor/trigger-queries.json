@@ -1,0 +1,8 @@
+[
+  {"query": "Pull together what the SEC, FINRA and state insurance departments say about testimonials and performance claims in marketing so our reviewers have a reference.", "should_trigger": true},
+  {"query": "We're launching in 12 new states next quarter. Which ones are stricter than the NAIC baseline on advertising life insurance to seniors?", "should_trigger": true},
+  {"query": "Build a register of our advertising compliance rules and keep a changelog when guidance changes.", "should_trigger": true},
+  {"query": "Our copy keeps getting bounced for 'guaranteed' language. Give me safer ways to say the same thing for each channel.", "should_trigger": true},
+  {"query": "Here's the final email draft for tomorrow's send. Go line by line and tell me if it's approved.", "should_trigger": false, "expected_skill": "none"},
+  {"query": "Track what's new in the DTC life insurance market this quarter: carrier launches and funding.", "should_trigger": false, "expected_skill": "research-dtc-insurance-market-intelligence"}
+]

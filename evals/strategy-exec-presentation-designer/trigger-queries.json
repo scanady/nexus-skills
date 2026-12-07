@@ -1,0 +1,8 @@
+[
+  {"query": "I have 45 minutes with the steering committee on Thursday to get approval for the vendor switch. How should I structure the session?", "should_trigger": true},
+  {"query": "Our quarterly program review is coming up with the COO and three VPs. I've got status on 12 workstreams and no idea what to lead with.", "should_trigger": true},
+  {"query": "Help me plan the flow for presenting our research findings to the leadership team. I want them to leave with a decision, not just nodding.", "should_trigger": true},
+  {"query": "Put together an agenda, a pre-read and speaker notes for a 30-minute session with our CFO and her directs about the Q3 cost overrun.", "should_trigger": true},
+  {"query": "Build me an actual 10-slide PowerPoint file for the board meeting with charts and our brand colors.", "should_trigger": false, "expected_skill": "none"},
+  {"query": "I don't even know what the story of our reorg announcement is yet. Help me figure out why we're telling it and to whom before I build anything.", "should_trigger": false, "expected_skill": "content-story-brief"}
+]

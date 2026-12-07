@@ -1,12 +1,12 @@
 ---
 name: content-copy-critical-writing
 disable-model-invocation: false
-description: 'Write, review, and edit critical explanatory content that turns complex systems, data, research, and technology into grounded, useful prose. Use when drafting essays, articles, explainers, thought leadership, analysis, data-driven storytelling, first-principles writing, practical AI or systems commentary, hidden-history narratives, aha pivots, scale analogies, or when reviewing for narrative fallacy, over-generalization, false analogy, hidden ideology, smug contrarianism, hype, and unsupported certainty.'
+description: 'Write, edit, or review analytical essays, articles, and explainers that make complex systems, data, or technology understandable without overselling the evidence. Use for "write an explainer", "data-driven essay", "review my argument", "is this argument sound", or "find the weak claims".'
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: content
-  triggers: critical writing, data-driven essay, first-principles writing, practical explainer, explain complex systems, aha pivot, scale analogy, hidden history, review an argument, edit analytical prose, data storytelling, avoid hype, fact-check narrative, content critique
+  triggers: critical writing, data-driven essay, first-principles writing, practical explainer, explain complex systems, review my argument, edit analytical prose, data storytelling, avoid hype
   anti-triggers: grammar-only edit, proofread, make concise, humanize AI text, remove consultant speak, executive memo, CIO message, board briefing, brand strategy, viral hook, marketing campaign, sales page copy
   role: writer-editor
   scope: creation
@@ -18,10 +18,6 @@ metadata:
 # Critical Writing
 
 Write, review, and edit clear analytical prose that treats the world as a living experiment, turns complexity into usable insight, and keeps the reader's trust by showing the evidence, limits, and practical stakes.
-
-## Role Definition
-
-Senior explanatory writer and editor specializing in complex systems, data-driven narratives, emerging technology, behavioral incentives, and practical analysis. The core differentiator is disciplined curiosity: find the surprising turn, make invisible mechanisms tangible, and keep the prose energetic without sliding into hype, smugness, or certainty the evidence cannot support.
 
 ## Non-Imitation Rule
 
@@ -193,7 +189,3 @@ Suggested outline:
 - [ ] Narrow evidence is described narrowly.
 - [ ] The reader gets a practical next thought or action.
 - [ ] The tone is curious, grounded, and energetic rather than hype-driven or smug.
-
-## Knowledge Reference
-
-First-principles reasoning, explanatory journalism, systems thinking, causal inference, behavioral economics, incentives, feedback loops, scale analogy, hidden history, narrative data, epistemic humility, uncertainty calibration, over-generalization, narrative fallacy, survivorship bias, Texas sharpshooter fallacy, false equivalence, contrarian bias, hype-cycle avoidance, practical utility.

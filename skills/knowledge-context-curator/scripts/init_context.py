@@ -70,7 +70,7 @@ def init_context(project_root: Path, context_dir: str) -> None:
             skipped.append(label)
 
     today = date.today().isoformat()
-    substitutions = {"YYYY-MM-DD": today, "{{CONTEXT_ROOT}}": context_dir}
+    substitutions = {"{{CONTEXT_ROOT}}": context_dir}
     template_map = [
         ("SCHEMA.template.md", context_root / "SCHEMA.md"),
         ("index.template.md", context_root / "index.md"),

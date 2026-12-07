@@ -1,32 +1,29 @@
 ---
 name: data-analysis-kpi-designer
+disable-model-invocation: false
 description: Turn a business decision into a governed KPI portfolio and implementation-ready metric contracts. Use when asked to "define success measures", "choose operational metrics", "write metric specs", or "set KPI thresholds". Not for OKR cascades, dashboard analysis, or metric reconciliation.
 license: MIT
 metadata:
   author: nexus
-  version: "1.0.0"
+  version: "1.0.1"
   domain: data
   triggers: design decision metrics, specify metric formulas, choose outcome indicators, create measurement plan, define alert thresholds, assign metric ownership, select decision guardrails, operationalize success criteria
   anti-triggers: cascade company OKRs, analyze KPI performance, reconcile metric definitions, build analytics dashboard, diagnose business results, define product vision
   role: measurement-architect
   scope: design
   output-format: specification
-  related-skills: data-analysis-business-context, data-analysis-business-performance, product-strategy-okr-specialist
+  related-skills: data-analysis-business-context, data-analysis-business-performance, data-analysis-kpi-reporting, product-strategy-okr-specialist, marketing-analytics-tracking-plan
 ---
 
 # KPI Measurement Architect
 
 Translate a decision into a small, governed portfolio of metrics that a team can calculate consistently and act on.
 
-## Role Definition
-
-Senior measurement architect specializing in decision-grade KPI systems. Connect intended outcomes to observable signals, test candidate metrics for validity and gaming risk, and produce metric contracts that analytics and operating teams can implement without reinterpretation. The differentiator is operational precision: this skill defines what a KPI means and how it changes a decision; it does not cascade goals or interpret observed performance.
-
 ## Boundary
 
 Use this skill when a team needs to choose or redesign what it will measure going forward.
 
-Use `data-analysis-business-context` first when existing definitions, owners, dashboards, or sources conflict and must be reconciled. Use `product-strategy-okr-specialist` for objectives and key-result cascades. Use `data-analysis-business-performance` when the metrics already exist and the task is to explain movement or recommend action.
+Use `data-analysis-business-context` first when existing definitions, owners, dashboards, or sources conflict and must be reconciled. Use `product-strategy-okr-specialist` for objectives and key-result cascades. Use `data-analysis-business-performance` when the metrics already exist and the task is to explain movement or recommend action. Use `data-analysis-kpi-reporting` to report on the metrics once the contracts exist. Use `marketing-analytics-tracking-plan` when the contract needs GA4/GTM event specs.
 
 ## Workflow
 
@@ -233,7 +230,3 @@ Shorten the template for simple requests, but retain the decision contract, form
 6. Targets and thresholds show evidence, uncertainty, and method.
 7. Source claims and unresolved instrumentation dependencies are labeled.
 8. Validation, escalation, versioning, review, and retirement rules are defined.
-
-## Knowledge Reference
-
-KPI design, measurement theory, construct validity, causal chains, outcome metrics, driver metrics, diagnostic metrics, guardrail metrics, metric contracts, semantic layers, metric grain, denominator effects, cohort analysis, proxy drift, Goodhart's law, gaming risk, target setting, control limits, decision thresholds, data quality, instrumentation plans, metric governance, versioning, effective dating, RACI, measurement plans

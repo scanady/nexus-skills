@@ -1,0 +1,32 @@
+[
+  {
+    "query": "I have a spreadsheet of 120 accounts with usage and NPS. Which ones are about to churn this quarter?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our gross retention looks fine but net retention seems propped up by a couple of big upsells. Can you break it down?",
+    "should_trigger": true
+  },
+  {
+    "query": "We have 1,400 customers and 3 CSMs. How many more people do we need, and who should get a dedicated manager?",
+    "should_trigger": true
+  },
+  {
+    "query": "Test whether our red/yellow/green health score actually predicts cancellations, using last year's churn data.",
+    "should_trigger": true
+  },
+  {
+    "query": "Prepare a quarterly business review and a success plan for our biggest enterprise customer.",
+    "should_trigger": true
+  },
+  {
+    "query": "Define what counts as an MQL and set up lead scoring in HubSpot.",
+    "should_trigger": false,
+    "expected_skill": "sales-pipeline-revops"
+  },
+  {
+    "query": "Build customer segments and personas for our next marketing campaign.",
+    "should_trigger": false,
+    "expected_skill": "marketing-intel-segmentation"
+  }
+]

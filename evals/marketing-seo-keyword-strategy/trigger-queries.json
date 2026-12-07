@@ -1,0 +1,8 @@
+[
+  {"query": "I have a CSV from Ahrefs with 2,000 keywords. Group them and tell me which page on my site should target each group.", "should_trigger": true},
+  {"query": "I'm launching a blog about home espresso. What topics should I cover first if I want to rank as a tiny new site?", "should_trigger": true},
+  {"query": "Two of my posts keep swapping places for the same search. Which one should own it?", "should_trigger": true},
+  {"query": "Here are my competitor's top organic keywords. Which ones am I missing?", "should_trigger": true},
+  {"query": "Write the full blog post for 'how to dial in espresso' with a good title and meta description.", "should_trigger": false, "expected_skill": "marketing-content-seo-article"},
+  {"query": "Generate 5,000 city landing pages from this CSV of service areas.", "should_trigger": false, "expected_skill": "marketing-seo-programmatic"}
+]

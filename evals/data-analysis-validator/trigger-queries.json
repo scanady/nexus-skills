@@ -1,0 +1,8 @@
+[
+  {"query": "Our analyst says the new feature lifted retention 12%. Before I forward this to the CEO, can you poke holes in it? The deck and SQL are attached.", "should_trigger": true},
+  {"query": "The dashboard total doesn't match finance's number. Work out which one is wrong.", "should_trigger": true},
+  {"query": "I joined orders to customers in my notebook and revenue looks too high. I think rows are being duplicated. Can you check?", "should_trigger": true},
+  {"query": "Would this report survive a skeptical CFO? Go through it before I send it to the board.", "should_trigger": true},
+  {"query": "I just received a new CSV. What columns does it have and what quality problems should I expect?", "should_trigger": false, "expected_skill": "data-analysis-dataset-profiler"},
+  {"query": "Do a code review of my pull request for the metrics service.", "should_trigger": false, "expected_skill": "none"}
+]

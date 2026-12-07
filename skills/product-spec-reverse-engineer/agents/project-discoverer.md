@@ -128,8 +128,10 @@ Produce a structured project model using this exact format:
 ```
 
 ## Constraints
+- Never open secret files: `.env*`, private keys, certificates, keystores, credential or token files, cloud credential directories. Note their existence only.
+- Redact any credential-like value you did encounter (keys, tokens, passwords, credentialed connection strings, personal data) as `[REDACTED]` in the Project Model.
 - Read actual source files, not just config — explore deeply
 - Report what you find, do not invent or assume
 - Flag unknowns explicitly in the "Unknowns & Gaps" section
-- Do not apply abstraction rules — report product names, file paths, and specifics as-is (downstream agents handle abstraction)
+- Do not apply abstraction rules — report product names, file paths, and specifics as-is (downstream agents handle abstraction); secrets are the exception and are always redacted
 - Be thorough but concise — bullet points over paragraphs

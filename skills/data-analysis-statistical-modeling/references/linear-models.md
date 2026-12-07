@@ -24,8 +24,6 @@ res = sm.OLS(y, X).fit()
 print(res.summary())
 ```
 
-Key attributes: `params`, `bse`, `tvalues`, `pvalues`, `rsquared`, `rsquared_adj`, `fittedvalues`, `resid`, `conf_int()`.
-
 Prediction with intervals — `mean_ci_*` is the confidence interval for the mean, `obs_ci_*` the (wider) prediction interval for a new observation:
 
 ```python
@@ -80,47 +78,13 @@ MixedLM(y, X, groups=group_ids).fit()
 MixedLM(y, X, groups=group_ids, exog_re=X_random).fit()
 ```
 
-## Diagnostics (linear-model specific)
+## Diagnostics
 
-Full test catalog is in `diagnostics.md`; the linear-model essentials:
+Run the residual, heteroskedasticity, autocorrelation, multicollinearity and influence checks in `diagnostics.md` before trusting the coefficient table.
 
-```python
-from statsmodels.stats.diagnostic import het_breuschpagan
-from statsmodels.stats.stattools import durbin_watson, jarque_bera
-from statsmodels.stats.outliers_influence import variance_inflation_factor
+## Coefficient Tests, Robust SEs, Model Comparison
 
-het_breuschpagan(res.resid, X)[1]   # heteroskedasticity p-value
-durbin_watson(res.resid)            # ~2 ok; <2 positive autocorr; >2 negative
-jarque_bera(res.resid)[1]           # residual normality p-value
-[variance_inflation_factor(X.values, i) for i in range(X.shape[1])]  # VIF>10 = collinear
-res.get_influence()                 # Cook's D, leverage, DFFITS (see diagnostics.md)
-```
-
-## Hypothesis Tests on Coefficients
-
-```python
-res.f_test("x1 = x2 = 0")             # joint restriction, formula form
-res.f_test(([[0,1,1,0]], [1]))        # linear combination: b1 + b2 = 1
-res.wald_test([[0,1,0,0],[0,0,1,0]])  # Wald equivalent
-```
-
-## Robust Standard Errors
-
-Keep the OLS point estimates, fix the inference:
-
-```python
-res.get_robustcov_results(cov_type="HC3")                      # heteroskedasticity (HC0–HC3; HC3 safest small-n)
-res.get_robustcov_results(cov_type="HAC", maxlags=4)           # + autocorrelation (Newey-West)
-res.get_robustcov_results(cov_type="cluster", groups=cluster)  # clustered data
-```
-
-## Model Comparison
-
-```python
-from statsmodels.stats.anova import anova_lm
-anova_lm(res_restricted, res_full)   # nested F-test
-# non-nested: compare .aic / .bic (lower is better)
-```
+Joint and linear-restriction tests: `res.f_test("x1 = x2 = 0")`, `res.wald_test(...)`. Robust covariance (HC3, HAC, cluster) and the residual tests are in `diagnostics.md`. Nested models: `anova_lm(res_restricted, res_full)`; non-nested: compare `.aic`/`.bic`.
 
 ## Pitfalls
 

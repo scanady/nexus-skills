@@ -1,0 +1,8 @@
+[
+  {"query": "Turn this 40-minute podcast transcript into posts for X and LinkedIn plus a short-form video script.", "should_trigger": true},
+  {"query": "Build me a two-week content calendar for our product launch across the platforms we use.", "should_trigger": true},
+  {"query": "I just published a long blog post. How do I get the most out of it on social?", "should_trigger": true},
+  {"query": "I want a weekly newsletter and a YouTube explainer both built from the same release notes.", "should_trigger": true},
+  {"query": "Write a tweetstorm on why most SaaS pricing is broken, in a coach-like voice.", "should_trigger": false, "expected_skill": "marketing-content-x-thread-builder"},
+  {"query": "Write one thought-leadership LinkedIn post about my promotion to VP of Engineering.", "should_trigger": false, "expected_skill": "marketing-content-linkedin-writer"}
+]

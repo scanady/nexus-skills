@@ -1,0 +1,12 @@
+[
+  {"query": "How big is the US market for dental practice software? I need a number I can defend to investors.", "should_trigger": true},
+  {"query": "We're surveying 8,000 customers across 5 regions. How many responses do we need so each region has a +/-5% margin?", "should_trigger": true},
+  {"query": "Is this fund a good fit for our seed round? Look at their portfolio, check size and partners.", "should_trigger": true},
+  {"query": "Of these four customer groups, which are worth going after given how many accounts there are and what it costs to reach them?", "should_trigger": true},
+  {"query": "A new competitor just launched a cheaper plan. Rate how much of a threat it is to us and how confident you are.", "should_trigger": true},
+  {"query": "Classify these five industry signals by urgency and tell me which one needs a response today.", "should_trigger": true},
+  {"query": "give me a weekly strategic intelligence report on our market with impact and confidence scores for each development", "should_trigger": true},
+  {"query": "Here's our CRM export. Cluster the customers into segments and give me personas.", "should_trigger": false, "expected_skill": "marketing-intel-segmentation"},
+  {"query": "Should we price per seat or per usage? Analyze our willingness-to-pay survey.", "should_trigger": false, "expected_skill": "strategy-planning-pricing"},
+  {"query": "Run a deep dive on one rival: their funding, headcount, pricing, and what they'll do next.", "should_trigger": false, "expected_skill": "research-market-competitor-intel"}
+]

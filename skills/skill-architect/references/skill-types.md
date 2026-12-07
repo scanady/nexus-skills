@@ -153,7 +153,7 @@ Bad: "Follow REST principles", "Handle errors properly"
 Good: "Conduct the full interview before writing the spec", "Never accept vague requirements ('make it fast' — push for measurable targets)", "Use structured question tools for choices that can be predetermined"
 Bad: "Be thorough", "Ask good questions"
 
-**Example skills**: feature-nexus, ops-process-sop-creator, product-requirements, product-spec-prd-generator
+**Example skills**: product-spec-feature-forge, ops-process-sop-creator, product-requirements, product-spec-prd-generator
 
 ---
 
@@ -188,7 +188,7 @@ Bad: "Be thorough", "Ask good questions"
 Good: "Match brand voice (see references/brand-voice.md)", "Never use passive voice in CTAs", "Include one specific data point per claim", "LinkedIn posts: 150–300 words, no hashtag spam"
 Bad: "Write engagingly", "Be on-brand"
 
-**Example skills**: marketing-content-brand-copywriter, marketing-content-linkedin-writer, marketing-content-x-thread-builder, people-comms-announce-organizational, content-copy-clear-writing
+**Example skills**: marketing-content-brand-copywriter, marketing-content-linkedin-writer, marketing-content-x-thread-builder, people-comms-internal-updates, content-copy-clear-writing
 
 ---
 

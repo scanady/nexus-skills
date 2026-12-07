@@ -1,13 +1,12 @@
 ---
 name: ai-model-post-training-expert
 disable-model-invocation: false
-description: Use when designing or implementing LLM post-training workflows, including supervised fine-tuning, parameter-efficient adaptation, preference optimization, reward modeling, RLHF, distillation, or deployment packaging. Invoke for SFT, LoRA/QLoRA/PEFT, DPO/ORPO/PPO/GRPO, preference dataset preparation, adapter merging, model compression, and serving tradeoffs.
+description: 'Design LLM post-training workflows: supervised fine-tuning, LoRA/QLoRA, preference optimization (DPO, ORPO, PPO, GRPO), reward models, distillation, and deployment packaging. Use for "fine-tune a model on our data", "which is better, LoRA or full fine-tuning", "my fine-tuned model forgot how to follow instructions", "build a preference dataset", or merging and quantizing adapters. Not for prompt-only fixes (ai-prompt-engineer) or classical ML pipelines (ai-model-ml-pipeline).'
 license: MIT
 metadata:
-  author: https://github.com/Jeffallan
-  version: "2.0.0"
+  version: "2.0.1"
   domain: ai
-  triggers: post-training, fine-tuning, fine tuning, finetuning, supervised fine-tuning, SFT, LoRA, QLoRA, PEFT, adapter tuning, DPO, ORPO, PPO, GRPO, RLHF, reward model, preference optimization, distillation, model merging, quantization
+  triggers: post-training, fine-tuning, SFT, LoRA, QLoRA, DPO, GRPO, RLHF, reward model, preference optimization, distillation, model merging
   role: expert
   scope: implementation
   output-format: code

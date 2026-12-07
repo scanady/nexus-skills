@@ -189,6 +189,7 @@ def scaffold_skill(
     ref_names: list[str] | None = None,
     with_agents: bool = False,
     with_scripts: bool = False,
+    force: bool = False,
 ) -> Path:
     """Create the skill directory structure."""
     arch = ARCHETYPES[archetype_key]
@@ -197,6 +198,8 @@ def scaffold_skill(
         ref_names = arch["ref_topics"]
 
     skill_dir = output_dir / name
+    if (skill_dir / "SKILL.md").exists() and not force:
+        raise FileExistsError(f"{skill_dir / 'SKILL.md'} already exists; pass --force to overwrite")
     skill_dir.mkdir(parents=True, exist_ok=True)
 
     # Create SKILL.md
@@ -282,6 +285,12 @@ def main():
         help="Include a scripts/ directory with a starter template",
     )
 
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Overwrite an existing SKILL.md",
+    )
+
     args = parser.parse_args()
 
     # Validate name
@@ -296,14 +305,19 @@ def main():
     output_dir = Path(args.output_dir).resolve()
     ref_names = [r.strip() for r in args.refs.split(",")] if args.refs else None
 
-    skill_dir = scaffold_skill(
-        name=name,
-        archetype_key=args.archetype,
-        output_dir=output_dir,
-        ref_names=ref_names,
-        with_agents=args.with_agents,
-        with_scripts=args.with_scripts,
-    )
+    try:
+        skill_dir = scaffold_skill(
+            name=name,
+            archetype_key=args.archetype,
+            output_dir=output_dir,
+            ref_names=ref_names,
+            with_agents=args.with_agents,
+            with_scripts=args.with_scripts,
+            force=args.force,
+        )
+    except FileExistsError as e:
+        print(f"Error: {e}", file=sys.stderr)
+        sys.exit(1)
 
     print(f"Scaffolded skill at: {skill_dir}")
 

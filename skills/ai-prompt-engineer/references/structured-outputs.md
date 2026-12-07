@@ -160,7 +160,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.chat.completions.create(
-    model="gpt-4-turbo-preview",
+    model="<chat-model-id>",
     response_format={"type": "json_object"},  # Enforces JSON output
     messages=[
         {
@@ -293,7 +293,7 @@ functions = [
 ]
 
 response = client.chat.completions.create(
-    model="gpt-4-turbo-preview",
+    model="<chat-model-id>",
     messages=[
         {"role": "user", "content": f"Analyze this feedback: {feedback}"}
     ],
@@ -532,110 +532,9 @@ Original request:
 
 ## Complex Extraction Patterns
 
-### Multi-Entity Extraction
-
-```
-Extract all entities from the following document.
-
-Return JSON with this structure:
-{
-  "people": [
-    {
-      "name": "full name",
-      "aliases": ["nicknames or alternate names"],
-      "role": "their role/position if mentioned",
-      "mentioned_with": ["names of people they're associated with"]
-    }
-  ],
-  "organizations": [
-    {
-      "name": "organization name",
-      "type": "company|nonprofit|government|education|other",
-      "location": "headquarters if mentioned"
-    }
-  ],
-  "events": [
-    {
-      "name": "event name",
-      "date": "YYYY-MM-DD or null",
-      "location": "where it happened",
-      "participants": ["people or organizations involved"]
-    }
-  ],
-  "relationships": [
-    {
-      "entity1": "name",
-      "entity2": "name",
-      "type": "works_at|acquired|partnered|competed|invested",
-      "details": "additional context"
-    }
-  ]
-}
-
-Document:
-{document}
-```
-
-### Hierarchical Data Extraction
-
-```
-Parse this organizational structure and return as JSON:
-
-{
-  "organization": {
-    "name": "company name",
-    "departments": [
-      {
-        "name": "department name",
-        "head": "department head name",
-        "teams": [
-          {
-            "name": "team name",
-            "lead": "team lead name",
-            "members": ["member names"],
-            "responsibilities": ["key responsibilities"]
-          }
-        ]
-      }
-    ]
-  }
-}
-
-Text:
-{org_description}
-```
-
-### Form Data Extraction
-
-```
-Extract form data from this image/document.
-
-Return JSON:
-{
-  "form_type": "detected form type",
-  "fields": {
-    "field_name": {
-      "value": "extracted value",
-      "confidence": 0.0-1.0,
-      "location": "where on form (if applicable)"
-    }
-  },
-  "checkboxes": {
-    "checkbox_label": true/false
-  },
-  "signatures": [
-    {
-      "signer": "name if readable",
-      "date": "date if present",
-      "location": "signature location on form"
-    }
-  ],
-  "missing_fields": ["fields that appear required but are empty"]
-}
-
-Document content:
-{document}
-```
+- Multi-entity and hierarchical data: flatten to a list of simple records with ids and parent ids rather than deep nesting; deep schemas raise malformed-output rates.
+- Forms: one field per key, `null` for absent values, and a separate `confidence` or `evidence` field only if you will use it.
+- Always validate after parsing (see Validation) and retry once with the validation error.
 
 ---
 

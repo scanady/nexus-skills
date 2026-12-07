@@ -4,6 +4,8 @@ Auto-qualify list for the single-source exception rule. When any of these indivi
 
 Apply the `[FRONTIER]` tag and include in the **Early-Stage / High-Velocity** section.
 
+**Last reviewed: 2026-12-07.** Handles, affiliations, and org names change. Before relying on an entry, confirm the handle and affiliation still match (check the profile or the org page). Refresh the list every quarter.
+
 ---
 
 ## Independent Researchers
@@ -88,7 +90,7 @@ When searching arXiv, flag any paper where:
 
 ## Usage in the Skill
 
-In **Step 3 (Filter & Corroborate)**:
+In **Step 3 (Filter, Deduplicate, Corroborate)**:
 > Check all single-source GitHub repos and arXiv papers against `references/frontier_researchers.md`. If the author, org, or handle matches any entry, apply `[FRONTIER]` tag and route to the **Early-Stage / High-Velocity** section — no corroboration required.
 
 In **Step 4 (Categorize)**:
@@ -96,4 +98,4 @@ In **Step 4 (Categorize)**:
 
 ---
 
-*Maintainer note: Update this file quarterly or when significant new voices emerge. Add handles for researchers who repeatedly surface breakthrough work before wider coverage.*
+*Maintainer note: update the "Last reviewed" date with every refresh. Add handles for researchers who repeatedly surface breakthrough work before wider coverage, and remove entries that have gone quiet or changed role.*

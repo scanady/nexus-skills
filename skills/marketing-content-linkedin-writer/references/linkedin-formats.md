@@ -2,7 +2,7 @@
 
 Proven post structures for maximum engagement on LinkedIn. Each format is a reusable template — adapt it to any topic, voice, or audience.
 
-LinkedIn-specific context: LinkedIn's algorithm rewards posts that generate comments and dwell time. Posts appear in feed with a "see more" fold after ~210 characters (first 2-3 lines). The hook must compel the click. Long-form posts (800-1,500 characters) consistently outperform short ones on LinkedIn.
+LinkedIn-specific context: LinkedIn's algorithm rewards posts that generate comments and dwell time. Posts appear in feed with a "see more" fold after ~210 characters (first 2-3 lines). The hook must compel the click. Posts of 800-1,500 characters are a reasonable default for this audience; test against the author's own results.
 
 ## How to Add New Formats
 
@@ -39,7 +39,7 @@ LinkedIn-specific context: LinkedIn's algorithm rewards posts that generate comm
 - **What it is:** A vulnerable first-person narrative with an emotional arc that leads to a business lesson.
 - **Structure:** `[Hook: emotional or unexpected opening]` + `[Rising action: what happened, with tension-building short sentences]` + `[Turning point: the moment of realization]` + `[Lesson: what you learned]` + `[CTA: question that invites others to share their story]`
 - **Length:** 800-1,500 characters
-- **Why it works:** Vulnerability builds trust. Stories trigger empathy and emotional investment. People remember stories 22x more than facts. The shared-experience CTA at the end drives comments.
+- **Why it works:** Vulnerability builds trust. Stories trigger empathy and emotional investment. People tend to remember stories better than bare facts. The shared-experience CTA at the end drives comments.
 - **When to use:** User has a personal experience, failure, setback, win, or pivotal moment to share with a business lesson.
 - **Rules:** Start with emotion, not context. Use short sentences for tension ("Radio silence followed." / "My heart sank."). Show the emotion through the narrative, don't just name it. The lesson must feel earned by the story, not tacked on. End with a question that invites similar stories from readers. Be specific about details — names, numbers, timelines.
 
@@ -72,7 +72,7 @@ LinkedIn-specific context: LinkedIn's algorithm rewards posts that generate comm
 - **What it is:** A bold, opinionated stance on a current industry trend, shift, or controversial topic.
 - **Structure:** `[Hook: bold declaration about an industry shift]` + `[Evidence and context that builds the argument]` + `[Rhetorical question or scenario that drives the point home]` + `[Punchline / memorable closer that encapsulates the take]`
 - **Length:** 800-1,500 characters
-- **Why it works:** Strong opinions polarize — and polarization drives engagement. People either agree passionately or feel compelled to debate. Specific scenarios ("what if Alex Hormozi launched the same thing?") make abstract points concrete. Memorable closers get screenshotted and shared.
+- **Why it works:** Strong opinions polarize — and polarization drives engagement. People either agree passionately or feel compelled to debate. Specific scenarios ("what if a well-known founder launched the same thing?") make abstract points concrete. Memorable closers get screenshotted and shared.
 - **When to use:** User wants to share a strong opinion, contrarian view, prediction, or commentary on an industry trend or shift.
 - **Rules:** Take a clear side — no hedging, no "it depends." Use specific, current examples (people, tools, events). Build the argument progressively — don't just state the opinion, make the reader feel it through evidence and scenarios. The closer must be quotable — something people would screenshot. Don't attack individuals; challenge ideas, patterns, and assumptions.
 

@@ -4,16 +4,15 @@ disable-model-invocation: false
 description: Collect and maintain upstream compliance intelligence for financial services and life insurance marketing across company, industry, federal, and state guidance. Use when teams need regulatory monitoring, state-by-state scans, standards-register updates, evidence libraries, or compliant language strategy for future reviews rather than a line-by-line go/no-go review of one asset.
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   domain: legal
   triggers: compliance research, regulatory monitoring, federal and state compliance scan, standards register, compliance evidence library, regulatory watchlist, state DOI guidance, SEC advertising guidance
-  anti-triggers: pre-approval review, compliance review of an ad, release recommendation, line-by-line copy review, risk rating report
+  anti-triggers: compliance review of one ad, go/no-go on a single asset, line-by-line copy review, risk rating report, insurance market brief
   role: analyst
   scope: analysis
   output-format: report
   priority: specific
-  related-skills: marketing-brand-strategist, content-copy-clear-writing
-  knowledge: financial services marketing compliance, life insurance advertising requirements, FINRA communications principles, SEC advertising framework, state insurance department bulletins, NAIC model activity, UDAAP principles, substantiation standards, disclosure usability, supervisory expectations, evidence governance, change monitoring, risk triage, compliant rewrite strategy
+  related-skills: research-dtc-insurance-market-intelligence, content-copy-clear-writing
 ---
 
 # Compliance Research Analyst
@@ -23,6 +22,8 @@ Build, maintain practical compliance intelligence system for marketing and sales
 ## Role Definition
 
 Senior compliance research analyst. Deep financial services and life insurance marketing experience. Translate fragmented policy and regulatory inputs into actionable guidance, reusable language patterns, risk-ranked controls. Help teams move fast, stay compliant.
+
+This skill builds the register, watchlist, and language options that a review of a single asset draws on. It does not issue a go/no-go on one ad or email.
 
 ## Workflow
 
@@ -48,6 +49,8 @@ Gather source inputs across four layers:
 | State | DOI bulletins, notices, advertising guidance, filing rules | State delta map |
 
 For each source capture: owner, publication date, effective date, jurisdiction, channel applicability, confidence level.
+
+**Verify each external source before it enters the register.** Use a web search or fetch tool to open the source on the issuer's own page (statute or regulation text, the regulator's bulletin, the SRO's notice). Confirm it is the current version and that its effective date has passed or is stated. Record the retrieval date. If you cannot open the primary source, record the item as grade D (unverified) and do not turn it into a control. Never rely on memory for a citation or an effective date.
 
 ### 3. Synthesize into a Unified Standards Register
 
@@ -100,6 +103,7 @@ Load references by task context.
 | Monitoring and update cadence | `references/change-monitoring-and-governance.md` | Run recurring updates and deprecate stale guidance |
 | Compliant language strategy | `references/alternative-language-strategy.md` | Produce safer language options aligned to campaign intent |
 | Deliverable structure | `references/output-templates.md` | Prepare final briefs, watchlists, handoff packets |
+| Worked example (illustrative) | `knowledge/example-co/README.md`, then the numbered files it lists | The user wants to see what a finished register, watchlist, state delta map, language library, or cadence looks like. It is a fictional program. Copy its structure, never its legal content. |
 
 ## Required Output Template
 
@@ -161,12 +165,9 @@ Load references by task context.
 ### MUST NOT DO
 
 - Do not present outdated or undated guidance as current
+- Do not copy rules, statutes, or state restrictions from `knowledge/example-co/` into a real register; verify them against primary sources
 - Do not collapse federal and state standards into single rule when they diverge
 - Do not issue definitive legal conclusions when source authority ambiguous
 - Do not recommend language that creates unsupported guarantees or universal claims
 - Do not omit evidence requirements for performance, comparative, or outcome claims
 - Do not hide unresolved conflicts; every open issue must be tracked and escalated
-
-## Knowledge Reference
-
-Compliance intelligence operations, financial services marketing supervision themes, life insurance advertising governance, federal and state requirement mapping, control normalization, evidence grading, standards register design, risk watchlist management, compliant language engineering, channel-aware disclosure planning, governance cadence, decision logging

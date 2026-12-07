@@ -4,13 +4,13 @@ disable-model-invocation: true
 description: Expert n8n workflow designer. Turns a user prompt into a production-ready, importable n8n workflow JSON file with triggers, nodes, connections, AI agents, error handling, retries, and a getting-started guide. Use when the user asks to "build an n8n workflow", "create an n8n automation", "design an n8n flow", "automate [task] with n8n", "convert this process to n8n", "n8n workflow from prompt", or mentions n8n alongside automation, integration, webhook, AI agent, Zapier-alternative, or no-code workflow orchestration. Interviews the user for objectives, inputs, outputs, services, and reliability needs before generating the JSON.
 license: MIT
 metadata:
-  version: "1.0.1"
-  domain: tech
+  version: "1.0.2"
+  domain: engineering
   triggers: n8n, n8n workflow, n8n automation, build n8n flow, n8n JSON, workflow automation, no-code automation, webhook workflow, AI agent workflow, zapier alternative, make.com alternative, process automation, integration workflow, orchestration pipeline
   role: n8n-workflow-architect
   scope: design
   output-format: specification
-  related-skills: data-eng-pipeline-architect, agents-skill-plugin-builder
+  related-skills: data-eng-pipeline-architect, engineering-api-mcp-builder
 ---
 
 # n8n Workflow Builder
@@ -73,7 +73,7 @@ Requirements:
 - Set per-node `retryOnFail`, `maxTries`, `waitBetweenTries`, and `continueOnFail` where justified.
 - Group nodes visually: trigger on left, main flow left-to-right, error branch below.
 
-Load `references/n8n-workflow-schema.md` for exact JSON field rules. Use `assets/workflow-template.json` as the skeleton.
+Load `references/n8n-workflow-schema.md` for exact JSON field rules. Use `assets/workflow-template.json` as the skeleton. Its node ids are placeholder UUIDs: replace every one with a freshly generated UUIDv4 for each workflow.
 
 ### 4. Document — Write the Getting-Started Guide
 

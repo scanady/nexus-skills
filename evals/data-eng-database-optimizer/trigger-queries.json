@@ -1,0 +1,8 @@
+[
+  {"query": "The orders page started timing out once the table passed a million rows. Here's the query and the plan output.", "should_trigger": true},
+  {"query": "Postgres CPU is pegged and pg_stat_statements shows one SELECT eating 60% of total time. What do I do?", "should_trigger": true},
+  {"query": "What's the best index for WHERE status = 'open' AND created_at > now() - interval '7 days' ORDER BY created_at DESC?", "should_trigger": true},
+  {"query": "Our MySQL replica keeps lagging and deadlocks started after last week's deploy. Help me figure out why.", "should_trigger": true},
+  {"query": "Design the database for a new ride-sharing app from scratch.", "should_trigger": false, "expected_skill": "data-eng-database-architect"},
+  {"query": "Plan a zero-downtime migration of our schema to a new column type.", "should_trigger": false, "expected_skill": "engineering-arch-legacy-modernizer"}
+]

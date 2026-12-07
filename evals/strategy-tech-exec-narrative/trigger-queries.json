@@ -1,0 +1,12 @@
+[
+  {"query": "I'm the CTO and our payments provider had a six-hour outage last week. The CEO and CFO need to know what it means and what I want to spend to fix it.", "should_trigger": true},
+  {"query": "Write a one-pager for the board on why we need to replace our legacy ERP. They glaze over the moment I say tech debt.", "should_trigger": true},
+  {"query": "Here's our spreadsheet of 30 platform initiatives for the next three years. Make it read like a story the CEO will want to fund.", "should_trigger": true},
+  {"query": "Why are we doing the data foundation before the AI work? I need a written explanation for the leadership team of how the next 18 months fit together.", "should_trigger": true},
+  {"query": "I just became CIO and in three months I have to tell the board where technology is headed. Where do I even start?", "should_trigger": true},
+  {"query": "Write a memorable one-line anchor and the supporting themes for our digital engineering strategy.", "should_trigger": true},
+  {"query": "Here's my draft email to the CEO about the migration. Rewrite it so it's shorter and exec-ready, and show me what you changed.", "should_trigger": false, "expected_skill": "content-copy-executive-writing"},
+  {"query": "Help me outline the 40-minute steering committee session where we decide on the migration.", "should_trigger": false, "expected_skill": "strategy-exec-presentation-designer"},
+  {"query": "Prioritize our product backlog for next quarter using RICE and give me a ranked roadmap.", "should_trigger": false, "expected_skill": "none"},
+  {"query": "Is 'become AI-first' even a sensible goal for us? Pressure-test it and define what success would look like.", "should_trigger": false, "expected_skill": "strategy-outcome-design"}
+]

@@ -1,0 +1,11 @@
+[
+  {"query": "I have 60 PDFs and meeting notes about our product. Set up a durable folder my coding agents can rely on, with sources tracked and claims traceable.", "should_trigger": true},
+  {"query": "Add this whitepaper to the context folder and update the index and the log.", "should_trigger": true},
+  {"query": "Our agent keeps rediscovering the same background every session. Can we package what it needs for billing tasks so it loads just that?", "should_trigger": true},
+  {"query": "Check the context repo for orphan pages, stale claims, and contradictions between sources.", "should_trigger": true},
+  {"query": "I have notes in three places and a few overlap. Where should this decision live, and can you deduplicate before saving it?", "should_trigger": true},
+  {"query": "Save this to my knowledge base, but check whether it's already there first.", "should_trigger": true},
+  {"query": "Write a handover note for what we did this session so tomorrow's agent can continue.", "should_trigger": false, "expected_skill": "knowledge-context-session-handover"},
+  {"query": "Which vector store should power semantic search over our docs?", "should_trigger": false, "expected_skill": "ai-rag-architect"},
+  {"query": "Clean up our AGENTS.md so it stops duplicating the README.", "should_trigger": false, "expected_skill": "engineering-doc-agents-md-curator"}
+]

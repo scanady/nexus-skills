@@ -40,6 +40,7 @@ class AssembleCatalogWeightedUsageTests(unittest.TestCase):
                             "has_license_file": False,
                             "file_count": 4,
                             "estimated_tokens": 640,
+                            "skill_md_tokens": 640,
                         },
                         "script_languages": ["none"],
                         "license": "unspecified",

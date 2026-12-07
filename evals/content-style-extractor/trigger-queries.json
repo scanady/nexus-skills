@@ -1,0 +1,8 @@
+[
+  {"query": "Here are five of my favorite newsletters. Break down what makes them work, the structure, tone and pacing, so I can write something with the same feel without copying them.", "should_trigger": true},
+  {"query": "Reverse-engineer this landing page's copy for me. I want a template for how it's built, not its words.", "should_trigger": true},
+  {"query": "What's the voice of this founder's blog? Describe it precisely enough that a writer could match it.", "should_trigger": true},
+  {"query": "I want our team's docs to read like Stripe's. Study these samples and tell me what's behind that style.", "should_trigger": true},
+  {"query": "Rewrite this paragraph in the style of the sample above.", "should_trigger": false, "expected_skill": "none"},
+  {"query": "Find the design patterns used in this React codebase and tell me which modules are too shallow.", "should_trigger": false, "expected_skill": "engineering-arch-design-reviewer"}
+]

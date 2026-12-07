@@ -121,7 +121,7 @@ def parse_table(text: str):
     return rows
 
 
-def chi2_fit(observed, expected, alpha):
+def chi2_fit(observed, expected):
     if len(observed) != len(expected) or len(observed) < 2:
         fail("--observed and --expected need the same length, at least 2 categories")
     if min(expected) <= 0 or min(observed) < 0:
@@ -142,12 +142,12 @@ def chi2_fit(observed, expected, alpha):
         "statistic": stat,
         "df": df,
         "p_value": chi2_p(stat, df),
-        "effect": {"name": "Cramer's V (k-1 scaled)", "value": v, "label": effect_label(v, "v")},
+        "effect": {"name": "Cramer's V", "value": v, "label": effect_label(v, "v", df)},
         "warnings": warnings,
     }
 
 
-def chi2_independence(rows, alpha):
+def chi2_independence(rows):
     row_sums = [sum(r) for r in rows]
     col_sums = [sum(c) for c in zip(*rows)]
     total = sum(row_sums)
@@ -167,7 +167,7 @@ def chi2_independence(rows, alpha):
         "statistic": stat,
         "df": df,
         "p_value": chi2_p(stat, df),
-        "effect": {"name": "Cramer's V", "value": v, "label": effect_label(v, "v")},
+        "effect": {"name": "Cramer's V", "value": v, "label": effect_label(v, "v", k)},
         "warnings": warnings,
     }
 
@@ -235,10 +235,10 @@ def main():
     elif args.test == "means":
         result = means(args.mean1, args.sd1, args.n1, args.mean2, args.sd2, args.n2, args.alpha)
     elif args.table:
-        result = chi2_independence(parse_table(args.table), args.alpha)
+        result = chi2_independence(parse_table(args.table))
     elif args.observed and args.expected:
         result = chi2_fit(parse_numbers(args.observed, "observed"),
-                          parse_numbers(args.expected, "expected"), args.alpha)
+                          parse_numbers(args.expected, "expected"))
     else:
         fail("chi2 needs --table, or both --observed and --expected")
     result["alpha"] = args.alpha

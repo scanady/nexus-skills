@@ -109,3 +109,59 @@ The pre-read brief format is consistent regardless of the final presentation for
 ## Adapting the Post-Meeting Summary by Format
 
 The post-meeting summary template is format-independent — it captures decisions, actions, and follow-ups regardless of how the presentation was delivered. No format-specific adaptation needed.
+
+---
+
+## Optional Artifacts
+
+### Pre-Read Brief (if requested)
+```markdown
+# Pre-Read: [Meeting Title]
+**Meeting date:** [Date] | **Duration:** [Time] | **Attendees:** [Names/roles]
+
+## Why This Meeting
+[1-2 paragraphs: context, what's at stake, what the meeting will accomplish]
+
+## Background
+[Key data, prior decisions, or status that attendees need before walking in]
+
+## Come Prepared To Discuss
+1. [Thought-provoking question 1]
+2. [Thought-provoking question 2]
+3. [Thought-provoking question 3]
+
+## Reference Materials
+- [Document/link 1]
+- [Document/link 2]
+```
+
+### Post-Meeting Summary Template (if requested)
+```markdown
+# Meeting Summary: [Title]
+**Date:** [Date] | **Attendees:** [Names] | **Duration:** [Actual]
+
+## Objectives and Outcomes
+| Objective | Status | Notes |
+|-----------|--------|-------|
+| [Objective 1] | Achieved / Partial / Deferred | [Detail] |
+
+## Decisions Made
+| Decision | Rationale | Decided By |
+|----------|-----------|-----------|
+| [Decision] | [Why] | [Who] |
+
+## Open Questions
+- [Unresolved item — who owns follow-up]
+
+## Action Items
+| Action | Owner | Due Date | Deliverable |
+|--------|-------|----------|-------------|
+| [Action] | [Name] | [Date] | [What's produced] |
+
+## Escalations
+- [Items requiring broader attention]
+
+## Next Meeting
+- **When:** [Date/time if scheduled]
+- **Focus:** [What it will cover]
+```

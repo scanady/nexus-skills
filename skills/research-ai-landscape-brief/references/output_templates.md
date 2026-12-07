@@ -1,6 +1,48 @@
 # Output Format Templates
 
-Templates for three depth levels. Choose based on user preference or default to Standard.
+Templates for the Digest mode (daily and weekly cadence) and for three Landscape depth levels. Choose the Digest template in Digest mode. In Landscape mode choose by depth and default to Standard.
+
+---
+
+## Digest Format (Daily / Weekly)
+
+```markdown
+# 📰 AI News Digest
+
+**Period**: [Window: last 24 hours | week of Start Date – End Date]
+**Sources**: [N] articles from [N] publications
+**Generated**: [Current Date]
+
+---
+
+## 🔥 Major Announcements
+
+### [Headline]
+
+**Summary**: [One sentence on what happened]
+
+**Key Points**:
+- [Detail 1]
+- [Detail 2]
+
+**Impact**: [Why it matters, one sentence]
+
+**Source**: [Publication Name](link to the original article) • [Publication Date]
+
+---
+
+[Repeat the block for each story. Repeat the section for 🔬 Research & Papers, 💰 Industry & Business, 🛠️ Tools & Applications, and 🌍 Policy & Ethics. Omit a category with no stories.]
+
+---
+
+## 🎯 Key Takeaways
+
+1. [The biggest development, one sentence]
+2. [The second most important development, one sentence]
+3. [A trend worth watching, one sentence]
+```
+
+For a headlines-only request, use one line per story: `• [Headline] — [one-line summary] ([Publication Name](link))`, grouped by category, followed by the takeaways.
 
 ---
 
@@ -133,11 +175,11 @@ Stories corroborated across 3+ platforms — the strongest signals in this resea
 
 ---
 
-[STATS BLOCK — see SKILL.md for format]
+[STATS BLOCK — see SKILL.md, Stats block]
 
 ---
 
-[FOLLOW-UP INVITATION — see SKILL.md for format]
+[FOLLOW-UP INVITATION — see brief-engine.md, section 8]
 ```
 
 ---

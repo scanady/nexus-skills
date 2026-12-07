@@ -4,8 +4,8 @@ disable-model-invocation: true
 description: Scan, evaluate, and catalog large collections of agent skills into a structured JSON file. Use when asked to "catalog skills", "evaluate a skill collection", "review a skill repository", "audit skill quality", "scan skills folder", "build a skill inventory", "compare skill libraries", or when working with agent skill repositories like openclaw/skills or any collection following the Agent Skills specification (https://agentskills.io/specification). Handles massive repositories efficiently by scripting mechanical extraction and reserving LLM reasoning for qualitative evaluation.
 license: MIT
 metadata:
-  version: "1.0.0"
-  domain: meta
+  version: "1.1.0"
+  domain: agents
   triggers: catalog skills, evaluate skills, scan skills, skill inventory, skill audit, skill collection review, skill repository, skill library, openclaw skills, skill quality report
   role: research-analyst
   scope: analysis
@@ -30,7 +30,7 @@ Load detailed guidance based on context:
 | Evaluation rubrics | `references/evaluation-criteria.md` | Before scoring any skill on qualitative dimensions |
 | Output JSON schema | `references/json-schema.md` | Before writing the final catalog JSON |
 | Security patterns | `references/security-patterns.md` | When evaluating skills that use scripts, fetch URLs, or reference external services |
-| HTML catalog viewer | `templates/skill-catalog.html` | When generating the HTML catalog view alongside the JSON |
+| HTML catalog viewer | `assets/skill-catalog.html` | When generating the HTML catalog view alongside the JSON |
 
 ## Catalog Workflow
 
@@ -61,7 +61,7 @@ The scanner extracts per-skill:
 - Directory structure (scripts/, references/, agents/, assets/)
 - Script languages detected (file extensions + shebang lines)
 - External service indicators (URLs, API references, fetch calls in scripts and SKILL.md)
-- File counts and total token estimate (lines × 1.3)
+- File counts, `estimated_tokens` (SKILL.md + references/ + scripts/ characters / 4) and `skill_md_tokens` (SKILL.md characters / 4)
 - SKILL.md body text (first 200 lines for evaluation context)
 
 **If the scanner fails or is unavailable**, fall back to manual scanning: use `find <dir> -name "SKILL.md"` to locate skills, then read each one. For repositories with 50+ skills, read only frontmatter + first 50 lines of body to stay efficient.
@@ -79,7 +79,7 @@ Process skills in batches of 5–10. For each skill in the batch:
    - Score **Security Risk**: assign six sub-scores (1–5 each), derive composite rating (low/medium/high); load `references/security-patterns.md` for pattern examples
    - Score **Executability**: assign four sub-scores (completeness, determinism, consistency, usability), compute average for `score`
    - Score **Invocability** (1–5) — check both trigger reliability and false-positive risk
-   - Classify **Token Efficiency**: use `estimated_tokens` from scan data to assign `complexity_class` (compact/detailed/comprehensive)
+   - Classify **Token Efficiency**: use `skill_md_tokens` from scan data to assign `complexity_class` (compact/detailed/comprehensive)
    - Flag **Over-Specification Risk** (true/false)
    - Classify **Skill Pattern** (A/B/C) based on presence of `scripts/` directory and MCP/subagent references
    - Extract **Core Capabilities**, **External Requirements**, **Script Languages**, **License**
@@ -116,10 +116,10 @@ Assembler constraints:
 
 ### Step 5: Generate HTML Catalog View
 
-After the catalog JSON is written, copy `templates/skill-catalog.html` to the same output directory as `skill-catalog.json`. The HTML file loads the JSON automatically when both files are in the same folder.
+After the catalog JSON is written, copy `assets/skill-catalog.html` to the same output directory as `skill-catalog.json`. The HTML file loads the JSON automatically when both files are in the same folder.
 
 ```bash
-cp <skill-path>/templates/skill-catalog.html <output-directory>/skill-catalog.html
+cp <skill-path>/assets/skill-catalog.html <output-directory>/skill-catalog.html
 ```
 
 If the user specified a custom output path for the JSON, place the HTML in the same directory. Open `skill-catalog.html` in a browser (or serve the folder over HTTP) to view the interactive catalog. The HTML viewer supports search, filtering by domain/category/risk, sorting, grid/list toggle, and light/dark themes.
@@ -170,7 +170,7 @@ After the catalog JSON and HTML are written, produce a brief markdown summary fo
 ## Output Template
 
 1. **Catalog JSON file** — `skill-catalog.json` conforming to the schema, containing all skills with evaluations
-2. **HTML catalog viewer** — `skill-catalog.html` copied from `templates/skill-catalog.html`, placed in the same directory as the JSON for interactive browsing
+2. **HTML catalog viewer** — `skill-catalog.html` copied from `assets/skill-catalog.html`, placed in the same directory as the JSON for interactive browsing
 3. **Summary report** — Markdown table with score distributions, highlights, and warnings
 4. **Scan log** — List of skills found, any parse errors, and skipped entries
 

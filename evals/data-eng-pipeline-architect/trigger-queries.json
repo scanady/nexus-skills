@@ -1,0 +1,8 @@
+[
+  {"query": "We need Salesforce and Stripe data landing in BigQuery every day and modeled for finance dashboards. What should the architecture look like?", "should_trigger": true},
+  {"query": "Our nightly dbt run double-counts orders whenever it's retried. How do I make it safe to re-run?", "should_trigger": true},
+  {"query": "Design a CDC pipeline from Postgres to Snowflake with bronze/silver/gold layers and quality gates.", "should_trigger": true},
+  {"query": "Where should we put checks so bad rows never reach the exec dashboards?", "should_trigger": true},
+  {"query": "Write pandas code that cleans these messy columns.", "should_trigger": false, "expected_skill": "none"},
+  {"query": "Build an ML training pipeline with a feature store and model registry.", "should_trigger": false, "expected_skill": "ai-model-ml-pipeline"}
+]

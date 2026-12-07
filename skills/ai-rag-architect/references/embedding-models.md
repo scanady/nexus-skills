@@ -1,5 +1,7 @@
 # Embedding Models
 
+> Vendor features, limits and prices change. Treat the tables below as a snapshot as of December 2026 and confirm against current vendor docs; rely on the selection criteria for the decision.
+
 ---
 
 ## Model Comparison Matrix

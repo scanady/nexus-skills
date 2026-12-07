@@ -1,0 +1,8 @@
+[
+  {"query": "Can you set up a pipeline that runs the tests and builds a Docker image on every push to main?", "should_trigger": true},
+  {"query": "Write me a multi-stage Dockerfile for this Node API. Nothing fancy, but don't run it as root.", "should_trigger": true},
+  {"query": "I want our k8s deployment to roll out without dropping requests and roll itself back if the new pods fail their checks.", "should_trigger": true},
+  {"query": "We keep clicking around the AWS console to build environments and they all drift apart. How do we stop doing that?", "should_trigger": true},
+  {"query": "Error rate spiked right after the last deploy. Who should be incident commander and how do we set the severity?", "should_trigger": false, "expected_skill": "devops-incident-responder"},
+  {"query": "My Postgres queries got slow after we added a join. Can you tune the database?", "should_trigger": false, "expected_skill": "data-eng-database-optimizer"}
+]

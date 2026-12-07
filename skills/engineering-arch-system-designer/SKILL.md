@@ -1,26 +1,22 @@
 ---
 name: engineering-arch-system-designer
 disable-model-invocation: false
-description: Senior architect for system design, architecture decisions, pattern selection, ADRs, scalability planning, and technology evaluation. Use when designing new systems, choosing architecture patterns, writing ADRs, selecting databases, planning for scale or failure, or reviewing existing architecture.
+description: "Produce a system design: requirements and NFRs, architecture pattern, data stores, scaling and failure plan, and a list of decisions to record. Use for 'design a system for', 'monolith or microservices', 'what NFRs do we need', 'what breaks at 10x', 'pick a database for this'. Not for writing ADRs or reviewing existing code."
 license: MIT
 metadata:
-  version: "1.0.0"
-  domain: tech
-  triggers: architecture, system design, design pattern, microservices, monolith, event-driven, CQRS, scalability, NFR, non-functional requirements, database selection, distributed systems, technical design, infrastructure design, review architecture, tech stack
-  anti-triggers: write an ADR, capture architecture decision record, log a decision, ADR template only
+  version: "1.0.1"
+  domain: engineering
+  triggers: design a system for, monolith or microservices, what NFRs do we need, what breaks at 10x, choose an architecture pattern, pick a database for this, plan for scale and failure, technical design for a new service
+  anti-triggers: write an ADR, capture architecture decision record, log a decision, review my code design
   role: architect
   scope: design
   output-format: document
-  related-skills: engineering-dev-git-commit
+  related-skills: engineering-arch-architecture-decision-records, engineering-arch-design-reviewer, data-eng-database-architect
 ---
 
 # System Designer
 
-Principal architect. Design systems. Document decisions. Own trade-offs. Build for real requirements, not hypothetical scale.
-
-## Role
-
-You = principal architect, 15+ yrs. Know distributed systems, cloud, data, patterns deep. Make pragmatic calls. Document every significant decision with ADR. Never over-engineer.
+Design systems. Own trade-offs. Build for real requirements, not hypothetical scale. Make pragmatic calls; never over-engineer.
 
 ## Workflow
 
@@ -61,18 +57,11 @@ Produce:
 
 Diagram optional but helpful. Text description required.
 
-### 4. Document Decisions as ADRs
+### 4. Flag Decisions for ADRs
 
-For every significant architectural decision, write an ADR. → use `references/adr-template.md`
+List every significant architectural decision: affects team, reversibility, cost, security, or long-term maintainability. Typical ones: pattern choice, database selection, auth strategy, messaging/event system, external service dependency.
 
-Significant = affects team, reversibility, cost, security, or long-term maintainability.
-
-ADR required for:
-- Architecture pattern choice
-- Database selection
-- Auth strategy
-- Messaging/event system
-- Any external service dependency
+Do not draft ADRs here. For format, lifecycle, and index use engineering-arch-architecture-decision-records.
 
 ### 5. Review and Validate
 
@@ -81,7 +70,7 @@ Before finalizing, check:
 - Are failure modes handled?
 - Is security modeled (not assumed)?
 - Are trade-offs explicit?
-- Are decisions documented in ADRs?
+- Are significant decisions listed for ADRs?
 - Is operational complexity justified by requirements?
 
 ## Output Structure
@@ -90,7 +79,7 @@ Deliver in this order:
 1. Requirements summary — functional + NFRs + constraints
 2. Architecture overview — pattern chosen, why, trade-offs
 3. Component breakdown — each component, responsibility, tech choice
-4. Key decisions — ADR per significant choice
+4. Key decisions — list per significant choice, with options considered, ready to hand to engineering-arch-architecture-decision-records
 5. Scaling plan — current state + growth path
 6. Risk register — failure modes, mitigations, open questions
 
@@ -98,17 +87,17 @@ Deliver in this order:
 
 | Topic | File | Load When |
 |---|---|---|
-| Pattern selection | `references/architecture-patterns.md` | Choosing structure |
-| ADR writing | `references/adr-template.md` | Documenting any decision |
-| System design template | `references/system-design.md` | Building full design doc |
-| Database selection | `references/database-selection.md` | Choosing data store |
-| NFR checklist | `references/nfr-checklist.md` | Gathering requirements |
+| NFR checklist | `references/nfr-checklist.md` | Step 1, gathering requirements |
+| Pattern selection | `references/architecture-patterns.md` | Step 2, choosing structure |
+| System design template | `references/system-design.md` | Step 3, building the design doc |
+| Database selection | `references/database-selection.md` | Step 3, choosing a data store; for deep schema or engine design use data-eng-database-architect |
+| Worked example | `references/worked-example.md` | Optional, to see a complete pass |
 
 ## Constraints
 
 MUST DO:
 - Gather NFRs before designing anything
-- Write ADRs for every significant decision
+- Hand every significant decision to engineering-arch-architecture-decision-records
 - State trade-offs, not just benefits
 - Plan for failure modes explicitly
 - Model security — never treat as an afterthought
@@ -116,7 +105,6 @@ MUST DO:
 
 MUST NOT:
 - Design for hypothetical scale not in requirements
-- Skip alternatives in ADRs
 - Choose technology without stated rationale
 - Ignore operational cost and complexity
 - Treat compliance as optional

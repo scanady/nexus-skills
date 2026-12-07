@@ -1,0 +1,8 @@
+[
+  {"query": "I have 20k chosen/rejected response pairs. Should I use DPO or train a reward model first, and what beta should I start with?", "should_trigger": true},
+  {"query": "Our 70B model won't fit for fine-tuning on a single 80GB GPU. What are our options?", "should_trigger": true},
+  {"query": "How do I merge two LoRA adapters trained on the same base without wrecking quality, then quantize the result for vLLM?", "should_trigger": true},
+  {"query": "After tuning, the model got better at our task but seems to have forgotten how to follow general instructions. How do we measure and avoid that?", "should_trigger": true},
+  {"query": "Write a system prompt and few-shot examples for classifying support tickets with GPT-4.", "should_trigger": false, "expected_skill": "ai-prompt-engineer"},
+  {"query": "Set up an autonomous loop where an agent keeps editing train.py and keeps only the changes that improve validation loss.", "should_trigger": false, "expected_skill": "ai-model-autoresearch"}
+]

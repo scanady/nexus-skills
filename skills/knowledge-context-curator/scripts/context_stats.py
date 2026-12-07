@@ -16,7 +16,7 @@ from pathlib import Path
 
 
 LINK_RE = re.compile(r"\[\[([^\]|]+)(?:\|[^\]]+)?\]\]")
-MD_LINK_RE = re.compile(r"\[([^\]]+)\]\((/[^)]+\.md|\.\.?/[^)]+\.md)\)")
+MD_LINK_RE = re.compile(r"\[([^\]]+)\]\(((?![A-Za-z][A-Za-z0-9+.-]*:)[^)#\s]+\.md)(?:#[^)]*)?\)")
 FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 SKIP_TOP_LEVEL_FILES = {"SCHEMA.md", "log.md", "README.md"}
 SKIP_TOP_LEVEL_DIRS = {"raw"}
@@ -146,14 +146,18 @@ def main() -> None:
         print()
 
     print("Scaling thresholds:")
-    if total_pages < 50:
-        print("  -> Below first threshold. Flat index is fine.")
-    elif total_pages < 150 and index_lines < 300:
-        print("  -> Below shard threshold. Continue with single index.md.")
-    elif (total_pages >= 150 or index_lines >= 300) and not (args.context / "indexes").exists():
-        print("  -> AT SHARD THRESHOLD. Consider sharding index.md into context/indexes/<type>.md.")
-    elif total_pages >= 300:
+    sharded = (args.context / "indexes").exists()
+    if total_pages >= 300:
         print("  -> Past 300 pages. Use scripts/context_search.py as a routine fallback.")
+    elif total_pages >= 150 or index_lines >= 300:
+        if sharded:
+            print("  -> Past shard threshold. indexes/ exists; keep shards current.")
+        else:
+            print("  -> AT SHARD THRESHOLD. Consider sharding index.md into context/indexes/<type>.md.")
+    elif total_pages >= 50:
+        print("  -> Below shard threshold. Continue with single index.md.")
+    else:
+        print("  -> Below first threshold. Flat index is fine.")
     if total_pages >= 500:
         print("  -> Past 500 pages. Run lint and context-pack freshness checks on a cadence.")
 

@@ -1,0 +1,8 @@
+[
+  {"query": "Our mice on the high-fat diet lost less muscle than we predicted after the drug. Give me a few rival explanations and the experiment that would separate them.", "should_trigger": true},
+  {"query": "Error rates spike at 3am in exactly one data center. What are the distinct mechanisms that could cause it, and what would each one predict differently?", "should_trigger": true},
+  {"query": "I have preliminary data showing soil microbe diversity falls near the highway. Help me turn that into claims I can actually falsify and sketch the study.", "should_trigger": true},
+  {"query": "Two supposedly identical cell lines respond differently to the same inhibitor. I want candidate mechanisms backed by papers, not hand-waving.", "should_trigger": true},
+  {"query": "Fit a logistic regression for churn on these twelve predictors and give me odds ratios with confidence intervals.", "should_trigger": false, "expected_skill": "data-analysis-statistical-modeling"},
+  {"query": "We think a shorter checkout will lift conversion. Help me phrase and prioritise the bets for our product backlog.", "should_trigger": false, "expected_skill": "product-discovery-spec-toolkit"}
+]

@@ -119,6 +119,9 @@ domains:
       - name: Application & Product Design
         prefix: design-app
         description: Design application flows, sitemaps, and product UI patterns
+      - name: UX Design
+        prefix: design-ux
+        description: Design application and marketing-site experiences so users always know where to go next
       - name: Frontend & Web Design
         prefix: design-web
         description: Build and style high-impact web pages and marketing surfaces

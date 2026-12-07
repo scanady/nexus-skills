@@ -5,7 +5,8 @@ Usage:
     rice_prioritizer.py [INPUT] [--capacity MONTHS] [--output FORMAT]
 
     INPUT     CSV file of features, or "sample" to generate a sample CSV.
-              If omitted, runs on built-in demo data.
+              Every row needs a valid reach, impact, confidence and effort;
+              the script exits with an error instead of defaulting any of them.
     --capacity  Team capacity per quarter in person-months (default: 10).
     --output    Output format: text | json | csv (default: text).
 
@@ -73,15 +74,12 @@ class Feature:
         self.rice_score = self._compute()
 
     def _compute(self) -> float:
-        impact = IMPACT_WEIGHTS.get(self.impact, 1.0)
-        confidence = CONFIDENCE_WEIGHTS.get(self.confidence, 0.50)
-        effort = EFFORT_MONTHS.get(self.effort, 5)
-        if effort == 0:
-            return 0.0
-        return round((self.reach * impact * confidence) / effort, 2)
+        impact = IMPACT_WEIGHTS[self.impact]
+        confidence = CONFIDENCE_WEIGHTS[self.confidence]
+        return round((self.reach * impact * confidence) / EFFORT_MONTHS[self.effort], 2)
 
     def effort_months(self) -> int:
-        return EFFORT_MONTHS.get(self.effort, 5)
+        return EFFORT_MONTHS[self.effort]
 
     @property
     def is_quick_win(self) -> bool:
@@ -169,14 +167,6 @@ _SAMPLE_ROWS = [
     ("API Rate Limiting", "2000", "low", "high", "xs", "Add rate limiting to public API"),
 ]
 
-_DEMO_FEATURES: list[Feature] = [
-    Feature("Onboarding Flow", 20000, "massive", "high", "s"),
-    Feature("Search Improvements", 15000, "high", "high", "m"),
-    Feature("Social Login", 12000, "high", "medium", "m"),
-    Feature("Push Notifications", 10000, "massive", "medium", "m"),
-    Feature("Dark Mode", 8000, "medium", "high", "s"),
-]
-
 
 def write_sample_csv(path: str = "sample_features.csv") -> None:
     with open(path, "w", newline="", encoding="utf-8") as fh:
@@ -185,19 +175,54 @@ def write_sample_csv(path: str = "sample_features.csv") -> None:
 
 
 def load_csv(path: str) -> list[Feature]:
+    """Load features; raise ValueError listing every missing or unrecognized input."""
     features: list[Feature] = []
+    problems: list[str] = []
+    allowed = {
+        "impact": IMPACT_WEIGHTS,
+        "confidence": CONFIDENCE_WEIGHTS,
+        "effort": EFFORT_MONTHS,
+    }
     with open(path, newline="", encoding="utf-8") as fh:
-        for row in csv.DictReader(fh):
+        for line, row in enumerate(csv.DictReader(fh), start=2):
+            name = (row.get("name") or "").strip()
+            label = f"row {line} ({name or 'no name'})"
+            row_problems: list[str] = []
+            if not name:
+                row_problems.append("missing name")
+            try:
+                reach = int((row.get("reach") or "").replace(",", "").strip())
+                if reach < 0:
+                    raise ValueError
+            except ValueError:
+                row_problems.append("reach must be a non-negative integer")
+                reach = 0
+            for key, table in allowed.items():
+                value = (row.get(key) or "").strip().lower()
+                if value not in table:
+                    row_problems.append(
+                        f"{key} {value!r} not one of {'|'.join(table)}"
+                    )
+            if row_problems:
+                problems.append(f"{label}: " + "; ".join(row_problems))
+                continue
             features.append(
                 Feature(
-                    name=row.get("name", ""),
-                    reach=int(row.get("reach", 0)),
-                    impact=row.get("impact", "medium"),
-                    confidence=row.get("confidence", "medium"),
-                    effort=row.get("effort", "m"),
-                    description=row.get("description", ""),
+                    name=name,
+                    reach=reach,
+                    impact=row["impact"],
+                    confidence=row["confidence"],
+                    effort=row["effort"],
+                    description=row.get("description") or "",
                 )
             )
+    if problems:
+        raise ValueError(
+            "Cannot score: ask the owner for the missing values instead of guessing.\n  "
+            + "\n  ".join(problems)
+        )
+    if not features:
+        raise ValueError("No feature rows found.")
     return features
 
 
@@ -317,7 +342,13 @@ def main() -> None:
         write_sample_csv()
         return
 
-    features = load_csv(args.input) if args.input else _DEMO_FEATURES
+    if not args.input:
+        parser.error('INPUT is required: a CSV path, or "sample" to write a template.')
+    try:
+        features = load_csv(args.input)
+    except (ValueError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        sys.exit(1)
     ranked = prioritize(features)
     summary = portfolio_summary(ranked)
     roadmap = build_roadmap(ranked, args.capacity)

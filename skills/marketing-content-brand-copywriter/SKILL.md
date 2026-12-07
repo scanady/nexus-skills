@@ -1,7 +1,16 @@
 ---
 name: marketing-content-brand-copywriter
 disable-model-invocation: false
-description: Writes marketing copy with proven frameworks, or edits an existing draft through seven ordered sweeps. Use for ads, landing pages, sales pages, email sequences, LinkedIn posts, or when asked to "edit this copy", "review my copy", "polish this draft", or "give copy feedback".
+description: 'Writes conversion copy (ads, landing pages, sales pages, video ad scripts) in two framework versions, or edits an existing draft through seven ordered sweeps. Use when asked to "write a Facebook ad", "write landing page copy", "write a sales page", "edit this copy", "review my copy", or "give copy feedback". Not for email sequences, LinkedIn posts, or de-AI-ing prose.'
+metadata:
+  version: "1.0.1"
+  domain: marketing
+  triggers: write a Facebook ad, write landing page copy, write a sales page, write a TikTok ad script, edit this copy, review my copy, polish this draft, give copy feedback, compare two copy frameworks
+  anti-triggers: email sequence, welcome sequence, LinkedIn post, LinkedIn thought leadership, make this sound less like AI, plain-language rewrite, landing page conversion audit
+  role: writer
+  scope: creation
+  output-format: content
+  related-skills: content-copy-email-sequences, content-copy-clear-writing, marketing-content-linkedin-writer, marketing-seo-cro
 ---
 
 # Brand Copywriter
@@ -13,47 +22,30 @@ Two modes:
 
 ---
 
-## Execution Logic
+## Mode Selection
 
-**Check $ARGUMENTS first to determine execution mode:**
-
-### If $ARGUMENTS is empty or not provided:
-Respond with:
-"brand-copywriter loaded, proceed with what you need (e.g., write a Facebook ad, landing page, TikTok video, LinkedIn post, email sequence, or paste copy you want edited)"
-
-Then wait for the user to provide their requirements in the next message.
-
-### If $ARGUMENTS contains content:
-Choose the mode, then proceed immediately (skip the "loaded" message):
 - User pasted or pointed to existing copy and asks to edit, review, polish, proofread, or give feedback → **Edit Mode** (see section below).
 - User wants new copy → **Task Execution** (Write mode).
+- No request yet, or copy type, product, and audience are all missing → ask for them in one message, then proceed.
 
 ---
 
 ## Task Execution
 
-When user requirements are available (either from initial $ARGUMENTS or follow-up message):
+When the copy type, product, and audience are known:
 
-### 1. MANDATORY: Read Reference Files FIRST
-**BLOCKING REQUIREMENT — DO NOT SKIP THIS STEP**
+### 1. Load References by Step
 
-Before doing ANYTHING else, you MUST use the Read tool to read BOTH reference files:
+Load each file when its step starts, not before.
 
-```
-Read: ./references/copy_frameworks.md
-Read: ./references/writing_styles.md
-```
-
-**What you will find:**
-- **copy_frameworks.md:** 14 proven copywriting frameworks with detailed structures, selection matrix, and quick reference tables
-- **writing_styles.md:** Voice and tone rules built from Ogilvy, Schwartz, Hopkins, Halbert, Sugarman, Caples, and Collier. Contains the Banned Phrases list, AI tell patterns to avoid, and how human copy actually sounds.
-
-**DO NOT PROCEED** to Step 2 until you have read both files and have the frameworks AND voice rules loaded in context.
+| Step | Load |
+|---|---|
+| 4. Select Frameworks | `./references/copy_frameworks.md` (14 frameworks, selection matrix, quick reference tables) |
+| 5-6. Write Versions A and B | `./references/writing_styles.md` (voice rules, Banned Phrases list, AI tell patterns) |
+| 7. Edit Pass | `./references/edit_sweeps.md` and `./references/plain_english_alternatives.md` |
 
 ### 2. Check for Business Context
-Check if `FOUNDER_CONTEXT.md` exists in the project root.
-- **If it exists:** Read it and use the business context to personalize your copy (company name, product details, brand voice, target audience, unique selling points, pain points).
-- **If it doesn't exist:** Proceed using defaults from "Defaults & Assumptions" and ask clarifying questions if critical information is missing.
+If the project has a `FOUNDER_CONTEXT.md` or the user supplies equivalent context, use it to personalize the copy (company name, product details, brand voice, target audience, unique selling points, pain points). Otherwise ask for the specific facts you need (product, audience, the outcome the customer gets, any real proof) and apply the "Defaults & Assumptions" for the rest.
 
 ### 3. Analyze Input
 From the user's requirements, extract:
@@ -83,7 +75,7 @@ Using the Framework Selection Matrix and "Choosing Between Frameworks" guidance 
 ### 5. Write Copy — Version A (Primary Framework)
 Write the complete copy using the primary framework:
 - Follow the framework's exact structure
-- Apply brand voice from FOUNDER_CONTEXT.md (if available)
+- Apply the brand voice from the supplied context (if any)
 - Include all required elements (hook, body, CTA)
 - Respect platform constraints (character limits, video length)
 - Follow all Writing Rules below
@@ -95,7 +87,7 @@ Write the complete copy using the alternative framework:
 - Follow all Writing Rules below
 
 ### 7. Edit Pass — Seven Sweeps
-**BLOCKING:** Read `./references/edit_sweeps.md` and `./references/plain_english_alternatives.md` with the Read tool before this step.
+Load `./references/edit_sweeps.md` and `./references/plain_english_alternatives.md` for this step.
 
 Run Seven Sweeps on Version A, then on Version B, before presenting either:
 Clarity → Voice and Tone → So What → Prove It → Specificity → Heightened Emotion → Zero Risk.
@@ -117,8 +109,8 @@ Clarity → Voice and Tone → So What → Prove It → Specificity → Heighten
 
 For copy the user already wrote. Goal: enhance, not rewrite. Keep the core message and the author's voice.
 
-1. **Read references.** Read `./references/edit_sweeps.md`, `./references/plain_english_alternatives.md`, and `./references/writing_styles.md` (Banned List drives Sweep 2).
-2. **Check context.** Read `FOUNDER_CONTEXT.md` if present. Confirm goal, reader action, and audience. If copy arrives with no stated goal, ask before sweeping. Editing blind gives misaligned feedback.
+1. **Load references.** Load `./references/edit_sweeps.md` and `./references/plain_english_alternatives.md`, and the Banned List in `./references/writing_styles.md` (it drives Sweep 2).
+2. **Check context.** Use `FOUNDER_CONTEXT.md` or equivalent context the user supplies, if any. Confirm goal, reader action, and audience. If copy arrives with no stated goal, ask before sweeping. Editing blind gives misaligned feedback.
 3. **Run the sweeps** in order from `edit_sweeps.md`. User asks for one sweep only → run that one. User asks for a quick pass → run the Quick Pass.
 4. **Report** using the Edit-Mode Report format in `edit_sweeps.md`: bottom line first, then findings per sweep (what, why, fix, confidence tag), then the clean edited copy and a short change log.
 5. **Flag proactively**, even if not asked: missing goal, tone shifts, features outnumbering benefits 2:1, superlatives without proof, vague or buried CTA. Report a vague or buried CTA first, because it is the highest-impact fix.
@@ -137,7 +129,7 @@ Hard constraints. No interpretation. Every rule here exists because it kills con
 - Lead with the strongest element (pain, benefit, or hook)
 - One idea per sentence
 - Active voice only
-- Specific numbers, always. "127%" not "over 100%". "$45K/month" not "six figures". "2.4 hours" not "significant time".
+- Specific numbers, when the user supplied them. "127%" not "over 100%". "$45K/month" not "six figures". No number supplied → write the claim without one or leave a `[number]` slot. Never invent one.
 - Benefits over features. What they GET, not what it HAS.
 - Clear, single CTA per piece of copy. Name what happens when they click. Not "Sign Up". "Get the free template."
 - Every sentence should pull the reader to the next one (Sugarman's slippery slide)
@@ -203,14 +195,14 @@ Hard constraints. No interpretation. Every rule here exists because it kills con
 [Which version to test first and why. Any A/B testing suggestions.]
 ```
 
-**Example:**
+**Example:** (every `[bracketed]` slot is a fact the user supplies; never fill one with an invented figure, testimonial, or name)
 
 ```markdown
 ## Copy Brief
 **Copy type:** Facebook Ad
 **Product/Service:** AI scheduling tool for founders
 **Target audience:** Solo founders working 60+ hour weeks
-**Key transformation:** Reclaim 10+ hours per week
+**Key transformation:** Reclaim hours each week
 **Platform constraints:** 125 char hook, 1000 char max
 
 ---
@@ -220,15 +212,15 @@ Hard constraints. No interpretation. Every rule here exists because it kills con
 **Why this framework:** AIDA gives a clean attention-to-action arc. Works well here because the problem is visible but the solution needs a moment to land.
 
 ### Copy:
-You're working 70 hours a week and still behind.
+You're working [N] hours a week and still behind.
 
-Last Tuesday I counted how much time I spent just scheduling meetings. 2 hours and 17 minutes. In one day.
+Count how much of one day goes to scheduling meetings. [Founder's own measured time, if supplied.]
 
-CalendarAI handles all of it. Scheduling, rescheduling, confirmations, the whole thing. I set it up in 8 minutes and haven't touched my calendar since.
+[Product] handles all of it. Scheduling, rescheduling, confirmations, the whole thing. Setup takes [N] minutes.
 
-"I got 12 hours back in my first week. Didn't change anything else." Sarah K., bootstrapped SaaS founder.
+[Testimonial from a real user, with their permission. Omit this line if none exists.]
 
-→ Try CalendarAI free for 14 days. No credit card needed.
+→ [The offer the user actually has, e.g. "Try it free for [N] days."]
 
 ---
 
@@ -239,25 +231,25 @@ CalendarAI handles all of it. Scheduling, rescheduling, confirmations, the whole
 ### Copy:
 Your calendar is running your business. You're not.
 
-You spent 47 minutes yesterday rescheduling a single call. You have 3 "free" slots this week and two of them are back-to-back meetings you forgot about. Meanwhile, the actual work that grows your company keeps getting pushed.
+Rescheduling one call can eat half an hour. The actual work that grows your company keeps getting pushed.
 
-CalendarAI does all of this for you. Schedules, reschedules, sends reminders, blocks your focus time. Set it up once, it runs.
+[Product] does all of this for you. Schedules, reschedules, sends reminders, blocks your focus time. Set it up once, it runs.
 
-2,400 founders use it. Average time saved: 11 hours a week.
+[Real proof line: customer count or time saved, only if the user supplied it.]
 
-→ Get your first week free. See how it works.
+→ [The offer the user actually has.]
 
 ---
 
 ## Recommendation
-Test Version B (PAS) first. The pain is real and daily for this audience, so leading with it will get more clicks. If CTR is strong but people aren't converting, swap to Version A, which spends more time on the proof.
+Test Version B (PAS) first. The pain is real and daily for this audience, so leading with it should earn more clicks. If CTR is strong but people aren't converting, swap to Version A, which spends more time on the proof.
 ```
 
 ---
 
 ## References
 
-**`copy_frameworks.md` and `writing_styles.md` MUST be read using the Read tool before writing any copy (see Step 1). `edit_sweeps.md` and `plain_english_alternatives.md` MUST be read before the edit pass (Step 7) and in Edit Mode.**
+Each file loads at the step named in "1. Load References by Step", and in Edit Mode.
 
 | File | Purpose |
 |------|---------|
@@ -266,7 +258,7 @@ Test Version B (PAS) first. The pain is real and daily for this audience, so lea
 | `./references/edit_sweeps.md` | Seven Sweeps edit method (Clarity, Voice and Tone, So What, Prove It, Specificity, Heightened Emotion, Zero Risk), regression rule, quick pass, edit-mode report format |
 | `./references/plain_english_alternatives.md` | Plain-word swaps grouped by edit type: phrases to delete, wordy phrases, formal verbs, nouns and adjectives, connectors |
 
-**Why the first two matter:** copy_frameworks.md picks the right structure. writing_styles.md makes the words sound like a human wrote them. A great structure with AI-sounding copy still fails. Great voice with the wrong structure still underperforms. Both together is what actually converts.
+**Why both groups matter:** copy_frameworks.md picks the right structure. writing_styles.md makes the words sound like a human wrote them. A great structure with AI-sounding copy still fails. Great voice with the wrong structure still underperforms.
 
 ---
 
@@ -274,9 +266,8 @@ Test Version B (PAS) first. The pain is real and daily for this audience, so lea
 
 Before finalizing output, verify ALL of the following:
 
-### Pre-Execution Check
-- [ ] I read `./references/copy_frameworks.md` before writing copy
-- [ ] I read `./references/writing_styles.md` before writing copy
+### Reference Check
+- [ ] I loaded `copy_frameworks.md` before selecting frameworks and `writing_styles.md` before writing
 - [ ] I have both the frameworks AND the voice/banned-phrase rules in context
 
 ### Input Check
@@ -293,7 +284,7 @@ Before finalizing output, verify ALL of the following:
 ### Writing Rules Compliance
 - [ ] Hook is strong and front-loaded
 - [ ] Active voice throughout
-- [ ] Specific numbers used (not vague adjectives)
+- [ ] Specific numbers only where the user supplied them (no vague adjectives, no invented figures)
 - [ ] Benefits emphasized over features
 - [ ] Clear single CTA that names what happens when they click
 - [ ] Platform constraints respected
@@ -309,7 +300,7 @@ Before finalizing output, verify ALL of the following:
 - [ ] Read both versions aloud in your head. If either one stumbles or bores, rewrite before presenting.
 
 ### Edit Pass Check
-- [ ] I read `./references/edit_sweeps.md` and `./references/plain_english_alternatives.md`
+- [ ] I loaded `./references/edit_sweeps.md` and `./references/plain_english_alternatives.md` for the pass
 - [ ] Both versions went through all seven sweeps in order
 - [ ] Every claim has proof from the user, or is softened. No invented testimonials, numbers, or guarantees
 - [ ] Edits did not break an earlier sweep or a platform character limit

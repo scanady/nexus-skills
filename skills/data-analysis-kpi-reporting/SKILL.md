@@ -1,18 +1,18 @@
 ---
 name: data-analysis-kpi-reporting
+disable-model-invocation: false
 description: Convert established metrics into a comparable, evidence-backed operating readout with status, pacing, drivers, and decisions. Use when asked to "prepare a KPI update", "write a WBR", "build an MBR scorecard", or "summarize performance for leaders". Not for choosing KPIs or open-ended diagnosis.
 license: MIT
 metadata:
   author: nexus
-  version: "1.0.0"
+  version: "1.0.1"
   domain: data
   triggers: report weekly results, assemble executive scorecard, compare actuals to budget, explain scorecard movement, prepare quarterly readout, update operating review, assess target pacing, package performance narrative
   anti-triggers: define success measures, design KPI portfolio, reconcile metric ownership, investigate unknown root cause, build financial model, create analytics dashboard
   role: performance-reporter
   scope: reporting
   output-format: report
-  priority: specific
-  related-skills: data-analysis-kpi-designer, data-analysis-business-context, data-analysis-business-performance
+  related-skills: data-analysis-kpi-designer, data-analysis-business-context, data-analysis-business-performance, data-visual-chart-designer, data-analysis-validator
 ---
 
 # KPI Operating Readout
@@ -27,7 +27,7 @@ Senior analytics lead specializing in weekly, monthly, and quarterly operating r
 
 Use this skill when metrics already exist and the task is to report what happened, how performance compares, what is known about movement, and what decision follows.
 
-Use `data-analysis-kpi-designer` when the team must choose metrics or write metric contracts. Consider `data-analysis-business-context` when definitions, ownership, or source authority conflict. Consider `data-analysis-business-performance` when the request requires broad root-cause analysis, financial modeling, scenarios, or strategic recommendations. This skill must still complete a bounded readout when companion skills are unavailable.
+Use `data-analysis-kpi-designer` when the team must choose metrics or write metric contracts. Consider `data-analysis-business-context` when definitions, ownership, or source authority conflict. Consider `data-analysis-business-performance` when the request requires broad root-cause analysis, financial modeling, scenarios, or strategic recommendations. Use `data-visual-chart-designer` for chart choice and design, and `data-analysis-validator` to review the readout before it is published. This skill must still complete a bounded readout when companion skills are unavailable.
 
 If the user requests only a template or mockup, label every sample value as illustrative. Otherwise, do not produce an authoritative readout without actuals from a user-provided or connected source.
 
@@ -240,7 +240,3 @@ For a brief inline update, retain only the decision summary, headline scorecard 
 7. Overall status leads to an action, escalation, or validation step.
 8. Owners, due dates, open decisions, and prior commitments are visible.
 9. Numbers, units, dates, signs, rounding, and source notes pass validation.
-
-## Knowledge Reference
-
-KPI reporting, operating review, WBR, MBR, QBR, executive scorecard, metric contract, semantic layer, source authority, evidence ledger, period-over-period variance, target variance, pacing model, seasonality, restatement, comparability, denominator effects, mix shift, driver decomposition, contribution bridge, residual variance, confidence language, traffic-light status, action register, decision log, data freshness, backfill, reporting cutoff

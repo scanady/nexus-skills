@@ -1,0 +1,8 @@
+[
+  {"query": "Nobody signs up from our pricing landing page even though we get decent traffic. Can you look at it and tell me what to change?", "should_trigger": true},
+  {"query": "Here's the HTML of our homepage. The headline feels weak and I think the button is buried. Critique it and give me test ideas.", "should_trigger": true},
+  {"query": "We get 3,000 visits a month to our demo page and only 12 people book. What should we A/B test first?", "should_trigger": true},
+  {"query": "People bounce right after the hero on my page. Does it build enough trust?", "should_trigger": true},
+  {"query": "Redesign the whole marketing site: navigation, page map, and the pricing page layout.", "should_trigger": false, "expected_skill": "design-ux-marketing"},
+  {"query": "Write fresh landing page copy for my new invoicing app.", "should_trigger": false, "expected_skill": "marketing-content-brand-copywriter"}
+]

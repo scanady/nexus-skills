@@ -1,39 +1,30 @@
 ---
 name: ops-process-sop-creator
 disable-model-invocation: false
-description: Creates detailed Standard Operating Procedures (SOPs) for business processes. Use when user needs SOPs, process documentation, operational guides, workflow documentation, or step-by-step instructions for repeatable business processes.
+description: 'Creates Standard Operating Procedures (SOPs) from a description of a repeatable business process. Use when asked to "write an SOP", "document this process", "turn these steps into a procedure", "make a how-to for the team", or "write a step-by-step guide for onboarding or month-end".'
+metadata:
+  version: "1.0.1"
+  domain: ops
+  triggers: write an SOP, document this process, standard operating procedure, step-by-step procedure, process documentation, operational guide, workflow documentation
+  role: specialist
+  scope: creation
+  output-format: document
+  related-skills: content-copy-clear-writing, content-technical-doc-coauthoring
 ---
 
 # SOP Creator
 
 ## Purpose
-Transform unstructured process descriptions into clear, actionable Standard Operating Procedures written at a 5th-grade reading level.
-
----
-
-## Execution Logic
-
-**Check $ARGUMENTS first to determine execution mode:**
-
-### If $ARGUMENTS is empty or not provided:
-Respond with:
-"ops-process-sop-creator loaded, describe the process you want to document"
-
-Then wait for the user to provide their process description in the next message.
-
-### If $ARGUMENTS contains content:
-Proceed immediately to Task Execution (skip the "loaded" message).
+Transform unstructured process descriptions into clear, actionable Standard Operating Procedures. Plain language is the default; the reading level is a parameter (see Writing Rules).
 
 ---
 
 ## Task Execution
 
-When process description is available (either from initial $ARGUMENTS or follow-up message):
+When the user has not yet described the process, ask them to describe it. Then:
 
 ### 1. Check for Business Context
-Check if `FOUNDER_CONTEXT.md` exists in the project root.
-- **If it exists:** Read it and use the business context to personalize your output (company name, brand voice, industry specifics, audience, tools used).
-- **If it doesn't exist:** Proceed using defaults from "Defaults & Assumptions".
+Use any company context the user provides (company name, brand voice, industry, audience, tools, process owner). If none is given, ask for the facts you need in step 3 and otherwise use the defaults in "Defaults & Assumptions".
 
 ### 2. Analyze Initial Input
 From the user's initial description, extract what's available:
@@ -45,20 +36,20 @@ From the user's initial description, extract what's available:
 - Critical steps mentioned
 
 ### 3. Ask Clarifying Questions (If Needed)
-**Use AskUserQuestion tool** to gather missing critical information. Ask a maximum of 5 questions, but fewer is better — stop as soon as you have enough to create a complete SOP.
+Ask the user to supply missing critical information. Ask a maximum of 5 questions, but fewer is better — stop as soon as you have enough to create a complete SOP.
 
 **Question Bank (priority order):**
 
 | # | Question | Why it matters | Skip if... |
 |---|----------|----------------|------------|
 | 1 | What is the exact process you want documented? | Defines the scope and title | Process is clearly described |
-| 2 | Who will be performing this process? (role, skill level, experience) | Determines language complexity and detail level | User already specified the audience |
+| 2 | Who will be performing this process? (role, skill level, experience, preferred reading level) | Determines language complexity and detail level | User already specified the audience |
 | 3 | What tools or systems are involved in this process? | Identifies prerequisites and access requirements | Tools are already listed |
 | 4 | What is the successful end result? How do you know the process is done correctly? | Defines quality check criteria and success metrics | Outcome is clearly stated |
 | 5 | Are there any compliance requirements, safety concerns, or critical warnings? | Ensures important cautions are included | No regulatory or safety concerns |
 
 **Question strategy:**
-- Ask 2-3 questions per batch using AskUserQuestion
+- Ask 2-3 questions per batch
 - If the first batch answers provide enough detail, stop asking
 - Never ask more than 5 questions total
 - Only ask questions that block correct execution
@@ -66,7 +57,7 @@ From the user's initial description, extract what's available:
 ### 4. Generate the SOP
 Using the information gathered, create a complete SOP following the structure in **Output Format**:
 
-1. **Write at 5th-grade reading level** — short sentences, simple words
+1. **Write at the chosen reading level** — plain language by default (short sentences, simple words)
 2. **One action per step** — no compound instructions
 3. **Start each step with action verbs** — "Click", "Open", "Verify", "Enter"
 4. **Include expected results** — tell users what they should see
@@ -84,9 +75,8 @@ Using the information gathered, create a complete SOP following the structure in
 Hard constraints. No interpretation.
 
 ### Core Rules
-- Write at a 5th-grade reading level
-- Use short sentences (10-15 words maximum)
-- Use simple, common words — avoid jargon or explain it immediately
+- Reading level is a parameter. Default to plain language: short sentences (about 10-15 words) and common words, jargon explained immediately. If the audience is technical, or the user asks, use the precise terms of that audience and longer sentences where needed, but keep one action per step
+- Never trade accuracy for simplicity
 - One action per step — never combine multiple actions
 - Start each step with an action verb (Click, Open, Enter, Verify, Check)
 - Include the expected result after each critical step
@@ -97,7 +87,7 @@ Hard constraints. No interpretation.
 - Version info is mandatory — SOPs must be version-controlled
 - Prerequisites must be explicit — no hidden requirements
 - Quality checks must be measurable — avoid subjective criteria
-- Common problems section is required — capture known failure modes
+- Common problems section is required. List problems the user gave or confirmed. If none were given, propose likely ones and mark each "(assumed, confirm)"; never present assumed problems as known facts
 - Tools section must include access/permissions needed
 
 ### Audience Rules
@@ -172,8 +162,8 @@ After finishing, verify:
 
 | Problem | Why It Happens | How to Fix |
 |---------|---------------|------------|
-| [Specific problem] | [Root cause] | [Clear solution] |
-| [Specific problem] | [Root cause] | [Clear solution] |
+| [Problem from user, or "(assumed, confirm)"] | [Root cause] | [Clear solution] |
+| [Problem from user, or "(assumed, confirm)"] | [Root cause] | [Clear solution] |
 
 ## 8. Notes
 **Assumptions made:**
@@ -195,7 +185,7 @@ After finishing, verify:
 Before finalizing output, verify ALL of the following:
 
 ### Pre-Execution Check
-- [ ] I checked for FOUNDER_CONTEXT.md and applied business context if available
+- [ ] I applied any business context the user provided
 - [ ] I asked clarifying questions only for genuinely missing information
 - [ ] I asked 5 or fewer questions total
 
@@ -210,15 +200,15 @@ Before finalizing output, verify ALL of the following:
 - [ ] Warnings are placed before risky actions
 
 ### Writing Check
-- [ ] Language is at 5th-grade reading level
-- [ ] Sentences are short (10-15 words)
-- [ ] No jargon without explanation
+- [ ] Language matches the chosen reading level (plain by default)
+- [ ] Sentences are short and direct
+- [ ] No jargon without explanation unless the audience uses it
 - [ ] Each step contains one action only
 - [ ] Steps are in correct sequential order
 
 ### Output Check
 - [ ] Quality checks are specific and measurable
-- [ ] Common problems section includes likely issues
+- [ ] Common problems are user-supplied or marked as assumed
 - [ ] Success state is explicitly defined
 - [ ] The SOP can be followed without additional context
 - [ ] Version info is complete
@@ -232,9 +222,9 @@ Before finalizing output, verify ALL of the following:
 Use these unless the user specifies otherwise:
 
 - **Audience:** Beginner with no prior knowledge of this specific process
-- **Reading level:** 5th grade (simple words, short sentences)
+- **Reading level:** Plain language (simple words, short sentences)
 - **Version:** 1.0
-- **Author:** From FOUNDER_CONTEXT.md if available, otherwise "Process Owner"
+- **Author:** From the context the user provided, otherwise "Process Owner"
 - **Last Updated:** Current date
 - **Process type:** Repeatable business process (not one-time task)
 - **Completion time:** Not specified unless mentioned

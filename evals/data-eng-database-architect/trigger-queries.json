@@ -1,0 +1,8 @@
+[
+  {"query": "We're starting a multi-tenant SaaS for clinics. Help me decide how to store tenant data, which database to use, and how to keep it HIPAA-friendly.", "should_trigger": true},
+  {"query": "Design the schema and partitioning for an events table that will reach 5 billion rows in two years.", "should_trigger": true},
+  {"query": "Our single Postgres instance is a single point of failure. Plan replication and failover so we lose at most five minutes of data.", "should_trigger": true},
+  {"query": "We're moving off MongoDB to something relational. How should we model the data and cut over without downtime?", "should_trigger": true},
+  {"query": "This query takes 40 seconds and here's the EXPLAIN ANALYZE output. Why is it slow?", "should_trigger": false, "expected_skill": "data-eng-database-optimizer"},
+  {"query": "Should we build our new platform as microservices or a modular monolith?", "should_trigger": false, "expected_skill": "engineering-arch-system-designer"}
+]

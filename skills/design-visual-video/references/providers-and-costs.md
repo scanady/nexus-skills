@@ -47,3 +47,7 @@ The budget in `EXPLAINER_BUDGET_USD` covers only the API calls the scripts make.
 ## Environment variables
 
 See `.env.example` for the full list with defaults. The scripts look for settings in this order: real environment variables, then `<job>/.env`, then `<skill>/.env`, then built-in defaults. Never print or log a key. Never write a key into any file in the job or output folder.
+
+## Keeping model slugs current
+
+Preview and versioned model slugs age quickly. Before a job, check the slugs in `.env.example` against `GET https://openrouter.ai/api/v1/models`, and update the dated line at the top of this file when you do.

@@ -1,0 +1,8 @@
+[
+  {"query": "Here's the transcript from our product sync. Turn it into proper minutes with the decisions and who owns what.", "should_trigger": true},
+  {"query": "I scribbled notes during the board call. Clean them up so I can send them to the directors.", "should_trigger": true},
+  {"query": "Recap this morning's standup for the people who missed it. Notes below.", "should_trigger": true},
+  {"query": "We just finished a retrospective. Write down what we decided and the follow-ups so nothing gets lost.", "should_trigger": true},
+  {"query": "Summarize this Zoom transcript of a customer interview into key insights and quotes.", "should_trigger": false, "expected_skill": "design-research-ux-researcher"},
+  {"query": "Write a handover document so the next agent session can pick up where we stopped.", "should_trigger": false, "expected_skill": "knowledge-context-session-handover"}
+]

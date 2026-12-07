@@ -1,0 +1,8 @@
+[
+  {"query": "Marketing says weekly active users is 41k and product says 58k. Before I quote either to the board I need to know which one is the real number and who decides that.", "should_trigger": true},
+  {"query": "I'm inheriting the churn analysis from someone who just left. What should I find out about how churn is defined here and whether tracking changed last quarter before I touch the data?", "should_trigger": true},
+  {"query": "Whose job is it to maintain the 'activated account' definition we show investors, and where is it actually written down?", "should_trigger": true},
+  {"query": "Revenue dipped in March on the dashboard and before anyone starts explaining it I want to rule out a pricing change, a migration or a tracking bug. Can you dig through what shipped?", "should_trigger": true},
+  {"query": "Here's orders.csv. What is one row, how many nulls does each column have, and is order_id unique?", "should_trigger": false, "expected_skill": "data-analysis-dataset-profiler"},
+  {"query": "Define five KPIs for our new onboarding team, with formulas, owners and alert thresholds.", "should_trigger": false, "expected_skill": "data-analysis-kpi-designer"}
+]

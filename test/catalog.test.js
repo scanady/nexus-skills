@@ -12,11 +12,15 @@ const {
   deepEqual
 } = require('../scripts/catalog/rebuild-catalog');
 
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
 const {
   parseYamlFrontmatter,
+  parseScalar,
   frontmatterBool,
-  countLines,
-  pyStrip
+  estimateTokens
 } = require('../scripts/catalog/scan-skills');
 
 // ── rebuild-catalog ─────────────────────────────────────────────────────────
@@ -42,13 +46,15 @@ test('deriveCoreCapabilities treats an all-filler string as a placeholder', () =
 
 test('classifyComplexity and classifyPattern bucket on the documented thresholds', () => {
   assert.equal(classifyComplexity(0), 'compact');
-  assert.equal(classifyComplexity(699), 'compact');
-  assert.equal(classifyComplexity(700), 'detailed');
-  assert.equal(classifyComplexity(1999), 'detailed');
-  assert.equal(classifyComplexity(2000), 'comprehensive');
+  assert.equal(classifyComplexity(1499), 'compact');
+  assert.equal(classifyComplexity(1500), 'detailed');
+  assert.equal(classifyComplexity(3000), 'detailed');
+  assert.equal(classifyComplexity(3001), 'comprehensive');
 
-  assert.equal(classifyPattern(true), 'B');
-  assert.equal(classifyPattern(false), 'A');
+  assert.equal(classifyPattern(false, false), 'A');
+  assert.equal(classifyPattern(true, false), 'B');
+  assert.equal(classifyPattern(true, true), 'C');
+  assert.equal(classifyPattern(false, true), 'C');
 });
 
 test('deriveSecurityRisk escalates with the number of findings', () => {
@@ -153,20 +159,46 @@ test('frontmatterBool reads the string booleans the parser produces', () => {
   assert.equal(frontmatterBool({ k: { a: 1 } }, 'k'), true);
 });
 
-// Python reads text files with universal newlines, so \r\n and a lone \r each
-// terminate one line and a final unterminated line still counts.
-test('countLines matches Python text-mode line counting', () => {
-  assert.equal(countLines(''), 0);
-  assert.equal(countLines('a'), 1);
-  assert.equal(countLines('a\n'), 1);
-  assert.equal(countLines('a\nb'), 2);
-  assert.equal(countLines('a\r\nb\r\n'), 2);
-  assert.equal(countLines('a\rb'), 2);
+test('parseScalar unescapes single- and double-quoted YAML scalars', () => {
+  assert.equal(parseScalar("'a website''s plumbing'"), "a website's plumbing");
+  assert.equal(parseScalar('"say \\"hi\\" \\\\ there"'), 'say "hi" \\ there');
+  assert.equal(parseScalar("plain what's"), "plain what's");
+  assert.equal(parseScalar('ends with a quote"'), 'ends with a quote"');
 });
 
-test('pyStrip removes any of the given characters from both ends', () => {
-  assert.equal(pyStrip('"quoted"', '\'"'), 'quoted');
-  assert.equal(pyStrip("'mixed\"", '\'"'), 'mixed');
-  assert.equal(pyStrip('plain', '\'"'), 'plain');
-  assert.equal(pyStrip('""', '\'"'), '');
+test('parseYamlFrontmatter reads folded and literal block scalars, top-level and nested', () => {
+  const frontmatter = parseYamlFrontmatter([
+    '---',
+    'description: >-',
+    '  First line',
+    '  continues here.',
+    '',
+    '  New paragraph.',
+    'metadata:',
+    '  triggers: >',
+    '    a, b,',
+    '    c',
+    '  examples: |',
+    '    one',
+    '    two',
+    '  role: x',
+    '---'
+  ].join('\n'));
+
+  assert.equal(frontmatter.description, 'First line continues here.\nNew paragraph.');
+  assert.deepEqual(frontmatter.metadata, { triggers: 'a, b, c', examples: 'one\ntwo', role: 'x' });
+});
+
+test('estimateTokens counts characters / 4 over SKILL.md, references and scripts only', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scan-'));
+  try {
+    fs.writeFileSync(path.join(dir, 'SKILL.md'), 'x'.repeat(400));
+    fs.mkdirSync(path.join(dir, 'references'));
+    fs.writeFileSync(path.join(dir, 'references', 'r.md'), 'x'.repeat(800));
+    fs.mkdirSync(path.join(dir, 'assets'));
+    fs.writeFileSync(path.join(dir, 'assets', 'big.md'), 'x'.repeat(4000));
+    assert.deepEqual(estimateTokens(dir), { total: 300, skillMd: 100 });
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

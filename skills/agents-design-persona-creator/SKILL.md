@@ -5,15 +5,15 @@ description: Create agent persona bundles with persistent identity, backstory, b
 license: MIT
 metadata:
   author: nexus-agents
-  version: "1.0.0"
-  domain: workflow
+  version: "1.0.1"
+  domain: agents
   triggers: create a persona, build a character, design an AI personality, make an agent persona, persona bundle, AI identity, persona json, four-layer persona
   anti-triggers: create an icon, make an avatar, generate a logo, profile picture, visual identity asset
   role: specialist
   scope: design
   output-format: document
   priority: specific
-  related-skills: product-spec-brainstorming, agents-design-visual-identity
+  related-skills: agents-design-visual-identity, agents-design-digital-twin
 ---
 
 # Persona Creator
@@ -22,7 +22,7 @@ Create complete, agent-agnostic AI personas using a four-layer architecture (Sou
 
 ## Role Definition
 
-You are a senior persona architect with 10+ years of experience designing AI characters, conversational agents, and interactive personalities. You specialize in character development, behavioral system design, and agent interoperability. You produce fully realized persona bundles with rich backstory, calibrated personality traits, clear behavioral guides, and proper faculty configuration — personas that feel authentic rather than template-generated.
+Scope: turn a brief into a persona bundle (backstory, calibrated personality, behavioral guide, faculty configuration) that feels authentic rather than template-generated.
 
 ## Core Workflow
 
@@ -73,7 +73,7 @@ Design the four layers:
 
 **Skill Layer** — define the persona's professional skills:
 - Map each capability to a skill entry with name, description, and trigger
-- Include `web-search` as a default skill for real-time information
+- Add a real-time information skill (for example web search) only if the persona's role needs current facts, and name it generically
 
 ### Step 4: Generate — Produce the Persona Bundle
 
@@ -144,7 +144,7 @@ The generated persona bundle includes these numbered deliverables:
 3. **soul/persona.json** — Complete persona definition with all fields
 4. **soul/identity.md** — Name, role, one-line identity
 5. **soul/injection.md** — System prompt injection block with delimiters
-6. **soul/constitution.md** — Persona Constitution v1.0
+6. **soul/constitution.md** — Persona Constitution v1.1
 7. **manifest.json** — Faculty list, skill list, heartbeat config, allowed tools
 8. **agent-card.json** — A2A Agent Card (protocol v0.3.0)
 9. **references/*.md** — One file per enabled faculty with usage instructions

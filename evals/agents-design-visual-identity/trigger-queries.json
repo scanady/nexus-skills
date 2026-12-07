@@ -1,0 +1,8 @@
+[
+  {"query": "I need a little avatar for the support bot in our Slack workspace, something friendly and square that still looks right when it's tiny.", "should_trigger": true},
+  {"query": "Our new code-review agent needs a face before launch. Can you come up with a simple blue and teal mark that still reads as a 32px favicon?", "should_trigger": true},
+  {"query": "Make PNGs of our agent's app icon at 512, 256, 128 and 64 px, flat style on a dark background.", "should_trigger": true},
+  {"query": "The browser extension we shipped has no branding at all. Can you give it a distinctive square emblem?", "should_trigger": true},
+  {"query": "Draw a wide hero banner for my blog post about serverless costs, moody sci-fi look.", "should_trigger": false, "expected_skill": "design-visual-image-generator"},
+  {"query": "Come up with a name for my new analytics startup and check whether the .com is free.", "should_trigger": false, "expected_skill": "marketing-brand-naming"}
+]

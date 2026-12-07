@@ -1,117 +1,116 @@
 ---
 name: marketing-content-engine
 disable-model-invocation: false
-description: Create platform-native content systems for X, LinkedIn, TikTok, YouTube, newsletters, and repurposed multi-platform campaigns. Use when the user wants social posts, threads, scripts, content calendars, or one source asset adapted cleanly across platforms.
-origin: ECC
+description: 'Repurposes one source asset (article, podcast, demo, doc, changelog) into platform-native content, plans a multi-platform content calendar, and drafts short-video scripts, YouTube outlines, and newsletters, handing X and LinkedIn posts to the specialist skills. Use when asked to "repurpose this article", "turn this into posts", "plan a content calendar", "write a video script from this", or "make a newsletter from this". Not for a single X thread, a single LinkedIn post, or hooks only.'
+metadata:
+  version: "1.1.0"
+  domain: marketing
+  triggers: repurpose this article, turn this podcast into posts, plan a content calendar, content plan for a product launch, write a short video script from this, YouTube outline from this, newsletter from this source, one asset into several platforms
+  anti-triggers: write an X thread, write a tweetstorm, single LinkedIn post, LinkedIn thought leadership, hooks only, first line for my post, comment-to-get giveaway post, SEO article
+  role: orchestrator
+  scope: creation
+  output-format: content
+  related-skills: marketing-content-x-thread-builder, marketing-content-linkedin-writer, marketing-content-viral-hook, marketing-content-seo-article
 ---
 
 # Content Engine
 
-Build platform-native content without flattening the author's real voice into platform slop.
+Turn one real source asset into several platform-native pieces and a plan for publishing them, without flattening the author's voice into platform stereotypes. This skill owns repurposing, calendars, short-video scripts, YouTube outlines, and newsletters. X and LinkedIn writing belongs to the specialist skills.
 
-## When to Activate
+## Modes
 
-- writing X posts or threads
-- drafting LinkedIn posts or launch updates
-- scripting short-form video or YouTube explainers
-- repurposing articles, podcasts, demos, docs, or internal notes into public content
-- building a launch sequence or ongoing content system around a product, insight, or narrative
+| Mode | Use when | Output |
+|---|---|---|
+| **Repurpose** | One source asset should become content for several platforms | Core angle, claim list, one draft or brief per platform |
+| **Calendar** | The user wants a posting plan over a period | Calendar table (`references/templates.md`) |
+| **Video / YouTube** | A short-video script or YouTube outline is wanted | Script or outline from `references/templates.md` |
+| **Newsletter** | A source should become an issue | Newsletter draft from `references/templates.md` |
+
+State the mode in one line. A request for a single X thread, a single LinkedIn post, or only hooks is not this skill: use the specialist (see Hand-offs).
 
 ## Non-Negotiables
 
 1. Start from source material, not generic post formulas.
 2. Adapt the format for the platform, not the persona.
-3. One post should carry one actual claim.
+3. One piece carries one actual claim.
 4. Specificity beats adjectives.
 5. No engagement bait unless the user explicitly asks for it.
+6. Facts, numbers, quotes, and results come from the source or the user. Unknown → ask or leave a `[bracketed]` slot. Never invent.
+7. This skill drafts; it does not publish. The user posts and approves any call to action.
 
 ## Source-First Workflow
 
-Before drafting, identify the source set:
-- published articles
-- notes or internal memos
-- product demos
-- docs or changelogs
-- transcripts
-- screenshots
-- prior posts from the same author
+Before drafting, list the source set the user has: published articles, notes or memos, demos, docs or changelogs, transcripts, screenshots, and prior posts by the same author. No source → ask for one; do not write from a topic alone.
 
-If the user wants a specific voice, build a voice profile from real examples before writing.
-Use `brand-voice` as the canonical workflow when voice consistency matters across more than one output.
+### Voice profile (when voice consistency matters)
+Build one when there are several outputs, the user cares about style, or the content is launch- or reputation-sensitive. Ask for 3-5 real samples of the author's writing, then write a profile of at most six lines:
+- Typical sentence length and rhythm
+- How they open and close
+- Vocabulary they use and words they never use
+- Stance (blunt, curious, humble, technical)
+- Formatting habits (lists, line breaks, emoji)
+- One thing to avoid
 
-## Voice Handling
+Reuse the profile for every output in the session. No samples available → say so, write in a plain direct voice, and flag it.
 
-`brand-voice` is the canonical voice layer.
+## Repurposing Flow
 
-Run it first when:
+1. **Pick the anchor asset** and state it.
+2. **Extract 3 to 7 atomic claims or scenes**, each with where in the source it comes from.
+3. **Rank** them by sharpness, novelty, and proof.
+4. **Assign one claim per output.** Different platforms may use different claims; reusing a claim is fine if each piece opens and is structured differently.
+5. **Draft per platform:**
+   - X posts or threads → hand to `marketing-content-x-thread-builder`.
+   - LinkedIn posts → hand to `marketing-content-linkedin-writer`.
+   - Hooks only → `marketing-content-viral-hook`.
+   - A long SEO article → `marketing-content-seo-article`.
+   - Short video, YouTube, newsletter → draft here with `references/templates.md`.
+6. **Run the quality gate.**
 
-- there are multiple downstream outputs
-- the user explicitly cares about writing style
-- the content is launch, outreach, or reputation-sensitive
+When handing off, give the specialist: the assigned claim, the source excerpt that supports it, the audience, the voice profile (if any), and the facts it may use. Specialist output is returned to the user as-is; do not rewrite its platform rules here.
 
-Reuse the resulting `VOICE PROFILE` here instead of rebuilding a second voice model.
-If the user wants Affaan / ECC voice specifically, still treat `brand-voice` as the source of truth and feed it the best live or source-derived material available.
+## Hand-offs
+
+| Work | Skill |
+|---|---|
+| X posts, X threads, tweetstorms | `marketing-content-x-thread-builder` |
+| LinkedIn posts | `marketing-content-linkedin-writer` |
+| Hook lines, comment-to-get giveaway posts | `marketing-content-viral-hook` |
+| One search-targeted article | `marketing-content-seo-article` |
 
 ## Hard Bans
 
 Delete and rewrite any of these:
 - "In today's rapidly evolving landscape"
 - "game-changer", "revolutionary", "cutting-edge"
-- "here's why this matters" unless it is followed immediately by something concrete
-- ending with a LinkedIn-style question just to farm replies
-- forced casualness on LinkedIn
-- fake engagement padding that was not present in the source material
+- "here's why this matters" unless followed immediately by something concrete
+- ending with a question just to farm replies
+- forced casualness
+- fake engagement padding that was not in the source material
 
-## Platform Adaptation Rules
+## Short-Video, YouTube, and Newsletter Rules
 
-### X
+- **Short video:** script around the visual sequence and proof points. First seconds show the result, problem, or punch. Narration that reads better on paper than aloud gets rewritten.
+- **YouTube:** show the result or tension early. Organize by argument or progression, not filler. Use chapters only when they help.
+- **Newsletter:** open with the point, conflict, or artifact. No warm-up paragraph. Every section adds something new.
 
-- open with the strongest claim, artifact, or tension
-- keep the compression if the source voice is compressed
-- if writing a thread, each post must advance the argument
-- do not pad with context the audience does not need
+Templates and length defaults are in `references/templates.md`. Load it for Video / YouTube, Newsletter, and Calendar modes.
 
-### LinkedIn
+## Calendar Mode
 
-- expand only enough for people outside the immediate niche to follow
-- do not turn it into a fake lesson post unless the source material actually is reflective
-- no corporate inspiration cadence
-- no praise-stacking, no "journey" filler
-
-### Short Video
-
-- script around the visual sequence and proof points
-- first seconds should show the result, problem, or punch
-- do not write narration that sounds better on paper than on screen
-
-### YouTube
-
-- show the result or tension early
-- organize by argument or progression, not filler sections
-- use chaptering only when it helps clarity
-
-### Newsletter
-
-- open with the point, conflict, or artifact
-- do not spend the first paragraph warming up
-- every section needs to add something new
-
-## Repurposing Flow
-
-1. Pick the anchor asset.
-2. Extract 3 to 7 atomic claims or scenes.
-3. Rank them by sharpness, novelty, and proof.
-4. Assign one strong idea per output.
-5. Adapt structure for each platform.
-6. Strip platform-shaped filler.
-7. Run the quality gate.
+1. Ask for the period, the platforms, the cadence the user can sustain, the anchor assets, and the goal. No start date → use Week 1, Week 2, and so on.
+2. Build the calendar from the claim list: each anchor yields a main piece and derived pieces spaced across days and platforms.
+3. Fill the table in `references/templates.md`. Do not schedule more pieces than the user can produce.
+4. Mark which pieces need a specialist skill and which are drafted here.
+5. Flag gaps: assets or facts the author must supply before a piece can ship.
 
 ## Deliverables
 
-When asked for a campaign, return:
+For a campaign or repurposing request return:
 - a short voice profile if voice matching matters
+- the anchor asset and the claim list
 - the core angle
-- platform-native drafts
+- per-platform drafts or briefs, with specialist hand-offs named
 - posting order only if it helps execution
 - gaps that must be filled before publishing
 
@@ -119,14 +118,9 @@ When asked for a campaign, return:
 
 Before delivering:
 - every draft sounds like the intended author, not the platform stereotype
-- every draft contains a real claim, proof point, or concrete observation
+- every draft carries one real claim, proof point, or concrete observation from the source
 - no generic hype language remains
-- no fake engagement bait remains
-- no duplicated copy across platforms unless requested
-- any CTA is earned and user-approved
-
-## Related Skills
-
-- `brand-voice` for source-derived voice profiles
-- `crosspost` for platform-specific distribution
-- `x-api` for sourcing recent posts and publishing approved X output
+- no engagement bait remains
+- no platform piece is a copy of another; each has its own opening and structure
+- any call to action is earned and approved by the user
+- every number, quote, and result traces to the source or the user

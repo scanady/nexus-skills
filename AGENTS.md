@@ -24,7 +24,7 @@ They are authored once, in [.github/instructions/](.github/instructions/), and a
 | `docs/` | Taxonomy (`agent-taxonomy.yaml`) and planning notes. |
 | `.github/` | Shared instructions, prompts, workflows, PR template. |
 | `skill-catalog.json` | Generated. **Committed.** |
-| `evals/` | Eval suites per skill (`evals/<skill>/`) and the shared harness `evals/scripts/harness.py`. |
+| `evals/` | Eval suites per skill (`evals/<skill>/`) and the shared harness `evals/scripts/harness.py`. Every model-invocable skill has `evals/<skill>/trigger-queries.json`; `evals/scripts/route_library.py` routes all of them against the whole library and reports collisions. |
 | `dist/`, `output/`, `skill-catalog-scan.json` | Generated. Gitignored. Eval workspaces (iterations, grading, benchmarks, generated images) go in `output/<skill>-workspace/`. |
 | `skills-sandbox/`, `prompts-sandbox/` | Skills and prompts in development, not ready for `skills/`. Gitignored. Never put eval output here, and never put unfinished work in `skills/`. |
 
@@ -67,7 +67,7 @@ Node 20+, no runtime dependencies.
 | Command | Use |
 |---|---|
 | `npm run validate` | Spec checks on every skill and plugin. Run after any skill or plugin edit. |
-| `npm run catalog` | Rebuild `skill-catalog.json`. |
+| `npm run catalog` | Rebuild `skill-catalog.json` from the scan and the authored evaluations in `scripts/catalog/evaluations.json`. A new or changed skill needs its entry there. |
 | `npm run build:skills` | One zip per skill in `dist/skills/`. Use this to share a skill. |
 | `npm run prepr` | Full build plus stale-artifact check. **Run before every PR.** |
 

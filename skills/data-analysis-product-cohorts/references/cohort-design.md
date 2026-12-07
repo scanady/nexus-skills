@@ -10,7 +10,7 @@ Fix these choices before computing anything. Wrong choice here makes every curve
 | Activation (first value moment) | Question is about product stickiness | Hides activation failure. Report activation rate beside it |
 | First purchase | Commerce, subscription | Misses the browse-only audience |
 | Feature first use | Question is about one feature | Self-selected power users. Compare to a non-adopter baseline, never to the whole base |
-| Exposure to a change | Release or experiment read | Needs a clean control cohort. Hand off to an experiment skill if randomization matters |
+| Exposure to a change | Release or experiment read | Needs a clean control cohort. Hand off to `data-analysis-statistical-methods` for significance and sizing if randomization matters |
 
 One anchor per analysis. Say it out loud in the result.
 

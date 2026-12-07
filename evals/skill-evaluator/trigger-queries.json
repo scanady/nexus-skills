@@ -1,0 +1,8 @@
+[
+  {"query": "Does my skill actually make the model better? Set up a comparison against running with no skill at all.", "should_trigger": true},
+  {"query": "Write assertions I can grade against the outputs of my skill and aggregate pass rates across a few runs.", "should_trigger": true},
+  {"query": "We changed the skill last week. Did it regress? I kept the old version.", "should_trigger": true},
+  {"query": "Check whether the model picks my skill for the right prompts and not for its neighbour's.", "should_trigger": true},
+  {"query": "Rewrite my skill's description and triggers so they're less generic.", "should_trigger": false, "expected_skill": "skill-architect"},
+  {"query": "Score every skill in this folder and give me a JSON catalog with security ratings.", "should_trigger": false, "expected_skill": "skill-evaluator-catalog-builder"}
+]

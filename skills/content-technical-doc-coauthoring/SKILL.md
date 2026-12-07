@@ -1,7 +1,15 @@
 ---
 name: content-technical-doc-coauthoring
 disable-model-invocation: true
-description: Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. Trigger when user mentions writing docs, creating proposals, drafting specs, or similar documentation tasks.
+description: "Guides a structured co-authoring workflow for documentation, proposals, technical specs, and decision docs: gather context, refine section by section, then test the draft with a fresh reader. Invoke explicitly when you want to co-author a doc step by step."
+metadata:
+  version: "1.0.1"
+  domain: content
+  triggers: co-author a doc, write a proposal together, draft a spec step by step, reader test a document
+  role: specialist
+  scope: creation
+  output-format: document
+  related-skills: content-technical-project-docs, content-copy-clear-writing
 ---
 
 # Doc Co-Authoring Workflow
@@ -14,29 +22,24 @@ This workflow is designed to be portable across agent environments while still b
 
 - Draft docs as Markdown files in the repo/workspace so edits are trackable.
 - Prefer small, surgical edits (diff/patch style) over rewriting entire documents.
-- When doing “fresh eyes” review, use a separate/fresh agent session if available, and provide only the document text (avoid including authoring-chat context).
+- When doing “fresh eyes” review, start a fresh agent session if available, and provide only the document text (avoid including authoring-chat context).
 
 Avoid relying on product-specific features (special “artifacts” links, proprietary connectors, etc.). Treat external integrations as optional and fall back to “paste the relevant text here” when unavailable.
 
-If your platform has a tool-specific reference doc available for this skill (for example, a guide under `references/`), use it to translate these capabilities into the exact tool calls and UI steps for your environment.
+If you work in GitHub Copilot, load `references/github-copilot-tools.md` when you need the exact tool calls for reading, creating, and patching files or starting a fresh reader session. In other environments, use the equivalent capabilities.
 
-## When to Offer This Workflow
+## Starting the Workflow
 
-**Trigger conditions:**
-- User mentions writing documentation: "write a doc", "draft a proposal", "create a spec", "write up"
-- User mentions specific doc types: "PRD", "design doc", "decision doc", "RFC"
-- User seems to be starting a substantial writing task
+This skill runs only when the user invokes it, so the workflow is already chosen.
 
-**Initial offer:**
-Offer the user a structured workflow for co-authoring the document. Explain the three stages:
+**Opening:**
+Explain the three stages:
 
 1. **Context Gathering**: User provides all relevant context while the agent asks clarifying questions
 2. **Refinement & Structure**: Iteratively build each section through brainstorming and editing
 3. **Reader Testing**: Test the doc with a fresh agent session (no context) to catch blind spots before others read it
 
-Explain that this approach helps ensure the doc works well when others read it (including when they paste it into the agent). Ask if they want to try this workflow or prefer to work freeform.
-
-If user declines, work freeform. If user accepts, proceed to Stage 1.
+Explain that this approach helps ensure the doc works well when others read it (including when they paste it into the agent). Then proceed to Stage 1.
 
 ## Stage 1: Context Gathering
 
@@ -251,7 +254,7 @@ Generate 5-10 questions that readers would realistically ask.
 
 Announce that these questions will be tested with a fresh agent session (no context from this conversation).
 
-For each question, invoke `runSubagent` with ONLY:
+For each question, start a fresh agent session with ONLY:
 
 - the document content (as plain text / Markdown), and
 - the question being tested.

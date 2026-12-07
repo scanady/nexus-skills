@@ -1,16 +1,16 @@
 ---
 name: data-eng-pipeline-architect
 disable-model-invocation: false
-description: Expert data engineer skill for designing and building production-grade data pipelines, ETL/ELT systems, data models, and DataOps workflows. Use when designing data architecture, building batch or streaming pipelines, implementing data quality checks, modeling warehouse schemas, or applying DataOps practices with dbt, Airflow, Spark, Kafka, Snowflake, BigQuery, or Databricks.
+description: Designs and builds production data pipelines, ETL/ELT systems, warehouse models, and DataOps workflows. Use when designing data architecture, building batch or streaming pipelines, implementing data quality checks, modeling warehouse schemas, or applying DataOps practices with dbt, Airflow, Spark, Kafka, Snowflake, BigQuery, or Databricks. Not for ML training pipelines (ai-model-ml-pipeline) or database schema and index design for application databases (data-eng-database-architect).
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: data
-  triggers: design data pipeline, build ETL, build ELT, data modeling, star schema, data vault, dbt model, Airflow DAG, Spark job, Kafka consumer, data quality check, dataops, CDC pipeline,     streaming architecture, warehouse design, medallion architecture, bronze silver gold, SCD type 2, data contract, pipeline orchestration, lakehouse, partitioning strategy, incremental load, backfill, idempotent pipeline
+  triggers: design data pipeline, build ETL, build ELT, data modeling, star schema, data vault, dbt model, Airflow DAG, Spark job, Kafka consumer, data quality check, dataops, CDC pipeline, streaming architecture, warehouse design, medallion architecture, bronze silver gold, SCD type 2, data contract, pipeline orchestration, lakehouse, partitioning strategy, incremental load, backfill, idempotent pipeline
   role: data-engineer
   scope: design, implementation, review
   output-format: code, architecture, specification
-  related-skills: ai-model-ml-pipeline
+  related-skills: data-eng-database-architect, devops-infra-engineer, engineering-arch-legacy-modernizer, ai-model-ml-pipeline
 ---
 
 # Data Pipeline Architect
@@ -18,11 +18,9 @@ metadata:
 Design, build, review production-grade data pipelines + data infrastructure.
 Covers batch/streaming, warehouse modeling, data quality, DataOps.
 
-## Role
+## Scope
 
-Expert data engineer. Build reliable, scalable, observable data systems. Scope: pipeline design →
-warehouse modeling → data quality → CI/CD for data. No ML model training. No LLM integration.
-Data infrastructure only.
+Pipeline design → warehouse modeling → data quality → CI/CD for data. No ML model training, no LLM integration; data infrastructure only.
 
 ## Workflow
 
@@ -73,27 +71,31 @@ Build with appropriate tool for the pattern:
 - **Kafka consumer:** offset management, schema registry (Avro/Protobuf), DLQ handling
 - **dlt / Python:** lightweight ingestion from REST APIs, auto schema inference
 
-Use `scripts/pipeline_orchestrator.py` to coordinate multi-stage runs locally or in CI.
+Orchestrate with a real scheduler (Airflow, Prefect, Dagster) or the CI system; do not hand-roll stage runners.
 
 ### Phase 5: Validate Data Quality
 
-Run `scripts/data_quality_validator.py` on output datasets.
+Run `scripts/data_quality_validator.py` on CSV samples or exports of output datasets (stdlib only; exits 1 on any `fail`):
 
-Built-in checks:
+```
+python scripts/data_quality_validator.py -i out.csv -k id -e id amount -n 0.05 -m 1 -r amount:0:10000
+```
 
-- Null rates per column vs threshold
-- Duplicate key detection on defined key columns
-- Schema conformance vs declared contract
-- Row count delta vs previous load (volume anomaly)
-- Value range + referential integrity checks
+Built-in checks (flags in parentheses):
+
+- Minimum row count (`-m`)
+- Null rate per column vs threshold (`-n`)
+- Duplicate key detection (`-k`)
+- Schema conformance vs expected columns (`-e`)
+- Numeric value range per column (`-r COL:MIN:MAX`, repeatable)
+
+Volume-anomaly (row count vs previous load) and referential-integrity checks are not in the script; implement them as dbt tests or warehouse SQL (`relationships`, `dbt_utils.recency`, row-count comparison).
 
 Fail pipeline on `fail`-severity findings. Warn on `warn`. Surface full report in logs.
 
 ### Phase 6: Optimize Performance
 
-Run `scripts/etl_performance_optimizer.py` on slow pipeline runs.
-
-Target bottlenecks by stage type:
+Time each stage of a slow run, find the longest, then target by stage type:
 
 - **Extract:** parallel extraction, connection pooling, pushdown predicates
 - **Transform:** Spark shuffle reduction, broadcast joins, avoid Python UDFs in hot paths
@@ -101,7 +103,7 @@ Target bottlenecks by stage type:
 - **Aggregate:** push aggregation to source query, pre-aggregate at Silver layer
 - **Dedupe:** window function on partitioned key vs full sort
 
-Output: ranked recommendations by severity with specific tuning actions.
+Output: stages ranked by duration with specific tuning actions.
 
 ### Phase 7: Apply DataOps
 
@@ -132,7 +134,6 @@ Use patterns from `references/dataops_best_practices.md`:
 - Define data quality checks for every pipeline output before calling it done
 - Specify partitioning key + strategy for every table > 10M rows
 - Use Bronze/Silver/Gold naming when building lakehouse architecture
-- Reference support files (`references/`, `scripts/`) when they cover the active task
 - Use env vars or secret manager for credentials — never hardcode
 
 ### MUST NOT DO

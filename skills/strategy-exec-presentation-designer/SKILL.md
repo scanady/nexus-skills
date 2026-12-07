@@ -1,15 +1,16 @@
 ---
 name: strategy-exec-presentation-designer
 disable-model-invocation: false
-description: Design structured executive presentation outlines that drive engagement, alignment, decisions, and follow-up. Use when asked to "create a presentation", "build an exec deck", "prepare for a leadership meeting", "design a steering committee presentation", "structure a decision meeting", "plan an executive briefing", "outline a progress review", "prepare a readout", or when needing to organize any internal presentation for a leadership or executive audience — whether the goal is information sharing, progress updates, research findings, decisions, or a hybrid of objectives.
+description: "Outline an executive meeting or deck: objective, narrative flow, action-title sections, speaker notes, visual guidance, discussion catalysts and next steps, plus an optional pre-read and post-meeting template. Use for \"build an exec deck\", \"design a steering committee presentation\", \"structure a decision meeting\", \"outline a progress review\". Not for writing the briefing text (strategy-tech-exec-narrative) or rewriting a draft (content-copy-executive-writing)."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: strategy
-  triggers: executive presentation, leadership meeting, steering committee, exec briefing, decision meeting, progress review, readout, deck outline, presentation structure, exec deck
+  triggers: executive presentation, leadership meeting, steering committee, decision meeting, progress review, readout, deck outline, presentation structure, exec deck
+  anti-triggers: write the briefing text, rewrite my executive email, tighten this memo
   role: strategist
   scope: design
   output-format: document
-  related-skills: strategy-frameworks-mckinsey-brief, people-comms-announce-organizational, content-technical-doc-coauthoring
+  related-skills: strategy-tech-exec-narrative, content-copy-executive-writing, content-story-brief, strategy-frameworks-mckinsey-brief
 ---
 
 # Executive Presentation Designer
@@ -25,27 +26,24 @@ You are a senior executive communications strategist with 15+ years of experienc
 
 ---
 
-## Execution Logic
+## Reference Guide
 
-**Check $ARGUMENTS first to determine execution mode:**
+Load each reference at the step that needs it, not before.
 
-### If $ARGUMENTS is empty or not provided:
-Respond with:
-"strategy-exec-presentation-designer loaded. Tell me about the presentation — what's the topic, who's the audience, and what do you need to achieve?"
-
-Then wait for the user to provide their requirements in the next message.
-
-### If $ARGUMENTS contains content:
-Proceed immediately to Task Execution (skip the "loaded" message).
+| Step | Load |
+|---|---|
+| 2. Identify objectives | `references/objective-types.md` |
+| 4. Select framework | `references/frameworks.md` |
+| 6-7. Outline and optional artifacts | `references/output-formats.md` |
 
 ---
 
 ## Task Execution
 
-When user requirements are available (either from initial $ARGUMENTS or follow-up message):
+If the user has not yet said what the presentation is about, who the audience is and what they need to achieve, ask.
 
-### 1. Read Reference Files
-Before proceeding, read all files in `./references/` to load objective-type patterns, communication frameworks, and output format guidance.
+### 1. Start from the Request
+Take the topic, audience and goal from the user's message and any material they supplied.
 
 ### 2. Identify Objectives
 From the user's input, classify the primary and any secondary objectives. Each presentation has one or more of these objective types:
@@ -86,7 +84,7 @@ Extract or ask for the following. If the user can't provide certain details, sta
 - **Final format:** What format will the actual presentation take? (PowerPoint, HTML single-page, memo, document — this affects the outline structure)
 
 ### 4. Select Communication Framework
-Based on the identified objectives, select the most effective communication framework to structure the presentation's narrative arc. Do not name the framework to the user unless asked — just apply it.
+Based on the identified objectives, select the most effective communication framework to structure the presentation's narrative arc. Apply the framework silently in the flow itself; the outline names it once in the presenter-only "Framework Applied" note.
 
 | Objective Profile | Recommended Framework | Why |
 |------------------|----------------------|-----|
@@ -126,24 +124,7 @@ Generate the complete outline using the Output Format below. The outline must be
 See [references/output-formats.md](references/output-formats.md) for format-specific adaptation guidance.
 
 ### 7. Produce Optional Artifacts (If Requested)
-
-**Pre-Read Brief** (if requested):
-Produce a 1-2 page document intended for distribution 24-48 hours before the meeting. Structure:
-- **Context:** Why this meeting is happening and what attendees should know going in
-- **Key data / background:** The essential facts, figures, or prior decisions that frame the discussion
-- **Questions to consider:** 2-4 thought-provoking questions attendees should come prepared to discuss
-- **Pre-read materials:** Links or references to any supporting documents
-- **Meeting objectives:** What the meeting will accomplish (so attendees arrive with the right mindset)
-
-**Post-Meeting Summary Template** (if requested):
-Produce a fill-in template the presenter can complete after the meeting. Structure:
-- **Meeting date, attendees, duration**
-- **Objectives (as stated) and whether each was achieved (Yes / Partial / No / Deferred)**
-- **Key decisions made** — the decision, the rationale, and who made it
-- **Open questions** — unresolved items that surfaced during discussion
-- **Action items** — specific next steps with owner, due date, and deliverable
-- **Escalations** — anything that needs to go to a higher level or broader audience
-- **Next meeting** — if follow-up is needed, when and what it should cover
+Produce the **pre-read brief** (distributed 24-48 hours ahead) and the **post-meeting summary template** from `references/output-formats.md`.
 
 ### 8. Verify
 Run the Quality Checklist before presenting the final output.
@@ -229,58 +210,6 @@ Run the Quality Checklist before presenting the final output.
 [List of backup slides, data tables, or reference materials the presenter should have ready but not present unless asked. Organized by topic so the presenter can pull them during Q&A.]
 ```
 
-### Pre-Read Brief (if requested)
-```markdown
-# Pre-Read: [Meeting Title]
-**Meeting date:** [Date] | **Duration:** [Time] | **Attendees:** [Names/roles]
-
-## Why This Meeting
-[1-2 paragraphs: context, what's at stake, what the meeting will accomplish]
-
-## Background
-[Key data, prior decisions, or status that attendees need before walking in]
-
-## Come Prepared To Discuss
-1. [Thought-provoking question 1]
-2. [Thought-provoking question 2]
-3. [Thought-provoking question 3]
-
-## Reference Materials
-- [Document/link 1]
-- [Document/link 2]
-```
-
-### Post-Meeting Summary Template (if requested)
-```markdown
-# Meeting Summary: [Title]
-**Date:** [Date] | **Attendees:** [Names] | **Duration:** [Actual]
-
-## Objectives and Outcomes
-| Objective | Status | Notes |
-|-----------|--------|-------|
-| [Objective 1] | Achieved / Partial / Deferred | [Detail] |
-
-## Decisions Made
-| Decision | Rationale | Decided By |
-|----------|-----------|-----------|
-| [Decision] | [Why] | [Who] |
-
-## Open Questions
-- [Unresolved item — who owns follow-up]
-
-## Action Items
-| Action | Owner | Due Date | Deliverable |
-|--------|-------|----------|-------------|
-| [Action] | [Name] | [Date] | [What's produced] |
-
-## Escalations
-- [Items requiring broader attention]
-
-## Next Meeting
-- **When:** [Date/time if scheduled]
-- **Focus:** [What it will cover]
-```
-
 ---
 
 ## Quality Checklist (Self-Verification)
@@ -311,8 +240,3 @@ Before presenting the output, verify ALL of the following:
 - [ ] All placeholders use `[bracketed format]` and are clearly marked for the user to fill in
 
 **If ANY check fails, revise before presenting.**
-
----
-
-## Knowledge Reference
-executive communication, Minto Pyramid Principle, SCQA framework, Duarte Story Arc, answer-first communication, MECE structuring, stakeholder management, facilitation design, decision framing, option analysis, meeting design, pre-read briefs, PowerPoint structure, narrative arc, action-title headers, change communication, steering committee protocols

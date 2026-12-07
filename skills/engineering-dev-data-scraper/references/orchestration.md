@@ -12,9 +12,7 @@ load_dotenv()
 
 from scraper.sources import my_source          # add your sources
 
-# NOTE: This example uses Notion. If storage.provider is "sheets" or "supabase",
-# replace this import with storage.sheets_sync or storage.supabase_sync and update
-# the env var and sync() call accordingly.
+# This template supports Notion storage only.
 from storage.notion_sync import sync
 
 SOURCES = [
@@ -36,8 +34,7 @@ def main():
         if not db_id:
             print("ERROR: NOTION_DATABASE_ID not set"); sys.exit(1)
     else:
-        # Extend here for sheets (SHEET_ID) or supabase (SUPABASE_TABLE) etc.
-        print(f"ERROR: provider '{provider}' not yet wired in main.py"); sys.exit(1)
+        print(f"ERROR: unsupported storage provider '{provider}' (only 'notion')"); sys.exit(1)
 
     all_items = []
 

@@ -1,10 +1,11 @@
 ---
 name: design-visual-video
+disable-model-invocation: false
 description: 'Produce a finished narrated video (MP4) from a prompt: an animated explainer, a product demo, a product overview, or a walkthrough series. Covers script, storyboard review, AI voice, generated art, live recording of a running product, music, and render. Use when asked to "make an explainer video", "make a product demo video", "record a walkthrough of our app", or "create a launch video".'
 license: MIT
 metadata:
   author: nexus-agents
-  version: "3.1.0"
+  version: "3.1.1"
   domain: design
   triggers: animate how X works, explain this codebase in a video, turn this into a short animated video, produce a narrated animation, make a product overview video, film a feature demo, show our dashboard in a video, make an onboarding video of the product, explain our product in a video, create a feature announcement video
   anti-triggers: generate a single image, logo animation only, edit existing footage, live-action video, scroll-driven web page, static product overview page
@@ -12,7 +13,7 @@ metadata:
   scope: creation
   output-format: content
   priority: specific
-  related-skills: design-visual-image-generator, design-product-overview-builder, design-scroll-storytelling, content-narrative-story-brief
+  related-skills: design-visual-image-generator, design-product-overview-builder, design-scroll-storytelling, content-story-brief
 ---
 
 # Video

@@ -1,6 +1,6 @@
 # Hover Navigation Pattern
 
-Table stakes for any marketing site with a multi-group primary nav. Implement as the default in both conversion-safe and expressive mode. Note: hover-nav is a baseline interaction quality signal, not a differentiator. It prevents a broken experience; it does not create a memorable one. The concept, type, and signature moment do that. Get this right, then focus creative energy on the things that make the site distinct.
+Table stakes for any marketing site with a multi-group primary nav. Implement as the default in both conversion-safe and expressive mode whenever the nav has dropdown groups. Note: hover-nav is a baseline interaction quality signal, not a differentiator. It prevents a broken experience; it does not create a memorable one. The concept, type, and signature moment do that. Get this right, then focus creative energy on the things that make the site distinct.
 
 ## Behavior Contract
 
@@ -26,7 +26,7 @@ If using an alternative nav pattern in expressive mode, the behavior contract (k
 
 ## React Implementation (Next.js App Router, React 19)
 
-See `assets/hover-nav.tsx` for the paste-ready component. Key constructs:
+See `assets/hover-nav.tsx` for the paste-ready component. For any other stack, `assets/hover-nav.js` implements the same contract in plain DOM. Key constructs:
 
 ```tsx
 const HOVER_CLOSE_DELAY_MS = 140;
@@ -105,11 +105,11 @@ body.menu-open { overflow: hidden; }
 ## Common Mistakes
 
 1. **Closing on pointerleave without delay**: menu disappears when cursor enters the gap. Always use the ~140ms timer.
-2. **Nexustting the ::before bridge**: cursor "falls off" between trigger and panel.
+2. **Forgetting the ::before bridge**: cursor "falls off" between trigger and panel.
 3. **Using :hover only in CSS**: breaks keyboard and touch. State must be in React.
 4. **Missing aria-expanded, aria-haspopup, role="menu", tabIndex management**: screen-reader users get nothing.
 5. **Not skipping pointer events on pointerType === "touch"**: tapping a trigger opens and fires the click toggle, immediately closing again.
-6. **Nexustting outside-click and Escape close**: menus stick open.
+6. **Forgetting outside-click and Escape close**: menus stick open.
 7. **Animating display directly**: toggle display and animate opacity plus transform instead.
 
 ## Verifying in a Real Browser

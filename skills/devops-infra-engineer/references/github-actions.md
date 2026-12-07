@@ -80,6 +80,29 @@ jobs:
           kubectl set image deployment/app app=${{ needs.build.outputs.image-tag }}
 ```
 
+## Cloud Authentication with OIDC (no long-lived keys)
+
+Exchange the workflow's short-lived GitHub token for cloud credentials instead of storing access keys as CI secrets. Scope the trust policy on the cloud side to this repository and branch or environment.
+
+```yaml
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      id-token: write   # required to request the OIDC token
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::<ACCOUNT_ID>:role/<DEPLOY_ROLE>
+          aws-region: <REGION>
+      # Equivalents: google-github-actions/auth (Workload Identity Federation), azure/login (federated credential)
+```
+
+Where a secret is unavoidable, keep it in a secret manager or an environment-scoped secret with required reviewers, not a repo-wide variable. Pin third-party actions to a full commit SHA in production workflows.
+
 ## Common Workflow Patterns
 
 ### Matrix Builds (Multi-version testing)

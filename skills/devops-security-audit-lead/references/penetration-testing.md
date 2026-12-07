@@ -1,5 +1,7 @@
 # Penetration Testing
 
+> Active testing only after Step 0 of `SKILL.md` is complete: written scope, targets, testing window, and permitted techniques confirmed by the user. Everything below (scanning, sqlmap, hashcat, privilege escalation) touches systems or credentials; stay inside the stated scope and stop if it is unclear.
+
 ## Reconnaissance
 
 ### Passive Information Gathering
@@ -236,24 +238,24 @@ payload = "' UNION SELECT 'proof_of_concept'--"
 
 ## Testing Checklist
 
-### OWASP Top 10 Coverage
+### OWASP Top 10 (2025) Coverage
 
-- [ ] Broken Access Control (IDOR, path traversal)
-- [ ] Cryptographic Failures (weak encryption, plaintext)
-- [ ] Injection (SQL, XSS, command)
-- [ ] Insecure Design (missing auth flows)
-- [ ] Security Misconfiguration (defaults, debug mode)
-- [ ] Vulnerable Components (outdated dependencies)
-- [ ] Authentication Failures (weak passwords, session issues)
-- [ ] Data Integrity (deserialization, lack of verification)
-- [ ] Logging Failures (missing logs, exposed sensitive data)
-- [ ] SSRF (unvalidated URLs)
+- [ ] A01 Broken Access Control (IDOR, path traversal, SSRF)
+- [ ] A02 Security Misconfiguration (defaults, debug mode)
+- [ ] A03 Software Supply Chain Failures (outdated or unverified dependencies, build pipeline access)
+- [ ] A04 Cryptographic Failures (weak encryption, plaintext)
+- [ ] A05 Injection (SQL, XSS, command)
+- [ ] A06 Insecure Design (missing auth flows)
+- [ ] A07 Authentication Failures (weak passwords, session issues)
+- [ ] A08 Software or Data Integrity Failures (deserialization, lack of verification)
+- [ ] A09 Logging and Alerting Failures (missing logs, exposed sensitive data)
+- [ ] A10 Mishandling of Exceptional Conditions (fail-open errors, race conditions)
 
 ## Quick Reference
 
 | Test Type | Tools | Focus |
 |-----------|-------|-------|
-| Web App | Burp Suite, OWASP ZAP | OWASP Top 10 |
+| Web App | Burp Suite, OWASP ZAP | OWASP Top 10 (2025) |
 | API | Postman, curl | AuthN/AuthZ, data exposure |
 | Network | nmap, Metasploit | Services, exploits |
 | Mobile | MobSF, Frida | Data storage, crypto |

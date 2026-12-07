@@ -1,11 +1,11 @@
 ---
 name: engineering-dev-git-start-branch
 disable-model-invocation: true
-description: Start a new GitHub Flow branch from an up-to-date base — infers branch type, derives a kebab-case name, pulls latest main, creates the branch, and sets up upstream tracking. Use when "start a branch", "create a feature branch", "new fix branch", "begin work on", "checkout a new branch", "spin up a branch", or "start working on a new task".
+description: Start a new GitHub Flow branch from an up-to-date base — infers branch type, derives a kebab-case name, pulls the latest default branch, creates the branch, and sets up upstream tracking. Use when "start a branch", "create a feature branch", "new fix branch", "begin work on", "checkout a new branch", "spin up a branch", or "start working on a new task".
 license: MIT
 metadata:
-  version: "1.0.0"
-  domain: tech
+  version: "1.0.1"
+  domain: engineering
   triggers: start a branch, create a branch, new feature branch, new fix branch, begin work, spin up branch, start working on, checkout new branch, create branch from main, start github flow, new branch
   anti-triggers: commit changes, push work, merge branch, open PR, finish branch, rebase, conflict resolution, branching strategy
   role: developer
@@ -46,7 +46,7 @@ Map to prefix:
 ### Step 2: Derive Branch Name
 
 Generate a name from the description:
-- Lowercase, kebab-case only
+- Lowercase kebab-case, except a ticket ID, which keeps its original case
 - Max 50 chars total (including prefix)
 - Drop articles, prepositions, filler words
 - Prepend ticket/issue number if provided
@@ -61,7 +61,7 @@ Examples:
 
 ```
 Branch: feature/add-user-auth
-Base:   main
+Base:   <base>
 
 Proceed?
 ```
@@ -74,18 +74,24 @@ Detect the base branch:
 git remote show origin | grep 'HEAD branch' | awk '{print $NF}'
 ```
 
-Pull it fast-forward only:
+Make sure the working tree is clean (uncommitted changes would block or follow the checkout):
 
 ```bash
-git checkout main
+git status --porcelain
+```
+
+If it prints anything, stop and ask the user whether to commit, stash, or carry the changes over. Then pull the base fast-forward only (`<base>` is the detected branch):
+
+```bash
+git checkout <base>
 git pull --ff-only
 ```
 
 **If fast-forward fails (base has diverged):** Stop and report:
 
 ```
-main has diverged from origin/main.
-Run: git pull --rebase origin main
+<base> has diverged from origin/<base>.
+Run: git pull --rebase origin <base>
 Then retry.
 ```
 
@@ -97,15 +103,9 @@ Do not proceed past this step until the base is clean.
 git checkout -b <branch-name>
 ```
 
-### Step 5: Push and Set Upstream
+### Step 5: Push and Set Upstream (optional)
 
-Establish remote tracking immediately:
-
-```bash
-git push -u origin <branch-name>
-```
-
-If the remote rejects an empty push (branch protection policy), skip this — the upstream will be set on the first real commit with `git push -u origin <branch-name>`.
+Ask the user whether to push now. Pushing an empty branch creates a remote branch that may be abandoned, so the default is to wait: the upstream is set on the first push, `git push -u origin <branch-name>`. If the user wants it now, run that command.
 
 ### Step 6: Confirm
 
@@ -113,8 +113,8 @@ Report state and next steps:
 
 ```
 Branch ready: feature/add-user-auth
-Base: main (up to date)
-Tracking: origin/feature/add-user-auth
+Base: <base> (up to date)
+Tracking: origin/feature/add-user-auth (after first push)
 
 Next:
 - Make changes, then commit: /engineering-dev-git-commit
@@ -131,5 +131,6 @@ Next:
 ### MUST NOT DO
 - Don't create from a stale local base
 - Don't skip the name proposal step
-- Don't use spaces, uppercase, or special characters in branch names
+- Don't use spaces or special characters in branch names, or uppercase outside a ticket ID
 - Don't `--force` push at branch creation
+- Don't push the empty branch unless the user asked

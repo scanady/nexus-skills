@@ -1,0 +1,8 @@
+[
+  {"query": "I just rewrote the payment handler and it feels messy. Can you clean up what I touched without changing behavior?", "should_trigger": true},
+  {"query": "These nested ternaries are unreadable. Fix them.", "should_trigger": true},
+  {"query": "Reviewers keep saying my diff is hard to follow. Can you tidy it before I push?", "should_trigger": true},
+  {"query": "This function grew to 200 lines of if/else. Break it into something a new hire could follow.", "should_trigger": true},
+  {"query": "Are my modules too shallow? Look at the abstractions across the codebase for pass-through layers.", "should_trigger": false, "expected_skill": "engineering-arch-design-reviewer"},
+  {"query": "Help me break this 12-year-old Rails monolith into services in stages.", "should_trigger": false, "expected_skill": "engineering-arch-legacy-modernizer"}
+]

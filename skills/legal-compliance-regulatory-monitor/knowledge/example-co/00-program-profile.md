@@ -1,6 +1,6 @@
 # Example Life Insurance Program — Compliance Intelligence Profile
 
-**Last Updated:** 2025  
+**Illustrative sample, not legal authority.** This is a fictional program. Citations, statutes, and state rules below were not verified against primary sources and may be out of date. Use it for structure; confirm every legal point on the issuer's page before reuse.  
 **Program Name:** Example Life Insurance Program  
 **Underwriter:** Example Life Insurance Company  
 **Brand Licensor:** Partner Org (licensing-fee arrangement — Partner Org is not an insurer)  

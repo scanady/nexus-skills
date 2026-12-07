@@ -1,7 +1,16 @@
 ---
 name: agents-skill-plugin-builder
 disable-model-invocation: true
-description: Create Cowork/Claude Code knowledge-work plugins from user requirements through a guided design process. Use when asked to "create a plugin", "build a plugin", "make a plugin", "scaffold a plugin", "new plugin", "plugin template", or when packaging skills, commands, and connectors into a distributable plugin for a specific role or workflow. Walks users through requirements gathering, component design, and generates the complete plugin directory structure.
+description: "Create Cowork/Claude Code knowledge-work plugins from user requirements. Use when asked to create, build, or scaffold a plugin, or to package skills, commands, and connectors into a distributable plugin for a role or workflow."
+metadata:
+  version: "1.0.1"
+  domain: agents
+  triggers: create a plugin, build a plugin, scaffold a plugin, plugin template, package skills into a plugin, new plugin
+  anti-triggers: create a single skill, review a skill, install a plugin
+  role: architect
+  scope: design
+  output-format: code
+  related-skills: agents-skill-spec-builder, skill-architect
 ---
 
 # Plugin Builder
@@ -419,7 +428,7 @@ Install from [claude.com/plugins](https://claude.com/plugins/).
 - Edit `mcp.json` to point at your specific tool stack
 - Add company context to skill files (terminology, processes, standards)
 - Modify workflows to match how your team actually works
-- Replace `~~category` placeholders with your specific tools using the `cowork-plugin-customizer` skill
+- Replace each `~~category` placeholder with your specific tool: edit the placeholder text in the skills and commands, and update the matching entry in `mcp.json`
 
 ## Troubleshooting
 

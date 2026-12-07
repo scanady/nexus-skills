@@ -5,14 +5,14 @@ description: Apply standardized GitHub repository best practices — branch prot
 license: MIT
 compatibility: Requires gh CLI ≥ 2.28 installed and authenticated via `gh auth login`. Admin permissions required on target repo(s).
 metadata:
-  version: "3.0.0"
-  domain: tech
+  version: "3.0.1"
+  domain: engineering
   triggers: standardize repo, apply github repo settings, set up CODEOWNERS, harden repository, apply regulated settings, branch protection at scale, repo compliance settings, squash merge policy, dependabot and secret scanning setup, gh cli repo configuration
   anti-triggers: git commit, git push, PR review, issue triage, github actions debugging, create repo, manage issues, manage pull requests
   role: specialist
   scope: automation
   output-format: applied repo settings + artifact PR (+ optional audit script)
-  related-skills: engineering-github-ops, engineering-arch-architecture-decision-records, devops-security-audit-lead, devops-infra-engineer
+  related-skills: engineering-github-ops, engineering-github-repo-scaffolder
 
 ---
 
@@ -45,7 +45,7 @@ Also collect:
 
 - `security_email`: the full address shown in SECURITY.md.
 - Internal context: `owning_team` (team slug).
-- Regulated profile: `security_team` (team slug).
+- Regulated profile: `security_team` (team slug), and `regulations`: the regulation(s) or framework(s) in scope for these repos (for example NYDFS 23 NYCRR 500, PCI DSS, SOC 2, HIPAA). Ask; do not assume one.
 - External context with several maintainers: `maintainers` (GitHub usernames).
 
 **Context modes:**
@@ -195,7 +195,7 @@ Manual steps required:
 For the `regulated` profile, also output this checklist:
 
 ```
-□ Confirm NYDFS scope with legal/compliance
+□ Confirm with legal/compliance that {regulations} is the full list in scope, and map each requirement to a setting above
 □ Verify GitHub Secret Protection and Code Security are licensed for these repos
 □ Enforce two-factor authentication for the org
 □ Confirm audit log streaming is configured for the org
@@ -251,7 +251,7 @@ For the `regulated` profile, also output this checklist:
 
 ## Knowledge Reference
 
-`gh` CLI, GitHub REST API, repository rulesets, branch protection, tag rulesets, immutable releases, CODEOWNERS syntax, GitHub Actions permissions model, commit-SHA pinning, Dependabot, secret scanning, push protection, GitHub Secret Protection, GitHub Code Security, CodeQL default setup, merge queue, issue forms, DCO, NYDFS 23 NYCRR 500, squash merge, conventional commits
+`gh` CLI, GitHub REST API, repository rulesets, branch protection, tag rulesets, immutable releases, CODEOWNERS syntax, GitHub Actions permissions model, commit-SHA pinning, Dependabot, secret scanning, push protection, GitHub Secret Protection, GitHub Code Security, CodeQL default setup, merge queue, issue forms, DCO, squash merge, conventional commits
 
 ---
 
@@ -261,5 +261,6 @@ For the `regulated` profile, also output this checklist:
 |-------|-----------|-----------|
 | Every `gh` call, payload, and its ordering | `references/api-calls.md` | Steps 3, 5, and 6 |
 | Rendering rules for the artifact files | `references/artifacts.md` | Step 6, and Step 4 when listing existing artifacts |
+| Prerequisites, inputs, cost notes, troubleshooting | `references/getting-started.md` | The user asks how to prepare, what it costs, or why a step failed |
 | Ruleset payloads | `assets/rulesets/` | Step 5, rulesets |
 | Artifact file bodies | `assets/artifacts/` | Step 6 |

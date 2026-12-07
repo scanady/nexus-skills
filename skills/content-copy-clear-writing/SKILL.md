@@ -4,14 +4,14 @@ disable-model-invocation: false
 description: Write, edit, or review text so it reads like a clear-thinking person wrote it, with every fact kept and none made up. Use for docs, READMEs, commit messages, PR descriptions, release notes, error messages, UI copy, emails, and posts, or when asked to "tighten this up", "get to the point", "make this sound human", or "fix the AI-sounding parts".
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.2.1"
   domain: content
   triggers: edit for clarity, too wordy, cut it down, de-slop this, does this sound AI-written, remove the consultant-speak, review this copy, write a commit message, write an error message, fix unidiomatic English
-  anti-triggers: set up project docs, write a CONTRIBUTING guide, write a long-form essay or explainer, write landing page copy that converts, executive briefing, caveman mode
+  anti-triggers: set up project docs, write a CONTRIBUTING guide, write a long-form essay or explainer, write landing page copy that converts, repository docs sets, executive briefing, caveman mode
   role: editor
   scope: creation
   output-format: content
-  related-skills: content-technical-project-docs, content-copy-critical-writing, content-copy-executive-writing, content-style-extractor
+  related-skills: content-technical-project-docs, content-copy-critical-writing, content-copy-executive-writing, content-copy-caveman, marketing-content-brand-copywriter
   knowledge: Elements of Style, Strunk, Wikipedia Signs of AI writing, active voice, topic sentence, AI writing patterns, puffery, -ing tails, negative parallelism, rule of three, em dash overuse, consultant-speak, faux-profound abstraction, unidiomatic English, collocations, register, voice, Conventional Commits, error message anatomy, microcopy, terms of art
 ---
 
@@ -138,4 +138,6 @@ Load a reference only when the task needs it.
 | Grammar or punctuation (serial comma, possessives, dangling modifiers) | `references/02-elementary-rules-of-usage.md` |
 | Headings, quotations, numerals | `references/04-a-few-matters-of-form.md` |
 | Whether a word or phrase is misused | `references/05-words-and-expressions-commonly-misused.md` |
+
+The numbered files follow Strunk's chapters II-V; chapter I (introductory) is intentionally omitted.
 

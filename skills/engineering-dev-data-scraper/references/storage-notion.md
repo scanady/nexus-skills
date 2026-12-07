@@ -95,4 +95,4 @@ Create a Notion database with these properties:
 | Summary | Text |
 | Notes | Text |
 
-Run `setup.py` to create the schema automatically on first use.
+Create the database with these properties by hand in Notion, then share it with your integration.

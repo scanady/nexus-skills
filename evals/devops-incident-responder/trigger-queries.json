@@ -1,0 +1,10 @@
+[
+  {"query": "Prod is down. Checkout is returning 500s for everyone and I'm the one on call. Where do I even start?", "should_trigger": true},
+  {"query": "We had a 40-minute outage last night. Can you help me write it up for the review meeting without turning it into a witch hunt?", "should_trigger": true},
+  {"query": "Our payments API has burned 80% of its monthly error budget and it's only the 15th. What should we do about releases?", "should_trigger": true},
+  {"query": "Need a clear rule for when we wake people up at 3am versus wait until morning, and who does what once something breaks.", "should_trigger": true},
+  {"query": "Error rate spiked right after the last deploy. Who should be incident commander and how do we set the severity?", "should_trigger": true},
+  {"query": "Write me a runbook for the 'high API error rate' alert and a status-page message for customers while we fix it.", "should_trigger": true},
+  {"query": "Write a GitHub Actions workflow that deploys to staging and then to production behind a manual approval.", "should_trigger": false, "expected_skill": "devops-infra-engineer"},
+  {"query": "Draft an email to our CEO explaining last week's outage and what it cost us.", "should_trigger": false, "expected_skill": "strategy-tech-exec-narrative"}
+]

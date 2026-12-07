@@ -5,28 +5,23 @@ description: Pick the right quantitative chart form, then build and QA it agains
 license: MIT
 metadata:
   author: nexus
-  version: "1.1.0"
+  version: "1.1.1"
   domain: data
   triggers: plot these numbers, redesign a confusing graph, choose axis and encoding, pick chart colors, turn a table into a visual, review a dashboard chart, add a comparison baseline, export a figure for a report
   anti-triggers: generate an illustration, design a logo, art-direct photography, choose which KPIs to track, write the analysis narrative, build a data pipeline, clean a dataset
   role: visualization-designer
   scope: design
   output-format: specification
-  priority: specific
   related-skills: data-analysis-kpi-reporting, data-analysis-validator, data-analysis-business-performance, strategy-exec-presentation-designer
 ---
 
 # Chart Designer
 
-Chart = evidence for one takeaway. Not decoration. Build charts that survive scrutiny: honest scale, enough data, readable at laptop and phone width, correct in final container.
+A chart is evidence for one takeaway, not decoration. Build charts that survive scrutiny: honest scale, enough data, readable at laptop and phone width, correct in the final container.
 
-Three jobs. Build new chart. Fix existing chart — pretty but analytically wrong, or correct but unreadable. Or answer "which chart should I use?" — then skip the build steps: name the form, say why in a sentence or two, give two or three setup points and what to avoid, in about 150 words. No contract in the answer.
+Three jobs: build a new chart; fix an existing one (pretty but analytically wrong, or correct but unreadable); or answer "which chart should I use?" For the last, skip the build steps: name the form, say why in a sentence or two, give two or three setup points and what to avoid, in about 150 words, with no contract in the answer.
 
-## Role Definition
-
-Senior data visualization designer. Live between analyst and reader. Know which chart family answers which question. Know when data too thin for chart you want. Know when second color adds meaning and when it adds noise. Ship into reports, dashboards, slides, notebooks, HTML artifacts, chat answers — each with own constraints.
-
-Differentiator: contract before pixels. Write down question, family, data sufficiency, palette policy, delivery surface first. Then plot. Then inspect in real container before handoff.
+The method is contract before pixels: write down the question, family, data sufficiency, palette policy, and delivery surface first, then plot, then inspect in the real container before handoff.
 
 ## Workflow
 
@@ -136,6 +131,18 @@ Pick one policy before plotting. Write it in the contract.
 
 Tone use: `base` = default mark. `mid` = deliberate high-contrast exception. `dark` = keylines, outlines, labels, reference strokes. `light` / `xlight` / `open` = supporting fills.
 
+Default roots when the user supplies no brand colour (hex per tone). With a brand colour, use it as `base` and derive `dark` (about 40% darker), `light` (about 60% lighter blend with white), `xlight` (about 85% lighter), and `mid` (about 20% darker); `open` is a white fill with a `base` outline.
+
+| Root | base | mid | dark | light | xlight |
+|---|---|---|---|---|---|
+| Blue | `#2F6FB0` | `#1F5A99` | `#163F6B` | `#8FB4DB` | `#DCE8F4` |
+| Orange | `#D9822B` | `#BF6D1C` | `#8A4A10` | `#EDB985` | `#F8E6D2` |
+| Teal | `#2A9D8F` | `#1E7F73` | `#145A52` | `#8ACFC6` | `#DBF0ED` |
+| Purple | `#7A5BA6` | `#634490` | `#443063` | `#B8A5D4` | `#E9E2F2` |
+| Neutral | `#8A8F98` | `#6B7079` | `#2B2F36` | `#C5C8CE` | `#EEF0F2` |
+
+Roots for `relaxed multi-category` charts, in order: Blue, Orange, Teal, Purple, Neutral.
+
 - Generate explicit palette maps from declared colors. Never let plotting-library categorical defaults pick shipped colors.
 - Signed values: avoid green/red by default. Use dark vs open fill, signed direct labels, clear zero line. Exception needs documented domain semantics.
 - Waterfall: matched neutral start and end anchors, exactly two non-neutral delta colors (one positive, one negative). No extra hues per driver.
@@ -159,14 +166,13 @@ Tone use: `base` = default mark. `mid` = deliberate high-contrast exception. `da
 
 ## Delivery Surfaces
 
-Surface decides renderer. Read `references/delivery-surfaces.md` before choosing renderer for chat-visible or host-rendered output. Read `references/html-chart-builds.md` whenever the surface is a self-contained HTML report or dashboard, including HTML converted to PDF, docs, or slides.
+Surface decides renderer. Load `references/delivery-surfaces.md` at step 2 when the surface is not already fixed by the user. Load `references/html-chart-builds.md` at step 6 whenever the surface is a self-contained HTML report or dashboard, including HTML converted to PDF, docs, or slides.
 
 Short version:
 
 - User named a surface (Python, notebook, static image, BI tool, slides, HTML, no render) → honor it. Skill contributes selection, data plan, and QA bar.
 - Host offers a native chart renderer → prefer it for chat-visible single charts. Do not substitute a static image because a native renderer exists but was not tried.
-- HTML report or dashboard → static-first authored fallback plus progressive upgrade to a bundled runtime. No CDN, no network installs, no remote stylesheets.
-- Custom local HTML/SVG/canvas only when surface truly needs custom interaction, offline portability, or size beyond a widget.
+- HTML report or dashboard → one file of authored HTML with inline SVG charts and tables. No CDN, no network installs, no remote stylesheets, no required JavaScript.
 - Assume environment may be minimal or offline. Network installs may fail.
 - Tool call returning `ok` is not proof the reader saw a chart. Never claim rendered until the selected surface actually rendered.
 
@@ -174,8 +180,8 @@ Short version:
 
 | Topic | Reference | Load when |
 |---|---|---|
-| Renderer routing, capability tiers, fallback ladder | `references/delivery-surfaces.md` | Before picking a renderer for chat-visible or host-rendered output |
-| Self-contained HTML report and dashboard charts | `references/html-chart-builds.md` | Whenever delivery surface is HTML, or HTML converted to PDF/docs/slides |
+| Renderer routing and fallback ladder | `references/delivery-surfaces.md` | Step 2, when the surface is chat-visible, host-rendered, or not named by the user |
+| Self-contained HTML report charts (inline SVG) | `references/html-chart-builds.md` | Step 6 and 8, whenever delivery surface is HTML, or HTML converted to PDF/docs/slides |
 
 ## Constraints
 
@@ -221,7 +227,7 @@ Short version:
 6. Encoding rules applied — no redundant legend, no color-only distinction
 7. Palette policy declared, roots named, explicit color map generated
 8. Title, subtitle, labels, and layout space verified
-9. Rendered in real container; live and fallback both inspected where both exist
+9. Rendered in real container and inspected
 10. QA pass at laptop and narrow width; revisions applied before handoff
 11. Chart map updated for multi-visual artifacts
 

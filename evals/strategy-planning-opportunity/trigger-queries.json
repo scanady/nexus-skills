@@ -1,0 +1,8 @@
+[
+  {"query": "I've got six side-project ideas and one free weekend. Tell me which is worth pursuing and which to drop.", "should_trigger": true},
+  {"query": "My friend and I want to launch a service that cleans up bookkeeping for Etsy sellers. Be brutal: is this worth quitting my job for?", "should_trigger": true},
+  {"query": "Is there any point continuing with my micro-SaaS that's made $300 in eight months? Should I pivot or shut it down?", "should_trigger": true},
+  {"query": "Give me a go/no-go on a niche job board for veterinary techs, and tell me the cheapest way to find out if anyone would pay.", "should_trigger": true},
+  {"query": "Find me promising software business ideas based on what's changing in the market right now.", "should_trigger": false, "expected_skill": "research-market-opportunity"},
+  {"query": "Which features should we prioritize next quarter? Score the backlog with RICE.", "should_trigger": false, "expected_skill": "product-discovery-spec-toolkit"}
+]

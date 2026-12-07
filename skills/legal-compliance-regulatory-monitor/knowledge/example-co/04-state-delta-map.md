@@ -1,7 +1,7 @@
 # Example Life Insurance Program — State Compliance Delta Map
 
 **Program:** Example Life Insurance Program (Example Life/Partner Org)  
-**Last Updated:** 2025  
+**Illustrative sample, not legal authority.** This is a fictional program. Citations, statutes, and state rules below were not verified against primary sources and may be out of date. Use it for structure; confirm every legal point on the issuer's page before reuse.  
 **Purpose:** Documents state-specific requirements that differ from or add to the federal/NAIC baseline. Prioritizes high-volume states and states with known product restrictions.
 
 ---

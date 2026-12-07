@@ -1,17 +1,18 @@
 ---
 name: data-analysis-dataset-profiler
+disable-model-invocation: false
 description: Profile an unfamiliar table or file into a structured read on its grain, column types, quality defects, and analysis-ready dimensions and metrics. Use when asked to "explore this dataset", "profile this table", "what's in this CSV", "check the data quality", "how many nulls are there", or "what should I analyze here". Not for auditing a finished analysis or building a pipeline.
 license: MIT
 metadata:
   author: nexus
-  version: "1.0.0"
+  version: "1.0.1"
   domain: data
   triggers: inspect unfamiliar table, determine table grain, measure null rates, summarize column distributions, detect duplicate keys, spot placeholder values, rank slice-worthy dimensions, find join key candidates, document dataset schema
   anti-triggers: review finished analysis, verify a reported number, build ETL pipeline, fit statistical model, design KPI portfolio, write dashboard chart, transform dataframe to spec, author production data tests
   role: data-profiler
   scope: discovery
   output-format: profile-report
-  related-skills: data-analysis-validator, data-eng-pandas-specialist, data-analysis-business-context
+  related-skills: data-analysis-validator, data-analysis-business-context, data-analysis-kpi-designer, data-analysis-statistical-methods
 ---
 
 # Dataset Profiler
@@ -32,9 +33,10 @@ Hand off when the work changes shape:
 
 - Use `data-analysis-validator` when an analysis or claim already exists and needs auditing.
 - Use `data-analysis-business-context` when the blocker is what a metric officially means or who owns it, not what the column contains.
-- Use `data-eng-pandas-specialist` when profiling turns into cleaning, reshaping, or transformation work.
+- Use `data-analysis-statistical-methods` when the profile points to a test, interval, or outlier question.
+- Stop at reporting defects when profiling turns into cleaning or transformation; that work is outside this skill.
 
-Companion skills are optional. Produce the strongest profile the available access allows and label what you could not reach.
+Produce the strongest profile the available access allows and label what you could not reach.
 
 ## Workflow
 
@@ -82,7 +84,7 @@ Record type counts in the overview so the reader sees the dataset's composition 
 
 Run universal checks on every column, then the type-specific set. Load `references/profiling-recipes.md` for the SQL and pandas patterns, large-table sampling, and schema discovery queries.
 
-Universal, per column: null count and rate, distinct count, cardinality ratio, top values with frequencies, and the rarest values — the tail is where placeholders and encoding damage surface.
+Universal, per column: null count and rate, distinct count, cardinality ratio, top values with frequencies, and the rarest values — the tail is where placeholders and encoding damage surface. For columns that look like PII (email, phone, name, address, free text), report counts, formats, and masked examples, never raw values.
 
 Then, by type:
 
@@ -185,6 +187,7 @@ Compact profiles may drop empty sections, but must keep the overview, column pro
 
 ### MUST NOT DO
 
+- Do not print raw values from columns that look like PII (email, phone, name, address, free text) in top-value, rare-value, or example lists; mask or describe the shape instead.
 - Do not report profile statistics you did not compute, including plausible-looking placeholders.
 - Do not call a column clean based on type or name without measuring it.
 - Do not treat a parser-inferred type as the column's real meaning.
@@ -205,7 +208,3 @@ Compact profiles may drop empty sections, but must keep the overview, column pro
 7. Relationships, join candidates, and cross-column rule violations reported.
 8. Dimensions, metrics, and 3–5 concrete next analyses recommended.
 9. Skipped checks and unreachable data listed explicitly.
-
-## Knowledge Reference
-
-data profiling, exploratory data analysis, table grain, primary key uniqueness, cardinality ratio, null rate, completeness, distribution skew, percentile summary, placeholder value detection, referential integrity, join key discovery, functional dependency, schema discovery, information_schema, reservoir sampling, time series gaps, seasonality, data dictionary, dataset documentation

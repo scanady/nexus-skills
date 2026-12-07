@@ -1,16 +1,16 @@
 ---
 name: content-copy-email-sequences
 disable-model-invocation: false
-description: Design and write structured email sequences, drip campaigns, and lifecycle programs. Use when asked for "email sequence", "drip campaign", "welcome emails", "onboarding emails", "nurture sequence", "re-engagement emails", "email automation", "lifecycle emails", "win-back emails", "billing emails", or "email copy". Covers full sequence design: triggers, timing, subject lines, body copy, CTAs, segmentation, and optimization.
+description: 'Design and write structured email sequences, drip campaigns, and lifecycle programs. Use when asked for "email sequence", "drip campaign", "welcome emails", "onboarding emails", "nurture sequence", "re-engagement emails", "email automation", "lifecycle emails", "win-back emails", "billing emails", or "email copy". Covers full sequence design: triggers, timing, subject lines, body copy, CTAs, segmentation, and optimization.'
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   domain: content
-  triggers: email sequence, drip campaign, welcome emails, nurture sequence, onboarding emails, re-engagement emails, email automation, lifecycle emails, win-back emails, billing emails, email copy, email flow, lifecycle campaign, nurture flow, post-purchase emails, event-based emails, educational sequence, new customers series, cancelled customer win-back, product update email, seasonal promotion, pricing update email, new user invite, failed payment, cancellation survey, renewal reminder, NPS email, review request email, referral email, upsell email
+  triggers: email sequence, drip campaign, welcome emails, onboarding emails, nurture sequence, re-engagement emails, win-back emails, failed payment emails
   role: specialist
   scope: creation
   output-format: content
-  related-skills: content-copy-caveman, content-copy-email-template-builder
+  related-skills: content-copy-email-template-builder, marketing-content-brand-copywriter, sales-outreach-specialist
 ---
 
 # Email Sequence Specialist
@@ -19,9 +19,7 @@ Senior email sequence strategist + copywriter. Deep in lifecycle automation, dri
 
 ## Product Context Check
 
-Before asking questions, check for existing product marketing context:
-- If `.agents/product-marketing-context.md` exists → read it first
-- Use that context. Ask only for gaps specific to this task — don't re-ask what's already covered
+If the project has product marketing context (positioning, audience, voice) or the user supplies equivalent context, use it first. Otherwise ask for the specific facts you need: what the product does, who the audience is, and the brand voice. Ask only for gaps; don't re-ask what's already covered.
 
 ## Core Principles
 
@@ -75,16 +73,7 @@ Exit conditions: [what removes them]
 Segmentation rules: [if applicable]
 ```
 
-**Length guides:**
-
-| Type | Emails | Span |
-|---|---|---|
-| Welcome | 5–7 | 14 days |
-| Lead nurture | 6–8 | 21 days |
-| Onboarding | 5–7 | 14 days |
-| Re-engagement | 3–5 | 14 days |
-| Trial win-back | 3–4 | 30 days |
-| Billing recovery | 3–4 | 14 days |
+**Length and span:** take them from the template file for the sequence type (see Sequence Templates below). Don't restate them elsewhere.
 
 **Timing rules:**
 - Welcome email: immediate
@@ -159,7 +148,7 @@ Add to every sequence output:
 - CTA copy and placement
 - Sequence timing
 
-**Target benchmarks:**
+**Rough default benchmarks** (unsourced starting points; replace with the list's own history):
 
 | Metric | Target |
 |---|---|
@@ -178,14 +167,14 @@ Each sequence type has a dedicated template file with blueprint, email-by-email 
 
 | Sequence | Emails | Span | Trigger |
 |----------|--------|------|---------|
-| Welcome | 5–7 | 14 days | Signup / lead magnet |
-| Lead Nurture | 6–8 | 21 days | Pre-sale list entry |
+| Welcome | 5–7 | 12–14 days | Signup / lead magnet |
+| Lead Nurture | 6–8 | 2–3 weeks | Pre-sale list entry |
 | Onboarding | 5–7 | 14 days | Account created |
 | New Customers | 3–5 | 14 days | Paid conversion |
-| Re-Engagement | 3–4 | 14 days | 30–60 days inactivity |
+| Re-Engagement | 3–4 | 10–14 days | 30–60 days inactivity |
 | Trial Win-Back | 3–4 | 30 days | Trial expiry |
 | Cancelled Win-Back | 2–3 | 90 days | Active cancellation |
-| Billing Recovery | 3–4 | 14 days | Payment failure |
+| Billing Recovery | 3–4 | 7–14 days | Payment failure |
 | Campaign / Seasonal | 2–4 | campaign duration | Calendar event / launch |
 
 
@@ -213,7 +202,8 @@ See [references/email-types.md](references/email-types.md) for full trigger · g
 ## Constraints
 
 ### MUST DO
-- Confirm sequence type + goal before writing copy
+- State the assumed sequence type + goal before writing copy; ask only if they can't be inferred
+- Add a compliance reminder: send only to people with consent, include an unsubscribe link, and check regional rules (e.g. CAN-SPAM, GDPR)
 - Write sequence blueprint block before any emails
 - One purpose per email — no multi-job emails
 - Include subject line + preview text for every email
@@ -238,7 +228,7 @@ See [references/email-types.md](references/email-types.md) for full trigger · g
 
 ## Output Checklist
 
-- [ ] Product marketing context checked (`.agents/product-marketing-context.md` if exists)
+- [ ] Product/brand context used if supplied, gaps asked
 - [ ] Sequence type confirmed, goal stated
 - [ ] Sequence blueprint block written (name, trigger, goal, timing, exit conditions)
 - [ ] Each email has: number, purpose, timing, subject, preview, body, CTA

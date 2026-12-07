@@ -1,0 +1,8 @@
+[
+  {"query": "Give me a quick rundown of what's been going on with Snowflake over the last month: announcements, leadership changes, anything.", "should_trigger": true},
+  {"query": "I have a call with a supplier in offshore wind tomorrow. What's been in the trade press about that industry recently?", "should_trigger": true},
+  {"query": "Any press coverage of Notion's new pricing?", "should_trigger": true},
+  {"query": "find me recent developments in battery recycling regulation and the big funding deals", "should_trigger": true},
+  {"query": "Rate how big a threat Figma's new plan is to us and how confident you are in each signal.", "should_trigger": false, "expected_skill": "research-market-researcher"},
+  {"query": "Do a weekly roundup of the biggest AI news for me.", "should_trigger": false, "expected_skill": "research-ai-landscape-brief"}
+]

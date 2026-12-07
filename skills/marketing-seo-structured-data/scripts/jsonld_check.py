@@ -37,8 +37,11 @@ from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from urllib.parse import urlparse
 
+# Single place to update when the rules below are re-verified against Google's docs.
+SPEC_VERIFIED = "December 2026"
+
 # ---------------------------------------------------------------------------
-# Rules table (snapshot, December 2026). Entry keys:
+# Rules table (snapshot, see SPEC_VERIFIED). Entry keys:
 #   required / recommended : property names; a tuple means "at least one of"
 #   top_required           : extra required properties when the node is not nested
 #   nested_recommended     : recommended list used when the node is nested
@@ -790,7 +793,7 @@ def render(res: dict, source: str) -> str:
                    ", ".join(f"{t} x{c}" for t, c in res["unchecked_types"].items()))
     if res["microdata_or_rdfa_present"]:
         out.append("Microdata or RDFa attributes found; this script reads JSON-LD only.")
-    out.append("Rules are a snapshot of Google's docs; re-check the type's documentation before calling markup complete.")
+    out.append(f"Rules are a snapshot of Google's docs (last verified {SPEC_VERIFIED}); re-check the type's documentation before calling markup complete.")
     return "\n".join(out)
 
 

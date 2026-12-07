@@ -21,9 +21,10 @@ force=false
 install_common_skills=true
 skills_source_url="https://github.com/scanady/nexus-skills.git"
 skills_source_ref="main"
-apply_shared_standards=true
-standards_source_url="https://github.com/scanady/ifoundry-development.git"
-standards_source_ref="main"
+apply_shared_standards=false
+standards_source_url=""
+standards_source_ref=""
+confirm_sync_sha256=""
 
 # ── Usage ─────────────────────────────────────────────────────────────────────
 usage() {
@@ -41,9 +42,11 @@ OPTIONS:
       --skip-common-skills    Do not install common skills into .agents/skills
       --skills-source-url <url>  Git repository for common skills
       --skills-source-ref <ref>  Git branch, tag, or commit for common skills
-      --skip-shared-standards    Do not apply shared standards (instructions files, CLAUDE.md)
-      --standards-source-url <url>  Git repository holding the shared standards
-      --standards-source-ref <ref>  Git branch, tag, or commit for the shared standards
+      --apply-shared-standards   Fetch shared standards from --standards-source-url and run its sync script
+                                 (opt in; the script is shown first and runs only after confirmation)
+      --standards-source-url <url>  Git repository you supply that holds the shared standards (no default)
+      --standards-source-ref <sha>  Full 40-character commit SHA to fetch (branches and tags are refused)
+      --confirm-sync-script-sha256 <hash>  SHA-256 of the sync script you reviewed; without it the script is not run
   -h, --help                  Show this help message
 
 EXAMPLES:
@@ -63,9 +66,10 @@ while [[ $# -gt 0 ]]; do
         --skip-common-skills) install_common_skills=false; shift ;;
         --skills-source-url) skills_source_url="$2"; shift 2 ;;
         --skills-source-ref) skills_source_ref="$2"; shift 2 ;;
-        --skip-shared-standards) apply_shared_standards=false; shift ;;
+        --apply-shared-standards) apply_shared_standards=true; shift ;;
         --standards-source-url) standards_source_url="$2"; shift 2 ;;
         --standards-source-ref) standards_source_ref="$2"; shift 2 ;;
+        --confirm-sync-script-sha256) confirm_sync_sha256="$2"; shift 2 ;;
         -h|--help)          usage; exit 0 ;;
         *) echo "Unknown option: $1" >&2; usage; exit 1 ;;
     esac
@@ -278,17 +282,38 @@ create_claude_skills_link() {
     fi
 }
 
+sha256_of() {
+    if command -v sha256sum >/dev/null 2>&1; then
+        sha256sum "$1" | cut -d' ' -f1
+    else
+        shasum -a 256 "$1" | cut -d' ' -f1
+    fi
+}
+
+# Shared standards are opt-in. The sync script comes from a repository the user names, so it is
+# fetched at a pinned commit and run only after the user has reviewed it and passed its SHA-256
+# with --confirm-sync-script-sha256. Without that confirmation the script is shown, not run.
 apply_shared_standard_set() {
     if [[ "$apply_shared_standards" == false ]]; then
-        echo "  -- Skip shared standards"
+        echo "  -- Skip shared standards (opt in with --apply-shared-standards)"
+        return 0
+    fi
+
+    if [[ -z "$standards_source_url" || -z "$standards_source_ref" ]]; then
+        echo "  !! --apply-shared-standards needs --standards-source-url and --standards-source-ref (a full 40-character commit SHA)" >&2
+        warnings=$((warnings + 1))
+        return 0
+    fi
+
+    if [[ ! "$standards_source_ref" =~ ^[0-9a-f]{40}$ ]]; then
+        echo "  !! --standards-source-ref must be a full 40-character commit SHA, not a branch or tag: $standards_source_ref" >&2
+        warnings=$((warnings + 1))
         return 0
     fi
 
     if [[ "$dry_run" == true ]]; then
-        echo "  >> Apply shared standards from $standards_source_url#$standards_source_ref"
-        echo "     - .github/instructions/coding-principles.instructions.md"
-        echo "     - .github/instructions/core-principles.instructions.md"
-        echo "     - AGENTS.md"
+        echo "  >> Fetch shared standards from $standards_source_url at $standards_source_ref"
+        echo "     - show scripts/sync-standards.sh and its SHA-256; run it only with --confirm-sync-script-sha256"
         return 0
     fi
 
@@ -300,32 +325,59 @@ apply_shared_standard_set() {
 
     local temp_dir
     temp_dir="$(mktemp -d)"
-    if ! git clone --depth 1 --branch "$standards_source_ref" "$standards_source_url" "$temp_dir" >/dev/null 2>&1; then
-        echo "  !! Failed to clone shared standards source: $standards_source_url#$standards_source_ref" >&2
+    if ! { git -C "$temp_dir" init -q \
+        && git -C "$temp_dir" remote add origin "$standards_source_url" \
+        && git -C "$temp_dir" fetch -q --depth 1 origin "$standards_source_ref" \
+        && git -C "$temp_dir" checkout -q FETCH_HEAD; } >/dev/null 2>&1; then
+        echo "  !! Failed to fetch shared standards source: $standards_source_url at $standards_source_ref" >&2
         rm -rf "$temp_dir"
         warnings=$((warnings + 1))
         return 0
     fi
 
-    # Prefer the bash port on Linux/macOS; fall back to the PowerShell tool only if the .sh is
-    # missing from the standards source and pwsh is on PATH.
     local sh_sync="$temp_dir/scripts/sync-standards.sh"
     local ps_sync="$temp_dir/scripts/sync-standards.ps1"
-    local sync_ok=false
+    local sync_script="" runner=""
 
     if [[ -f "$sh_sync" ]]; then
-        if bash "$sh_sync" --source "$temp_dir" --target-repo "$target_path"; then
-            sync_ok=true
-        fi
+        sync_script="$sh_sync"; runner="bash"
     elif [[ -f "$ps_sync" ]] && command -v pwsh >/dev/null 2>&1; then
-        if pwsh -NoProfile -File "$ps_sync" -Source "$temp_dir" -TargetRepo "$target_path"; then
-            sync_ok=true
-        fi
+        sync_script="$ps_sync"; runner="pwsh"
     else
-        echo "  !! No sync-standards script found in standards source (need scripts/sync-standards.sh or scripts/sync-standards.ps1 with pwsh)" >&2
-        warnings=$((warnings + 1))
+        echo "  !! No sync script found in standards source (need scripts/sync-standards.sh, or scripts/sync-standards.ps1 with pwsh)" >&2
         rm -rf "$temp_dir"
+        warnings=$((warnings + 1))
         return 0
+    fi
+
+    local actual_sha
+    actual_sha="$(sha256_of "$sync_script")"
+
+    if [[ -z "$confirm_sync_sha256" ]]; then
+        echo "  !! Not run: confirmation needed. This script from $standards_source_url at $standards_source_ref would run on this machine."
+        echo "     Script : ${sync_script#"$temp_dir"/}"
+        echo "     SHA-256: $actual_sha"
+        echo "     ---- script contents ----"
+        cat "$sync_script"
+        echo "     ---- end of script ----"
+        echo "     After reviewing it, re-run with --confirm-sync-script-sha256 $actual_sha"
+        rm -rf "$temp_dir"
+        warnings=$((warnings + 1))
+        return 0
+    fi
+
+    if [[ "$confirm_sync_sha256" != "$actual_sha" ]]; then
+        echo "  !! Not run: --confirm-sync-script-sha256 does not match the fetched script ($actual_sha)" >&2
+        rm -rf "$temp_dir"
+        warnings=$((warnings + 1))
+        return 0
+    fi
+
+    local sync_ok=false
+    if [[ "$runner" == "bash" ]]; then
+        if bash "$sync_script" --source "$temp_dir" --target-repo "$target_path"; then sync_ok=true; fi
+    else
+        if pwsh -NoProfile -File "$sync_script" -Source "$temp_dir" -TargetRepo "$target_path"; then sync_ok=true; fi
     fi
 
     if [[ "$sync_ok" == true ]]; then

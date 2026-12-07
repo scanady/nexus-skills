@@ -1,17 +1,17 @@
 ---
 name: engineering-github-ops
 disable-model-invocation: true
-description: GitHub repository operations, automation, and management. Issue triage, PR management, CI/CD operations, release management, and security monitoring using the gh CLI. Use when the user wants to manage GitHub issues, PRs, CI status, releases, contributors, stale items, or any GitHub operational task beyond simple git commands. Trigger on: "check GitHub", "triage issues", "review open PRs", "close stale issues", "CI is broken", "prepare a release", "check dependabot", "merge PRs", "debug workflow".
+description: 'GitHub repository operations, automation, and management. Issue triage, PR management, CI/CD operations, release management, and security monitoring using the gh CLI. Use when the user wants to manage GitHub issues, PRs, CI status, releases, contributors, stale items, or any GitHub operational task beyond simple git commands. Not for applying repo settings, rulesets or security features (see engineering-github-repo-standards). Trigger on: "check GitHub", "triage issues", "review open PRs", "close stale issues", "CI is broken", "prepare a release", "check dependabot", "merge PRs", "debug workflow".'
 license: MIT
 compatibility: Requires gh CLI installed and authenticated via `gh auth login`. All GitHub API operations use gh — no browser or REST calls.
 metadata:
-  version: "1.0.1"
-  domain: devops
+  version: "1.0.2"
+  domain: engineering
   triggers: triage issues, review PRs, merge PRs, close stale, CI failure, prepare release, check dependabot, security alerts, github ops, manage contributors, stale issues, PR review
   role: specialist
   scope: operational
   output-format: shell commands with explanations
-  related-skills: engineering-dev-git-workflow-design, engineering-quality-requesting-review
+  related-skills: engineering-dev-git-workflow-design, engineering-quality-critique-panel, engineering-github-repo-standards, engineering-dev-git-finish-branch
 ---
 
 # GitHub Operations
@@ -88,7 +88,7 @@ gh issue list --label "stale" --state open
 
 # Find PRs with no recent activity (replace DATE with cutoff, e.g. 7 days ago)
 DATE=$(date -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -v-7d +%Y-%m-%dT%H:%M:%SZ)
-gh pr list --json number,title,updatedAt --jq --arg cutoff "$DATE" '.[] | select(.updatedAt < $cutoff)'
+gh pr list --json number,title,updatedAt | jq --arg cutoff "$DATE" '.[] | select(.updatedAt < $cutoff)'
 ```
 
 ## CI/CD Operations
@@ -141,11 +141,11 @@ gh api repos/{owner}/{repo}/dependabot/alerts --jq '.[].security_advisory.summar
 # Check secret scanning alerts
 gh api repos/{owner}/{repo}/secret-scanning/alerts --jq '.[].state'
 
-# Review and auto-merge safe dependency bumps
+# List open dependency PRs to review
 gh pr list --label "dependencies" --json number,title
 ```
 
-- Review and auto-merge safe dependency bumps
+- Treat a dependency bump as safe to merge only when it is a patch or minor update, CI is green, and the package is a dev dependency or the changelog shows no breaking change; major bumps and runtime dependencies need a human review
 - Flag any critical/high severity alerts immediately
 - Check for new Dependabot alerts weekly at minimum
 

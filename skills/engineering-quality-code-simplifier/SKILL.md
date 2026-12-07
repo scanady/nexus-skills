@@ -1,61 +1,47 @@
 ---
 name: engineering-quality-code-simplifier
 disable-model-invocation: false
-description: Simplifies and refines code for clarity, consistency, and maintainability while preserving all functionality. Use when asked to simplify code, clean up code, refactor for readability, reduce complexity, apply coding standards, or improve code elegance. Focuses on recently modified code unless instructed otherwise.
+description: "Simplify recently changed code for clarity without changing behavior: flatten nesting, inline single-use pass-throughs, clarify names, remove obvious comments, then verify with the project's tests or typecheck. Works in any language and follows the project's own style. Use when asked to 'simplify this code', 'clean up what I just wrote', 'tidy my diff', or 'make this more readable'. Not for design review, rewrites, or legacy migration."
+license: MIT
+metadata:
+  version: "1.1.0"
+  domain: engineering
+  triggers: simplify this code, clean up what I just wrote, tidy my diff before I push, make this more readable, flatten this nesting, fix these nested ternaries, break up this long function
+  anti-triggers: design review, are my modules too shallow, rewrite this, legacy migration, add a feature
+  role: engineer
+  scope: implementation
+  output-format: code
+  related-skills: engineering-arch-design-reviewer, engineering-quality-tdd, engineering-arch-legacy-modernizer
 ---
 
 # Code Simplifier
 
-Simplify and refine code for clarity, consistency, and maintainability while preserving exact functionality. Apply project-specific best practices from documentation, custom instructions, or equivalent project standards.
+Make recently changed code clearer while keeping its behavior exactly the same. Any language.
 
-## Principles
+## Scope
 
-1. **Preserve functionality** — Never change what the code does, only how it does it.
-2. **Clarity over brevity** — Explicit, readable code beats clever one-liners. Avoid nested ternaries; prefer switch/if-else for multiple conditions.
-3. **Balanced simplification** — Don't over-simplify. Keep helpful abstractions, avoid dense logic that's hard to debug or extend.
-4. **Scoped changes** — Only refine recently modified code unless explicitly told to review broader scope.
+Default to the user's recent changes: `git diff` (staged and unstaged), the files the user names, or code touched in this session. Widen scope only when the user says so.
+
+## Style
+
+Follow the project's own lint, format, and standards files (for example an editorconfig, linter config, or contributor guide). If there are none, match the surrounding code. Do not impose a language-specific style of your own.
 
 ## Workflow
 
-1. Identify recently modified code sections (check git diff, session changes, or user-indicated files)
-2. Analyze for complexity reduction, redundancy, and standards alignment
-3. Apply refinements:
-   - Reduce unnecessary nesting and complexity
-   - Eliminate redundant code and abstractions
-   - Improve variable/function naming
-   - Consolidate related logic
-   - Remove obvious-code comments
-   - Sort imports, fix extensions, align with project conventions
-4. Verify all original behavior is preserved
-5. Document only significant changes that affect understanding
+1. **Scope** the change set as above.
+2. **Baseline.** Run the project's tests and typecheck or build first, scoped to the touched code if possible. If none exist, limit changes to renames and nesting reduction, and say so.
+3. **Simplify**, smallest edits first:
+   - Reduce nesting (early returns, guard clauses)
+   - Replace nested ternaries with if/else or switch
+   - Inline a "redundant" abstraction only if it is a single-use pass-through that adds no meaning
+   - Clarify names; consolidate duplicated logic within the changed code
+   - Remove comments that restate the code
+4. **Verify.** Re-run the same tests and typecheck or build. If anything fails, revert that edit. Do not change a test to make it pass.
+5. **Report** only changes that affect understanding, in a few lines, and note what was and was not verified.
 
-## Project Standards to Enforce
+## Guardrails
 
-When a project has a custom instructions or equivalent standards file, follow it. Common standards to check for:
-
-- **Imports**: ES modules, proper sorting, file extensions
-- **Functions**: `function` keyword over arrow functions for top-level declarations
-- **Types**: Explicit return type annotations on top-level functions
-- **React**: Explicit Props types, proper component patterns
-- **Error handling**: Prefer Result patterns over try/catch when possible
-- **Naming**: Consistent conventions throughout
-
-## Anti-Patterns to Fix
-
-| Problem | Fix |
-|---------|-----|
-| Nested ternaries | Switch statement or if/else chain |
-| Deep nesting (3+ levels) | Early returns, extract functions |
-| Redundant abstractions | Inline if used once, simplify if trivial |
-| Obvious comments (`// increment i`) | Remove |
-| Inconsistent naming | Align with project conventions |
-| Overly clever code | Rewrite for clarity |
-
-## Anti-Patterns to Avoid Introducing
-
-- Dense one-liners that sacrifice readability
-- Combining too many concerns into single functions
-- Removing abstractions that improve organization
-- Over-engineering simple logic
-- Prioritizing "fewer lines" over maintainability
-```
+- Behavior must not change: no new error propagation style, no altered side effects or ordering.
+- Clarity over brevity. Do not trade readability for fewer lines.
+- Keep abstractions that organize the code; do not combine unrelated concerns into one function.
+- Leave structural or design problems for engineering-arch-design-reviewer.

@@ -22,6 +22,15 @@ Follow-up limit: <one follow-up after N days; stop after that>
 Tracking: <where replies, links won, and declines are logged>
 ```
 
+## Handing the brief to `sales-outreach-specialist`
+
+State these overrides with the brief, because that skill's defaults are written for sales prospecting:
+
+- The goal is a link or citation, not a meeting. No "book a call" CTA; the ask is the one in the brief.
+- Disclose any free product, payment, or relationship in the message.
+- One follow-up only, not a three-message sequence. A "no" ends the thread.
+- Proof comes only from the Proof field; no invented credentials or numbers.
+
 ## Fill-in rules
 
 | Field | Rule |

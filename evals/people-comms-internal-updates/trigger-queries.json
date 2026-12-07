@@ -1,0 +1,10 @@
+[
+  {"query": "Write this week's team update: we shipped the billing migration, SSO is next, and we're blocked on legal review of the vendor contract.", "should_trigger": true},
+  {"query": "Put together the October company newsletter. Highlights: two product launches, a new office in Austin, and the hackathon on the 24th.", "should_trigger": true},
+  {"query": "People keep asking in Slack about the new PTO policy. Write up a short FAQ with the answers.", "should_trigger": true},
+  {"query": "Announce Priya's promotion to Director of Platform Engineering.", "should_trigger": true},
+  {"query": "We're merging support and customer success under one leader. I need an announcement that doesn't spook people.", "should_trigger": true},
+  {"query": "Marcus is leaving the CFO role at the end of the quarter and Elena is stepping in. Write the note to the whole company.", "should_trigger": true},
+  {"query": "Write the status report for the board on our platform risk.", "should_trigger": false, "expected_skill": "content-copy-executive-writing"},
+  {"query": "Plan the stakeholder engagement, training and resistance management for our reorg.", "should_trigger": false, "expected_skill": "none"}
+]

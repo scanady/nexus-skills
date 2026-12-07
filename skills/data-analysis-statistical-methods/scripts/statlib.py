@@ -134,9 +134,9 @@ def chi2_p(stat: float, df: int) -> float:
     return 1 - _reg_gamma_lower(df / 2, stat / 2)
 
 
-def effect_label(value: float, kind: str) -> str:
-    """Cohen's conventional bands. Cramer's V bands are for df = 1."""
-    cuts = (0.1, 0.3, 0.5) if kind == "v" else (0.2, 0.5, 0.8)
+def effect_label(value: float, kind: str, k: int = 1) -> str:
+    """Cohen's conventional bands. Cramer's V bands shrink by sqrt(k), k = min(rows, cols) - 1."""
+    cuts = tuple(c / math.sqrt(k) for c in (0.1, 0.3, 0.5)) if kind == "v" else (0.2, 0.5, 0.8)
     v = abs(value)
     if v < cuts[0]:
         return "negligible"

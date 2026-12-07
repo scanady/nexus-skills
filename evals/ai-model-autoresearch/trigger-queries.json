@@ -1,0 +1,8 @@
+[
+  {"query": "I've got 300k labelled support tickets and I want an agent to keep trying model changes overnight on its own, keeping only what improves macro-F1. How would we set that up?", "should_trigger": true},
+  {"query": "Can you write the program.md and the runner script so Claude Code can run Karpathy-style training experiments on my GPU box without me babysitting it?", "should_trigger": true},
+  {"query": "How do I stop an unattended experiment loop from burning a weekend of compute when it starts crashing or stops improving?", "should_trigger": true},
+  {"query": "I want a fixed time budget per run and one metric the agent can't game, so it can tune my demand-forecasting model by itself. Where do I start?", "should_trigger": true},
+  {"query": "Walk me through fine-tuning Llama with QLoRA and then DPO on my preference data.", "should_trigger": false, "expected_skill": "ai-model-post-training-expert"},
+  {"query": "We need a Kubeflow pipeline with an MLflow registry and a feature store so our retraining is reproducible.", "should_trigger": false, "expected_skill": "ai-model-ml-pipeline"}
+]

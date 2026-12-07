@@ -1,0 +1,8 @@
+[
+  {"query": "Can you review my SKILL.md? The agent never picks it up when I ask for it.", "should_trigger": true},
+  {"query": "I want to turn our deploy checklist into a reusable skill for the team. Where do I start?", "should_trigger": true},
+  {"query": "Two of my skills keep firing on the same requests. Help me untangle their descriptions.", "should_trigger": true},
+  {"query": "Is the frontmatter on this skill valid, and are the triggers any good?", "should_trigger": true},
+  {"query": "Run with-skill versus without-skill tests on my skill and tell me the pass rates.", "should_trigger": false, "expected_skill": "skill-evaluator"},
+  {"query": "I found a nice skill on GitHub. Rebuild it in our repo in our own style.", "should_trigger": false, "expected_skill": "skill-reinterpreter"}
+]

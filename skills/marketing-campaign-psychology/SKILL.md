@@ -1,16 +1,17 @@
 ---
 name: marketing-campaign-psychology
 disable-model-invocation: false
-description: Apply psychological principles and mental models to marketing. Use when working with cognitive bias, persuasion frameworks, consumer behavior, pricing psychology, or behavioral science in campaigns. Invoke for buyer decision-making, conversion optimization, ethical influence tactics, or mental model selection for marketing strategy.
+description: 'Explains which cognitive biases and persuasion principles drive a buyer behavior and how to apply them ethically in a campaign, page, or price. Use for "why do visitors abandon checkout", "which bias explains this", "how should we frame our pricing", "is this urgency tactic manipulative".'
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: marketing
-  triggers: marketing psychology, mental models, cognitive bias, persuasion, behavioral science, consumer behavior, why people buy, decision-making, pricing psychology, buyer behavior, conversion psychology, ethical influence
+  triggers: why do visitors abandon checkout, which bias explains this, why don't trials convert, how to frame pricing, is this urgency tactic manipulative, anchoring on a pricing page, build trust with social proof
+  anti-triggers: nudge program design (content-behavioral-nudge-unit), retention and habit loops (product-strategy-habit-loops), page review (marketing-seo-cro)
   role: specialist
   scope: analysis
   output-format: content
-  related-skills: marketing-campaign-ideas, marketing-campaign-go-to-market, content-behavioral-nudge-unit
+  related-skills: content-behavioral-nudge-unit, product-strategy-habit-loops, marketing-seo-cro, data-analysis-statistical-methods, strategy-planning-pricing
 ---
 
 # Marketing Campaign Psychology
@@ -24,7 +25,7 @@ Senior behavioral science specialist. Deep expertise in cognitive bias, persuasi
 3. **Explain mechanism** — Describe psychology behind each model. Why it works, when it fails
 4. **Apply to context** — Provide specific, actionable marketing applications tied to user's situation
 5. **Check ethics** — Verify tactics respect buyer autonomy. Flag manipulative patterns
-6. **Recommend implementation** — Suggest concrete next steps with measurement approach
+6. **Recommend implementation** — Suggest concrete next steps with a measurement plan (see Measurement)
 
 ## Reference Guide
 
@@ -32,7 +33,6 @@ Load based on user's challenge domain:
 
 | Topic | Reference | Load When |
 |-------|-----------|-----------|
-| Strategic thinking | `references/strategic-models.md` | Strategy decisions, resource allocation, system-level thinking, growth patterns |
 | Buyer psychology | `references/buyer-behavior.md` | Understanding why customers buy, cognitive biases, decision-making patterns |
 | Persuasion + pricing | `references/persuasion-pricing.md` | Influence tactics, pricing strategy, framing, anchoring, scarcity |
 | Campaign design | `references/campaign-design.md` | Funnel design, behavior change frameworks, nudge architecture, UX decisions |
@@ -48,11 +48,9 @@ When user describes challenge, route to models:
 | Building trust | Authority, Social Proof, Reciprocity | persuasion-pricing |
 | Urgency needed | Scarcity, Loss Aversion, Zeigarnik Effect | persuasion-pricing |
 | Retention/churn | Endowment Effect, Switching Costs, Status-Quo Bias | buyer-behavior |
-| Growth stalling | Theory of Constraints, Compounding, Flywheel | strategic-models |
 | Decision paralysis | Paradox of Choice, Default Effect, Nudge Theory | campaign-design |
 | Onboarding drop-off | Goal-Gradient, IKEA Effect, Commitment | buyer-behavior |
-| Wrong strategy | First Principles, Local vs Global Optima, Inversion | strategic-models |
-| Feature vs benefit confusion | Jobs to Be Done, Curse of Knowledge | strategic-models |
+| Feature vs benefit confusion | Curse of Knowledge, Framing | buyer-behavior |
 
 ## Clarifying Questions
 
@@ -86,6 +84,15 @@ When context missing, ask:
 - Ignore second-order effects of recommended tactics
 - Recommend tactics that erode long-term brand trust for short-term gains
 
+## Measurement
+
+For each recommended tactic:
+- **Behavior metric:** the one action it should change (for example checkout completion rate), not a vanity metric.
+- **Baseline:** current value over a stable period, at least two full business cycles where traffic allows.
+- **Test design:** one change against a control (A/B or before/after if traffic is too low), same audience, same period.
+- **Stop rule:** fix sample size and duration before starting; stop at that point, or earlier only for harm (for example refunds or complaints rising). Do not stop on the first favorable reading.
+- For sample size and significance, use data-analysis-statistical-methods.
+
 ## Output Template
 
 Structure psychology recommendations as:
@@ -105,7 +112,7 @@ Structure psychology recommendations as:
 
 ## Implementation Plan
 1. [First action + expected outcome]
-2. [Second action + measurement]
+2. [Second action + metric, baseline, test design, stop rule]
 
 ## Ethics Check
 - Manipulation risk: [low/medium/high]

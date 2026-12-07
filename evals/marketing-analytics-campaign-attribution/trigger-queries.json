@@ -1,0 +1,8 @@
+[
+  {"query": "We spent about $18k across Google, Meta and LinkedIn last quarter and my CRM export has every lead's touchpoints. Divide the revenue among channels and tell me whether last-touch is misleading us.", "should_trigger": true},
+  {"query": "Is the Q3 webinar campaign actually making money? Spend and revenue per campaign are in the attached CSV.", "should_trigger": true},
+  {"query": "Landing page to trial to paid: here are the counts at each step for mobile and desktop. Where are we leaking people, and is the mobile gap real?", "should_trigger": true},
+  {"query": "First-touch and last-touch exports give me opposite answers on what's working. Which channel should get more budget next month?", "should_trigger": true},
+  {"query": "Set up GA4 so I can see which campaigns drive demo bookings. Nothing is tracked yet.", "should_trigger": false, "expected_skill": "marketing-analytics-tracking-plan"},
+  {"query": "Compare Q1 and Q2 signup cohorts: how many were still active at week 8, and what do the retention curves look like?", "should_trigger": false, "expected_skill": "data-analysis-product-cohorts"}
+]

@@ -1,6 +1,6 @@
 # X Post Formats
 
-Proven post structures for maximum engagement on X. Each format is a reusable template — adapt it to any topic, voice, or audience.
+Proven post and thread structures for X. Each format is a reusable template — adapt it to any topic, voice, or audience.
 
 ## How to Add New Formats
 
@@ -87,3 +87,22 @@ Proven post structures for maximum engagement on X. Each format is a reusable te
 - **Line count:** 1-4 lines
 - **Why it works:** Humor triggers sharing. Relatability + surprise = virality. Industry humor signals insider status, creating community.
 - **Rules:** The humor must be relatable to the target audience. Deadpan delivery > trying to be funny. One joke per post. Industry-specific > generic. Don't explain the joke.
+
+---
+
+## Format: Thread
+
+- **What it is:** A sequence of connected posts that develops one idea or story across several tweets: a hook tweet, body tweets, and a closer.
+- **Structure:** `[Tweet 1: hook with a specific claim or result and a reason to keep reading]` + `[Tweets 2-N: one point each, in order]` + `[Closer tweet: one-line recap and one next step]`
+- **Length:** 5-9 body tweets (7-11 tweets total) by default. Every tweet under 280 characters. A thread of 3-4 tweets is fine for a small idea; go past 12 only if the material needs it.
+- **Why it works:** Tweet 1 earns the open, each tweet earns the next, and the closer converts the reader. A story or argument has room to breathe.
+- **When to use:** User asks for a thread or tweetstorm, or the idea cannot be told in one post. A topic that fits one post stays one post.
+- **Rules:**
+  - Tweet 1 must make sense and deliver value on its own, since many readers never open the thread. State the claim, result, or promise; do not just say "Thread:" or tease without content.
+  - One point per tweet. Each tweet must advance the argument or story; cut any tweet that only restates the one before.
+  - Vary the shape (a statement, a short list, a before/after) so the thread does not read as one pattern repeated.
+  - Facts, numbers, and results come from the author. Unknown → ask or leave `[slot]`.
+  - Put links in the closer or a reply, not in tweet 1.
+  - Closer: a one-line recap plus one next step the author has approved. No "like and retweet" asks.
+  - Numbering ("1/", "2/") is optional. Use it only if the author's style does. No thread emoji unless the author uses it.
+  - Check every tweet's length. Rewrite any that exceeds 280 characters; do not run text on into the next tweet mid-sentence.

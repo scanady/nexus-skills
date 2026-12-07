@@ -1,6 +1,6 @@
 # Opportunity Sources
 
-Use a source mix similar to a weekly AI news workflow, but tune the scan for opportunity discovery instead of headline summarization. Prefer primary sources, fresh signals, and communities where real pain appears before polished market reports.
+Tune the scan for opportunity discovery, not headline summarization: fetch primary sources, run date-filtered searches, and read the communities where real pain appears before polished market reports.
 
 ## Source Mix Rule
 
@@ -10,7 +10,7 @@ For fresh opportunity research, collect signals from at least four source types:
 2. Startup and funding news
 3. Developer/open-source ecosystems
 4. Customer/community pain sources
-5. Embedded/IoT ecosystems when relevant
+5. Embedded/IoT ecosystems, only in embedded mode (`embedded_mode.md`)
 6. Regulatory or industry change sources when relevant
 
 ## Tier 1: Technology and Startup Signal Sources
@@ -37,27 +37,11 @@ For fresh opportunity research, collect signals from at least four source types:
 | GitHub Topics | https://github.com/topics | Ecosystem mapping | Project clusters and abandoned-but-needed tooling |
 | PyPI/npm package trends | https://pypistats.org/ and https://www.npmjs.com/ | Developer adoption | Toolchain demand and dependency growth |
 
-## Tier 3: Embedded, ESP32, and Edge Sources
-
-| Source | URL | Best For | Opportunity Signal |
-|--------|-----|----------|--------------------|
-| Espressif Blog | https://blog.espressif.com/ | ESP32 ecosystem updates | New chip capabilities, reference designs, dev tooling |
-| Espressif Products | https://www.espressif.com/en/products/socs | ESP32 variants | Capability/cost envelope for embedded ideas |
-| ESP-IDF GitHub | https://github.com/espressif/esp-idf | Firmware platform | Issues, examples, adoption, developer friction |
-| Arduino Blog | https://blog.arduino.cc/ | Maker and embedded adoption | Hobbyist-to-commercial transitions |
-| PlatformIO | https://platformio.org/ | Embedded dev workflows | Tooling pain and board ecosystem breadth |
-| Zephyr Project | https://www.zephyrproject.org/ | RTOS and embedded systems | Industrial embedded trends |
-| Hackaday | https://hackaday.com/ | Hardware hacks and prototypes | Emerging use cases and creative device patterns |
-| Hackster | https://www.hackster.io/ | IoT projects | Prototype patterns with commercialization potential |
-| Home Assistant Blog | https://www.home-assistant.io/blog/ | Smart home and local-first automation | User pain around integrations, privacy, devices, automation |
-| TinyML Foundation | https://www.tinyml.org/ | Edge ML | Low-power inference and sensor intelligence |
-| Embedded.com | https://www.embedded.com/ | Professional embedded market | Industrial adoption, constraints, vendor shifts |
-
 ## Tier 4: Customer Pain and Market Friction Sources
 
 | Source Type | Where to Look | Signal to Extract |
 |-------------|---------------|-------------------|
-| Forums | Reddit, Stack Overflow, vendor forums, Home Assistant Community, Espressif forums | Repeated complaints, workarounds, unanswered questions |
+| Forums | Reddit, Stack Overflow, vendor forums, Home Assistant Community | Repeated complaints, workarounds, unanswered questions |
 | Reviews | G2, Capterra, app stores, Chrome Web Store, Shopify App Store, AWS Marketplace | Feature gaps, support pain, pricing objections |
 | Job postings | LinkedIn, Indeed, Y Combinator Work at a Startup, Wellfound | Emerging roles, manual workflows, tool budgets |
 | RFPs and procurement | Government portals, school districts, municipal contracts | Budgeted needs and compliance requirements |

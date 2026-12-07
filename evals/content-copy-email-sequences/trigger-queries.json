@@ -1,0 +1,8 @@
+[
+  {"query": "We need a set of emails that go out over the two weeks after someone starts our free trial, each one nudging them toward actually using the product.", "should_trigger": true},
+  {"query": "Draft a four-email flow to win back customers who cancelled in the last 90 days. Not guilt-trippy.", "should_trigger": true},
+  {"query": "Our failed-payment emails are terrible. Rewrite them as a short series that actually recovers revenue.", "should_trigger": true},
+  {"query": "Plan the follow-ups for people who downloaded our ebook but haven't bought: timing, subjects, and the copy for each.", "should_trigger": true},
+  {"query": "Build me a responsive HTML email template in our brand colors with dark mode, and show how to import it into Postmark.", "should_trigger": false, "expected_skill": "content-copy-email-template-builder"},
+  {"query": "Write a cold outreach sequence to VPs of engineering that gets them to book a demo.", "should_trigger": false, "expected_skill": "sales-outreach-specialist"}
+]

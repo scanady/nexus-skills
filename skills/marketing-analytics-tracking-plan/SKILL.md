@@ -1,10 +1,11 @@
 ---
 name: marketing-analytics-tracking-plan
+disable-model-invocation: false
 description: 'Writes a tracking plan and debugs GA4, Google Tag Manager, and Plausible setups: event names, key events or goals, GTM tags, missing or double-counted hits. Use for "write a tracking plan", "set up GA4 events", "GTM tag not firing", "events missing in GA4", "set up Plausible goals".'
 license: MIT
 metadata:
   author: scanady
-  version: "1.1.0"
+  version: "1.1.1"
   domain: marketing
   triggers: draft event taxonomy, set up GTM data layer, mark GA4 key events, fix duplicate GA4 hits, audit analytics setup, track Plausible custom events, add Plausible custom properties, configure consent mode
   role: specialist
@@ -140,7 +141,7 @@ Advisory. This skill designs and debugs event tracking; these skills take neighb
 - Say "key event" for GA4. Say "conversion" only for Google Ads conversion actions.
 - Check every event name and param against `references/ga4-rules.md` limits.
 - Register custom dimensions (GA4) and goals or props (Plausible) as plan steps.
-- Tell the user to confirm limits and plan features in current vendor docs when a limit is marked "verify".
+- Tell the user to confirm limits and plan features in current vendor docs when a plan depends on a vendor limit (see the last-verified date in `references/ga4-rules.md`).
 - Debug bottom layer up. Cite evidence per layer.
 - Keep the same event names across GA4 and Plausible.
 

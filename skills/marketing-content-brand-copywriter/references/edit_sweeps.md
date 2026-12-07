@@ -62,7 +62,7 @@ Late sweeps add words. Added words break early sweeps. After each sweep, **regre
 - Any hit from Banned List in `writing_styles.md`
 
 **Fix moves:**
-- Pick the voice from `FOUNDER_CONTEXT.md`, or from the draft's strongest paragraph. Rewrite outliers to match.
+- Pick the voice from the brand context the user supplied (e.g. `FOUNDER_CONTEXT.md`), or from the draft's strongest paragraph. Rewrite outliers to match.
 - Pick one pronoun for the brand. Hold it.
 - Read aloud in head. Stumble = mark.
 
@@ -126,10 +126,10 @@ Regression: So What, Voice, Clarity.
 
 | Vague | Specific |
 |---|---|
-| Save time | Save 4 hours every week |
-| Many customers | 2,847 teams |
-| Fast results | Results in 14 days |
-| Great support | Reply within 2 hours |
+| Save time | Save [N] hours every week |
+| Many customers | [N] teams |
+| Fast results | Results in [N] days |
+| Great support | Reply within [N] hours |
 
 **Fix moves:** add number, timeframe, name, or example. Use author's real figures only. Cannot make line specific = line is filler. Cut it.
 

@@ -3,7 +3,6 @@
     "data-analysis-business-context",
     "data-analysis-business-performance",
     "data-analysis-dataset-profiler",
-    "data-analysis-hypothesis-generation",
     "data-analysis-kpi-designer",
     "data-analysis-kpi-reporting",
     "data-analysis-product-cohorts",
@@ -12,7 +11,6 @@
     "data-analysis-validator",
     "data-eng-database-architect",
     "data-eng-database-optimizer",
-    "data-eng-pandas-specialist",
     "data-eng-pipeline-architect",
     "data-visual-chart-designer"
   ]

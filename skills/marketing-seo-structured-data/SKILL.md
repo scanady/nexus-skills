@@ -5,7 +5,7 @@ description: 'Write, audit, and validate schema.org JSON-LD, with an offline pro
 license: MIT
 metadata:
   author: scanady
-  version: "2.0.0"
+  version: "2.0.1"
   domain: marketing
   triggers: generate markup for a page, fix a structured data error, validate markup before launch, add breadcrumb markup, mark up an author page, add product price and availability markup, mark up an event or job posting, check whether a type still earns a rich result, extract the JSON-LD from a page
   role: specialist

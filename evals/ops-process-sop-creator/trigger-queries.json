@@ -1,0 +1,8 @@
+[
+  {"query": "Our new hires keep messing up the month-end invoice run. Write down the steps so anyone on the team can follow them.", "should_trigger": true},
+  {"query": "Turn this rambling transcript of how I onboard a new client into a proper step-by-step procedure.", "should_trigger": true},
+  {"query": "I need a document for how we process refunds: who does what, what to check, and what to do when it goes wrong.", "should_trigger": true},
+  {"query": "Write up our weekly warehouse inventory count in plain language so a temp could do it on day one.", "should_trigger": true},
+  {"query": "Write a runbook for responding to a production database outage.", "should_trigger": false, "expected_skill": "devops-incident-responder"},
+  {"query": "Build an n8n workflow that routes invoice approvals to the right manager.", "should_trigger": false, "expected_skill": "engineering-api-n8n-workflow-builder"}
+]

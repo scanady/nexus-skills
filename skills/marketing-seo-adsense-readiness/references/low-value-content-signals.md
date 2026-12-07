@@ -196,6 +196,12 @@ Write new pages/posts that:
 
 ---
 
+## Page-Level Self-Check
+
+Ask of each page: Does it offer substantially more value than competing pages? Is it original within the site? Does it match what its title promises? Is there more content than ads? Would removing the ads make the page worthless? A "yes" to the last question means the page should not carry ads. Pages that never carry ads (thank-you, error, alert, navigation-only, under-construction) are listed in `shared-checks.md`.
+
+---
+
 ## Critical Misunderstandings
 
 ### "I just need more words"

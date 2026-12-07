@@ -1,21 +1,21 @@
 ---
 name: engineering-dev-git-workflow-design
 disable-model-invocation: false
-description: Advise on team Git workflow design: branching strategy, merge vs rebase, commit conventions, PR process, release flow, and conflict handling. Use when asked to 'set up a branching strategy', 'choose between rebase and merge', 'resolve merge conflicts', 'write a PR description', or define version-control conventions rather than commit or push the current repo state.
+description: "Advise on team Git workflow design: branching strategy, merge vs rebase, commit conventions, PR process, release flow, and conflict handling. Use when asked to 'set up a branching strategy', 'choose between rebase and merge', 'plan a conflict-resolution approach', 'advise on PR process', or define version-control conventions rather than commit or push the current repo state."
 license: MIT
 metadata:
-  version: "1.0.0"
-  domain: tech
+  version: "1.0.1"
+  domain: engineering
   triggers: branching strategy, merge vs rebase, conflict resolution, PR description, pull request template, gitflow, trunk-based development, github flow, release management
   anti-triggers: commit this repo, push my work, stage these files, save current changes, commit and push
   role: specialist
   scope: advisory
   output-format: instructions, commands, templates
   priority: specific
-  related-skills: engineering-dev-git-commit, engineering-dev-git-finish-branch, engineering-quality-tdd, engineering-quality-requesting-review
+  related-skills: engineering-dev-git-start-branch, engineering-dev-git-commit, engineering-dev-git-finish-branch, engineering-quality-tdd, engineering-quality-critique-panel
 ---
 
-# Git Workflow
+# Git Workflow Design
 
 Expert Git workflow guidance for teams of all sizes — branching strategy selection, commit conventions, PR processes, conflict resolution, and release management.
 

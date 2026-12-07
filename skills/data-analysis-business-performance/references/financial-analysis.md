@@ -8,6 +8,7 @@
 - [Variance Analysis Methods](#variance-analysis-methods)
 - [Unit Economics](#unit-economics)
 - [Valuation Fundamentals](#valuation-fundamentals)
+- [Scenario and Sensitivity Analysis](#scenario-and-sensitivity-analysis)
 
 ---
 
@@ -184,3 +185,41 @@ Enterprise Value = Σ (FCF_t / (1 + WACC)^t) + Terminal Value / (1 + WACC)^n
 | EV/FCF | Capital-intensive businesses |
 
 Always adjust for: growth rate differences, margin differences, risk profile, and one-time items before concluding a company is "cheap" or "expensive" relative to comps.
+
+## Scenario and Sensitivity Analysis
+
+### Scenario Construction
+Build scenarios around the 2-3 variables with the highest uncertainty AND the highest impact:
+
+1. **Identify key uncertainties** — what factors does the outcome depend on that we cannot predict?
+2. **Define discrete scenarios** — not just high/low but narratively coherent combinations of factor values
+3. **Assign probabilities** — subjective but explicit; forces calibration of beliefs
+4. **Model each scenario end-to-end** — same model structure, different input assumptions
+5. **Define trigger points** — observable signals that indicate which scenario is materializing
+
+### Sensitivity Analysis (Tornado Diagram)
+For each key input variable:
+```
+Variable          Downside ◄══════════════► Upside        Impact Range
+─────────────────────────────────────────────────────────
+Price elasticity   [-$2.1M] ◄══════════════► [+$1.8M]    $3.9M
+Volume growth      [-$1.5M] ◄══════════════► [+$2.0M]    $3.5M
+Input costs        [-$1.2M] ◄══════════════► [+$0.8M]    $2.0M
+FX rates           [-$0.6M] ◄══════════════► [+$0.5M]    $1.1M
+```
+
+Rank variables by impact range. The top 2-3 variables deserve the most analytical attention and the most robust monitoring.
+
+### Break-Even and Threshold Analysis
+- **Financial break-even:** Volume or revenue at which total contribution covers fixed costs
+- **Project break-even:** Time period at which cumulative cash flows turn positive
+- **Decision threshold:** Value of a key variable at which the optimal decision changes (e.g., "if CAC exceeds $X, the channel becomes unprofitable")
+
+Always express thresholds in terms management can observe and act on.
+
+### Monte Carlo Simulation Design
+When deterministic scenarios aren't sufficient:
+1. **Define distributions** for each uncertain input (normal, triangular, uniform — choose based on what you know about the variable)
+2. **Model correlations** between inputs (don't assume independence when variables are related)
+3. **Run 1,000+ iterations** — report percentile outcomes (P10, P50, P90)
+4. **Present as probability distributions** — "There is a 70% probability that NPV exceeds $X"

@@ -1,7 +1,16 @@
 ---
 name: engineering-dev-writing-plans
 disable-model-invocation: true
-description: Use when you have a spec or requirements for a multi-step task, before touching code
+description: "Turn an approved spec or requirements into a step-by-step, TDD implementation plan saved to docs/plans. Use when the user says 'write an implementation plan', 'plan this feature', 'break this into tasks', or 'plan before coding' for a multi-step change. Not for writing the spec itself (use product-spec-feature-forge)."
+metadata:
+  version: "1.0.0"
+  domain: engineering
+  triggers: write an implementation plan, plan this feature, break this into tasks, implementation plan, task breakdown, plan before coding, step-by-step build plan, TDD plan
+  anti-triggers: write a spec, gather requirements, brainstorm features, write the code, review code
+  role: planner
+  scope: planning
+  output-format: document
+  related-skills: engineering-quality-tdd, product-spec-feature-forge, engineering-dev-git-commit, engineering-dev-git-finish-branch
 ---
 
 # Writing Plans
@@ -12,9 +21,7 @@ Write comprehensive implementation plans assuming the engineer has zero context 
 
 Assume they are a skilled developer, but know almost nothing about our toolset or problem domain. Assume they don't know good test design very well.
 
-**Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
-
-**Context:** This should be run in a dedicated worktree (created by the product-spec-brainstorming skill).
+**Context:** Running this in a dedicated git worktree or branch is optional but keeps the plan and its implementation together.
 
 **Save plans to:** `docs/plans/YYYY-MM-DD-<feature-name>.md`
 
@@ -34,7 +41,7 @@ Assume they are a skilled developer, but know almost nothing about our toolset o
 ```markdown
 # [Feature Name] Implementation Plan
 
-> **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
+> **For the implementer:** Execute this plan task by task. Complete every step of a task, run its tests, and commit before starting the next task.
 
 **Goal:** [One sentence describing what this builds]
 
@@ -92,7 +99,7 @@ git commit -m "feat: add specific feature"
 - Exact file paths always
 - Complete code in plan (not "add validation")
 - Exact commands with expected output
-- Reference relevant skills with @ syntax
+- Name relevant skills by exact name (for example `engineering-quality-tdd`)
 - DRY, YAGNI, TDD, frequent commits
 
 ## Execution Handoff
@@ -101,17 +108,10 @@ After saving the plan, offer execution choice:
 
 **"Plan complete and saved to `docs/plans/<filename>.md`. Two execution options:**
 
-**1. Subagent-Driven (this session)** - I dispatch fresh subagent per task, review between tasks, fast iteration
+**1. Subagent-Driven (this session)** - I dispatch a fresh subagent per task and review its work between tasks
 
-**2. Parallel Session (separate)** - Open new session with executing-plans, batch execution with checkpoints
+**2. Parallel Session (separate)** - Open a new session on the same branch or worktree and execute the plan in batches, pausing for review at each checkpoint
 
 **Which approach?"**
 
-**If Subagent-Driven chosen:**
-- **REQUIRED SUB-SKILL:** Use superpowers:subagent-driven-development
-- Stay in this session
-- Fresh subagent per task + code review
-
-**If Parallel Session chosen:**
-- Guide them to open new session in worktree
-- **REQUIRED SUB-SKILL:** New session uses superpowers:executing-plans
+Either way, execution follows the plan literally: one task at a time, red/green tests per step, one commit per task. After the last task, use `engineering-dev-git-finish-branch` to merge or open a PR.

@@ -1,10 +1,11 @@
 ---
 name: marketing-seo-answer-engine
+disable-model-invocation: false
 description: 'Reviews whether AI assistants and AI search can fetch, parse, and quote a site, labelling every recommendation documented, observed, or speculation, with a crawler-policy check and a citation log. Use when asked to "show up in ChatGPT", "get cited by AI", "allow or block GPTBot", "answer engine optimization", or "track AI referral traffic".'
 license: MIT
 metadata:
   author: scanady
-  version: "1.0.0"
+  version: "1.0.1"
   domain: marketing
   triggers: appear in AI Overviews, appear in Perplexity answers, check AI crawler access, restructure a page for AI answers, start a citation log, measure traffic from AI assistants, review my llms.txt, write answer-first blocks, do generative engine optimization
   role: specialist

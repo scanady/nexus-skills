@@ -1,14 +1,15 @@
 ---
 name: product-strategy-habit-loops
 disable-model-invocation: false
-description: Design habit-forming product loops with Nir Eyal's Hook Model — trigger → action → variable reward → investment — moving users from external prompts to internal triggers, and stress-test the ethics with the Manipulation Matrix. Use for "users aren't coming back", "build an engagement/retention loop", "habit formation", "variable rewards", or "why won't this product stick".
+description: 'Use to design habit-forming product loops with the Hook Model (trigger, action, variable reward, investment), move users from external prompts to internal triggers, and check the ethics with the Manipulation Matrix. Triggers: users are not coming back, build an engagement or retention loop, habit formation, variable rewards, why this product does not stick. Not for computing retention from event data (data-analysis-product-cohorts).'
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: product
   triggers: users arent coming back, design an engagement loop, build a retention habit, add variable rewards, move users to internal triggers, is this engagement ethical, why wont this product stick
   role: product-strategist
   scope: engagement
+  related-skills: data-analysis-product-cohorts, marketing-campaign-psychology, product-strategy-validator
 ---
 
 # Habit Loops (Hook Model)
@@ -33,7 +34,7 @@ Trigger → Action → Variable Reward → Investment ─┐
 
 ### 1. Score the loop
 
-Rate the engagement mechanic 0–10 against the four phases + ethics. State the score, the weakest phase, and what a 10 needs.
+Rate the engagement mechanic 0–10 and state the score, the weakest phase, and what a 10 needs. Rubric: Trigger, Action, Variable Reward and Investment each score 0–2.5 (0 = absent, 1 = present but weak, 2 = solid, 2.5 = strong and evidenced). The ethics gate is a cap: Peddler or Dealer on the Manipulation Matrix caps the total at 4; Entertainer at 7; Facilitator is uncapped.
 
 ### 2. Map the four phases
 

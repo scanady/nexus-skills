@@ -26,6 +26,7 @@ import argparse
 import csv
 import io
 import json
+import glob
 import re
 import sys
 from pathlib import Path
@@ -43,7 +44,8 @@ def check_file_exists(output_dir: Path, assertion: str) -> dict | None:
         match = re.search(pattern, assertion, re.IGNORECASE)
         if match:
             filename = match.group(1).rstrip(".,;")
-            found = list(output_dir.rglob(filename))
+            exact = output_dir / filename
+            found = [exact] if exact.is_file() else list(output_dir.rglob(glob.escape(filename)))
             if found:
                 return {
                     "text": assertion,

@@ -4,7 +4,7 @@ description: 'Design, review, and improve public marketing and sales websites so
 license: MIT
 metadata:
   author: nexus-agents
-  version: "1.2.0"
+  version: "1.3.0"
   domain: design
   triggers: plan our marketing site, review our website, design the pricing page, visitors do not book demos, nobody finds the pricing, restructure our product pages, plan the website sitemap, add a contact sales page, design a resources hub, should we show prices, demo or free trial, add customer stories, build a comparison page, check our site for search and AI assistants, our website does not explain what we do
   anti-triggers: logged-in app, dashboard, admin console, brand identity, logo, pick a visual style, award-worthy look, audit one landing page for conversion, keyword research, write ad copy, email sequence
@@ -164,7 +164,7 @@ Load a reference when the work reaches its subject. Do not load them all at the 
 ## Inputs and Outputs
 
 - **Inputs.** Whatever the user can give: the site's address, a repository, the product, the brand and design system, analytics, sales and support questions, screenshots, a description.
-- **Outputs.** Reply in the conversation, specs and reviews included. Write to a file only when the user asks. Keep the reply targeted: lead with the verdict or the decisions, say each point once, and cut anything that does not change what the user does. A template lists what to cover; it is not a set of headings to fill. Hold each reply to its budget: a design from a short or vague brief, 800 words; a design from a detailed brief, 2,000; a review, 1,500; a page map, 600; an answer, 80. To fit, cut detail and repetition before cutting any part the mode requires, and use tables over prose.
+- **Outputs.** Reply in the conversation, specs and reviews included. Write to a file only when the user asks. Keep the reply targeted: lead with the verdict or the decisions, say each point once, and cut anything that does not change what the user does. A template lists what to cover; it is not a set of headings to fill. Hold a page map to 600 words and an answer to 80. A design or a review has no word budget: it is complete first, then as short as completeness allows.
 - **The project's system wins.** Where the project has a design system, a brand guide, a style guide, or its own checks, use them, and report only where they fall short of a Must.
 
 ## Constraints

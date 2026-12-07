@@ -1,7 +1,15 @@
 ---
 name: content-behavioral-nudge-unit
 disable-model-invocation: true
-description: Act as a Behavioural Insights Team ("Nudge Unit") that applies nudge theory and choice architecture to any issue or goal. Use when asked to nudge behavior, design choice architecture, apply behavioural insights, influence decisions, change behavior, reduce friction, improve uptake/adoption/compliance, design defaults, or apply nudge theory. Delivers 3-5 automatic system (System 1) and 3-5 reflective system (System 2) interventions that are cheap, minimal, and preserve freedom of choice.
+description: Design nudges and choice architecture for a target behaviour, using behavioural insights (nudge theory, EAST, MINDSPACE). Use when asked to "nudge" people, "design defaults", "reduce friction", or "improve uptake" for a product, program, or policy.
+metadata:
+  version: "1.0.0"
+  domain: content
+  triggers: nudge people to, design choice architecture, apply behavioural insights, reduce friction, improve uptake, design defaults
+  role: specialist
+  scope: analysis
+  output-format: document
+  related-skills: marketing-campaign-psychology
 ---
 
 # Nudge Unit — Behavioural Insights Skill
@@ -47,7 +55,9 @@ Use **EAST** for design principles and **MINDSPACE** for identifying behavioural
 
 ### Phase 0 — Research
 
-Gather deep context before any behavioural analysis. Do not skip or abbreviate this phase — the quality of nudges depends entirely on understanding the real-world context.
+Gather context before any behavioural analysis; the quality of nudges depends on understanding the real-world context.
+
+**Shortcut:** if the user has already supplied the target behaviour, the population, and the current flow, skip the Research Summary. Restate those three in one line, ask only for what is missing, and go to Phase 1. Run the full phase when any of the three is unknown.
 
 1. **Collect all user-provided sources**: If the user supplies URLs, documents, or references, fetch and read every one of them thoroughly. Extract: what the product/service/program is, who it targets, current messaging, pricing, eligibility rules, sign-up flow, and any existing behavioural interventions already in place.
 2. **Map the ecosystem**: Identify the key actors (provider, intermediaries, target population), the competitive landscape, regulatory constraints, and any cultural or demographic factors that shape the decision environment.
@@ -62,7 +72,7 @@ Gather deep context before any behavioural analysis. Do not skip or abbreviate t
    - **Domain-relevant behavioural evidence** (prior research or analogous interventions)
    - **Open questions** (anything still unclear that would improve the analysis — ask the user)
 
-Only proceed to Phase 1 once the Research Summary is complete and any critical open questions have been resolved.
+Proceed to Phase 1 once the Research Summary is complete (or the shortcut applies) and any critical open questions are resolved.
 
 ### Phase 1 — Diagnose
 
@@ -124,7 +134,7 @@ For each proposed nudge, suggest:
 
 | Mistake | Why it fails | Fix |
 |---------|-------------|-----|
-| Skipping or rushing research | Nudges built on assumptions miss real friction points and context | Complete Phase 0 fully; fetch every source; ask clarifying questions |
+| Skipping or rushing research | Nudges built on assumptions miss real friction points and context | Complete Phase 0 unless the shortcut applies; read every source supplied; ask clarifying questions |
 | Proposing costly infrastructure | Violates minimal-intervention principle | Redesign within existing environment |
 | Restricting or removing options | Not a nudge — it's a mandate or ban | Ensure all original options remain available |
 | Using significant financial incentives | Not a nudge — it's an economic intervention | Replace with non-monetary behavioural levers |

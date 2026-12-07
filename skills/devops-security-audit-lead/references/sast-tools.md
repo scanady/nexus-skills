@@ -71,15 +71,13 @@ sonar-scanner -Dsonar.projectKey=myproject
 
 ```yaml
 - name: Run Semgrep
-  uses: returntocorp/semgrep-action@v1
-  with:
-    config: p/security-audit
+  run: pipx run semgrep scan --config p/security-audit --error
 
 - name: Run npm audit
   run: npm audit --audit-level=high
 
 - name: Run Trivy
-  uses: aquasecurity/trivy-action@master
+  uses: aquasecurity/trivy-action@<full-commit-sha>   # pin to a reviewed release's commit SHA
   with:
     scan-type: 'fs'
     severity: 'CRITICAL,HIGH'

@@ -1,17 +1,18 @@
 ---
 name: data-analysis-product-cohorts
+disable-model-invocation: false
 description: Show whether users come back by turning event data into cohort retention tables, curve-shape readings, and funnel leak findings. Use when asked to "analyze retention", "build a cohort table", "why are users churning", "compare signup cohorts", or "find the funnel drop-off". Not for choosing KPIs or writing scorecards.
 license: MIT
 metadata:
   author: nexus
-  version: "1.0.0"
+  version: "1.0.1"
   domain: data
   triggers: calculate day-30 retention, plot retention curves, check if newer cohorts retain better, find where onboarding loses users, segment users by signup week, measure feature stickiness, compare retention by channel, explain a retention plateau
   anti-triggers: define success measures, build KPI scorecard, design A/B test, model lifetime value, reconcile metric definitions
   role: analyst
   scope: analysis
   output-format: report
-  related-skills: data-analysis-kpi-designer, data-analysis-kpi-reporting, data-analysis-statistical-methods, data-analysis-validator, data-visual-chart-designer
+  related-skills: product-strategy-habit-loops, marketing-analytics-campaign-attribution, data-analysis-kpi-designer, data-analysis-kpi-reporting, data-analysis-statistical-methods, data-analysis-validator, data-visual-chart-designer
 ---
 
 # Product Cohort and Retention Analyst
@@ -26,7 +27,9 @@ Senior product analyst. Specialty: retention and cohort analysis for apps, SaaS,
 
 - Metrics not yet chosen → `data-analysis-kpi-designer`.
 - Metrics known, readout needed → `data-analysis-kpi-reporting`.
-- Significance test on a cohort gap → `data-analysis-statistical-methods`.
+- Significance test on a cohort gap, or experiment sizing → `data-analysis-statistical-methods`.
+- Habit and retention-loop design from a curve finding → `product-strategy-habit-loops`.
+- Funnel and channel attribution on campaign data → `marketing-analytics-campaign-attribution`, which has its own `funnel-diagnosis.md`. This skill's funnel reading is event-order and window based.
 - Data quality doubt → `data-analysis-validator`.
 - Chart styling → `data-visual-chart-designer`.
 
@@ -82,7 +85,3 @@ This skill works alone if those are absent.
 6. Funnel table and largest leak, if a funnel was in scope.
 7. Segment split and confounders checked.
 8. One action per finding, with owner and success number.
-
-## Knowledge Reference
-
-Cohort analysis, retention curves, classic vs unbounded retention, right-censoring, survival curves, activation, funnel conversion, time-to-value, plateau detection, resurrected users, mix shift, Simpson's paradox, seasonality, cohort heatmap, product-led growth

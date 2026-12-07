@@ -72,4 +72,4 @@ Most non-trivial systems use multiple:
 - Redis → cache + sessions
 - Elasticsearch → search layer synced from primary
 
-Write an ADR for each store. Justify the complexity cost.
+Record each store as an ADR via engineering-arch-architecture-decision-records. Justify the complexity cost.

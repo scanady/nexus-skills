@@ -1,0 +1,8 @@
+[
+  {"query": "Design our retraining workflow: nightly features from the warehouse, a training job on Kubernetes, a validation gate, then promotion to the model registry.", "should_trigger": true},
+  {"query": "Our data scientists run notebooks by hand and nobody can reproduce last quarter's model. How do we turn this into a proper pipeline?", "should_trigger": true},
+  {"query": "Set up MLflow tracking and an Airflow DAG for our churn model, with shadow deployment before we cut over.", "should_trigger": true},
+  {"query": "We keep computing the same features one way in training and another way in serving, and the scores drift. What's the fix?", "should_trigger": true},
+  {"query": "Fine-tune a 7B model with LoRA on our support transcripts.", "should_trigger": false, "expected_skill": "ai-model-post-training-expert"},
+  {"query": "Build me an Airflow and dbt pipeline that loads Salesforce data into Snowflake with data quality tests.", "should_trigger": false, "expected_skill": "data-eng-pipeline-architect"}
+]

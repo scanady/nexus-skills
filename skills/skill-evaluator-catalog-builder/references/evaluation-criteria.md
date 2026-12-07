@@ -145,15 +145,20 @@ How reliably will an agent select and trigger this skill at the right time — a
 
 ## Token Efficiency
 
-Estimate the skill's token footprint and classify it. Token count is the combined character count of SKILL.md plus all files in `references/` and inline script content, divided by 4.
+Estimate the skill's token footprint and classify it.
 
-> **Note:** This uses a character-count / 4 approximation. Scripts and reference files are included in the estimate since they are typically loaded into context during execution.
+- `estimated_tokens` = total characters of `SKILL.md` + every file in `references/` + every file in `scripts/`, divided by 4.
+- `skill_md_tokens` = characters of `SKILL.md` alone, divided by 4.
 
-| Class | Token Count | Assessment |
+> **Note:** Character count / 4 is an approximation. `assets/`, `agents/`, tests outside `scripts/`, and `README.md` are excluded: they are not loaded into context during normal execution.
+
+The class comes from `skill_md_tokens`, because SKILL.md is the part always loaded when the skill triggers. References and scripts load on demand.
+
+| Class | `skill_md_tokens` | Assessment |
 |-------|-------------|------------|
-| **compact** | < 800 tokens | Ideal. Focused, high signal-to-noise. Less context consumed during execution. |
-| **detailed** | 800–1,200 tokens | Good. Sufficient depth without bloat. |
-| **comprehensive** | > 1,200 tokens | Review for trim opportunities. Research shows skills in this range average lower task accuracy than compact/detailed skills, likely due to increased cognitive load and context dilution. |
+| **compact** | < 1,500 | Ideal. Focused, high signal-to-noise. Less context consumed during execution. |
+| **detailed** | 1,500–3,000 | Good. Sufficient depth without bloat. |
+| **comprehensive** | > 3,000 | Review for trim opportunities. Research shows skills in this range average lower task accuracy than compact/detailed skills, likely due to increased cognitive load and context dilution. |
 
 Record as `complexity_class` in the JSON output. Flag comprehensive skills in the evaluation summary as candidates for trimming.
 
@@ -178,13 +183,13 @@ This is distinct from Executability's *usability* sub-dimension: over-specificat
 
 ## Skill Pattern (A / B / C)
 
-Classify the skill by its structural composition:
+Classification is mechanical, first match wins: **C** if the skill ships an `agents/` directory (bundled subagent definitions) or requires an MCP server, else **B** if it has `scripts/`, else **A**.
 
 | Pattern | Composition | Signal |
 |---------|-------------|--------|
 | **A** | Instructions only — SKILL.md prose/markdown with no executable scripts | Most common. Appropriate for workflow guidance, design patterns, domain knowledge. |
 | **B** | Instructions + scripts — SKILL.md with one or more files in `scripts/` | Appropriate for tasks requiring data processing, automation, or tool invocation. Human-authored skills are ~33% Pattern B. |
-| **C** | Instructions + MCP servers or sub-agents — skill orchestrates external agent infrastructure | Rare (~2% of human-authored skills). Appropriate for complex multi-system workflows. |
+| **C** | Instructions + bundled subagent definitions (`agents/`) or a required MCP server | Rare (~2% of human-authored skills). Appropriate for complex multi-system workflows. |
 
 Record as `skill_pattern` in the JSON output (`"A"`, `"B"`, or `"C"`).
 

@@ -1,6 +1,8 @@
 # GA4 Rules and Limits
 
-Current facts for GA4 plus Google tag in GTM. Items marked **verify** were not confirmed against live Google docs when this skill was written. Check Admin or Google help before you promise them.
+Facts for GA4 plus Google tag in GTM.
+
+**Last verified: December 2026** against Google Analytics Help, "Event collection limits" (support.google.com/analytics/answer/9267744) and "[GA4] Configuration limits" (support.google.com/analytics/answer/12229528): key events 30; custom dimensions 50 event-scoped and 25 user-scoped; custom metrics 50; 25 params per event; 25 user properties; name and value lengths; 100,000 events per user per day. Vendor limits change, so re-check those two pages when a plan depends on a limit, and update this date when you do. Limits for GA4 360 properties are on Google's 360 page and are not restated here.
 
 ## Terms that changed
 
@@ -16,7 +18,7 @@ Say "key event" in all GA4 output. Admin path: Admin → Data display → Key ev
 ## Key events
 
 - Mark an event as key event in Key events, or toggle on the event in the Events list.
-- Cap per property: 30 standard, 50 on 360 (**verify**). Curate.
+- Cap per property: 30 on standard properties. Curate.
 - Marking is not retroactive. Count starts at marking time. Mark before launch.
 - Mark micro-steps only if you optimize ads for them or report them to leadership.
 - Counting method per key event: once per event or once per session. Use once per session for leads and signups where duplicate submits are likely.
@@ -42,7 +44,7 @@ Say "key event" in all GA4 output. Admin path: Admin → Data display → Key ev
 | Param value | 100 chars. `page_title` 300, `page_referrer` 420, `page_location` 1000. |
 | User properties | 25 per property; name 24 chars; value 36 chars |
 | User ID value | 256 chars |
-| Custom dimensions (standard) | 50 event-scoped, 25 user-scoped, 10 item-scoped (**verify** item count) |
+| Custom dimensions (standard) | 50 event-scoped, 25 user-scoped. Item-scoped dimensions exist; read the current count in Google's custom-dimensions help before promising it. |
 | Custom metrics (standard) | 50 |
 | Events per user per day | 100,000 |
 
@@ -80,7 +82,7 @@ Four signals: `ad_storage`, `analytics_storage`, `ad_user_data`, `ad_personaliza
 - Default state set to `denied` before any Google tag loads. Update to `granted` when user accepts.
 - In GTM: use a CMP template that sets defaults on "Consent Initialization – All Pages". Do not set defaults from a normal page-load tag.
 - **Basic mode:** Google tags blocked until consent. No data from decliners.
-- **Advanced mode:** tags load, send cookieless pings when denied. Google may model gaps when volume thresholds are met (**verify** thresholds).
+- **Advanced mode:** tags load, send cookieless pings when denied. Google may model gaps when its volume thresholds are met; read the thresholds in Google's Consent Mode help rather than promising them.
 - Consent rates differ by region and banner design. Do not promise a number.
 - Consent Mode is not legal advice. Send legal questions to counsel or the DPO.
 
@@ -101,7 +103,7 @@ Four signals: `ad_storage`, `analytics_storage`, `ad_user_data`, `ad_personaliza
 
 ## Attribution
 
-GA4 defaults to data-driven attribution for key events. Lookback windows: Admin → Attribution settings (**verify** current options). GA4 and Google Ads counts differ because of model, window, and count method. Compare on the same model and window before calling it a bug.
+GA4 defaults to data-driven attribution for key events. Lookback windows are set in Admin → Attribution settings; read the current options there. GA4 and Google Ads counts differ because of model, window, and count method. Compare on the same model and window before calling it a bug.
 
 ## PII
 

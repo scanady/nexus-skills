@@ -522,7 +522,7 @@ Claude-specific tips:
 ```python
 # OpenAI includes system as first message
 response = client.chat.completions.create(
-    model="gpt-4-turbo-preview",
+    model="<chat-model-id>",
     messages=[
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": user_input}

@@ -1,6 +1,6 @@
 # Segment Gate
 
-Load when the research recommends which market segments to target. Pairs with `scripts/segment_gate.py`. This gate selects target markets. Clustering customer data into segments belongs to `marketing-customer-segmentation`.
+Load when the research recommends which market segments to target. Pairs with `scripts/segment_gate.py`. This gate selects target markets. Clustering customer data into segments belongs to `marketing-intel-segmentation`.
 
 ## Contents
 

@@ -1,0 +1,8 @@
+[
+  {"query": "We have a 15-year-old PHP monolith and want to move to services without a big-bang rewrite. How do we phase it?", "should_trigger": true},
+  {"query": "Is it safe to change orders.total from int to bigint and drop the legacy_address column on a live table?", "should_trigger": true},
+  {"query": "Write me a rollback plan for each phase of our database cutover.", "should_trigger": true},
+  {"query": "How do I prove the data in the new system matches the old one before I switch reads over?", "should_trigger": true},
+  {"query": "This query takes 40 seconds. Can you read the EXPLAIN plan and fix the indexes?", "should_trigger": false, "expected_skill": "data-eng-database-optimizer"},
+  {"query": "Reverse engineer this repo into a functional spec so another team can rebuild it from scratch.", "should_trigger": false, "expected_skill": "product-spec-reverse-engineer"}
+]

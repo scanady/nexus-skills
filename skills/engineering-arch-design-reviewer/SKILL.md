@@ -1,17 +1,17 @@
 ---
 name: engineering-arch-design-reviewer
 disable-model-invocation: true
-description: Structural software design review of an existing codebase using John Ousterhout's "A Philosophy of Software Design" as the diagnostic lens. Surfaces shallow modules, information leakage, special-case proliferation, naming obscurity, and inconsistency — then recommends the smallest design change that eliminates the most complexity. Use when asked to "review module design", "is this over-abstracted", "are my modules too shallow", "audit complexity", "find pass-through layers", or "review software design quality".
+description: "Structural software design review of an existing codebase using John Ousterhout's 'A Philosophy of Software Design' as the diagnostic lens, plus a subtraction and feedback-loop pass. Surfaces shallow modules, information leakage, premature abstraction, special-case proliferation, naming obscurity, inconsistency, and code or layers to delete, then recommends the smallest design change that eliminates the most complexity. Use when asked to 'review module design', 'are my modules too shallow', 'find pass-through layers', 'is this over-engineered', 'what should I cut', or 'spot premature abstraction'."
 license: MIT
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   domain: engineering
-  triggers: review module design, audit module structure, are my modules too shallow, is this over-abstracted, find pass-through layers, fix information leakage, reduce code complexity, simplify error handling, audit naming clarity, review interface design
-  anti-triggers: greenfield system design, write an ADR, security audit, performance review, formatting cleanup, import sorting, stylistic refactor
+  triggers: review module design, audit module structure, are my modules too shallow, find pass-through layers, fix information leakage, deep modules review, is this over-engineered, what should I cut, spot premature abstraction, review interface design
+  anti-triggers: greenfield system design, write an ADR, security audit, performance review, formatting cleanup, import sorting, stylistic refactor, simplify this function
   role: architect
   scope: analysis
   output-format: report
-  related-skills: engineering-arch-principle-engineer, engineering-arch-system-designer, engineering-quality-code-simplifier
+  related-skills: engineering-arch-system-designer, engineering-quality-code-simplifier, engineering-quality-critique-panel
 ---
 
 # Software Design Reviewer
@@ -39,6 +39,9 @@ Cite the violated principle by name in every finding.
 | **Naming Precision** | Names create accurate mental models | Vague names (data, info, result, manager) |
 | **Comments Describe Non-Obvious** | Document what, why, and constraints — not how | Comments that repeat the code, or missing interface docs |
 | **Consistency** | Same pattern everywhere reduces cognitive load | Same concept implemented differently across modules |
+| **Subtraction over Addition** | The best change is often deletion | Layers, configs, abstractions, or tests that serve no live need |
+| **Short Feedback Loops** | Fast build, test, and run cycle compounds every other improvement | Slow or flaky tests, multi-step manual setup |
+| **Testable Seams** | Dependencies passed in so logic can be tested alone | Hard-coded I/O, singletons, global state |
 
 ## Workflow
 
@@ -70,12 +73,15 @@ Apply the principles. Look for, in rough order of typical leverage:
 5. **Vague or misleading names** — `data`, `info`, `result`, `manager`, names that don't predict behavior
 6. **Missing or wrong-altitude comments** — interface docs missing; comments restating code; cross-module decisions undocumented
 7. **Inconsistency with the codebase's own patterns** — the project's conventions broken in places
+8. **Missing simplicity** — code, layers, configs, dependencies, or tests that could disappear with no behavior change (dead code, dead configs, dead tests included)
+9. **Slow feedback loops and developer friction** — multi-minute test runs, manual deploy steps, fragile or undocumented setup, unclear errors
+10. **Untestable seams** — I/O, time, or randomness baked in so logic can only be tested end-to-end
 
 **Ignore:**
 - Stylistic differences from your preference (formatting, layout) unless internally inconsistent
 - Speculative concerns ("this won't scale") absent evidence of that need
 - Modern-trend gaps (no microservices, no DDD) absent a problem they would solve
-- Issues that belong to `engineering-quality-code-simplifier` (formatting, dead code, mechanical refactors)
+- Mechanical cleanup (formatting, import order, comment trimming): that belongs to `engineering-quality-code-simplifier`
 
 For each finding, classify:
 - **Severity** — Critical (architectural, affects many modules) / Moderate (localized but significant) / Minor (improvement opportunity)
@@ -98,20 +104,23 @@ Only if the user explicitly asks to implement findings. Then:
 
 ## Reference Files
 
+Load a reference only at the step shown and only when the trigger appears; never more than two at once.
+
 | Topic | Reference | Load When |
 |---|---|---|
-| Complexity root causes | `references/01-complexity-management.md` | Diagnosing change amplification, cognitive load, or unknown unknowns |
-| Module depth & interfaces | `references/02-deep-modules.md` | Evaluating shallow modules, pass-through layers, or interface design |
-| Error handling design | `references/03-error-handling.md` | Finding proliferating exceptions or special cases |
-| Naming & obviousness | `references/04-naming-obviousness.md` | Assessing naming quality or code readability |
-| Comment quality | `references/05-comments-documentation.md` | Evaluating documentation and interface comments |
-| General-purpose design | `references/06-general-purpose-design.md` | Reviewing module reusability or over-specialization |
-| Design process | `references/07-design-process.md` | Recommending design-it-twice or incremental redesign |
-| Consistency patterns | `references/08-consistency-conventions.md` | Finding inconsistent patterns across the codebase |
+| Codebase read checklist | `references/09-codebase-read-checklist.md` | Steps 1 and 3, reviewing a sizeable codebase and you need a structured pass (what to read, what to grep) |
+| Complexity root causes | `references/01-complexity-management.md` | Step 4, diagnosing change amplification, cognitive load, or unknown unknowns |
+| Module depth & interfaces | `references/02-deep-modules.md` | Step 4, evaluating shallow modules, pass-through layers, or interface design |
+| Error handling design | `references/03-error-handling.md` | Step 4, finding proliferating exceptions or special cases |
+| Naming & obviousness | `references/04-naming-obviousness.md` | Step 4, assessing naming quality or code readability |
+| Comment quality | `references/05-comments-documentation.md` | Step 4, evaluating documentation and interface comments |
+| General-purpose design | `references/06-general-purpose-design.md` | Step 4, reviewing module reusability or over-specialization |
+| Design process | `references/07-design-process.md` | Step 6, recommending design-it-twice or incremental redesign |
+| Consistency patterns | `references/08-consistency-conventions.md` | Step 4, finding inconsistent patterns across the codebase |
 
 ## Output Template
 
-Produce a single report with these sections, in this order. Skip a section only when truly empty.
+Produce a single report with these sections, in this order. "Design strengths" and "What NOT to change" are mandatory. Skip any other section only when truly empty.
 
 ````markdown
 # Design Review — <project / scope>
@@ -165,16 +174,16 @@ Produce a single report with these sections, in this order. Skip a section only 
 - Preserve all existing functionality when applying fixes
 
 ### MUST NOT
-- Restyle code (formatting, import order, dead code) — that belongs to `engineering-quality-code-simplifier`
+- Restyle code (formatting, import order, comment trimming): that belongs to `engineering-quality-code-simplifier`. Recommending deletion of dead layers, configs, or tests is in scope
 - Recommend rewrites when targeted changes suffice
 - Invent principles — only cite from the Core Principles table
 - Conflate stylistic preference with structural design defect
 - Critique speculatively ("won't scale to 100M users") without evidence the team needs that
 - Generate a 20-item list when 3 findings carry 80% of the leverage
 - Apply changes without explicit user approval
-- Skip the "Design strengths" or "What NOT to change" sections
+- Omit the "Design strengths" or "What NOT to change" sections: both are mandatory in every report
 - Treat the review as a vehicle to demonstrate knowledge — every line must serve the team
 
 ## Knowledge Reference
 
-Deep modules, information hiding, change amplification, cognitive load, unknown unknowns, pull complexity downward, strategic vs tactical programming, pass-through methods, temporal decomposition, defining errors out, masking exceptions, exception aggregation, somewhat general-purpose, design it twice, interface vs implementation, obvious code, naming precision, comments describing non-obvious, consistency conventions, layer abstraction.
+Deep modules, information hiding, change amplification, cognitive load, unknown unknowns, pull complexity downward, strategic vs tactical programming, pass-through methods, temporal decomposition, defining errors out, masking exceptions, exception aggregation, somewhat general-purpose, design it twice, interface vs implementation, obvious code, naming precision, comments describing non-obvious, consistency conventions, layer abstraction, subtraction over addition, feedback-loop latency, developer experience, testable seams, premature abstraction, YAGNI.

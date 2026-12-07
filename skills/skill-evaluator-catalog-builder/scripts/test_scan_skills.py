@@ -95,3 +95,16 @@ os.system("echo hi")
     assert indicators["credential_refs"] is True
     assert indicators["network_calls"] is True
     assert indicators["exec_patterns"] is True
+
+
+def test_token_estimates_use_characters_and_scope(tmp_path):
+    (tmp_path / "SKILL.md").write_text("a" * 400, encoding="utf-8")
+    (tmp_path / "references").mkdir()
+    (tmp_path / "references" / "r.md").write_text("b" * 400, encoding="utf-8")
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "scripts" / "s.py").write_text("c" * 400, encoding="utf-8")
+    (tmp_path / "assets").mkdir()
+    (tmp_path / "assets" / "x.html").write_text("d" * 4000, encoding="utf-8")
+
+    assert scan_skills.skill_md_tokens(tmp_path) == 100
+    assert scan_skills.estimate_tokens(tmp_path) == 300

@@ -1,0 +1,8 @@
+[
+  {"query": "Why do people abandon the cart at the shipping step? I think it's more than the price.", "should_trigger": true},
+  {"query": "We want to use anchoring on our pricing page. How should we present the tiers?", "should_trigger": true},
+  {"query": "Our trial-to-paid conversion is flat. Which cognitive biases could we use without being manipulative?", "should_trigger": true},
+  {"query": "Is a countdown timer on a sale page manipulative? What else creates urgency honestly?", "should_trigger": true},
+  {"query": "Design a nudge program to get employees to enrol in the retirement plan, with automatic and reflective interventions.", "should_trigger": false, "expected_skill": "content-behavioral-nudge-unit"},
+  {"query": "Users sign up but don't return after day 3. Design a habit loop with variable rewards.", "should_trigger": false, "expected_skill": "product-strategy-habit-loops"}
+]

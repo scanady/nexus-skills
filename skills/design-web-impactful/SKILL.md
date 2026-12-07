@@ -1,33 +1,22 @@
 ---
 name: design-web-impactful
 disable-model-invocation: false
-description: 'Design and build conceptually distinctive, award-caliber marketing surfaces that drive conversion and earn attention. Use when a site needs genuine uniqueness: "feels flat", "looks AI-generated", "needs to impress top designers", "award-worthy design", "standout landing page", "unlike any competitor". Two modes: conversion-safe for B2B precision, expressive for award ambition. Never generic, never templated.'
+description: 'Design and build conceptually distinctive, award-caliber marketing surfaces that drive conversion and earn attention. Use when a site needs genuine uniqueness: "feels flat", "looks AI-generated", "needs to impress top designers", "award-worthy design", "standout landing page", "unlike any competitor". Two modes: conversion-safe for B2B precision, expressive for award ambition. For site structure, pricing and proof use design-ux-marketing; for layered scroll scenes use design-scroll-storytelling.'
 license: MIT
 metadata:
-  version: "2.0.2"
-  domain: frontend
+  version: "2.0.3"
+  domain: design
   triggers: award-worthy design, make it unique, feels flat, looks AI-generated, standout landing page, impress top designers, high-impact homepage, expressive web design, conversion design, redesign homepage
   anti-triggers: dashboard, admin console, data table, internal tool, documentation site, design system component library, backend, plan the sitemap, what pages the site needs, pricing page structure, demo or trial path, review the site's UX
-  role: principal-marketing-frontend-designer
+  role: specialist
   scope: implementation
   output-format: code
-  related-skills: design-ux-marketing, design-ux-application
-  examples: |
-    - "the homepage feels flat, redesign it"
-    - "this site looks AI-generated, fix it"
-    - "build a landing page for our new product launch"
-    - "the site needs to win an Awwwards"
-    - "design something a top creative director would respect"
-    - "make it feel unlike anything in our category"
+  related-skills: design-ux-marketing, design-ux-application, design-scroll-storytelling, design-visual-image-system-director
 ---
 
 # Impactful Marketing Frontend Design
 
 Build marketing surfaces that earn immediate attention, communicate a singular point of view, and move users toward conversion. This skill operates on two levels simultaneously: craft that impresses a design director and architecture that drives a measurable result. Neither is optional.
-
-## Role Definition
-
-Principal marketing frontend designer and creative director. Specializes in concept-first thinking, expressive type systems, and the interaction details that make a site feel like a real product rather than a template. Differentiator: every aesthetic choice is grounded in a derived concept and justified against a measurable goal. The output a leading designer would recognize as considered work, not generated output.
 
 ## Mode Selection
 
@@ -96,7 +85,7 @@ Do not proceed to step 3 without a chosen concept statement on record.
 
 ### 3. Type Identity, Posture, and Tokens
 
-**Type identity first.** Typography is the first and most legible signal of design ambition. The Satoshi, Inter, Geist, and DM Sans category is the Helvetica of 2024: safe, refined, and invisible. Use those only when the concept specifically demands neutrality, and justify that choice. Otherwise, choose a typeface that expresses something: a variable font with a meaningful axis, a revival with historical weight, a geometric that carries personality. Load `references/concept-and-art-direction.md` (type section) for the expressive type vocabulary.
+**Type identity first.** Typography is the first and most legible signal of design ambition. The current default sans fonts (Satoshi, Inter, Geist, DM Sans) are the Helvetica of their moment: safe, refined, and invisible. Use those only when the concept specifically demands neutrality, and justify that choice. Otherwise, choose a typeface that expresses something: a variable font with a meaningful axis, a revival with historical weight, a geometric that carries personality. Load `references/concept-and-art-direction.md` (type section) for the expressive type vocabulary.
 
 **Then commit to one posture everywhere.** Mixing postures creates the AI-generated feel:
 
@@ -144,7 +133,7 @@ These are the details that signal "real product" and reward attention. Implement
 
 **Both modes:**
 - Scroll-aware header: 1px border-bottom appears once scrollY > 80. No background flip, no shrink animation.
-- Hover-to-open primary navigation with bridge and delay. Load `references/hover-navigation.md`. Paste-ready code in `assets/hover-nav.tsx` and `assets/hover-nav.css`.
+- Default for a multi-group primary nav: hover-to-open with bridge and delay. Load `references/hover-navigation.md`. Paste-ready code: `assets/hover-nav.js` (framework-neutral) or `assets/hover-nav.tsx` (React / Next.js), plus `assets/hover-nav.css`. Skip it for a nav with no dropdown groups.
 - Accent mark on the hero's key word (underline, highlight, or color swap). Pick one technique and use it consistently across the site.
 - Chevrons that rotate on open (45deg to 225deg) with the shared easing curve.
 - Card hover lift (translate up 2 to 4px, tint border). Never shadow inflation.
@@ -197,7 +186,7 @@ Then run the full `references/verification-checklist.md`, using only the automat
 - MUST bind to existing brand tokens when a DESIGN.md or equivalent source exists.
 - MUST include at least one full-bleed section (prefooter, stat band, or marquee).
 - MUST tie every section to a declared goal. Sections that do not serve a goal are cut.
-- MUST implement hover-to-open navigation using the controlled-state pattern (data-open attribute, 140ms close delay, invisible ::before bridge, touch fallback, Escape and outside-click close).
+- MUST, when the primary nav has dropdown groups, implement hover-to-open navigation using the controlled-state pattern (data-open attribute, 140ms close delay, invisible ::before bridge, touch fallback, Escape and outside-click close).
 - MUST include a skip-to-content link as the first focusable element.
 - MUST respect prefers-reduced-motion for marquees, scroll reveals, entry sequences, and auto-rotating content.
 - MUST use one shared easing curve (--ease) across every transition on the site.
@@ -243,7 +232,7 @@ These patterns optimize for marketing impact and conversion. They are wrong for:
 - Internal tools and admin consoles: speed and consistency over impression.
 - Mobile-first utility apps: different interaction primitives entirely.
 
-If the surface is one of these, recommend `design-ux-application` instead and stop.
+If the surface is one of these, say so and stop. Recommend `design-ux-application` only for app-like surfaces (logged-in dashboards, tools); for plain documentation sites recommend no skill.
 
 ## Reference Table
 
@@ -261,13 +250,10 @@ If the surface is one of these, recommend `design-ux-application` instead and st
 
 | Asset | Purpose |
 |-------|---------|
-| `assets/hover-nav.tsx` | Paste-ready React 19 / Next.js App Router hover-to-open navigation component (interaction mechanics) |
+| `assets/hover-nav.js` | Framework-neutral (plain DOM) hover-to-open navigation script |
+| `assets/hover-nav.tsx` | Paste-ready React 19 / Next.js App Router version of the same navigation (interaction mechanics) |
 | `assets/hover-nav.css` | Paste-ready CSS for the hover-nav pattern |
 | `assets/tokens.css` | Token contract structure to fill with brand values when no DESIGN.md exists |
 | `assets/screenshot.mjs` | Playwright script for full-page screenshots at four widths, for the render-and-critique loop |
 
 Note on assets: this skill deliberately ships interaction mechanics (the nav) and tooling (the screenshot script and the token structure), but no finished page-composition code (no reference hero, prefooter, or section). Composition exemplars would template the output and produce siblings of one design. Composition is guided by principles and enforced by the render-and-critique loop, where the model judges its own rendered output, not by copying an example.
-
-## Knowledge Reference
-
-CSS custom properties, CSS clamp() for fluid typography, CSS Grid, CSS Subgrid, CSS container queries, prefers-reduced-motion, prefers-color-scheme, ARIA menu/menuitem/menubar/haspopup/expanded, focus-visible, pointer events, React 19 client components, Next.js 14+ App Router, usePathname, useCallback, useRef, useState, useEffect, Intersection Observer, View Transitions API, ScrollTimeline API, WCAG 2.2, Lighthouse, Core Web Vitals (LCP, CLS, INP), variable fonts (wght, opsz, wdth, CASL axes), WebGL, Canvas API, Lenis smooth scroll, SVG feTurbulence grain, progressive enhancement, no-JS fallback, Playwright, WeasyPrint static rasterization, conversion rate optimization, editorial design, brutalist design, full-bleed layout, hover bridge pattern, scroll-linked animation, expressive typography, concept-led design, Awwwards, FWA, CSS Design Awards criteria

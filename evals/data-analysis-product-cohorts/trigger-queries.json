@@ -1,0 +1,8 @@
+[
+  {"query": "Here's an export of user events since January. Are the people who signed up in March sticking around better than the January crowd?", "should_trigger": true},
+  {"query": "Day-1 retention looks fine but by week 4 almost nobody is left. I have signup and activity dates per user; where are we losing them?", "should_trigger": true},
+  {"query": "We changed onboarding in February. Did it help? Compare how well users who joined before and after stuck with us.", "should_trigger": true},
+  {"query": "Of the people who start our checkout flow, where do they bail? I have visit, signup, activate and pay events with timestamps.", "should_trigger": true},
+  {"query": "Which accounts in our book are most likely to churn next quarter? Score their health.", "should_trigger": false, "expected_skill": "sales-cs-health-retention"},
+  {"query": "Is the 4-point retention difference between plan A and plan B statistically significant?", "should_trigger": false, "expected_skill": "data-analysis-statistical-methods"}
+]

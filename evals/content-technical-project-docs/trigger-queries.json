@@ -1,0 +1,8 @@
+[
+  {"query": "My repo's README is just a list of install commands. Make it so someone landing on it understands what this is and wants to try it.", "should_trigger": true},
+  {"query": "Can you write a getting-started guide for the 'import your first dataset' flow in our CLI?", "should_trigger": true},
+  {"query": "New contributors keep opening PRs that ignore our conventions. Write something that onboards them properly.", "should_trigger": true},
+  {"query": "Document how our service is put together, with its components, data flow and where to extend it, for developers joining the project.", "should_trigger": true},
+  {"query": "Draft an RFC proposing we move from REST to gRPC. I'd like to work through it section by section with you.", "should_trigger": false, "expected_skill": "content-technical-doc-coauthoring"},
+  {"query": "Tighten the wording of the Installation section in this README, but leave the structure alone.", "should_trigger": false, "expected_skill": "content-copy-clear-writing"}
+]

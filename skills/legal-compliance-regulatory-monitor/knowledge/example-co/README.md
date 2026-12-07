@@ -4,7 +4,7 @@
 **Operated by:** Example Life Insurance Company (direct marketing unit)  
 **Brand Partner:** Partner Org  
 **Website:** example-co.com  
-**Last Updated:** 2025
+**Illustrative sample, not legal authority.** This is a fictional program. Citations, statutes, and state rules below were not verified against primary sources and may be out of date. Use it for structure; confirm every legal point on the issuer's page before reuse.
 
 ---
 

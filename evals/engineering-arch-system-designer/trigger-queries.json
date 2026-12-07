@@ -1,0 +1,8 @@
+[
+  {"query": "Design a notification service that fans out to 5 million users. Walk me through components, data stores and what fails first.", "should_trigger": true},
+  {"query": "We're a team of six. Should we start with a monolith or go straight to microservices?", "should_trigger": true},
+  {"query": "What non-functional requirements should I pin down before we choose a stack for our new booking platform?", "should_trigger": true},
+  {"query": "Here's our architecture diagram. What will break first if traffic goes up tenfold?", "should_trigger": true},
+  {"query": "Write an ADR documenting why we chose Postgres over DynamoDB.", "should_trigger": false, "expected_skill": "engineering-arch-architecture-decision-records"},
+  {"query": "Design the schema, indexing and HA/DR for a multi-region Postgres database.", "should_trigger": false, "expected_skill": "data-eng-database-architect"}
+]

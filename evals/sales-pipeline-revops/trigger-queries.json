@@ -1,0 +1,8 @@
+[
+  {"query": "Marketing says our leads are great but sales says they're junk. How should we define when a lead gets handed over?", "should_trigger": true},
+  {"query": "New inbound leads sit uncontacted for hours. Design how we assign them to reps.", "should_trigger": true},
+  {"query": "Design discount approval rules so reps can't give away margin. Who signs off at what level?", "should_trigger": true},
+  {"query": "We use HubSpot. Build the workflow that alerts a manager if a rep doesn't follow up on a hot lead.", "should_trigger": true},
+  {"query": "Which of our customers are likely to churn this quarter?", "should_trigger": false, "expected_skill": "sales-cs-health-retention"},
+  {"query": "Which marketing channel should get credit for our signups?", "should_trigger": false, "expected_skill": "marketing-analytics-campaign-attribution"}
+]

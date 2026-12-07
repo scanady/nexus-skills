@@ -17,7 +17,7 @@ priorities:
 
 # Storage
 storage:
-  provider: "notion"         # notion | sheets | supabase | sqlite
+  provider: "notion"         # notion only
 
 # Feedback learning
 feedback:
@@ -27,7 +27,10 @@ feedback:
 # AI settings
 ai:
   enabled: true
-  model: "gemini-2.5-flash"
+  # Fallback chain, tried in order on quota errors (429). Verify current model IDs and free-tier limits first.
+  models:
+    - "gemini-2.5-flash-lite"
+    - "gemini-2.5-flash"
   min_score: 0               # filter out items below this score
   rate_limit_seconds: 7      # seconds between API calls
   batch_size: 5              # items per API call
@@ -52,14 +55,8 @@ notion-client==2.2.1   # if using Notion
 
 GEMINI_API_KEY=your_gemini_api_key_here
 
-# Notion (if provider=notion)
+# Notion
 NOTION_TOKEN=your_notion_integration_token_here
 NOTION_DATABASE_ID=your_notion_database_id_here
 
-# Google Sheets (if provider=sheets)
-# SHEET_ID=your_google_sheet_id_here
-
-# Supabase (if provider=supabase)
-# SUPABASE_URL=https://your-project.supabase.co
-# SUPABASE_KEY=your_supabase_anon_key_here
 ```

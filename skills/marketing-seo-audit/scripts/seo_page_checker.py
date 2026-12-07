@@ -16,6 +16,7 @@ import argparse
 import json
 import re
 import sys
+import urllib.error
 import urllib.request
 from html.parser import HTMLParser
 from urllib.parse import urlparse
@@ -255,9 +256,14 @@ def main() -> None:
     if args.file:
         html = open(args.file, encoding="utf-8", errors="replace").read()
     elif args.url:
+        if urlparse(args.url).scheme not in ("http", "https"):
+            sys.exit("[error] --url must start with http:// or https://")
         req = urllib.request.Request(args.url, headers={"User-Agent": "seo-page-checker/1.0"})
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            html = resp.read().decode("utf-8", errors="replace")
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                html = resp.read().decode("utf-8", errors="replace")
+        except (urllib.error.URLError, OSError) as e:
+            sys.exit(f"[error] could not fetch {args.url}: {e}")
         args.domain = args.domain or urlparse(args.url).netloc
     else:
         html = DEMO_HTML

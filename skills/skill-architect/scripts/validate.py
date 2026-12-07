@@ -26,7 +26,8 @@ from pathlib import Path
 # --- Constants ---
 
 ALLOWED_FRONTMATTER_KEYS = {
-    "name", "description", "license", "allowed-tools", "metadata", "compatibility"
+    "name", "description", "license", "allowed-tools", "metadata", "compatibility",
+    "disable-model-invocation",
 }
 
 RECOMMENDED_METADATA_KEYS = {

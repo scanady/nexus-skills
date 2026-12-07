@@ -4,9 +4,9 @@
  *
  * Rebuild skill-catalog.json by merging:
  *  - New scan results (skill-catalog-scan.json)
- *  - Old evaluations (skill-catalog.json)
- *  - Manually authored evaluations (skill-catalog-evaluations.json, optional)
- *  - Manually authored evaluations for new skills (evaluations/new-evaluations.json)
+ *  - Authored evaluations (scripts/catalog/evaluations.json, keyed by skill name)
+ *  - For a skill with no authored evaluation yet: its entry in the old
+ *    skill-catalog.json, else a "Not evaluated" placeholder
  *
  * Usage:
  *   node scripts/catalog/rebuild-catalog.js
@@ -19,8 +19,7 @@ const ROOT = path.join(__dirname, '..', '..');
 const SCAN_FILE = path.join(ROOT, 'skill-catalog-scan.json');
 const OLD_CATALOG = path.join(ROOT, 'skill-catalog.json');
 const OUT_FILE = path.join(ROOT, 'skill-catalog.json');
-const EVALUATIONS_FILE = path.join(ROOT, 'skill-catalog-evaluations.json');
-const NEW_EVALUATIONS_FILE = path.join(__dirname, 'new-evaluations.json');
+const EVALUATIONS_FILE = path.join(__dirname, 'evaluations.json');
 const PACKAGES_DIR = path.join(ROOT, 'plugin-packages');
 
 function readJson(file) {
@@ -31,13 +30,16 @@ function readJson(file) {
 // Complexity and pattern classification helpers
 // ---------------------------------------------------------------------------
 
-function classifyComplexity(estimatedTokens) {
-  if (estimatedTokens < 700) return 'compact';
-  if (estimatedTokens < 2000) return 'detailed';
+/** Complexity from the SKILL.md token estimate, on the rubric's thresholds. */
+function classifyComplexity(skillMdTokens) {
+  if (skillMdTokens < 1500) return 'compact';
+  if (skillMdTokens <= 3000) return 'detailed';
   return 'comprehensive';
 }
 
-function classifyPattern(hasScripts) {
+/** C: bundles subagents (agents/), B: bundles scripts, A: instructions only. */
+function classifyPattern(hasScripts, hasAgents) {
+  if (hasAgents) return 'C';
   return hasScripts ? 'B' : 'A';
 }
 
@@ -205,16 +207,8 @@ function main() {
   // Load plugin packages
   const plugins = loadPlugins();
 
-  // Load external evaluations file (highest priority)
-  const freshEvals = {};
-  if (fs.existsSync(EVALUATIONS_FILE)) {
-    for (const entry of readJson(EVALUATIONS_FILE)) {
-      freshEvals[entry.name] = entry.evaluation;
-    }
-  }
-
-  // Manually authored evaluations for skills the old catalog does not cover
-  const newEvaluations = fs.existsSync(NEW_EVALUATIONS_FILE) ? readJson(NEW_EVALUATIONS_FILE) : {};
+  // Authored evaluations (highest priority)
+  const authoredEvals = fs.existsSync(EVALUATIONS_FILE) ? readJson(EVALUATIONS_FILE) : {};
 
   // Index old evaluations by skill name
   const oldEvals = {};
@@ -234,25 +228,7 @@ function main() {
     let metadata = 'metadata' in fm ? fm.metadata : {};
     if (typeof metadata === 'string' || metadata === null || metadata === undefined) metadata = {};
 
-    // Structure block — prefer old catalog values for complexity/pattern
     const rawStructure = scanEntry.structure || {};
-    let complexity = rawStructure.complexity_class;
-    let pattern = rawStructure.skill_pattern;
-
-    if (name in oldEvals) {
-      const oldStruct = oldEvals[name].structure || {};
-      if (!complexity) {
-        complexity = oldStruct.complexity_class || classifyComplexity(rawStructure.estimated_tokens || 0);
-      }
-      if (!pattern) {
-        pattern = oldStruct.skill_pattern || classifyPattern(rawStructure.has_scripts || false);
-      }
-    } else {
-      // New skill — compute from scan data
-      complexity = classifyComplexity(rawStructure.estimated_tokens || 0);
-      pattern = classifyPattern(rawStructure.has_scripts || false);
-    }
-
     const structureBlock = {
       has_scripts: rawStructure.has_scripts || false,
       has_references: rawStructure.has_references || false,
@@ -261,20 +237,16 @@ function main() {
       has_license_file: rawStructure.has_license_file || false,
       file_count: rawStructure.file_count || 0,
       estimated_tokens: rawStructure.estimated_tokens || 0,
-      complexity_class: complexity,
-      skill_pattern: pattern
+      skill_md_tokens: rawStructure.skill_md_tokens || 0,
+      complexity_class: classifyComplexity(rawStructure.skill_md_tokens || 0),
+      skill_pattern: classifyPattern(rawStructure.has_scripts || false, rawStructure.has_agents || false)
     };
 
-    // Evaluation priority: freshEvals > newEvaluations > oldEvals > placeholder
+    // Evaluation priority: authored > old catalog > placeholder
     let evaluation;
-    if (name in freshEvals) {
-      evaluation = { ...freshEvals[name] };
+    if (name in authoredEvals) {
+      evaluation = { ...authoredEvals[name] };
       // Refresh mechanical fields from scan
-      evaluation.script_languages = scanEntry.script_languages || ['none'];
-      evaluation.license = scanEntry.license || 'unspecified';
-    } else if (name in newEvaluations) {
-      evaluation = { ...newEvaluations[name] };
-      // Override mechanically-extracted fields from scan
       evaluation.script_languages = scanEntry.script_languages || ['none'];
       evaluation.license = scanEntry.license || 'unspecified';
     } else if (name in oldEvals) {
@@ -366,6 +338,14 @@ function main() {
     if (v > 0) nonEmptyPatternDist[k] = v;
   }
 
+  // Measured routing-eval results, summed over the skills that have one
+  const routed = skillsOut.map(s => s.evaluation.routing).filter(Boolean);
+  const routing = {
+    skills: routed.length,
+    passed: routed.reduce((n, r) => n + r.passed, 0),
+    total: routed.reduce((n, r) => n + r.total, 0)
+  };
+
   const catalog = {
     catalog_version: '1.0.0',
     generated_at: oldCatalog.generated_at ?? null,
@@ -388,7 +368,8 @@ function main() {
       security_risk_distribution: secDist,
       complexity_distribution: complexityDist,
       pattern_distribution: nonEmptyPatternDist,
-      over_specification_flagged: overSpecFlagged
+      over_specification_flagged: overSpecFlagged,
+      routing
     },
     skills: skillsOut
   };
@@ -404,13 +385,14 @@ function main() {
   console.log(`Catalog written: ${OUT_FILE}`);
   console.log(`  Total skills : ${total}`);
   console.log(`  Evaluated    : ${evaluated}`);
-  console.log(`  Fresh evals  : ${Object.keys(freshEvals).length}`);
+  console.log(`  Authored     : ${Object.keys(authoredEvals).length}`);
   console.log(`  Parse errors : ${parseErrors}`);
   console.log(`  Avg usage    : ${avgUsage}`);
   console.log(`  Avg exec     : ${avgExec}`);
   console.log(`  Security     : ${formatDict(secDist)}`);
   console.log(`  Complexity   : ${formatDict(complexityDist)}`);
   console.log(`  Over-spec    : ${overSpecFlagged}`);
+  console.log(`  Routing      : ${routing.passed}/${routing.total} queries over ${routing.skills} skills`);
 }
 
 /** Missing frontmatter keys become null in the catalog, as Python's .get() did. */

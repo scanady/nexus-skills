@@ -353,34 +353,28 @@ def count_files(skill_dir: Path) -> int:
     return sum(1 for _ in _iter_files(skill_dir))
 
 
+def _char_count(path: Path) -> int:
+    try:
+        return len(path.read_text(encoding="utf-8", errors="ignore"))
+    except OSError:
+        return 0
+
+
+def skill_md_tokens(skill_dir: Path) -> int:
+    """SKILL.md characters / 4."""
+    return _char_count(skill_dir / "SKILL.md") // 4
+
+
 def estimate_tokens(skill_dir: Path) -> int:
-    """Estimate token count from total lines across all text files."""
-    total_lines = 0
-    text_exts = {
-        ".md",
-        ".txt",
-        ".py",
-        ".js",
-        ".ts",
-        ".sh",
-        ".bash",
-        ".yaml",
-        ".yml",
-        ".json",
-        ".rb",
-        ".lua",
-        ".r",
-        ".ps1",
-        ".pl",
-    }
-    for f in _iter_files(skill_dir):
-        if f.suffix.lower() in text_exts:
-            try:
-                with open(f, "r", encoding="utf-8", errors="ignore") as fh:
-                    total_lines += sum(1 for _ in fh)
-            except OSError:
-                pass
-    return int(total_lines * 1.3)
+    """Characters of SKILL.md + references/ + scripts/, divided by 4."""
+    total = _char_count(skill_dir / "SKILL.md")
+    for sub in ("references", "scripts"):
+        root = skill_dir / sub
+        if root.is_dir():
+            for f in root.rglob("*"):
+                if f.is_file() and not any(p in RUNTIME_DIRS for p in f.relative_to(skill_dir).parts):
+                    total += _char_count(f)
+    return total // 4
 
 
 def scan_skill(skill_md_path: Path, base_dir: Path) -> dict:
@@ -445,6 +439,7 @@ def scan_skill(skill_md_path: Path, base_dir: Path) -> dict:
             "has_license_file": has_license_file,
             "file_count": count_files(skill_dir),
             "estimated_tokens": estimate_tokens(skill_dir),
+            "skill_md_tokens": skill_md_tokens(skill_dir),
         },
         "script_languages": script_languages,
         "external_indicators": external_indicators,

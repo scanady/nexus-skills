@@ -1,6 +1,8 @@
 # Ultimate Guide to Rank #1 on Product Hunt
 
-*Based on Tibo's guide - Maker of the Year 2022 with multiple #1 Product of the Day wins*
+*Based on Tibo's guide (Maker of the Year 2022). Last reviewed December 2026 without access to live Product Hunt pages.*
+
+**Currency note:** The statistics, timing, and tool and platform lists below come from a 2022-era guide and are undated at source. Treat them as reported, not current. Before advising, tell the user to check Product Hunt's current launch guidelines and rules (producthunt.com) and to confirm each directory in the platform list still accepts submissions. Product Hunt prohibits vote manipulation; every tactic here must stay within its rules.
 
 ---
 
@@ -19,7 +21,7 @@ Product Hunt has an active and engaged community of tech enthusiasts, early adop
 
 ### 1.1 Hunter vs. Self-Launch Decision
 
-**Key Statistic:** 79% of featured products were self-hunted, and 60% of #1 products came from makers launching independently.
+**Reported statistic (2022 guide, undated):** 79% of featured products were self-hunted, and 60% of #1 products came from makers launching independently.
 
 **Self-launching benefits:**
 - Full control over timing
@@ -41,7 +43,7 @@ Product Hunt has an active and engaged community of tech enthusiasts, early adop
 Aim to build support from around 500 people to reach top-5 ranking.
 
 Define specific targets before launch:
-- Target upvote count (500+ for top 5)
+- Target engaged-supporter count (the 2022 guide cites 500+ for a top-5 finish; treat as a reported benchmark)
 - Target comment count (50+ shows engagement)
 - Target new user signups
 - Target email subscribers
@@ -57,12 +59,12 @@ Define specific targets before launch:
 | Inner Circle | Friends, family, co-founders | High |
 | Professional Network | Co-workers, ex-colleagues | High |
 | Social Media Followers | Twitter/X, LinkedIn connections | High |
-| Similar Product Upvoters | Use tools like upvote-bell.com | Medium |
+| People active in your niche | Makers and users who genuinely follow your category; invite them to look, never to vote | Medium |
 | Email Subscribers | Your newsletter list | High |
 | Community Members | Indie Hackers, Slack groups, Discord servers | Medium |
 | Coming Soon Page Followers | PH teaser page subscribers | High |
 
-**Important:** Ensure supporters have warmed Product Hunt accounts (accounts that have been active, not just created).
+**Important:** Invite only real people who care about the problem. Ask them to look at the product and comment if it is useful to them. Never recruit accounts created or farmed just for the launch.
 
 ---
 
@@ -182,7 +184,7 @@ Prepare these BEFORE launch day:
 
 ### 2.1 Strategic Timing
 
-**Launch at 12:01 AM PST** to maximize full 24-hour visibility.
+**Launch at 12:01 AM Pacific time** (reported daily reset in the 2022 guide; confirm the current reset time) to maximize full 24-hour visibility.
 
 **Day Selection:**
 
@@ -217,7 +219,7 @@ Prepare these BEFORE launch day:
 **Hours 5-12:**
 1. Continue responding to all comments
 2. Share milestone updates on social media
-3. Send reminder to supporters who haven't voted
+3. Follow up with people who showed interest but haven't looked yet (no vote requests)
 4. Keep the momentum going with updates
 
 **Hours 13-24:**
@@ -249,14 +251,13 @@ Prepare these BEFORE launch day:
 ### 2.4 Monitoring Your Launch
 
 Use analytics tools to track:
-- Real-time upvote counts
+- Ranking and engagement signals shown on your launch page
 - Ranking position
 - Competitor performance
 - Traffic sources
 - Comment velocity
 
 **Tools:**
-- Hunted Space (tracks real-time upvotes)
 - Your own analytics dashboard
 - Product Hunt's maker dashboard
 
@@ -264,7 +265,7 @@ Use analytics tools to track:
 
 ### 2.5 Critical Don'ts
 
-**NEVER do these - they can get you disqualified:**
+**NEVER do these - they can get you disqualified (check Product Hunt's current rules):**
 
 - Avoid artificial vote manipulation or spam
 - Never directly request upvotes publicly (say "check it out" not "upvote please")
@@ -318,25 +319,22 @@ Use analytics tools to track:
 
 ## HIDDEN GEMS & PRO TIPS
 
-### Tip 1: Warm Up Supporter Accounts
-Accounts that are new or inactive carry less weight. Ask supporters to:
-- Create PH account 2+ weeks before
-- Upvote and comment on other products
-- Complete their profile
+### Tip 1: Invite Genuine Supporters
+Real, established Product Hunt members who care about your problem give honest feedback. Invite them to look and comment if the product helps them. Do not create, buy, or coordinate accounts to push votes.
 
 ### Tip 2: The First Comment Strategy
-Your maker comment can get upvoted too. A highly upvoted first comment shows engagement and attracts more attention.
+A strong first maker comment (story, what's new, a question to the community) invites real discussion.
 
 ### Tip 3: Timing Your Outreach
-Don't ask everyone to upvote at once. Spread it throughout the day to maintain steady momentum rather than a spike that dies.
+Share your launch with your audience in waves across the day, so people who join a conversation at different times find a live discussion.
 
 ### Tip 4: The Reciprocity Play
 In weeks before launch, genuinely support other makers' launches. They'll often return the favor.
 
-### Tip 5: Create FOMO Content
-Share live updates creating fear of missing out:
-- "Just hit 200 upvotes in 2 hours!"
-- "Can't believe we're #2 right now!"
+### Tip 5: Share Live Updates
+Share honest live updates to keep attention on the discussion:
+- "We're live and the first questions are coming in. Come ask us anything."
+- Only report real milestones; never invent or inflate numbers.
 
 ### Tip 6: Leverage Time Zones
 Coordinate supporters across time zones to maintain 24-hour momentum.
@@ -414,7 +412,7 @@ Relied on superior user experience and word-of-mouth.
 
 ## BONUS: 20+ ALTERNATIVE LAUNCH PLATFORMS
 
-Launch on these platforms alongside or after Product Hunt:
+Launch on these platforms alongside or after Product Hunt. The list is from the 2022 guide and not re-verified; some sites may be defunct or have changed submission rules, so confirm each before recommending it.
 
 ### Tier 1: High Impact
 | Platform | URL | Best For |

@@ -404,7 +404,7 @@ Outputs:
 | Path | Source of truth | Committed? |
 |------|------|------|
 | `skill-catalog-scan.json` | `npm run scan` | no |
-| `skill-catalog.json` | `npm run catalog` (merges scan + `skill-catalog-evaluations.json` + `scripts/catalog/new-evaluations.json`) | yes |
+| `skill-catalog.json` | `npm run catalog` (merges the scan with the authored evaluations in `scripts/catalog/evaluations.json`) | yes |
 | `dist/plugins/<plugin>/` | `npm run build:plugins` (self-contained plugin bundles) | no |
 | `dist/skills/<skill>.zip` | `npm run build:skills` (one archive per source skill) | no |
 | `dist/plugins/manifest.json` | `npm run build:plugins` (machine-readable index of `plugin-packages/`) | no |

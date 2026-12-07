@@ -37,5 +37,5 @@ Security fixes are applied to the latest release.
 <!-- end:only -->
 <!-- only:regulated -->
 - Signed commits on protected branches
-- NYDFS Cybersecurity Regulation (23 NYCRR 500) requirements
+- REPLACE_WITH_REGULATION requirements
 <!-- end:only -->

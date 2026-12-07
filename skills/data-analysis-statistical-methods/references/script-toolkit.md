@@ -58,9 +58,9 @@ python3 scripts/sample_size.py mde proportion --baseline 0.05 --n 3000
 | Effect size | Negligible | Small | Medium | Large |
 |---|---|---|---|---|
 | Cohen's d, Cohen's h | < 0.2 | 0.2–0.5 | 0.5–0.8 | > 0.8 |
-| Cramér's V (1 df) | < 0.1 | 0.1–0.3 | 0.3–0.5 | > 0.5 |
+| Cramér's V (k = 1) | < 0.1 | 0.1–0.3 | 0.3–0.5 | > 0.5 |
 
-These bands are conventions from behavioral research. A "negligible" h on a checkout flow with ten million sessions can still be worth money. Judge size against the business, with the band as a first read.
+For Cramér's V the script divides each cut by √k, where k = min(rows, columns) − 1 (the number of categories − 1 for goodness of fit). These bands are conventions from behavioral research. A "negligible" h on a checkout flow with ten million sessions can still be worth money. Judge size against the business, with the band as a first read.
 
 ## Post-experiment decision frame
 

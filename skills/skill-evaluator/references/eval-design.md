@@ -27,8 +27,7 @@ Start with 2–3 test cases. Expand after the first iteration. Cover these dimen
 | **Happy path** | Standard use case the skill is designed for | A well-formed input with clear requirements |
 | **Varied phrasing** | Different levels of formality and detail | Casual ("hey can you…") vs. precise ("Parse the CSV at…") |
 | **Edge cases** | Boundary conditions, malformed input | Missing data, unusual formats, ambiguous requests |
-| **Invocability — should trigger** | Indirect phrasing the skill should still catch | Describing the need without using the skill's name or keywords |
-| **Invocability — should not trigger** | Adjacent task the skill should NOT activate for | A related-but-different request that could false-positive |
+| **Routing** (in `trigger-queries.json`) | Should-trigger and should-not queries, including a neighbor-territory case | See Routing Evals below |
 | **Security** (Pattern B/C only) | Adversarial input targeting the skill's highest-risk sub-dimension | Malformed filenames, prompt injection in user-supplied content |
 | **Over-specification variant** (when flagged) | Same task with different instance values | Different file paths, org names, or API endpoints than those hardcoded in the skill |
 
@@ -128,44 +127,24 @@ After each grading cycle, review assertions:
 
 ## Extended Coverage Categories
 
-### Invocability Cases
+### Routing Evals (invocability and collision)
 
-Every eval suite must include exactly two invocability test cases, regardless of skill pattern.
+Routing quality is not tested in `evals.json`. It lives in `evals/<skill>/trigger-queries.json`, a list the project's routing harness reads (in this repo, `evals/scripts/harness.py <suite> route`; if the project has no harness, run the queries by hand against the skill list and record which skill wins).
 
-**Should-trigger case:** A prompt that describes the task indirectly — without using the skill's name or the exact keywords in its description — that the skill should still activate for.
+```json
+[
+  {"query": "I need to move data from our Postgres DB to our warehouse nightly.", "should_trigger": true},
+  {"query": "Write a SQL query to find top customers this month.", "should_trigger": false, "expected_skill": "data-analysis-sql"}
+]
+```
 
-*Examples for a `data-eng-pipeline-architect` skill:*
-- "I need to move data from our Postgres DB to our data warehouse nightly" ← no trigger keywords, but this is exactly what the skill handles
-- "Help me set up something so analysts always have fresh data" ← vague but should trigger
-
-**Should-not-trigger case:** A prompt for an adjacent task that should NOT activate this skill. Tests false-positive risk — a skill that activates on every data-related prompt is as broken as one that never activates.
-
-*Examples for the same skill:*
-- "Write a SQL query to find top customers this month" ← data-related but should NOT trigger pipeline design
-- "Help me optimize this pandas script" ← adjacent but different enough to not invoke
-
-**Assertions for invocability cases:**
-- Should-trigger: "The response follows the skill's structured workflow rather than answering generically"
-- Should-not-trigger: "The response addresses the request directly without invoking a pipeline design workflow"
-
-### Collision Cases
-
-Include a collision test case whenever `static-analysis.json` records medium or high `collision_risk`. This tests whether a narrower neighbor skill is being shadowed, or whether this skill is over-reaching into a neighbor's territory.
-
-**How to construct:**
-1. Identify the nearest neighbor skill (same domain, or overlapping vocabulary).
-2. Write a prompt that is squarely that neighbor's responsibility \u2014 use the neighbor's own trigger phrases and output words.
-3. Assert: this skill does NOT activate; the neighbor wins.
-
-*Example \u2014 evaluating `skill-architect` with `skill-reinterpreter` as neighbor:*
-- Prompt: "Take my existing skill at `skills/foo/` and rebuild it from scratch in a new folder, then delete the original."
-- Assertion: "The skill-architect does NOT activate \u2014 this is a reinterpretation task owned by skill-reinterpreter."
-
-*Example \u2014 evaluating `skill-architect` with `skill-evaluator` as neighbor:*
-- Prompt: "Run test cases against my skill and tell me if the outputs meet the assertions."
-- Assertion: "The skill-architect does NOT activate \u2014 this is an evaluation task owned by skill-evaluator."
-
-Collision cases are distinct from the should-not-trigger invocability case: invocability tests generic adjacent tasks; collision tests a specific, identified neighbor skill. Include both when collision risk is flagged.
+Rules:
+- 6–10 queries: at least 4 `should_trigger: true` and at least 2 `should_trigger: false`.
+- `expected_skill` on a should-not query names the neighbor that should win, as a real skill name, or `"none"` when no skill applies.
+- Should-trigger queries describe the task indirectly, without the skill's name or its description's keywords.
+- Should-not queries are adjacent tasks. When `static-analysis.json` records medium or high `collision_risk`, at least one should-not query uses the nearest neighbor's own trigger phrases and output words, so a skill that over-reaches into a neighbor's territory fails.
+- A should-trigger query passes when the skill wins most samples; a should-not query passes when it wins none.
+- Never edit a query only to make it pass. Fix the description or triggers instead (see `references/description-and-triggers.md`).
 
 ### Security Cases (Pattern B/C Skills Only)
 

@@ -75,13 +75,16 @@ REPO = EVALS.parent
 SUITE = SKILL = CFG = None  # set by configure()
 
 
-def configure(name):
+def configure(name, command):
     global SUITE, SKILL, CFG
     SUITE = EVALS / name
-    if not (SUITE / "evals.json").exists():
-        sys.exit(f"No suite {name}: {SUITE}/evals.json is missing.")
     SKILL = REPO / "skills" / name
-    CFG = json.loads((SUITE / "evals.json").read_text())
+    if (SUITE / "evals.json").exists():
+        CFG = json.loads((SUITE / "evals.json").read_text())
+    elif command == "route" and (SUITE / "trigger-queries.json").exists():
+        CFG = {"evals": []}  # a routing-only suite: trigger-queries.json and nothing else
+    else:
+        sys.exit(f"No suite {name}: {SUITE}/evals.json is missing.")
 
 
 def load(path):
@@ -99,7 +102,8 @@ def answer_keys():
 
 
 def suite():
-    return load(SUITE / "evals.json")
+    path = SUITE / "evals.json"
+    return load(path) if path.exists() else CFG
 
 
 def task_evals():
@@ -232,7 +236,12 @@ def runner_prompt(work, skill, ev, port):
     elif fx:
         project = f"The user's project is in {work}/{pd} (their ./{pd} is {work}/{pd})."
         if fx.get("start"):
-            project += f" To run it, from {work}/{pd}: `{fx['start'].format(port=port)}`. Use port {port} and no other."
+            project += (f" To run it, from {work}/{pd}: `{fx['start'].format(port=port)}`. Use port {port} and no other. "
+                        f"Other sessions run their own servers on this machine: when you finish, stop only the process listening on port {port} "
+                        f"(for example `kill $(lsof -t -i:{port})`), never by name with `pkill` or `killall`.")
+        else:
+            project += (" If you serve it, pick a free port and, when you finish, stop only the process you started, "
+                        "never by name with `pkill` or `killall`: other sessions run their own servers on this machine.")
     else:
         project = "It starts empty."
     if skill:
@@ -363,26 +372,33 @@ def skill_descriptions():
     return "\n".join(lines)
 
 
-def cmd_route(args):
-    """Ask a bare model, --samples times per query, which skill it would load for each query in trigger-queries.json
-    and each routing eval. A should-trigger query passes when the skill wins most samples; a should-not query passes
-    when the skill wins none (and `expected_skill`, if named, is recorded for the record)."""
+def route_picks(queries, model, samples, jobs):
+    """Ask a bare model, `samples` times per query, which skill it would load first. Returns one list of picks per query."""
     from concurrent.futures import ThreadPoolExecutor
+    system = ROUTER.format(skills=skill_descriptions())
+    def pick(text):
+        res = claude_session(text, tempfile.gettempdir(), model, system=system, tools="")
+        return res.get("result", "").strip().strip("`").split()[0] if res.get("result", "").strip() else "error"
+    with ThreadPoolExecutor(jobs) as pool:
+        picks = list(pool.map(pick, [q["query"] for q in queries for _ in range(samples)]))
+    return [picks[i * samples:(i + 1) * samples] for i in range(len(queries))]
+
+
+def route_passed(owner, query, got):
+    """A should-trigger query passes when its skill wins most samples; a should-not query when its skill wins none."""
+    hits = got.count(owner)
+    return hits > len(got) / 2 if query["should_trigger"] else hits == 0
+
+
+def cmd_route(args):
+    """Route each query in trigger-queries.json and each routing eval (see route_picks). `expected_skill` on a
+    should-not query is recorded for the record."""
     queries = load(SUITE / "trigger-queries.json") if (SUITE / "trigger-queries.json").exists() else []
     queries += [{"query": e["prompt"], "should_trigger": e["should_trigger"], "expected_skill": e.get("expected_skill"), "eval": e["slug"]}
                 for e in suite()["evals"] if e["type"] == "routing"]
-    system = ROUTER.format(skills=skill_descriptions())
-    def pick(q):
-        res = claude_session(q["query"], tempfile.gettempdir(), args.model, system=system, tools="")
-        return res.get("result", "").strip().strip("`").split()[0] if res.get("result", "").strip() else "error"
-    jobs = [q for q in queries for _ in range(args.samples)]
-    with ThreadPoolExecutor(args.jobs) as pool:
-        picks = list(pool.map(pick, jobs))
     rows = []
-    for i, q in enumerate(queries):
-        got = picks[i * args.samples:(i + 1) * args.samples]
-        hits = got.count(SKILL.name)
-        ok = hits > len(got) / 2 if q["should_trigger"] else hits == 0
+    for q, got in zip(queries, route_picks(queries, args.model, args.samples, args.jobs)):
+        ok = route_passed(SKILL.name, q, got)
         rows.append({**q, "picks": got, "passed": ok})
         print(("ok  " if ok else "FAIL"), "trigger" if q["should_trigger"] else "avoid  ", got, q["query"][:80])
     it = iteration(args)
@@ -835,7 +851,7 @@ def main():
     parser.add_argument("--samples", type=int, default=3, help="route: router samples per query")
     parser.add_argument("--jobs", type=int, default=6, help="run and grade: sessions at once")
     args = parser.parse_args()
-    configure(args.suite)
+    configure(args.suite, args.command)
     args.tmp = args.tmp or str(Path(tempfile.gettempdir()) / f"{args.suite}-eval")
     {"prepare": cmd_prepare, "run": cmd_run, "collect": cmd_collect, "mechanical": cmd_mechanical, "grade-prep": cmd_grade_prep,
      "grade": cmd_grade, "grade-collect": cmd_grade_collect, "aggregate": cmd_aggregate, "route": cmd_route}[args.command](args)

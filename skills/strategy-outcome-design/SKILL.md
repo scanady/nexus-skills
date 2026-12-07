@@ -1,18 +1,18 @@
 ---
 name: strategy-outcome-design
 disable-model-invocation: false
-description: Use this skill when a user wants to clarify, pressure-test, or work backward from a goal, ambition, initiative, decision, or proposed solution before planning or execution. It defines the desired outcome, success evidence, current state, constraints, assumptions, alternatives, causal path, feasibility, risks, and next design artifact, then produces a reviewable Solution Brief. Trigger for vague goals, solution-first requests, "help me think this through," goal feasibility, success criteria, or outcome-oriented design. Do not use for straightforward execution of an already-defined plan or simple factual questions.
+description: 'Clarifies and pressure-tests a vague goal or solution-first request by working backward from the outcome, then produces a reviewable Solution Brief (outcome, success measures, assumptions, causal path, risks, next artifact). Use for "help me think this through", goal feasibility, or defining success criteria before planning. Not for ambiguous coding requests (product-spec-feature-forge) or executing an approved plan.'
 license: MIT
 metadata:
   author: iFoundry
-  version: "1.3.0"
+  version: "1.3.1"
   domain: strategy
   triggers: clarify a goal, pressure-test a goal, work backward from an outcome, define success criteria, is this goal feasible, help me think this through, separate the outcome from the solution, design backward from the outcome, outcome-oriented design
   anti-triggers: execute an approved plan, build from a finalized spec, create a project plan from final requirements, simple factual question, summarize an article, turn milestones into a gantt chart, proofread a goal statement
   role: expert
   scope: design
   output-format: document
-  related-skills: strategy-critical-reasoning, strategy-decision, strategy-planning-opportunity
+  related-skills: strategy-decision-unstuck, strategy-critical-reasoning, product-spec-feature-forge
 ---
 
 # Outcome Design
@@ -84,118 +84,16 @@ When the design is nearly sufficient, say what remains and why it matters. Examp
 
 ## Required design gates
 
-### 1. Outcome and value
+Assess all six gates every review, concentrating depth on weak or consequential ones. Load the checklist for a gate from [references/design-gates.md](references/design-gates.md) when you need its detail.
 
-Establish:
-
-- The desired future state
-- Primary beneficiary and affected parties
-- Why the outcome matters
-- Whether the goal is desirable enough to justify its costs and trade-offs
-- Scope, exclusions, and time horizon
-- What is controllable, influenceable, or outside the user's control
-- Anti-outcomes or conditions that must not occur
-
-For product, service, workflow, or human-interaction outcomes, test whether one outcome statement is hiding multiple layers. Distinguish the relevant layers instead of flattening them:
-
-- Impact outcome
-- User or beneficiary outcome
-- Experience outcome
-- Capability outcome
-- Operational outcome
-- Guardrail outcome
-
-Challenge solution language, vague improvement verbs, conflicting goals, hidden opportunity costs, and outcomes that depend mainly on uncontrollable events.
-
-### 2. Success and measurement integrity
-
-Establish:
-
-- Observable evidence of success
-- Baseline or an explicit plan to establish it
-- Target, threshold, range, or decision condition
-- Evaluation period and required persistence
-- Outcome measures, leading indicators, and proxies
-- Guardrails and countermetrics
-- Evidence source, measurement feasibility, and likely attribution limits
-- Experience quality signals when the outcome depends on how the interaction feels or unfolds
-- Operational quality scenarios for responsiveness, continuity, degradation, recovery, fidelity, reliability, safety, or trust when they shape success
-
-For important quality attributes, prefer scenario-shaped criteria:
-
-> Under [condition], when [event] occurs, the system or process should [behavior], measured by [threshold or evidence].
-
-For human-facing interactions, establish an experience contract:
-
-- What the experience should feel like
-- Behaviors that create that experience
-- Behaviors that would break it
-- Observable quality signals
-- Unacceptable experience failures
-- Recovery behavior when the ideal experience cannot be maintained
-
-Require mixed evidence when experience quality matters: quantitative performance measures, behavioral observation, user-reported experience, expert or human review, and real-world usage outcomes where feasible.
-
-Challenge completion metrics, unsupported proxies, measures that can be gamed, targets without baselines, and metrics that could improve while the actual outcome worsens. Explicitly ask whether the proposed solution could satisfy its functional specification while still failing the intended outcome.
-
-### 3. Reality and ownership
-
-Establish:
-
-- Current state and relevant evidence
-- Prior attempts and lessons
-- Constraints and resource envelope
-- Dependencies and external conditions
-- Decision owner, contributors, and affected stakeholders when relevant
-- Incentives, resistance, authority, and accountability
-
-Treat an unavailable baseline or missing evidence as a design input, not an automatic failure. The next step may be to establish reality before selecting a design.
-
-### 4. Causal design
-
-Work backward from the outcome:
-
-**Outcome -> evidence -> necessary conditions -> behavior or system changes -> candidate approaches -> selected design**
-
-Establish:
-
-- Necessary conditions for success
-- A plausible theory of change
-- Meaningfully different alternatives, including doing nothing, delaying, simplifying, or using a non-technical approach
-- The smallest sufficient design
-- Why the selected approach is expected to cause the outcome
-- Competing explanations and where causality is uncertain
-
-Alternatives must use meaningfully different mechanisms, not cosmetic variants of the same idea.
-
-### 5. Uncertainty, feasibility, and risk
-
-Establish:
-
-- Consequential assumptions and unknowns
-- Confidence based on evidence, not conviction
-- Impact if each important assumption is wrong
-- The uncertainty most likely to change the design or recommendation
-- Capacity, skills, money, time, authority, data, and technology feasibility
-- Regulatory, ethical, safety, privacy, and stakeholder risks when applicable
-- Reversibility and recovery options
-- Whether expected value is proportional to effort and risk
-- Architecture-shaping assumptions that should be retired before planning or implementation begins
-
-Use inversion, pre-mortems, sensitivity questions, and disconfirming evidence when useful.
-
-When an untested assumption about experience quality, latency, reliability, evaluation integrity, safety, trust, or user behavior would materially constrain the architecture or operating model, set the disposition to **Validate first** and recommend a validation artifact before downstream planning.
-
-### 6. Progress and downstream readiness
-
-Establish:
-
-- Conditions and milestones that represent meaningful progress
-- Leading evidence before the final outcome appears
-- Review, continue, adjust, pivot, and stop criteria
-- Smallest meaningful next step
-- Recommended next artifact, such as an experiment design, decision analysis, project plan, habit system, research plan, or implementation design
-- What the downstream artifact may assume and what it must still resolve
+| Gate | Settles |
+|------|---------|
+| 1. Outcome and value | Desired future state, beneficiary, why it matters, scope, controllability, anti-outcomes; layers hidden inside one outcome statement |
+| 2. Success and measurement integrity | Observable evidence, baseline, target, guardrails, proxies, experience and operational quality scenarios |
+| 3. Reality and ownership | Current state, prior attempts, constraints, dependencies, decision owner, incentives |
+| 4. Causal design | Necessary conditions, theory of change, meaningfully different alternatives, smallest sufficient design |
+| 5. Uncertainty, feasibility, and risk | Consequential assumptions, feasibility, ethical and regulatory risk, reversibility; set **Validate first** when an untested assumption would constrain architecture |
+| 6. Progress and downstream readiness | Milestones, continue/adjust/pivot/stop criteria, smallest next step, next artifact |
 
 Name the single recommended next artifact and what it must resolve, but do not produce it, and do not offer to produce it. Building a downstream artifact is a separate scope, entered only when the user initiates a clear, specific request to build it; a brief approval of a menu you proposed does not count. Even then, confirm the shift from outcome design to production before continuing, and produce one artifact at a time, not a chain.
 
@@ -333,8 +231,8 @@ After presenting the brief, stop. Do not automatically continue into execution, 
 ## Supporting resources
 
 - Read [references/methodology.md](references/methodology.md) when the framing, causal model, or design boundary is unclear.
+- Read [references/design-gates.md](references/design-gates.md) for per-gate checklists.
 - Read [references/patterns.md](references/patterns.md) for pattern-specific questions and common failure modes.
 - Read [references/quality-rubric.md](references/quality-rubric.md) before assessing readiness or finalizing a brief.
 - Use [assets/solution-brief.md](assets/solution-brief.md) for the final artifact.
 - Use [examples/example-conversation.md](examples/example-conversation.md) and [examples/example-solution-brief.md](examples/example-solution-brief.md) only when an example would resolve ambiguity about behavior or output.
-- Do not load evaluation files during normal use.

@@ -1,8 +1,17 @@
 ---
 name: engineering-api-mcp-builder
 disable-model-invocation: false
-description: Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when asked to build an MCP server, create MCP tools, integrate an API with MCP, set up a protocol server, or develop an MCP integration. Supports Python (FastMCP) and Node/TypeScript (MCP SDK).
-license: Apache 2.0
+description: Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when asked to build an MCP server, create MCP tools, integrate an API with MCP, set up a protocol server, or develop an MCP integration. Supports TypeScript (MCP SDK, recommended) or Python (FastMCP).
+license: Apache-2.0
+metadata:
+  version: "1.0.1"
+  domain: engineering
+  triggers: MCP server, build an MCP server, FastMCP, MCP tool, Model Context Protocol, MCP integration, wrap an API for an LLM, MCP SDK, stdio MCP server
+  anti-triggers: plain REST API design, n8n workflow, OpenAPI spec review
+  role: specialist
+  scope: implementation
+  output-format: code
+  related-skills: engineering-api-n8n-workflow-builder, engineering-arch-system-designer
 ---
 
 # MCP Server Development Guide
@@ -25,7 +34,7 @@ Creating a high-quality MCP server involves four main phases:
 
 **Navigate the MCP specification:**
 
-Start with the sitemap to find relevant pages: `https://modelcontextprotocol.io/sitemap.xml`
+The live pages are optional; the files in `references/` are the authoritative offline fallback. Start with the sitemap to find relevant pages: `https://modelcontextprotocol.io/sitemap.xml`
 
 Then fetch specific pages with `.md` suffix for markdown format (e.g., `https://modelcontextprotocol.io/specification/draft.md`).
 
@@ -58,7 +67,7 @@ Key pages to review:
 Review the service's API documentation to identify key endpoints, authentication requirements, and data models. Use web search to fetch documentation as needed.
 
 **Tool Selection:**
-Prioritize comprehensive API coverage. List endpoints to implement, starting with the most common operations.
+Cover the high-value task workflows first, then add breadth. List the endpoints to implement, starting with the most common operations, and favor a curated set of workflow-oriented tools over one tool per endpoint.
 
 ---
 
@@ -171,3 +180,5 @@ Create an XML file with this structure:
 | TypeScript SDK README | `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md` | Phase 1-2 |
 | Python SDK README | `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md` | Phase 1-2 |
 | MCP Spec Sitemap | `https://modelcontextprotocol.io/sitemap.xml` | Phase 1 |
+
+The three URLs above are optional live lookups; prefer the tagged release of each SDK README over `main` when the project pins a version. The `references/` files work without network access.

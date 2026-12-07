@@ -1,18 +1,18 @@
 # Patterns From Widely Used Projects
 
-These patterns come from reading the READMEs of 31 widely used open-source projects: command-line tools, libraries, frameworks, applications, and platforms. Use them to choose an approach and to see it done well.
+These patterns come from reading the READMEs of widely used open-source projects: command-line tools, libraries, frameworks, applications, and platforms. Use them to choose an approach and to see it done well. The observations below are qualitative and were not re-counted against a dated list, so treat them as tendencies, not statistics.
 
 READMEs change. Treat a named project as a place to look, not as a fixed example. Never copy another project's wording.
 
 ## What the Sample Shows
 
-| Observation | Count or range |
-|-------------|----------------|
-| Words outside code blocks | Median about 800. The middle half runs from about 340 to 1,800 |
+| Observation | Tendency |
+|-------------|----------|
+| Words outside code blocks | A few hundred to under two thousand. Most are short |
 | A description of the project above the first section heading | Nearly all |
-| A table of contents | 3 of 31 |
-| A section headed "Features" or "Highlights" | 9 of 31. Many more list highlights without a heading |
-| A section on why the project exists or how it compares | 6 of 31 |
+| A table of contents | Uncommon |
+| A section headed "Features" or "Highlights" | A minority. Many more list highlights without a heading |
+| A section on why the project exists or how it compares | A minority |
 | A statement of when not to use the project | Rare. Memorable where it appears |
 | Images besides badges and logos | Usually 1 to 3. Far more only where the output is visual |
 

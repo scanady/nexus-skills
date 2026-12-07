@@ -79,6 +79,7 @@ Usage scoring method note: `evaluation.usage_value.method_version` must be `weig
     "has_license_file": false,
     "file_count": 8,
     "estimated_tokens": 3200,
+    "skill_md_tokens": 1400,
     "complexity_class": "comprehensive",
     "skill_pattern": "B"
   },
@@ -121,6 +122,12 @@ Usage scoring method note: `evaluation.usage_value.method_version` must be `weig
     "invocability": {
       "score": 4,
       "rationale": "One sentence explaining the score"
+    },
+    "routing": {
+      "model": "model id used for the routing eval",
+      "samples": 3,
+      "passed": 5,
+      "total": 6
     },
     "over_specification_risk": {
       "flagged": false,
@@ -189,5 +196,8 @@ Usage scoring method note: `evaluation.usage_value.method_version` must be `weig
 | `external_requirements` | array of strings | Specific dependencies, or `["none"]` |
 | `script_languages` | array of strings | Detected languages, or `["none"]` |
 | `license` | string | SPDX identifier, `"custom"`, or `"unspecified"` |
-| `structure.complexity_class` | string | `"compact"`, `"detailed"`, or `"comprehensive"` |
+| `structure.estimated_tokens` | integer | Characters of SKILL.md + `references/` + `scripts/`, divided by 4 |
+| `structure.skill_md_tokens` | integer | Characters of SKILL.md divided by 4 |
+| `structure.complexity_class` | string | From `skill_md_tokens`: `"compact"` (< 1,500), `"detailed"` (1,500–3,000), or `"comprehensive"` (> 3,000) |
+| `evaluation.routing` | object (optional) | Measured routing-eval result: `{model, samples, passed, total}` |
 | `structure.skill_pattern` | string | `"A"`, `"B"`, or `"C"` |

@@ -201,7 +201,7 @@ Weight: **50% fit / 50% engagement** — balanced
 
 | Metric | Target | Escalation |
 |--------|--------|------------|
-| First contact attempt | Within 4 business hours | Alert to sales manager at breach |
+| First contact attempt | Within 4 business hours (hot inbound: 5-minute target, see `routing-rules.md`) | Manager alert at 8 business hours; reassign at 24 |
 | Qualification decision | Within 48 hours | Auto-escalate at limit |
 | Meeting scheduled (if qualified) | Within 5 business days | Weekly pipeline review flag |
 

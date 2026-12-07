@@ -2,7 +2,7 @@
 
 Search query templates and strategy for each source. Replace `[lookback_date]` with the date matching your cadence (7, 30, or 90 days ago) in YYYY-MM-DD format.
 
-**Tool Resolution Order**: For each platform, use MCP tool (if connected) → bundled script (if available) → web search fallback. See the Tool Discovery section in SKILL.md.
+**Tool Resolution Order**: For each platform, use a connected tool (MCP) if there is one, otherwise web search. This skill ships no scripts. See `brief-engine.md`, section 1.
 
 ---
 
@@ -72,7 +72,6 @@ site:ambest.com "life insurance" ("rating" OR "upgraded" OR "downgraded" OR "aff
 ## Reddit
 
 > **MCP tools**: `reddit`, any tool with "reddit" + "search"  
-> **Script**: `scripts/search_reddit.py "term life insurance" --days 30 --subreddits LifeInsurance,personalfinance,financialindependence`  
 > **Web fallback**: `site:reddit.com` queries
 
 ### Why Reddit Matters for DTC Insurance Research
@@ -126,7 +125,7 @@ site:reddit.com r/LifeInsurance (new OR launched OR "just got" OR "anyone tried"
 ## Regulatory Sources
 
 > **Primary method**: Web fetch of official regulatory sites  
-> **No MCP tool or script needed** — these are authoritative, public sources
+> **No MCP tool needed** — these are authoritative, public sources
 
 ### Why Regulatory Sources Matter
 Proposed rules today become compliance requirements in 18–36 months. State insurance departments, NAIC committees, and federal agencies telegraph changes well in advance. Surfacing these items early gives distribution and product teams time to respond.
@@ -178,7 +177,6 @@ site:congress.gov "life insurance" after:[lookback_date]
 ## X / Twitter
 
 > **MCP tools**: `twitter`, `x-search`, `socialdata`, any tool with "tweet" + "search"  
-> **Script**: none (API requires paid access)  
 > **Web fallback**: `site:x.com` or `site:twitter.com` queries
 
 ### Why X Matters
@@ -242,7 +240,6 @@ site:linkedin.com "life insurance" ("head of digital" OR "chief distribution" OR
 ## Hacker News
 
 > **MCP tools**: `hackernews`, `hn`, any tool with "hn" + "search"  
-> **Script**: `scripts/search_hackernews.py "life insurance" --days 30 --limit 15`  
 > **Web fallback**: `site:news.ycombinator.com` queries
 
 ### Why HN Matters

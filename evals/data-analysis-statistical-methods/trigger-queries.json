@@ -1,0 +1,8 @@
+[
+  {"query": "Variant B converted 310 of 5,000 visitors and control converted 250 of 5,000. Did B actually win?", "should_trigger": true},
+  {"query": "We want to test a new pricing page. Baseline conversion is 4% and we get 3,000 visitors a day. How long do we need to run it to catch a 10% lift?", "should_trigger": true},
+  {"query": "Average order value is $84 but the median is $41. Which should I report and why are they so different?", "should_trigger": true},
+  {"query": "Sign-ups last Tuesday were 30% down and the dashboard is all red. Is that a real drop or just what Tuesdays look like?", "should_trigger": true},
+  {"query": "Fit an ARIMA model to our monthly sales and give me forecast intervals and residual diagnostics.", "should_trigger": false, "expected_skill": "data-analysis-statistical-modeling"},
+  {"query": "Which chart should I use to show the distribution of order values by region?", "should_trigger": false, "expected_skill": "data-visual-chart-designer"}
+]

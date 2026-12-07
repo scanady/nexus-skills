@@ -1,7 +1,7 @@
 # Example Life Insurance Program — Compliance Risk Watchlist
 
 **Program:** Example Life Insurance Program (Example Life/Partner Org)  
-**Last Updated:** 2025  
+**Illustrative sample, not legal authority.** This is a fictional program. Citations, statutes, and state rules below were not verified against primary sources and may be out of date. Use it for structure; confirm every legal point on the issuer's page before reuse.  
 **Purpose:** Identifies the top compliance risks specific to this program's marketing materials and distribution channels. Use this watchlist in every creative review and prior to campaign launch.
 
 ---
