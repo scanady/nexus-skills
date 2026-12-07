@@ -115,7 +115,7 @@ Buyers ask an assistant before they visit: what the product is, who it is for, w
 - **Answer each buying question in plain sentences on a page that can be indexed (P8).** List the questions sales and support hear most (principle 5). For each, find its page, and check the answer is a sentence a person could quote: "The Team plan costs $[amount] per user per month, billed yearly."
 - **Say it once, on the right page.** The price on the pricing page, the data location on the trust page. Other pages link to it (M7). An assistant that finds two answers picks one.
 - **Say who it is for and who it is not for.** An assistant asked "is it right for a team of three?" answers better when the page says.
-- **Write comparisons as facts, dated and sourced** (H3). A comparison page is quoted more than most pages. A false one is quoted too.
+- **Write comparisons as facts, dated and substantiated** (H3). A comparison page is quoted more than most pages. A false one is quoted too.
 - **Plain headings that read as the question or the topic.** "What does it cost?" and "How data is stored" are easy to match and to quote.
 - **Dates on content that ages** (I2). An answer from an old page is wrong in a confident voice.
 - **Do not hide answers behind a form, a widget, or a gated asset** (F8). What cannot be fetched cannot be quoted.

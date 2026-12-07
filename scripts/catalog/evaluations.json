@@ -4756,6 +4756,65 @@
       "total": 6
     }
   },
+  "marketing-product-comparison-page": {
+    "name": "marketing-product-comparison-page",
+    "usage_value": {
+      "score": 4,
+      "rationale": "Common, high-intent page type (\"X vs Y\", \"Y alternative\") with a defined output: a hero with a why-choose headline and calls to action, 4-6 numbered differentiators aimed at each rival's gap, a winning-only price table and details table, and a one-line dated disclaimer. The capability gap is real: unprompted, models drift toward neutral feature grids, competitor-strength sections and source lists that sell the rival; the skill names those as anti-patterns with before/after examples and pairs them with substantiation rules (\"not described\" vs \"none\", product claims audited against what ships).",
+      "sub_scores": {
+        "problem_clarity": 5,
+        "audience_breadth": 4,
+        "capability_gap": 3,
+        "actionability": 5,
+        "reusability": 4
+      },
+      "weighted_score": 4.2,
+      "domain_calibration_bonus": 0,
+      "method_version": "weighted-v2"
+    },
+    "security_risk": {
+      "rating": "low",
+      "rationale": "Instructions, three references and a TypeScript data template; no scripts or credentials. Reads competitors' public pages, which are untrusted but only quoted. Persuasive by design, bounded by a truthfulness and substantiation rule and a ban on invented proof.",
+      "findings": [
+        "Competitor pages fetched during research are untrusted input"
+      ],
+      "sub_scores": {
+        "data_privacy": 5,
+        "prompt_injection": 4,
+        "illegal_content": 4,
+        "bias": 4,
+        "system_integrity": 5,
+        "untrusted_communication": 4
+      }
+    },
+    "executability": {
+      "score": 4,
+      "completeness": 4,
+      "determinism": 4,
+      "consistency": 4,
+      "usability": 4,
+      "rationale": "Six steps from intake to buyer-view review, a section blueprint with copy patterns and wedge choices by competitor type, research and legal-care rules, an anti-pattern checklist and a data-file template for code-built sites. Completeness 4: the proof section depends on what the user supplies, and rendering checks need a browser."
+    },
+    "invocability": {
+      "score": 4,
+      "rationale": "Distinctive surface forms (\"vs page\", \"comparison page\", \"alternative to\") that no neighbor owns. Anti-triggers separate it from design-ux-marketing (site plan), marketing-seo-cro (conversion audit), marketing-content-brand-copywriter (ads) and keyword research. Residual overlap: design-ux-marketing's proof-and-honesty reference also covers comparison pages, with a neutral stance."
+    },
+    "over_specification_risk": {
+      "flagged": false,
+      "rationale": "Section order and 4-6 reasons are firm by intent; copy patterns are examples, jobs-to-be-done groups are the user's own, and the data template is a starting shape for code-built sites only."
+    },
+    "core_capabilities": "Writes product-vs-competitor comparison pages that sell: research both products, pick a wedge and 4-6 differentiators per rival, and build a hero, reasons, price and supporting table with every competitor claim substantiated. Targets founders and product marketers. Primary output: page copy or a code-built page with a typed comparison data file.",
+    "external_requirements_indicator": "self-contained",
+    "external_requirements": [
+      "none"
+    ],
+    "routing": {
+      "model": "sonnet",
+      "samples": 3,
+      "passed": 8,
+      "total": 8
+    }
+  },
   "marketing-content-brand-copywriter": {
     "name": "marketing-content-brand-copywriter",
     "usage_value": {

@@ -33,7 +33,7 @@ Each claim has a proof, near it (C7). A claim with its proof reads as a fact. Wi
 | "It saves [measure]" | A number with what, whom, and when (section 3), or a story that shows it | In the same section |
 | "Teams like yours use it" | A named customer of that kind, with their words (section 2) | Beside the claim, or the next section |
 | "It is secure" | Audits, certifications, data location, a report channel (section 7) | A trust page, linked from the claim |
-| "It is better than [competitor]" | A dated, sourced comparison (section 5) | The comparison page, linked from the claim |
+| "It is better than [competitor]" | An accurate, dated comparison, every competitor claim substantiated (section 5) | The comparison page, linked from the claim |
 | "People rate it highly" | A third-party rating, linked, with its date (section 6) | Near the decision |
 | "It works with [tool]" | The integration page, with what it connects | Linked from the claim |
 | "You can trust the company" | Who runs it, where, and how to reach them (section 8) | Footer and about page |
@@ -118,23 +118,22 @@ A story is written with the customer's approval of the page, and the owner keeps
 
 A buyer in a crowded category searches "[product] vs [competitor]" and "[competitor] alternatives". If the site does not answer, a competitor, a review site, or an assistant does.
 
-A comparison with a named competitor is accurate, dated, and states its sources (H3).
+A comparison page is a sales page. It answers "why choose us over the one I know?" through a few differentiators aimed at that competitor's gap. It may leave things out; it may not get things wrong (H3). Writing the page itself: `marketing-product-comparison-page`, when available.
 
 What that takes:
 
-- **Accurate.** Each statement about the other product is true today. Check it by using the other product, or by reading its public pricing and docs. If you cannot confirm a row, leave it out.
-- **Dated.** "Last checked: [month] [year]". A page nobody has checked for two years should say so or come down.
-- **Sourced.** Each fact about the competitor links to where it was found, or says how it was tested.
-- **Fair.** Say where the other product is the better choice. A page that finds the competitor worse at everything convinces nobody, and invites a correction request. Say who each product suits.
-- **On the buyer's criteria.** Rows are the things buyers choose on: price, limits, integrations, support, setup time. Not the five features the company happens to lead on.
+- **Accurate.** Each statement about the other product is true today, from its own public pages or from using it. Where their pages are silent, say "not described", not "none". If you cannot confirm a statement, leave it out.
+- **Substantiated.** The source and date of every competitor fact are kept with the page, for review and for any correction request. The page itself shows one dated line ("Based on publicly available information as of [month] [year]"), not a list of links to the competitor.
+- **Owned.** Someone re-checks each fact on a schedule and removes what can no longer be confirmed (M7).
+- **Selling, not scoring.** Lead with the reasons to switch, aimed at the buyer's jobs. Leave out sections on where the competitor is stronger, "choose them if" lists, win/loss tallies, and rows where the competitor wins.
+- **True to who the product serves.** Never imply the product is not for a segment it serves; a rival's narrower audience becomes a growth or fit reason.
 - **Open.** The page is public, indexable, and has no form in front of it (F8).
-- **Owned.** Someone reviews it on a schedule (M7).
 
-An alternatives page lists several products, with one honest paragraph on each and who it fits. The company's own appears among them with the same treatment.
+An alternatives page leads with the company's own product and why it wins, then names the alternatives the buyer is weighing, each described accurately.
 
-Do not use a competitor's logo or trademark in a way that implies endorsement. Do not claim superiority without a source (J6).
+Do not use a competitor's logo or trademark in a way that implies endorsement. Do not claim superiority without substantiation (J6).
 
-A visitor leaves a comparison with a next step: try the product, read the migration guide, or talk to someone (C3).
+A visitor leaves a comparison with a next step, offered in the hero and again at the end: try the product, see it working, or talk to someone (C3).
 
 ## 6. Third-party ratings
 

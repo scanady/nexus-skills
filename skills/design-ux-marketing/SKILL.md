@@ -1,18 +1,18 @@
 ---
 name: design-ux-marketing
-description: 'Design, review, and improve public marketing and sales websites so no visitor is left wondering whether the product is for them, what it will take, or what to do next. Page map and navigation, product and solution pages, pricing, demo and contact-sales, sign-up and trial, customer proof, education and docs hubs, comparison pages, forms, honesty and consent, speed, and search and AI readiness, against verifiable checks. Produces a site spec, a scored review, or the pages in code. Use for "plan our marketing site", "review our website", "design the pricing page", "why do visitors not book demos", or "restructure our product pages". Not for building a product tour page from screenshots (design-product-overview-builder).'
+description: 'Design, review, and improve public marketing and sales websites so no visitor is left wondering whether the product is for them, what it will take, or what to do next. Page map and navigation, product and solution pages, pricing, demo and contact-sales, sign-up and trial, customer proof, education and docs hubs, forms, honesty and consent, speed, and search and AI readiness, against verifiable checks. Produces a site spec, a scored review, or the pages in code. Use for "plan our marketing site", "review our website", "design the pricing page", "why do visitors not book demos", or "restructure our product pages". Not for building a product tour page from screenshots (design-product-overview-builder) or writing competitor comparison pages (marketing-product-comparison-page).'
 license: MIT
 metadata:
   author: nexus-agents
-  version: "1.3.0"
+  version: "1.4.0"
   domain: design
-  triggers: plan our marketing site, review our website, design the pricing page, visitors do not book demos, nobody finds the pricing, restructure our product pages, plan the website sitemap, add a contact sales page, design a resources hub, should we show prices, demo or free trial, add customer stories, build a comparison page, check our site for search and AI assistants, our website does not explain what we do
-  anti-triggers: logged-in app, dashboard, admin console, brand identity, logo, pick a visual style, award-worthy look, audit one landing page for conversion, keyword research, write ad copy, email sequence
+  triggers: plan our marketing site, review our website, design the pricing page, visitors do not book demos, nobody finds the pricing, restructure our product pages, plan the website sitemap, add a contact sales page, design a resources hub, should we show prices, demo or free trial, add customer stories, check our site for search and AI assistants, our website does not explain what we do
+  anti-triggers: logged-in app, dashboard, admin console, brand identity, logo, pick a visual style, award-worthy look, audit one landing page for conversion, keyword research, write ad copy, email sequence, write a comparison page, build a vs page
   role: specialist
   scope: design
   output-format: specification
   priority: specific
-  related-skills: design-web-impactful, design-ux-application, marketing-seo-cro, marketing-content-brand-copywriter, strategy-planning-pricing, design-product-overview-builder, marketing-seo-audit, marketing-seo-structured-data, marketing-seo-answer-engine, marketing-analytics-tracking-plan, devops-deploy-site-readiness
+  related-skills: design-web-impactful, design-ux-application, marketing-seo-cro, marketing-content-brand-copywriter, marketing-product-comparison-page, strategy-planning-pricing, design-product-overview-builder, marketing-seo-audit, marketing-seo-structured-data, marketing-seo-answer-engine, marketing-analytics-tracking-plan, devops-deploy-site-readiness
 ---
 
 # Marketing Site UX
@@ -234,6 +234,7 @@ Suggestions only. This skill works without them.
 - For the logged-in product behind the site, consider `design-ux-application`.
 - To audit one landing page for conversion and plan tests on it, consider `marketing-seo-cro`.
 - To write or rewrite the copy itself, consider `marketing-content-brand-copywriter`.
+- To write a "[product] vs [competitor]" or alternatives page, consider `marketing-product-comparison-page`. This skill decides where comparison pages sit and how they link; that skill owns what they say.
 - To decide the prices and packaging themselves, consider `strategy-planning-pricing`.
 - To build a product tour page from real screenshots, consider `design-product-overview-builder`.
 - For rankings, keywords, and structured data in depth, consider `marketing-seo-audit` and `marketing-seo-structured-data`. For answers from AI assistants, consider `marketing-seo-answer-engine`. For the events that measure each path, consider `marketing-analytics-tracking-plan`. For launch plumbing (DNS, redirects, headers, email authentication), consider `devops-deploy-site-readiness`.

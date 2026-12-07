@@ -123,7 +123,7 @@ A check applies only where its subject exists. A site with no prices skips most 
 |---|---|---|---|
 | H1 | Every testimonial names a real person, role, and company, used with permission. Every customer logo is a current customer who agreed to it. | Must | Look, ask the owner |
 | H2 | Every number in a claim says what was measured, for whom, and when, or links to where it is shown | Must | Look |
-| H3 | A comparison with a named competitor is accurate, dated, and states its sources | Must | Look |
+| H3 | A comparison with a named competitor is accurate and dated, and the source of every competitor claim is kept with the page | Must | Look |
 | H4 | A customer story opens with the customer and the outcome, then the situation, then how, and ends with a next step | Default | Look |
 | H5 | Proof matches the page's audience: the enterprise page shows enterprise customers, the security page shows audits | Default | Look |
 | H6 | A site selling to businesses has a trust or security page with certifications, data location, subprocessors, and how to report a problem | Default, where buyers are businesses | Look |

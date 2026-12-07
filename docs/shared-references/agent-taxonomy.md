@@ -14,7 +14,7 @@ Use this bundled taxonomy when no project-specific taxonomy is supplied. If the 
 
 | Domain | Domain Prefix | Category Prefixes |
 |---|---|---|
-| Marketing | `marketing` | `marketing-content`, `marketing-brand`, `marketing-campaign`, `marketing-seo`, `marketing-intel`, `marketing-analytics` |
+| Marketing | `marketing` | `marketing-content`, `marketing-brand`, `marketing-product`, `marketing-campaign`, `marketing-seo`, `marketing-intel`, `marketing-analytics` |
 | Sales | `sales` | `sales-outreach`, `sales-pipeline`, `sales-call`, `sales-intel`, `sales-cs` |
 | Content & Writing | `content` | `content-copy`, `content-technical`, `content-story`, `content-visual`, `content-behavioral`, `content-style` |
 | Design | `design` | `design-research`, `design-visual`, `design-delivery`, `design-copy`, `design-app`, `design-web`, `design-ux` |

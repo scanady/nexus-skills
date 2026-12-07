@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-07T13:00:48Z",
+  "generated_at": "2026-12-07T21:42:36Z",
   "sources": [
     {
       "id": "source-1",
@@ -11,32 +11,32 @@
     }
   ],
   "summary": {
-    "total_skills": 135,
-    "evaluated": 135,
+    "total_skills": 136,
+    "evaluated": 136,
     "parse_errors": 0,
     "avg_usage_value": 3.58,
     "avg_executability": 4.07,
     "avg_invocability": 3.86,
     "security_risk_distribution": {
-      "low": 65,
+      "low": 66,
       "medium": 64,
       "high": 6
     },
     "complexity_distribution": {
       "compact": 23,
-      "detailed": 69,
+      "detailed": 70,
       "comprehensive": 43
     },
     "pattern_distribution": {
-      "A": 95,
+      "A": 96,
       "B": 37,
       "C": 3
     },
     "over_specification_flagged": 18,
     "routing": {
-      "skills": 105,
-      "passed": 723,
-      "total": 724
+      "skills": 106,
+      "passed": 731,
+      "total": 732
     }
   },
   "skills": [
@@ -371,7 +371,7 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 4,
-        "estimated_tokens": 15411,
+        "estimated_tokens": 15416,
         "skill_md_tokens": 5357,
         "complexity_class": "comprehensive",
         "skill_pattern": "A"
@@ -466,7 +466,7 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 5,
-        "estimated_tokens": 10778,
+        "estimated_tokens": 10783,
         "skill_md_tokens": 4266,
         "complexity_class": "comprehensive",
         "skill_pattern": "A"
@@ -3976,17 +3976,17 @@
       "frontmatter": {
         "name": "design-ux-marketing",
         "disable_model_invocation": false,
-        "description": "Design, review, and improve public marketing and sales websites so no visitor is left wondering whether the product is for them, what it will take, or what to do next. Page map and navigation, product and solution pages, pricing, demo and contact-sales, sign-up and trial, customer proof, education and docs hubs, comparison pages, forms, honesty and consent, speed, and search and AI readiness, against verifiable checks. Produces a site spec, a scored review, or the pages in code. Use for \"plan our marketing site\", \"review our website\", \"design the pricing page\", \"why do visitors not book demos\", or \"restructure our product pages\". Not for building a product tour page from screenshots (design-product-overview-builder).",
+        "description": "Design, review, and improve public marketing and sales websites so no visitor is left wondering whether the product is for them, what it will take, or what to do next. Page map and navigation, product and solution pages, pricing, demo and contact-sales, sign-up and trial, customer proof, education and docs hubs, forms, honesty and consent, speed, and search and AI readiness, against verifiable checks. Produces a site spec, a scored review, or the pages in code. Use for \"plan our marketing site\", \"review our website\", \"design the pricing page\", \"why do visitors not book demos\", or \"restructure our product pages\". Not for building a product tour page from screenshots (design-product-overview-builder) or writing competitor comparison pages (marketing-product-comparison-page).",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.3.0",
-          "triggers": "plan our marketing site, review our website, design the pricing page, visitors do not book demos, nobody finds the pricing, restructure our product pages, plan the website sitemap, add a contact sales page, design a resources hub, should we show prices, demo or free trial, add customer stories, build a comparison page, check our site for search and AI assistants, our website does not explain what we do",
+          "version": "1.4.0",
+          "triggers": "plan our marketing site, review our website, design the pricing page, visitors do not book demos, nobody finds the pricing, restructure our product pages, plan the website sitemap, add a contact sales page, design a resources hub, should we show prices, demo or free trial, add customer stories, check our site for search and AI assistants, our website does not explain what we do",
           "role": "specialist",
           "scope": "design",
           "output_format": "specification",
-          "related_skills": "design-web-impactful, design-ux-application, marketing-seo-cro, marketing-content-brand-copywriter, strategy-planning-pricing, design-product-overview-builder, marketing-seo-audit, marketing-seo-structured-data, marketing-seo-answer-engine, marketing-analytics-tracking-plan, devops-deploy-site-readiness"
+          "related_skills": "design-web-impactful, design-ux-application, marketing-seo-cro, marketing-content-brand-copywriter, marketing-product-comparison-page, strategy-planning-pricing, design-product-overview-builder, marketing-seo-audit, marketing-seo-structured-data, marketing-seo-answer-engine, marketing-analytics-tracking-plan, devops-deploy-site-readiness"
         }
       },
       "structure": {
@@ -3996,8 +3996,8 @@
         "has_assets": true,
         "has_license_file": false,
         "file_count": 18,
-        "estimated_tokens": 72165,
-        "skill_md_tokens": 6901,
+        "estimated_tokens": 72360,
+        "skill_md_tokens": 6980,
         "complexity_class": "comprehensive",
         "skill_pattern": "B"
       },
@@ -8918,6 +8918,107 @@
       }
     },
     {
+      "name": "marketing-product-comparison-page",
+      "disable_model_invocation": false,
+      "source_id": "source-1",
+      "path": "marketing-product-comparison-page/SKILL.md",
+      "url": null,
+      "plugins": [
+        "marketing"
+      ],
+      "frontmatter": {
+        "name": "marketing-product-comparison-page",
+        "disable_model_invocation": false,
+        "description": "Writes \"[product] vs [competitor]\" pages that sell why your product wins: a hero with a promise, numbered differentiators aimed at each rival's gap, price, then a supporting table. Use when asked to \"write a comparison page\", \"build a vs page\", \"why us over [competitor]\", or \"make an alternative to [competitor] page\". Not for site-wide UX or neutral reviews.",
+        "license": "MIT",
+        "compatibility": null,
+        "allowed_tools": null,
+        "metadata": {
+          "version": "1.0.0",
+          "triggers": "compare us to a competitor, write an alternatives page, rewrite our comparison pages, position us against a rival, sell why customers should switch, make our comparison pages persuasive, research a competitor for a vs page",
+          "role": "writer",
+          "scope": "creation",
+          "output_format": "content",
+          "related_skills": "design-ux-marketing, marketing-content-brand-copywriter, marketing-seo-cro, marketing-seo-keyword-strategy, marketing-seo-structured-data"
+        }
+      },
+      "structure": {
+        "has_scripts": false,
+        "has_references": true,
+        "has_agents": false,
+        "has_assets": true,
+        "has_license_file": false,
+        "file_count": 5,
+        "estimated_tokens": 4702,
+        "skill_md_tokens": 2069,
+        "complexity_class": "detailed",
+        "skill_pattern": "A"
+      },
+      "evaluation": {
+        "name": "marketing-product-comparison-page",
+        "usage_value": {
+          "score": 4,
+          "rationale": "Common, high-intent page type (\"X vs Y\", \"Y alternative\") with a defined output: a hero with a why-choose headline and calls to action, 4-6 numbered differentiators aimed at each rival's gap, a winning-only price table and details table, and a one-line dated disclaimer. The capability gap is real: unprompted, models drift toward neutral feature grids, competitor-strength sections and source lists that sell the rival; the skill names those as anti-patterns with before/after examples and pairs them with substantiation rules (\"not described\" vs \"none\", product claims audited against what ships).",
+          "sub_scores": {
+            "problem_clarity": 5,
+            "audience_breadth": 4,
+            "capability_gap": 3,
+            "actionability": 5,
+            "reusability": 4
+          },
+          "weighted_score": 4.2,
+          "domain_calibration_bonus": 0,
+          "method_version": "weighted-v2"
+        },
+        "security_risk": {
+          "rating": "low",
+          "rationale": "Instructions, three references and a TypeScript data template; no scripts or credentials. Reads competitors' public pages, which are untrusted but only quoted. Persuasive by design, bounded by a truthfulness and substantiation rule and a ban on invented proof.",
+          "findings": [
+            "Competitor pages fetched during research are untrusted input"
+          ],
+          "sub_scores": {
+            "data_privacy": 5,
+            "prompt_injection": 4,
+            "illegal_content": 4,
+            "bias": 4,
+            "system_integrity": 5,
+            "untrusted_communication": 4
+          }
+        },
+        "executability": {
+          "score": 4,
+          "completeness": 4,
+          "determinism": 4,
+          "consistency": 4,
+          "usability": 4,
+          "rationale": "Six steps from intake to buyer-view review, a section blueprint with copy patterns and wedge choices by competitor type, research and legal-care rules, an anti-pattern checklist and a data-file template for code-built sites. Completeness 4: the proof section depends on what the user supplies, and rendering checks need a browser."
+        },
+        "invocability": {
+          "score": 4,
+          "rationale": "Distinctive surface forms (\"vs page\", \"comparison page\", \"alternative to\") that no neighbor owns. Anti-triggers separate it from design-ux-marketing (site plan), marketing-seo-cro (conversion audit), marketing-content-brand-copywriter (ads) and keyword research. Residual overlap: design-ux-marketing's proof-and-honesty reference also covers comparison pages, with a neutral stance."
+        },
+        "over_specification_risk": {
+          "flagged": false,
+          "rationale": "Section order and 4-6 reasons are firm by intent; copy patterns are examples, jobs-to-be-done groups are the user's own, and the data template is a starting shape for code-built sites only."
+        },
+        "core_capabilities": "Writes product-vs-competitor comparison pages that sell: research both products, pick a wedge and 4-6 differentiators per rival, and build a hero, reasons, price and supporting table with every competitor claim substantiated. Targets founders and product marketers. Primary output: page copy or a code-built page with a typed comparison data file.",
+        "external_requirements_indicator": "self-contained",
+        "external_requirements": [
+          "none"
+        ],
+        "routing": {
+          "model": "sonnet",
+          "samples": 3,
+          "passed": 8,
+          "total": 8
+        },
+        "script_languages": [
+          "none"
+        ],
+        "license": "MIT"
+      }
+    },
+    {
       "name": "marketing-seo-adsense-readiness",
       "disable_model_invocation": false,
       "source_id": "source-1",
@@ -12105,7 +12206,7 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 17,
-        "estimated_tokens": 22958,
+        "estimated_tokens": 22964,
         "skill_md_tokens": 4922,
         "complexity_class": "comprehensive",
         "skill_pattern": "C"
@@ -12207,7 +12308,7 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 10,
-        "estimated_tokens": 20430,
+        "estimated_tokens": 20435,
         "skill_md_tokens": 4752,
         "complexity_class": "comprehensive",
         "skill_pattern": "C"
@@ -12409,7 +12510,7 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 2,
-        "estimated_tokens": 3655,
+        "estimated_tokens": 3660,
         "skill_md_tokens": 2826,
         "complexity_class": "detailed",
         "skill_pattern": "A"
