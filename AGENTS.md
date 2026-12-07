@@ -24,8 +24,9 @@ They are authored once, in [.github/instructions/](.github/instructions/), and a
 | `docs/` | Taxonomy (`agent-taxonomy.yaml`) and planning notes. |
 | `.github/` | Shared instructions, prompts, workflows, PR template. |
 | `skill-catalog.json` | Generated. **Committed.** |
-| `dist/`, `output/`, `skill-catalog-scan.json` | Generated. Gitignored. |
-| `skills-sandbox/`, `prompts-sandbox/` | Experiments. Gitignored. Never put unfinished work in `skills/`. |
+| `evals/` | Eval suites per skill (`evals/<skill>/`) and the shared harness `evals/scripts/harness.py`. |
+| `dist/`, `output/`, `skill-catalog-scan.json` | Generated. Gitignored. Eval workspaces (iterations, grading, benchmarks, generated images) go in `output/<skill>-workspace/`. |
+| `skills-sandbox/`, `prompts-sandbox/` | Skills and prompts in development, not ready for `skills/`. Gitignored. Never put eval output here, and never put unfinished work in `skills/`. |
 
 ## Skill Conventions
 
