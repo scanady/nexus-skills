@@ -3941,7 +3941,7 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 6,
+      "passed": 5,
       "total": 6
     }
   },
@@ -5292,7 +5292,7 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 5,
+      "passed": 6,
       "total": 6
     }
   },
@@ -6840,7 +6840,7 @@
     "routing": {
       "model": "sonnet",
       "samples": 3,
-      "passed": 9,
+      "passed": 10,
       "total": 10
     }
   },
@@ -7247,7 +7247,7 @@
     },
     "invocability": {
       "score": 4,
-      "rationale": "Neighbor names moved from the description to anti-triggers; description is a single outcome-led statement."
+      "rationale": "Model-invocable since 1.5.0. Description names its job (reinterpret, merge, or port an external skill) and routes from-scratch creation and description fixes to skill-architect; routing eval 6/6."
     },
     "over_specification_risk": {
       "flagged": false,
@@ -7257,7 +7257,13 @@
     "external_requirements_indicator": "has-external-dependencies",
     "external_requirements": [
       "Network access to fetch remote reference skills (only when the reference is a URL)"
-    ]
+    ],
+    "routing": {
+      "model": "sonnet",
+      "samples": 3,
+      "passed": 6,
+      "total": 6
+    }
   },
   "strategy-change-management": {
     "name": "strategy-change-management",

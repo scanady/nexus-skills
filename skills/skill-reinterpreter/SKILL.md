@@ -1,10 +1,10 @@
 ---
 name: skill-reinterpreter
-disable-model-invocation: true
-description: "Reinterpret a local or remote skill into this repo, either by merging the ideas that fit into an existing skill or by creating a new skill inspired by it. Use when asked to reinterpret a skill, merge this skill into my existing one, port ideas from a skill, or create a skill inspired by a GitHub skill."
+disable-model-invocation: false
+description: "Reinterpret a local or remote skill into this repo, either by merging the ideas that fit into an existing skill or by creating a new skill inspired by it. Use when asked to reinterpret a skill, merge this skill into my existing one, port ideas from a skill, or rebuild a skill found on GitHub or elsewhere in this repo's style. Not for creating a skill from scratch or fixing an existing skill's description (skill-architect)."
 license: MIT
 metadata:
-  version: "1.4.1"
+  version: "1.5.0"
   domain: agents
   triggers: reinterpret skill, merge skill into existing skill, port skill from GitHub, create skill inspired by another skill, rebuild skill from scratch, clone and improve skill, refresh skill with best practices
   role: architect

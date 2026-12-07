@@ -1,0 +1,8 @@
+[
+  {"query": "I found a nice skill on GitHub. Rebuild it in our repo in our own style.", "should_trigger": true},
+  {"query": "There's a code-review skill in anthropics/skills I like. Take the good ideas from it and fold them into our critique-panel skill.", "should_trigger": true},
+  {"query": "Here's a SKILL.md someone shared in Slack. Make our own version that follows our conventions, don't just copy it.", "should_trigger": true},
+  {"query": "Port the ideas from this third-party pandas skill into a new skill for our data plugin.", "should_trigger": true},
+  {"query": "Create a brand-new skill that turns meeting transcripts into action items.", "should_trigger": false, "expected_skill": "skill-architect"},
+  {"query": "Two of my skills keep firing on the same requests. Help me untangle their descriptions.", "should_trigger": false, "expected_skill": "skill-architect"}
+]

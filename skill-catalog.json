@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-07T07:05:10Z",
+  "generated_at": "2026-12-07T13:00:48Z",
   "sources": [
     {
       "id": "source-1",
@@ -34,9 +34,9 @@
     },
     "over_specification_flagged": 18,
     "routing": {
-      "skills": 104,
-      "passed": 716,
-      "total": 718
+      "skills": 105,
+      "passed": 723,
+      "total": 724
     }
   },
   "skills": [
@@ -6799,7 +6799,7 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 6,
+          "passed": 5,
           "total": 6
         },
         "script_languages": [
@@ -9116,7 +9116,7 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 5,
+          "passed": 6,
           "total": 6
         },
         "script_languages": [
@@ -11756,7 +11756,7 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 9,
+          "passed": 10,
           "total": 10
         },
         "script_languages": [
@@ -12085,7 +12085,7 @@
       "frontmatter": {
         "name": "skill-architect",
         "disable_model_invocation": false,
-        "description": "Scaffold, review, or refine an Agent Skill: archetype classification, SKILL.md spec compliance, description and trigger optimization, and metadata. Use when asked to create, build, audit, or improve a skill, or to fix a skill description or frontmatter, including two skills that fire on the same requests. Not for running evals or for rebuilding or reinterpreting a skill found on GitHub or elsewhere (skill-reinterpreter, invoked by name).",
+        "description": "Scaffold, review, or refine an Agent Skill: archetype classification, SKILL.md spec compliance, description and trigger optimization, and metadata. Use when asked to create, build, audit, or improve a skill, or to fix a skill description or frontmatter, including two skills that fire on the same requests. Not for running evals or for rebuilding or reinterpreting a skill found on GitHub or elsewhere (skill-reinterpreter).",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -12105,8 +12105,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 17,
-        "estimated_tokens": 22963,
-        "skill_md_tokens": 4926,
+        "estimated_tokens": 22958,
+        "skill_md_tokens": 4922,
         "complexity_class": "comprehensive",
         "skill_pattern": "C"
       },
@@ -12379,7 +12379,7 @@
     },
     {
       "name": "skill-reinterpreter",
-      "disable_model_invocation": true,
+      "disable_model_invocation": false,
       "source_id": "source-1",
       "path": "skill-reinterpreter/SKILL.md",
       "url": null,
@@ -12388,13 +12388,13 @@
       ],
       "frontmatter": {
         "name": "skill-reinterpreter",
-        "disable_model_invocation": true,
-        "description": "Reinterpret a local or remote skill into this repo, either by merging the ideas that fit into an existing skill or by creating a new skill inspired by it. Use when asked to reinterpret a skill, merge this skill into my existing one, port ideas from a skill, or create a skill inspired by a GitHub skill.",
+        "disable_model_invocation": false,
+        "description": "Reinterpret a local or remote skill into this repo, either by merging the ideas that fit into an existing skill or by creating a new skill inspired by it. Use when asked to reinterpret a skill, merge this skill into my existing one, port ideas from a skill, or rebuild a skill found on GitHub or elsewhere in this repo's style. Not for creating a skill from scratch or fixing an existing skill's description (skill-architect).",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.4.1",
+          "version": "1.5.0",
           "triggers": "reinterpret skill, merge skill into existing skill, port skill from GitHub, create skill inspired by another skill, rebuild skill from scratch, clone and improve skill, refresh skill with best practices",
           "role": "architect",
           "scope": "design",
@@ -12409,8 +12409,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 2,
-        "estimated_tokens": 3624,
-        "skill_md_tokens": 2795,
+        "estimated_tokens": 3655,
+        "skill_md_tokens": 2826,
         "complexity_class": "detailed",
         "skill_pattern": "A"
       },
@@ -12457,7 +12457,7 @@
         },
         "invocability": {
           "score": 4,
-          "rationale": "Neighbor names moved from the description to anti-triggers; description is a single outcome-led statement."
+          "rationale": "Model-invocable since 1.5.0. Description names its job (reinterpret, merge, or port an external skill) and routes from-scratch creation and description fixes to skill-architect; routing eval 6/6."
         },
         "over_specification_risk": {
           "flagged": false,
@@ -12468,6 +12468,12 @@
         "external_requirements": [
           "Network access to fetch remote reference skills (only when the reference is a URL)"
         ],
+        "routing": {
+          "model": "sonnet",
+          "samples": 3,
+          "passed": 6,
+          "total": 6
+        },
         "script_languages": [
           "none"
         ],
