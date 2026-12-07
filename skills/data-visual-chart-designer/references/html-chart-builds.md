@@ -25,7 +25,7 @@ Each chart card carries one host element whose id matches a payload entry.
 ```html
 <div class="chart-card" data-chart="weekly-signups">
   <div class="chart-fallback" data-chart-fallback>
-    <svg viewBox="0 0 960 420" role="img" aria-label="Weekly signups, Apr–Jun 2026">
+    <svg viewBox="0 0 640 360" width="100%" role="img" aria-label="Weekly signups, Apr–Jun 2026">
       <!-- Static marks drawn from the same rows as the payload entry. -->
     </svg>
   </div>
@@ -86,7 +86,7 @@ Separate JSON file, one entry per chart. Reviewed row objects. Numeric fields on
 |---|---|
 | Live chart height | 280 minimum, 320 default, more for dense labels or many horizontal bars |
 | Left gutter, wide layouts | 96px around live charts so exact currency ticks stay inside clipped cards |
-| Narrow layouts | Compact symmetric padding; keep plot area readable rather than preserving desktop gutters |
+| Narrow layouts | Compact symmetric padding; keep plot area readable rather than preserving desktop gutters. An SVG scales with its viewBox, so text set at 12 units in a 960-wide viewBox renders near 5px on a 390px phone. Keep the viewBox near 640 wide, or ship a second compact SVG for narrow screens under a media query. Never a fixed min-width with sideways scroll, and never hide the annotation that carries the takeaway |
 | Fallback labels | Inside the SVG viewBox with edge padding |
 | Signed horizontal bars | Negative value labels inside the bar or on its zero side — never in the category-label lane |
 | Table cards | Shared reading width; wide charts get the wide variant, not tables |

@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-07T00:23:41Z",
+  "generated_at": "2026-12-07T00:50:37Z",
   "sources": [
     {
       "id": "source-1",
@@ -1046,7 +1046,7 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "2.0.0",
+          "version": "2.2.0",
           "triggers": "edit for clarity, too wordy, cut it down, de-slop this, does this sound AI-written, remove the consultant-speak, review this copy, write a commit message, write an error message, fix unidiomatic English",
           "role": "editor",
           "scope": "creation",
@@ -1061,7 +1061,7 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 10,
-        "estimated_tokens": 1742,
+        "estimated_tokens": 1726,
         "complexity_class": "compact",
         "skill_pattern": "A"
       },
@@ -2940,7 +2940,7 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.1.0",
           "triggers": "plot these numbers, redesign a confusing graph, choose axis and encoding, pick chart colors, turn a table into a visual, review a dashboard chart, add a comparison baseline, export a figure for a report",
           "role": "visualization-designer",
           "scope": "design",
@@ -2955,7 +2955,7 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 3,
-        "estimated_tokens": 565,
+        "estimated_tokens": 564,
         "complexity_class": "compact",
         "skill_pattern": "A"
       },

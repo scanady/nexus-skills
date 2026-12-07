@@ -5,7 +5,7 @@ description: Pick the right quantitative chart form, then build and QA it agains
 license: MIT
 metadata:
   author: nexus
-  version: "1.0.0"
+  version: "1.1.0"
   domain: data
   triggers: plot these numbers, redesign a confusing graph, choose axis and encoding, pick chart colors, turn a table into a visual, review a dashboard chart, add a comparison baseline, export a figure for a report
   anti-triggers: generate an illustration, design a logo, art-direct photography, choose which KPIs to track, write the analysis narrative, build a data pipeline, clean a dataset
@@ -20,7 +20,7 @@ metadata:
 
 Chart = evidence for one takeaway. Not decoration. Build charts that survive scrutiny: honest scale, enough data, readable at laptop and phone width, correct in final container.
 
-Two jobs. Build new chart. Or fix existing chart — pretty but analytically wrong, or correct but unreadable.
+Three jobs. Build new chart. Fix existing chart — pretty but analytically wrong, or correct but unreadable. Or answer "which chart should I use?" — then skip the build steps: name the form, say why in a sentence or two, give two or three setup points and what to avoid, in about 150 words. No contract in the answer.
 
 ## Role Definition
 
@@ -36,8 +36,8 @@ Differentiator: contract before pixels. Write down question, family, data suffic
 4. **Write chart contract.** Before any plot code. See `Chart Contract` below. Skip = rework later.
 5. **Check data sufficiency.** Count rows, time points, categories, observations. Too thin → one targeted retry at finer grain or longer range. Still thin → change form, do not ship underpowered chart.
 6. **Build in order: format → structure → color → QA.** Family and variant first. Labels, annotations, baselines second. Palette last.
-7. **Render in real context.** HTML → inspect live mount and static fallback. Static → save file, open it. Widget → confirm host actually rendered.
-8. **QA in final container.** Laptop + narrow width. Fix collisions, clipping, dishonest scale, unreadable color. Revise before handoff, not after.
+7. **Render in real context.** Check once for a renderer: `command -v google-chrome chromium chromium-browser rsvg-convert`. Chrome or Chromium → `--headless=new --screenshot=out.png --window-size=1280,900 file:///abs/path/chart.svg`, again at `--window-size=390,900`; open the PNGs. Widget → confirm host actually rendered. No renderer → say in the reply you could not inspect it; do not hunt further.
+8. **QA in final container.** Laptop + 390px width. Fix collisions, clipping, dishonest scale, unreadable color. Text in an SVG shrinks with its viewBox: at 390px, 12-unit text in a 960-wide viewBox renders near 5px. Keep in-page viewBoxes near 640 wide or ship a compact narrow variant. No fixed min-width with sideways scroll; never hide the takeaway annotation on narrow screens. Revise before handoff, not after.
 9. **Multi-chart artifacts: keep a chart map.** Per section: question, family, chart type, fields, takeaway, palette policy, artifact path. Run family audit — repeated family across different questions needs written reason.
 
 ## Chart Contract
@@ -56,7 +56,7 @@ Write compact. Nine lines, not a document.
 | Non-color distinction | Tone, open fill, line style, marker, ordering, faceting, direct labels |
 | QA surface | Container inspected before handoff |
 
-Contract stays in notes. Keep out of visible executive report body unless user asks for methodology.
+Contract stays in notes. Keep out of visible executive report body unless user asks for methodology. In replies, give reasons in terms of the data ("a 2-point gap looks 10 times larger on that axis"), never "my skill says" or "the rules I follow".
 
 ## Chart Selection
 
@@ -176,7 +176,6 @@ Short version:
 |---|---|---|
 | Renderer routing, capability tiers, fallback ladder | `references/delivery-surfaces.md` | Before picking a renderer for chat-visible or host-rendered output |
 | Self-contained HTML report and dashboard charts | `references/html-chart-builds.md` | Whenever delivery surface is HTML, or HTML converted to PDF/docs/slides |
-| Final-container QA pass | `agents/openai.yaml` | When delegating chart review as a standalone run |
 
 ## Constraints
 

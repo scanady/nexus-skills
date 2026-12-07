@@ -21,6 +21,7 @@ One iteration, in order:
     harness.py <suite> grade         <workspace> <n>   # run every grader prompt in a bare `claude -p` session
     harness.py <suite> grade-collect <workspace> <n>   # judge verdicts + script assertions -> grading.json
     harness.py <suite> aggregate     <workspace> <n>   # per-config grading/timing, consistency.json
+    harness.py <suite> route         <workspace> <n>   # which skill a bare model loads for each routing query
 
 Then `python3 skills/skill-evaluator/scripts/benchmark.py <workspace>/iteration-<n>` writes benchmark.json.
 
@@ -45,6 +46,8 @@ the prompt names. --model picks the model (default sonnet), --jobs how many sess
     text     {path: [strings]}: files read as prose. facts.text[path] = {exists, words, one count per `text_patterns`
              regex in evals.json, missing: the listed strings that are not in the file, and, when evals.json names a
              `text_scanner` (a script in the suite taking FILE --json), scan: {HIGH, MED, LOW, by_id} from its findings}
+    shots    {path: [widths]}: open each file (SVG, HTML, PNG) in headless Chrome at each width and save
+             outputs/_shots/<file>-<width>.png, so graders can look at what a reader would see. facts.shots lists them.
 
 `probe`, `leak_strings`, `text_patterns`, and the answer key are optional: a suite that writes prose needs none of the
 page machinery.
@@ -286,10 +289,10 @@ def cmd_prepare(args):
 BARE_SYSTEM = "You are a helpful assistant."
 
 
-def claude_session(prompt, cwd, model):
+def claude_session(prompt, cwd, model, system=BARE_SYSTEM, tools="Read,Write,Edit,Bash"):
     """One bare Claude Code session: the given prompt, nothing from this machine's settings, skills, or memory."""
-    cmd = ["claude", "-p", prompt, "--system-prompt", BARE_SYSTEM, "--setting-sources", "", "--disable-slash-commands",
-           "--strict-mcp-config", "--tools", "Read,Write,Edit,Bash", "--model", model, "--no-session-persistence",
+    cmd = ["claude", "-p", prompt, "--system-prompt", system, "--setting-sources", "", "--disable-slash-commands",
+           "--strict-mcp-config", "--tools", tools, "--model", model, "--no-session-persistence",
            "--permission-mode", "bypassPermissions", "--output-format", "json"]
     out = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=1800)
     try:
@@ -340,6 +343,52 @@ def cmd_grade(args):
     missing = [gid for gid, job in load(it / "grade-map.json").items() if not (Path(job["dir"]) / "grading.json").exists()]
     if missing:
         print(f"No grading.json from {', '.join(missing)}: run `grade` again to retry only those.")
+
+
+ROUTER = """Before acting on a user's request you may load at most one skill from this list, when one clearly fits the request better than your general ability. Skills:
+{skills}
+
+Reply with only the exact name of the skill you would load first, or `none`."""
+
+
+def skill_descriptions():
+    """name: description for every model-invocable skill in the working tree, as a router sees them."""
+    lines = []
+    for md in sorted((REPO / "skills").glob("*/SKILL.md")):
+        front = md.read_text().split("---")[1]
+        if re.search(r"^disable-model-invocation:\s*true", front, re.M):
+            continue
+        desc = re.search(r"^description:\s*(.*)$", front, re.M).group(1).strip().strip("'\"")
+        lines.append(f"- {md.parent.name}: {desc}")
+    return "\n".join(lines)
+
+
+def cmd_route(args):
+    """Ask a bare model, --samples times per query, which skill it would load for each query in trigger-queries.json
+    and each routing eval. A should-trigger query passes when the skill wins most samples; a should-not query passes
+    when the skill wins none (and `expected_skill`, if named, is recorded for the record)."""
+    from concurrent.futures import ThreadPoolExecutor
+    queries = load(SUITE / "trigger-queries.json") if (SUITE / "trigger-queries.json").exists() else []
+    queries += [{"query": e["prompt"], "should_trigger": e["should_trigger"], "expected_skill": e.get("expected_skill"), "eval": e["slug"]}
+                for e in suite()["evals"] if e["type"] == "routing"]
+    system = ROUTER.format(skills=skill_descriptions())
+    def pick(q):
+        res = claude_session(q["query"], tempfile.gettempdir(), args.model, system=system, tools="")
+        return res.get("result", "").strip().strip("`").split()[0] if res.get("result", "").strip() else "error"
+    jobs = [q for q in queries for _ in range(args.samples)]
+    with ThreadPoolExecutor(args.jobs) as pool:
+        picks = list(pool.map(pick, jobs))
+    rows = []
+    for i, q in enumerate(queries):
+        got = picks[i * args.samples:(i + 1) * args.samples]
+        hits = got.count(SKILL.name)
+        ok = hits > len(got) / 2 if q["should_trigger"] else hits == 0
+        rows.append({**q, "picks": got, "passed": ok})
+        print(("ok  " if ok else "FAIL"), "trigger" if q["should_trigger"] else "avoid  ", got, q["query"][:80])
+    it = iteration(args)
+    summary = {"model": args.model, "samples": args.samples, "passed": sum(r["passed"] for r in rows), "total": len(rows)}
+    dump(it / "routing.json", {"summary": summary, "queries": rows})
+    print(f"routing: {summary['passed']} of {summary['total']} queries routed as expected")
 
 
 def diff(a, b):
@@ -552,6 +601,11 @@ def cmd_mechanical(args):
                 facts[fl.get("key", "flow")] = flow(f"{where(fl['target'])}{fl.get('query', '')}", fl["name"])
             if measure.get("static"):
                 facts["static"] = {target: static_reading(where(target)) for target in measure["static"]}
+        if measure.get("shots"):
+            facts["shots"] = {}
+            for target, widths in measure["shots"].items():
+                src = out / target
+                facts["shots"][target] = [screenshot(src, out / "_shots" / f"{src.name}-{w}.png", w) for w in widths] if src.exists() else f"{target} does not exist"
         if measure.get("text"):
             patterns = CFG.get("text_patterns", {})
             facts["text"] = {}
@@ -594,7 +648,7 @@ def grader_prompt(g, ev, port):
 
 Inputs
 - `{g}/task.json`: the user's prompt the run answered, a description of what success looks like (context only, not a criterion), and the assertions.
-- `{g}/outputs/`: everything the run produced. `response.md` is its reply to the user. If there is a `{CFG['project_dir']}/` directory it is the user's project after the run, and `{CFG['project_dir']}.diff` is what the run changed in it (its `-` lines are the original). If there is a `prototype/` directory it is what the run built.
+- `{g}/outputs/`: everything the run produced. `response.md` is its reply to the user. If there is a `{CFG['project_dir']}/` directory it is the user's project after the run, and `{CFG['project_dir']}.diff` is what the run changed in it (its `-` lines are the original). If there is a `prototype/` directory it is what the run built. If there is an `_shots/` directory, it holds screenshots of the run's charts or pages at the width in each file name: open them (your Read tool shows images) and judge what a reader would see, not only the source.
 - `{g}/facts.json`: measurements already taken by a script (page probe readings, diff counts, word counts). Trust them and cite them where an assertion depends on them.
 {key}
 Process
@@ -761,19 +815,20 @@ def cmd_aggregate(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("suite", help="a directory under evals/, e.g. design-ux-marketing")
-    parser.add_argument("command", choices=["prepare", "run", "collect", "mechanical", "grade-prep", "grade", "grade-collect", "aggregate"])
+    parser.add_argument("command", choices=["prepare", "run", "collect", "mechanical", "grade-prep", "grade", "grade-collect", "aggregate", "route"])
     parser.add_argument("workspace")
     parser.add_argument("n", type=int, help="iteration number")
     parser.add_argument("--tmp", help="where runs and graders work (default: the system temp dir, under a folder named for the suite)")
     parser.add_argument("--port", type=int, default=8800, help="first of the local ports handed to graders, one each")
     parser.add_argument("--old-ref", default="HEAD", help="the old_skill baseline: a git ref, or a directory holding a copy of the skill")
     parser.add_argument("--model", default="sonnet", help="run and grade: the model for each `claude -p` session")
+    parser.add_argument("--samples", type=int, default=3, help="route: router samples per query")
     parser.add_argument("--jobs", type=int, default=6, help="run and grade: sessions at once")
     args = parser.parse_args()
     configure(args.suite)
     args.tmp = args.tmp or str(Path(tempfile.gettempdir()) / f"{args.suite}-eval")
     {"prepare": cmd_prepare, "run": cmd_run, "collect": cmd_collect, "mechanical": cmd_mechanical, "grade-prep": cmd_grade_prep,
-     "grade": cmd_grade, "grade-collect": cmd_grade_collect, "aggregate": cmd_aggregate}[args.command](args)
+     "grade": cmd_grade, "grade-collect": cmd_grade_collect, "aggregate": cmd_aggregate, "route": cmd_route}[args.command](args)
 
 
 if __name__ == "__main__":

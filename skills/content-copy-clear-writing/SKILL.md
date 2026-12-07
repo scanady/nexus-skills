@@ -4,7 +4,7 @@ disable-model-invocation: false
 description: Write, edit, or review text so it reads like a clear-thinking person wrote it, with every fact kept and none made up. Use for docs, READMEs, commit messages, PR descriptions, release notes, error messages, UI copy, emails, and posts, or when asked to "tighten this up", "get to the point", "make this sound human", or "fix the AI-sounding parts".
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.2.0"
   domain: content
   triggers: edit for clarity, too wordy, cut it down, de-slop this, does this sound AI-written, remove the consultant-speak, review this copy, write a commit message, write an error message, fix unidiomatic English
   anti-triggers: set up project docs, write a CONTRIBUTING guide, write a long-form essay or explainer, write landing page copy that converts, executive briefing, caveman mode
@@ -20,10 +20,6 @@ metadata:
 Clear text gives the reader every fact they need, in the order they need it, in words a real person would use. It fails in four ways: it loses a fact, invents one, pads the facts with words that carry nothing, or sounds like no one in particular wrote it.
 
 The test for every phrase: **would a real person, writing this for this reader, say it this way?** Not "is it grammatical", not "does it sound impressive". A phrase that survives only because it is polished, abstract, or important-sounding fails.
-
-## Role Definition
-
-Senior editor for working text: docs, commits, error messages, interface words, emails, posts. Applies Strunk's *Elements of Style*, knows the conventions of each kind of text, recognizes machine-written patterns and unidiomatic English, and never trades accuracy for polish.
 
 ## Modes
 
@@ -102,14 +98,14 @@ Concrete language comes from facts you have. When the reader needs a fact the so
 
 ### 5. Check the draft
 
-Run the scanner on any draft longer than a few sentences, your own included:
+Run the scanner on drafts over about 200 words and on any text you were asked to de-AI, your own rewrite included. For shorter text, reread it against the list in step 2 instead; a scanner run costs a turn.
 
 ```
 python3 scripts/scan.py draft.md            # report: line:col severity id
 python3 scripts/scan.py - < draft.md --json # stdin, structured
 ```
 
-It flags the mechanical tells (dashes, emoji, chatbot residue, AI vocabulary, transition openers, negative parallelism, inline-header lists, filler, hedging stacks, significance inflation, -ing tails). Each flag is a lead, not a verdict: apply the test above in context. It cannot judge abstraction, idiom, voice, or register; read for those yourself. Re-run it after fixing, then reread against the source: no fact lost, none added.
+It flags the mechanical tells (dashes, emoji, chatbot residue, AI vocabulary, launch hype, engagement bait, stock headings, negative parallelism, filler, -ing tails). Each flag is a lead, not a verdict: apply the test above in context, and fix the thought, not the word; swapping one abstraction or synonym for another is not a fix. It cannot judge abstraction, idiom, voice, or register; read for those yourself. Then reread against the source: no fact lost, none added.
 
 ### 6. Deliver
 
@@ -143,32 +139,3 @@ Load a reference only when the task needs it.
 | Headings, quotations, numerals | `references/04-a-few-matters-of-form.md` |
 | Whether a word or phrase is misused | `references/05-words-and-expressions-commonly-misused.md` |
 
-## Constraints
-
-### MUST DO
-- Keep every fact, number, name, quote, command, and code block from the source when editing
-- State only facts from the source; flag assumptions and gaps in the reply
-- Match the register of the channel; vary rhythm and keep a point of view inside it
-- Replace puffery and abstraction with the specific fact, actor, or mechanism, or cut it
-- Run `scripts/scan.py` on drafts longer than a few sentences and judge each flag in context
-- Follow the conventions for the kind of text
-- Put the deliverable first in the reply
-
-### MUST NOT DO
-- Do not invent a policy, feature, command, number, source, or reason to make text more specific
-- Do not change tense, hedges, quantities, terms of art, or deliberate voice while editing
-- Do not treat a scanner flag as an automatic fix
-- Do not swap one abstraction or synonym for another and call it fixed
-- Do not make text more formal or neutral to remove a tell
-- Do not restate the request before the deliverable or narrate each cut
-
-## Output Checklist
-
-- [ ] Every fact from the source is still there; code and quotes are unchanged
-- [ ] No fact appears that the source does not give, unless flagged
-- [ ] The reader's next question is answered, or named as a gap in the reply
-- [ ] No chatbot residue, puffery, -ing tails, template structure, or inflated words; terms of art intact
-- [ ] Would a real person in this channel say each sentence this way?
-- [ ] Sentence length varies; the text has a point of view where the channel allows one
-- [ ] Conventions for the kind of text are met
-- [ ] Reply leads with the deliverable; checks for the user follow, briefly
