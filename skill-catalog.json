@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-07T06:08:49Z",
+  "generated_at": "2026-12-07T06:17:10Z",
   "sources": [
     {
       "id": "source-1",
@@ -10069,7 +10069,7 @@
       },
       "structure": {
         "has_scripts": true,
-        "has_references": true,
+        "has_references": false,
         "has_agents": false,
         "has_assets": false,
         "has_license_file": false,
@@ -12207,7 +12207,7 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 10,
-        "estimated_tokens": 20419,
+        "estimated_tokens": 20420,
         "skill_md_tokens": 4742,
         "complexity_class": "comprehensive",
         "skill_pattern": "C"
@@ -12310,7 +12310,7 @@
         "has_assets": true,
         "has_license_file": false,
         "file_count": 10,
-        "estimated_tokens": 25430,
+        "estimated_tokens": 25432,
         "skill_md_tokens": 2855,
         "complexity_class": "detailed",
         "skill_pattern": "B"
