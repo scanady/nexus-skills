@@ -395,6 +395,16 @@ def diff(a, b):
     return subprocess.run(["diff", "-ruN", "-x", "node_modules", "-x", ".next", str(a), str(b)], capture_output=True, text=True).stdout
 
 
+def screenshot(src, png, width, height=900):
+    """What a reader sees: `src` in headless Chrome at `width`, saved as `png`. Returns the png's name, or the error."""
+    png.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as profile:
+        out = subprocess.run([os.environ.get("CHROME", "google-chrome"), "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+                              f"--user-data-dir={profile}", f"--window-size={width},{height}", f"--screenshot={png}", src.resolve().as_uri()],
+                             capture_output=True, text=True, timeout=90)
+    return png.name if png.exists() else f"error: {out.stderr.strip()[-200:]}"
+
+
 def cmd_collect(args):
     it = iteration(args)
     meta = load(it / "runs.json")
