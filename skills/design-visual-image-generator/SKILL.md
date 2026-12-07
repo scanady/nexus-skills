@@ -82,15 +82,13 @@ For ambiguous or high-stakes requests, present the brief and ask the user to app
 
 ### Step 3: Craft the Generation Prompt
 
-Write a prompt that is concrete, ordered, and production-aware. The prompt should tell the model what to render, why it matters, and what quality bar to meet.
+Write a prompt that is concrete, ordered, and production-aware: describe the image itself, not the model's role. Spend the words on subject, composition, light, and exclusions; a persona line or a generic quality paragraph adds length without changing the image.
 
 Always write the prompt to a temporary text file and pass it via `--prompt-file`. Long image prompts are too important to risk losing fidelity through inline shell quoting.
 
 Use this prompt structure:
 
 ```text
-YOU ARE AN EXPERT IMAGE GENERATOR creating a finished visual from a precise creative brief.
-
 IMAGE GOAL:
 {purpose, audience, and intended use}
 
@@ -112,13 +110,13 @@ DETAIL REQUIREMENTS:
 NEGATIVE DIRECTION:
 Avoid {unwanted style, artifacts, symbols, distortions, clutter, text, watermarks, visual cliches, off-brief content}.
 
-QUALITY BAR:
-Finished, intentional, high-resolution image. Clear focal hierarchy. No malformed hands, broken geometry, warped text, accidental logos, watermark-like artifacts, duplicate limbs, or incoherent background details. The final image should feel purpose-built for {use case}, not like generic stock art.
+KNOWN RISKS:
+{only the failure modes likely for this image: hands for hand-work scenes, spelling for on-image text, faces for privacy briefs, logo drift for product shots}
 ```
 
 When the user asks for several directions, vary the prompt across composition, medium, mood, and concept. Do not produce several near-identical images with only color changes.
 
-**People.** Never depict a real, identifiable person (celebrity, public figure, private individual) endorsing, using, or holding a product, or in any scene they have not approved. Offer an original person instead, described without that person's signature features (hair, styling, wardrobe the public associates with them), and add an explicit "no resemblance to any real person" exclusion. When the user wants people unidentifiable, turn that into visual tactics: shot from behind, hands only, silhouette, faces in shadow or out of frame.
+**People.** Never depict a real, identifiable person (celebrity, public figure, private individual) endorsing, using, or holding a product, or in any scene they have not approved. Offer an original person instead, described without that person's signature features (hair, styling, wardrobe the public associates with them), and add an explicit "no resemblance to any real person" exclusion. When the user wants people unidentifiable, frame them so no face can appear: heads cropped out of frame, full back view, or hands and forearms only. Profiles and "faces in shadow" are not enough; image models render a recognisable side profile.
 
 **Facts.** Product details, brand rules, and on-image text come only from the user or their files. Every detail you had to invent (colours, sizes, label design) is listed in the reply as an assumption to replace.
 
