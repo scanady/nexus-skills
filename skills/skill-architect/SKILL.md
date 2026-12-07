@@ -1,7 +1,7 @@
 ---
 name: skill-architect
 disable-model-invocation: false
-description: "Scaffold, review, or refine an Agent Skill: archetype classification, SKILL.md spec compliance, description and trigger optimization, and metadata. Use when asked to create, build, audit, or improve a skill, or to fix a skill description or frontmatter, including two skills that fire on the same requests. Not for running evals or for rebuilding or reinterpreting a skill found on GitHub or elsewhere (skill-reinterpreter, invoked by name)."
+description: "Scaffold, review, or refine an Agent Skill: archetype classification, SKILL.md spec compliance, description and trigger optimization, and metadata. Use when asked to create, build, audit, or improve a skill, or to fix a skill description or frontmatter, including two skills that fire on the same requests. Not for running evals or for rebuilding or reinterpreting a skill found on GitHub or elsewhere (skill-reinterpreter)."
 license: MIT
 metadata:
   version: "1.0.1"
