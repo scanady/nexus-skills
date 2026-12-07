@@ -20,7 +20,8 @@ const {
   parseYamlFrontmatter,
   parseScalar,
   frontmatterBool,
-  estimateTokens
+  estimateTokens,
+  scanSkill
 } = require('../scripts/catalog/scan-skills');
 
 // ── rebuild-catalog ─────────────────────────────────────────────────────────
@@ -198,6 +199,29 @@ test('estimateTokens counts characters / 4 over SKILL.md, references and scripts
     fs.mkdirSync(path.join(dir, 'assets'));
     fs.writeFileSync(path.join(dir, 'assets', 'big.md'), 'x'.repeat(4000));
     assert.deepEqual(estimateTokens(dir), { total: 300, skillMd: 100 });
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('scanSkill ignores git-ignored files and empty folders, as a clean checkout would', () => {
+  const { execFileSync } = require('child_process');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scan-git-'));
+  try {
+    execFileSync('git', ['init', '-q'], { cwd: dir });
+    const skill = path.join(dir, 'demo');
+    fs.mkdirSync(path.join(skill, 'references'), { recursive: true });
+    fs.mkdirSync(path.join(skill, 'scripts'));
+    fs.writeFileSync(path.join(skill, 'SKILL.md'), '---\nname: demo\n---\n' + 'x'.repeat(381));
+    fs.writeFileSync(path.join(skill, 'scripts', 'run.py'), 'y'.repeat(400));
+    fs.writeFileSync(path.join(skill, 'scripts', 'local.log'), 'z'.repeat(4000));
+    fs.writeFileSync(path.join(dir, '.gitignore'), '*.log\n');
+
+    const { structure } = scanSkill(path.join(skill, 'SKILL.md'), dir);
+    assert.equal(structure.has_references, false);
+    assert.equal(structure.has_scripts, true);
+    assert.equal(structure.file_count, 2);
+    assert.equal(structure.estimated_tokens, 200);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

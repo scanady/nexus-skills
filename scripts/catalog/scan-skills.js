@@ -15,6 +15,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 
 // ---------------------------------------------------------------------------
 // Python-compatible primitives
@@ -184,7 +185,30 @@ const RUNTIME_DIRS = new Set([
 ]);
 
 /**
- * Recursively list files, skipping runtime/generated directories.
+ * Absolute paths of the files git would commit under the repository holding
+ * `directory` (tracked, plus untracked files not ignored), or null outside a
+ * git checkout. Scanning only these makes a local build match a clean CI
+ * checkout: ignored files (.env, caches) and empty folders do not count.
+ */
+const visibleCache = new Map();
+function gitVisibleFiles(directory) {
+  const run = args => execFileSync('git', args, { cwd: directory, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  let top;
+  try {
+    top = run(['rev-parse', '--show-toplevel']).trim();
+  } catch {
+    return null;
+  }
+  if (!visibleCache.has(top)) {
+    const listed = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], { cwd: top, encoding: 'utf8', maxBuffer: 64 << 20 }).split('\0').filter(Boolean);
+    visibleCache.set(top, new Set(listed.map(f => path.resolve(top, f))));
+  }
+  return visibleCache.get(top);
+}
+
+/**
+ * Recursively list files, skipping runtime/generated directories and, inside
+ * a git checkout, files git would not commit.
  *
  * The Python original tested every segment of the absolute path, not just the
  * segments below the scan root, so this does the same.
@@ -193,6 +217,7 @@ function iterFiles(directory) {
   const found = [];
   const rootParts = splitPath(path.resolve(directory));
   if (rootParts.some(part => RUNTIME_DIRS.has(part))) return found;
+  const visible = isDir(directory) ? gitVisibleFiles(directory) : null;
 
   const walk = dir => {
     let entries;
@@ -205,7 +230,7 @@ function iterFiles(directory) {
       if (RUNTIME_DIRS.has(entry.name)) continue;
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(full);
-      else if (entry.isFile()) found.push(full);
+      else if (entry.isFile() && (!visible || visible.has(path.resolve(full)))) found.push(full);
     }
   };
 
@@ -220,6 +245,9 @@ function isDir(p) {
     return false;
   }
 }
+
+/** A folder counts only when it holds at least one file git would commit. */
+const hasFiles = dir => isDir(dir) && iterFiles(dir).length > 0;
 
 function isFile(p) {
   try {
@@ -449,10 +477,10 @@ function scanSkill(skillMdPath, baseDir) {
   const bodyExcerpt = bodyLines.slice(bodyStart, bodyStart + 200).join('\n');
 
   // Structure detection
-  const hasScripts = isDir(path.join(skillDir, 'scripts'));
-  const hasReferences = isDir(path.join(skillDir, 'references'));
-  const hasAgents = isDir(path.join(skillDir, 'agents'));
-  const hasAssets = isDir(path.join(skillDir, 'assets'));
+  const hasScripts = hasFiles(path.join(skillDir, 'scripts'));
+  const hasReferences = hasFiles(path.join(skillDir, 'references'));
+  const hasAgents = hasFiles(path.join(skillDir, 'agents'));
+  const hasAssets = hasFiles(path.join(skillDir, 'assets'));
   const hasLicenseFile = LICENSE_FILES.some(n => isFile(path.join(skillDir, n)));
 
   const scriptLanguages = hasScripts
