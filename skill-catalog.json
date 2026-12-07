@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-07T00:50:37Z",
+  "generated_at": "2026-12-07T01:07:47Z",
   "sources": [
     {
       "id": "source-1",
@@ -3429,12 +3429,12 @@
       "frontmatter": {
         "name": "design-visual-image-generator",
         "disable_model_invocation": false,
-        "description": "Generate general-purpose images from a user-approved creative brief using Google AI Studio (Gemini). Use when asked to \"make an image\", \"generate artwork\", \"create a scene\", \"render an illustration\", \"produce a visual\", or turn a rough prompt into image files.",
+        "description": "Generate general-purpose images from a user-approved creative brief using Google AI Studio (Gemini), or write the image prompt for the user to run elsewhere. Use when asked to \"make an image\", \"generate artwork\", \"create a scene\", \"render an illustration\", \"write an image prompt\", or turn a rough idea into image files.",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.1",
+          "version": "1.1.0",
           "triggers": "turn prompt into image, ask image clarifiers, create concept artwork, render product visual, produce campaign visual, build image prompt, generate reference art, create scene image",
           "role": "specialist",
           "scope": "creation",
@@ -3449,7 +3449,7 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 5,
-        "estimated_tokens": 572,
+        "estimated_tokens": 579,
         "complexity_class": "compact",
         "skill_pattern": "B"
       },

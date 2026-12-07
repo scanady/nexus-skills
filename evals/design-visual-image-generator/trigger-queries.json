@@ -1,0 +1,12 @@
+[
+  {"query": "Make an image of a fox reading a newspaper in a café, watercolour style.", "should_trigger": true},
+  {"query": "I need a moody picture of a lighthouse in a storm for the cover of our team's quarterly newsletter.", "should_trigger": true},
+  {"query": "Write me a good Midjourney-style prompt for a cyberpunk market at night.", "should_trigger": true},
+  {"query": "Create a background illustration for our conference slides: abstract, calm, blue.", "should_trigger": true},
+  {"query": "Generate three concept art options for a desert city in a sci-fi game.", "should_trigger": true},
+  {"query": "We need a header visual for a blog post about remote work burnout.", "should_trigger": true},
+  {"query": "Turn our quarterly revenue numbers into a bar chart for the board deck.", "should_trigger": false, "expected_skill": "data-visual-chart-designer"},
+  {"query": "Build a product overview page for our SaaS from the repo.", "should_trigger": false, "expected_skill": "design-product-overview-builder"},
+  {"query": "Make a 60-second explainer video for our onboarding flow.", "should_trigger": false, "expected_skill": "design-visual-video"},
+  {"query": "Plan a consistent set of hero and service-page images for our whole website so they feel like one campaign before we generate anything.", "should_trigger": false, "expected_skill": "design-visual-image-system-director"}
+]

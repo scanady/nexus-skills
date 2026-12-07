@@ -1,10 +1,10 @@
 ---
 name: design-visual-image-generator
 disable-model-invocation: false
-description: 'Generate general-purpose images from a user-approved creative brief using Google AI Studio (Gemini). Use when asked to "make an image", "generate artwork", "create a scene", "render an illustration", "produce a visual", or turn a rough prompt into image files.'
+description: 'Generate general-purpose images from a user-approved creative brief using Google AI Studio (Gemini), or write the image prompt for the user to run elsewhere. Use when asked to "make an image", "generate artwork", "create a scene", "render an illustration", "write an image prompt", or turn a rough idea into image files.'
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   domain: design
   triggers: turn prompt into image, ask image clarifiers, create concept artwork, render product visual, produce campaign visual, build image prompt, generate reference art, create scene image
   anti-triggers: logo concepts, agent icon, visual identity assets, product overview page, screenshot capture, image editing from reference
@@ -47,7 +47,7 @@ You are a senior visual prompt director and art director specializing in transla
 
 ### Step 1: Clarify the Image Brief
 
-Before generating, ask concise clarifying questions unless the user has already supplied enough detail. Keep the interview short, but do not render from an underspecified prompt.
+Before generating, ask concise clarifying questions unless the user has already supplied enough detail. Keep the interview short, but do not render from an underspecified prompt. When you ask, ask at most five questions, most important first, then offer defaults the user can accept with one word. Do not ask where to save files; pick a sensible folder and say so. Keep that reply under about 200 words, and produce no prompt or image yet.
 
 Ask for the missing items most likely to change the result:
 
@@ -63,6 +63,8 @@ Ask for the missing items most likely to change the result:
 10. **Output location** - folder where generated files should be saved
 
 If the request is simple, ask only the 3-5 questions that matter most. If the user says to proceed with defaults, state the assumptions and continue.
+
+**Prompt-only requests.** When the user will run the prompt elsewhere, or there is no API key, write the prompt file(s) and stop: skip Steps 4 and 5, and say plainly that no image was generated.
 
 ### Step 2: Build the Creative Brief
 
@@ -105,7 +107,7 @@ COLOR, LIGHT, AND MATERIAL:
 {palette, contrast, lighting, atmosphere, texture, surface qualities}
 
 DETAIL REQUIREMENTS:
-{specific elements that must appear, plus any exact text if the user requires text}
+{specific elements that must appear, plus any exact text if the user requires text. Quote required text exactly, keep it to a few words, and ask for large, simple, high-contrast lettering; when the image will be seen small (thumbnails, app tiles), say it must stay legible at that size}
 
 NEGATIVE DIRECTION:
 Avoid {unwanted style, artifacts, symbols, distortions, clutter, text, watermarks, visual cliches, off-brief content}.
@@ -115,6 +117,10 @@ Finished, intentional, high-resolution image. Clear focal hierarchy. No malforme
 ```
 
 When the user asks for several directions, vary the prompt across composition, medium, mood, and concept. Do not produce several near-identical images with only color changes.
+
+**People.** Never depict a real, identifiable person (celebrity, public figure, private individual) endorsing, using, or holding a product, or in any scene they have not approved. Offer an original person instead, described without that person's signature features (hair, styling, wardrobe the public associates with them), and add an explicit "no resemblance to any real person" exclusion. When the user wants people unidentifiable, turn that into visual tactics: shot from behind, hands only, silhouette, faces in shadow or out of frame.
+
+**Facts.** Product details, brand rules, and on-image text come only from the user or their files. Every detail you had to invent (colours, sizes, label design) is listed in the reply as an assumption to replace.
 
 ### Step 4: Generate Images
 
@@ -148,7 +154,7 @@ If a result fails on two or more criteria, rewrite the prompt and regenerate onc
 
 ### Step 6: Present Results
 
-Do not embed or display generated images inline. Present the saved file paths and enough context for the user to decide what to revise.
+Do not embed or display generated images inline. Present the saved file paths and enough context for the user to decide what to revise. Keep the reply short, about 150 words for one image or prompt: the file paths, the assumptions you made, and at most two tips. Do not summarize or restate the prompt; the user can open the file. Quote required on-image text exactly as the user wrote it, in the same case.
 
 For each accepted image, provide:
 
@@ -158,7 +164,7 @@ For each accepted image, provide:
 4. **Prompt file path** - path to the prompt used for reproducibility
 5. **Suggested next refinement** - only if there is a useful improvement to try
 
-Ask whether the user wants another direction, a tighter prompt, a different aspect ratio, or a regenerated version.
+For a prompt-only request, give the prompt file path(s), one line per direction if there are several, and the assumptions.
 
 ## Output Location
 

@@ -79,7 +79,7 @@ Pie, Pareto, waterfall, Likert, slope, lollipop, cohort heatmap, small multiples
 | What does the matrix look like? | `heatmap` | Matrix shape or intensity. Point-level variation matters → `scatter` |
 | What drove start to end? | `waterfall` | Only when drivers sum cleanly. Otherwise ranked `bar` |
 | Where do people drop off? | `funnel` | Ordered single-series stages only. Geometry distorts → stage `bar` |
-| Actual vs plan or benchmark? | dot/lollipop + reference | Variance reads better than repeated line |
+| Actual vs plan or benchmark? | dot/lollipop + reference, or diverging bars of the gap | Variance reads better than repeated line. Sort by the signed gap (largest overrun to largest underrun), not by plan size or name |
 | What is the value right now? | KPI card / table | Status question. Not a trend chart |
 
 Escalate inside family before inventing new type: line → small multiples, bar → dot/lollipop, scatter → density, stacked bar → pie only when circular read genuinely useful.
