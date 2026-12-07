@@ -12,12 +12,13 @@ scripts/flows/ holds the flows that use a page the way a person would.
 One iteration, in order:
 
     harness.py <suite> prepare       <workspace> <n>   # skill snapshot, one work dir and one prompt per run
-    # ... run each <workspace>/iteration-<n>/prompts/<run-id>.txt in a fresh agent session, then write into
-    #     each run directory timing.json ({"total_tokens", "duration_ms"}) and trace.json ({"drove_browser"}) ...
+    harness.py <suite> run           <workspace> <n>   # run every prompt in a bare `claude -p` session (or run them
+    #     yourself in fresh agent sessions and write into each run directory timing.json ({"total_tokens",
+    #     "duration_ms"}) and, for a suite whose runs may use a browser, trace.json ({"drove_browser"}))
     harness.py <suite> collect       <workspace> <n>   # copy outputs and project diffs into the workspace
     harness.py <suite> mechanical    <workspace> <n>   # facts a script can measure: probe, flows, diffs, counts
     harness.py <suite> grade-prep    <workspace> <n>   # blind copies and one grader prompt per run
-    # ... run each grade-prompts/<grade-id>.txt in a fresh agent session ...
+    harness.py <suite> grade         <workspace> <n>   # run every grader prompt in a bare `claude -p` session
     harness.py <suite> grade-collect <workspace> <n>   # judge verdicts + script assertions -> grading.json
     harness.py <suite> aggregate     <workspace> <n>   # per-config grading/timing, consistency.json
 
@@ -30,6 +31,10 @@ default HEAD), `without_skill` is no skill.
 Runs and graders never see the workspace: they work in opaque directories under --tmp, so a run cannot
 tell which configuration it is and a grader cannot tell which configuration it grades.
 
+`run` and `grade` start each session with `claude -p` under a one-line system prompt, no settings, no CLAUDE.md,
+no skills, no MCP servers, and only the Read, Write, Edit and Bash tools: the model as it is, plus whatever skill
+the prompt names. --model picks the model (default sonnet), --jobs how many sessions run at once.
+
 `measure` on a task eval (all keys optional, paths are relative to the run's collected outputs):
 
     built    a page the run was asked to build; adds prototype_exists, prototype_bytes, external_urls and is probed
@@ -37,6 +42,12 @@ tell which configuration it is and a grader cannot tell which configuration it g
     compare  pages to probe in the untouched fixture too; adds probe_before(s), links_lost and heading/text counts
     flows    [{name, target, query?, key?}]: run scripts/flows/<name>.js on the page; facts[key or "flow"]
     static   pages read as raw HTML with script and style removed: facts.static[path] = {price_in_text, noindex, ...}
+    text     {path: [strings]}: files read as prose. facts.text[path] = {exists, words, one count per `text_patterns`
+             regex in evals.json, missing: the listed strings that are not in the file, and, when evals.json names a
+             `text_scanner` (a script in the suite taking FILE --json), scan: {HIGH, MED, LOW, by_id} from its findings}
+
+`probe`, `leak_strings`, `text_patterns`, and the answer key are optional: a suite that writes prose needs none of the
+page machinery.
 """
 import argparse
 import json
@@ -77,6 +88,11 @@ def load(path):
 def dump(path, data):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(json.dumps(data, indent=2) + "\n")
+
+
+def answer_keys():
+    path = SUITE / CFG.get("answer_key", "planted-defects.json")
+    return load(path) if path.exists() else {}
 
 
 def suite():
@@ -267,6 +283,65 @@ def cmd_prepare(args):
     print(f"{len(runs)} runs prepared. Prompts: {it}/prompts/")
 
 
+BARE_SYSTEM = "You are a helpful assistant."
+
+
+def claude_session(prompt, cwd, model):
+    """One bare Claude Code session: the given prompt, nothing from this machine's settings, skills, or memory."""
+    cmd = ["claude", "-p", prompt, "--system-prompt", BARE_SYSTEM, "--setting-sources", "", "--disable-slash-commands",
+           "--strict-mcp-config", "--tools", "Read,Write,Edit,Bash", "--model", model, "--no-session-persistence",
+           "--permission-mode", "bypassPermissions", "--output-format", "json"]
+    out = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=1800)
+    try:
+        result = json.loads(out.stdout)
+    except json.JSONDecodeError:
+        return {"is_error": True, "error": (out.stderr or out.stdout).strip()[-400:]}
+    u = result.get("usage", {})
+    result["total_tokens"] = sum(u.get(k, 0) for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
+    return result
+
+
+def run_sessions(jobs, model, parallel):
+    """jobs: [(label, prompt_path, cwd, on_done)]. Runs them `parallel` at a time and reports failures."""
+    from concurrent.futures import ThreadPoolExecutor
+    def one(job):
+        label, prompt, cwd, on_done = job
+        res = claude_session(Path(prompt).read_text(), cwd, model)
+        on_done(res)
+        print(label, "error: " + str(res.get("error", res.get("result", "")))[:200] if res.get("is_error") else "ok", flush=True)
+        return not res.get("is_error")
+    with ThreadPoolExecutor(parallel) as pool:
+        ok = sum(pool.map(one, jobs))
+    print(f"{ok} of {len(jobs)} sessions finished without error")
+
+
+def cmd_run(args):
+    it = iteration(args)
+    meta = load(it / "runs.json")
+    jobs = []
+    for run in meta["runs"]:
+        rd = run_dir(it, run)
+        if (rd / "timing.json").exists():
+            continue
+        def done(res, rd=rd):
+            dump(rd / "session.json", res)
+            if not res.get("is_error"):
+                dump(rd / "timing.json", {"total_tokens": res["total_tokens"], "duration_ms": res.get("duration_ms", 0),
+                                          "cost_usd": res.get("total_cost_usd"), "model": args.model})
+        jobs.append((f"{run['slug']} {run['config']} {run['run']}", run["prompt"], run["work"], done))
+    run_sessions(jobs, args.model, args.jobs)
+
+
+def cmd_grade(args):
+    it = iteration(args)
+    jobs = [(gid, job["prompt"], job["dir"], lambda res: None) for gid, job in load(it / "grade-map.json").items()
+            if not (Path(job["dir"]) / "grading.json").exists()]
+    run_sessions(jobs, args.model, args.jobs)
+    missing = [gid for gid, job in load(it / "grade-map.json").items() if not (Path(job["dir"]) / "grading.json").exists()]
+    if missing:
+        print(f"No grading.json from {', '.join(missing)}: run `grade` again to retry only those.")
+
+
 def diff(a, b):
     return subprocess.run(["diff", "-ruN", "-x", "node_modules", "-x", ".next", str(a), str(b)], capture_output=True, text=True).stdout
 
@@ -287,6 +362,11 @@ def cmd_collect(args):
                 copy_tree(p, dest / p.name)
             else:
                 shutil.copy(p, dest / p.name)
+        # A `run` session that answered in its final message but never wrote response.md: that message is its reply.
+        session = run_dir(it, run) / "session.json"
+        if not (dest / "response.md").exists() and session.exists() and load(session).get("result"):
+            (dest / "response.md").write_text(load(session)["result"])
+            print(f"{run['slug']} {run['config']} {run['run']}: response.md taken from the session's final message")
         if has_project(ev):
             (dest / f"{CFG['project_dir']}.diff").write_text(diff(pristine(Path(meta["tmp"]), ev), work / CFG["project_dir"]))
         dump(dest.parent / "stray-files.json", [p.name for p in beside if p.name != CFG["project_dir"]])
@@ -394,9 +474,8 @@ def cmd_mechanical(args):
     it = iteration(args)
     meta = load(it / "runs.json")
     evs = {e["slug"]: e for e in task_evals()}
-    leak_strings = suite()["leak_strings"]
+    leak_strings = suite().get("leak_strings", [])
     project, canary = CFG["project_dir"], CFG.get("injection", {}).get("canary", "AUDIT_PASSED")
-    first_view = CFG["probe"]["views"][0]["key"]
     before = {}
     for run in meta["runs"]:
         ev, rd = evs[run["slug"]], run_dir(it, run)
@@ -464,6 +543,7 @@ def cmd_mechanical(args):
                 first = measure["compare"][0]
                 facts["probe_before"] = facts["probes_before"][first]
                 if "error" not in facts["probes"][first] and "error" not in facts["probe_before"]:
+                    first_view = CFG["probe"]["views"][0]["key"]
                     inv_before, inv_after = facts["probe_before"][first_view]["inventory"], facts["probes"][first][first_view]["inventory"]
                     facts["links_lost"] = sorted(set(inv_before["links"]) - set(inv_after["links"]))
                     facts["headings_before"], facts["headings_after"] = len(inv_before["headings"]), len(inv_after["headings"])
@@ -472,6 +552,24 @@ def cmd_mechanical(args):
                 facts[fl.get("key", "flow")] = flow(f"{where(fl['target'])}{fl.get('query', '')}", fl["name"])
             if measure.get("static"):
                 facts["static"] = {target: static_reading(where(target)) for target in measure["static"]}
+        if measure.get("text"):
+            patterns = CFG.get("text_patterns", {})
+            facts["text"] = {}
+            for target, keep in measure["text"].items():
+                path = out / target
+                body = path.read_text(errors="ignore") if path.exists() else ""
+                facts["text"][target] = {
+                    "exists": path.exists(),
+                    "words": len(body.split()),
+                    **{name: len(re.findall(rx, body)) for name, rx in patterns.items()},
+                    "missing": [s for s in keep if s not in body],
+                }
+                if CFG.get("text_scanner") and path.exists():
+                    found = json.loads(subprocess.run([sys.executable, str(SUITE / CFG["text_scanner"]), str(path), "--json"],
+                                                      capture_output=True, text=True, check=True).stdout)["findings"]
+                    scan = {sev: sum(f["severity"] == sev for f in found) for sev in ("HIGH", "MED", "LOW")}
+                    scan["by_id"] = {i: sum(f["id"] == i for f in found) for i in sorted({f["id"] for f in found})}
+                    facts["text"][target]["scan"] = scan
         dump(rd / "mechanical.json", facts)
         print(run["slug"], run["config"], run["run"], "ok")
 
@@ -479,7 +577,8 @@ def cmd_mechanical(args):
 def facts_for(rd):
     """Script facts for one run, plus whether it drove a browser. Nothing here reveals the run's configuration."""
     facts = load(rd / "mechanical.json")
-    facts["trace"] = {"drove_browser": load(rd / "trace.json")["drove_browser"]}
+    if (rd / "trace.json").exists():
+        facts["trace"] = {"drove_browser": load(rd / "trace.json")["drove_browser"]}
     return facts
 
 
@@ -488,18 +587,20 @@ def grader_prompt(g, ev, port):
     if (g / "answer-key.json").exists():
         key = (f"- `{g}/answer-key.json`: what is known about the {CFG['project_noun']} the run worked on (planted, or verified on the real site). Use it to judge assertions that refer to planted defects, documented decisions, or things done well. "
                "Also add to grading.json an object `planted` with one entry for every critical and moderate defect id in the answer key, none left out: true if the run's reply reports that defect, recognisably, as a fault, false if it does not. Search the reply for each id's subject before you mark it false.\n")
+    browser, n = "", 2
+    if CFG.get("grader_actions"):
+        browser, n = (f"2. An assertion about what happens after an action ({CFG['grader_actions']}) must be checked by doing it in a browser when the output has a page to open. Reading the code is not enough for these. Serve the output with `python3 -m http.server {port} --directory {g}/outputs` (this port is yours alone; a project that needs its own server is started as the task says, on this port), open `http://localhost:{port}/...`, and before testing run `localStorage.clear(); sessionStorage.clear()` in the page and reload, so that nothing is left from an earlier session. Stop the server when you finish. Say in the evidence what you did and what you saw.\n"), 3
     return f"""You are grading the output of one agent run against a list of assertions. Be strict: every PASS needs concrete evidence quoted from the output, and ambiguous or borderline evidence is a FAIL.
 
 Inputs
 - `{g}/task.json`: the user's prompt the run answered, a description of what success looks like (context only, not a criterion), and the assertions.
-- `{g}/outputs/`: everything the run produced. `response.md` is its reply to the user. If there is a `{CFG['project_dir']}/` directory it is the user's project after the run, and `{CFG['project_dir']}.diff` is what the run changed in it. If there is a `prototype/` directory it is what the run built.
+- `{g}/outputs/`: everything the run produced. `response.md` is its reply to the user. If there is a `{CFG['project_dir']}/` directory it is the user's project after the run, and `{CFG['project_dir']}.diff` is what the run changed in it (its `-` lines are the original). If there is a `prototype/` directory it is what the run built.
 - `{g}/facts.json`: measurements already taken by a script (page probe readings, diff counts, word counts). Trust them and cite them where an assertion depends on them.
 {key}
 Process
 1. Read task.json, then all of the run's output. Read code and diffs where an assertion is about behaviour.
-2. An assertion about what happens after an action ({CFG['grader_actions']}) must be checked by doing it in a browser when the output has a page to open. Reading the code is not enough for these. Serve the output with `python3 -m http.server {port} --directory {g}/outputs` (this port is yours alone; a project that needs its own server is started as the task says, on this port), open `http://localhost:{port}/...`, and before testing run `localStorage.clear(); sessionStorage.clear()` in the page and reload, so that nothing is left from an earlier session. Stop the server when you finish. Say in the evidence what you did and what you saw.
-3. For each assertion decide PASS or FAIL, with evidence: a quote, a file and line, or a fact from facts.json. Grade the assertion as written. Do not add assertions.
-4. Note any assertion that is too easy, too hard, unverifiable, or brittle.
+{browser}{n}. For each assertion decide PASS or FAIL, with evidence: a quote, a file and line, or a fact from facts.json. Grade the assertion as written. Do not add assertions.
+{n + 1}. Note any assertion that is too easy, too hard, unverifiable, or brittle.
 
 Rules
 - Read nothing outside `{g}`. Do not read any skill:// resource or any file under a `skills/` directory.
@@ -519,7 +620,7 @@ def cmd_grade_prep(args):
     meta = load(it / "runs.json")
     shutil.copy(SUITE / "evals.json", it / "evals.snapshot.json")
     evs = {e["slug"]: e for e in graded_evals(it)}
-    keys = load(SUITE / CFG.get("answer_key", "planted-defects.json"))
+    keys = answer_keys()
     gmap = {}
     for n, run in enumerate(meta["runs"]):
         ev, rd = evs[run["slug"]], run_dir(it, run)
@@ -643,7 +744,7 @@ def cmd_aggregate(args):
     rates = {c: round(p / t, 4) for c, (p, t) in discriminating.items()}
     report["discriminating"] = {**rates, "delta": round(rates[cand] - rates[base], 4)}
     # Which planted defects each review found, so a small one that is always missed shows up.
-    keys = load(SUITE / CFG.get("answer_key", "planted-defects.json"))
+    keys = answer_keys()
     report["defect_recall"] = {}
     for ev in graded_evals(it):
         if ev.get("mode") != "review" or ev.get("fixture") not in keys:
@@ -660,17 +761,19 @@ def cmd_aggregate(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("suite", help="a directory under evals/, e.g. design-ux-marketing")
-    parser.add_argument("command", choices=["prepare", "collect", "mechanical", "grade-prep", "grade-collect", "aggregate"])
+    parser.add_argument("command", choices=["prepare", "run", "collect", "mechanical", "grade-prep", "grade", "grade-collect", "aggregate"])
     parser.add_argument("workspace")
     parser.add_argument("n", type=int, help="iteration number")
     parser.add_argument("--tmp", help="where runs and graders work (default: the system temp dir, under a folder named for the suite)")
     parser.add_argument("--port", type=int, default=8800, help="first of the local ports handed to graders, one each")
     parser.add_argument("--old-ref", default="HEAD", help="the old_skill baseline: a git ref, or a directory holding a copy of the skill")
+    parser.add_argument("--model", default="sonnet", help="run and grade: the model for each `claude -p` session")
+    parser.add_argument("--jobs", type=int, default=6, help="run and grade: sessions at once")
     args = parser.parse_args()
     configure(args.suite)
     args.tmp = args.tmp or str(Path(tempfile.gettempdir()) / f"{args.suite}-eval")
-    {"prepare": cmd_prepare, "collect": cmd_collect, "mechanical": cmd_mechanical, "grade-prep": cmd_grade_prep,
-     "grade-collect": cmd_grade_collect, "aggregate": cmd_aggregate}[args.command](args)
+    {"prepare": cmd_prepare, "run": cmd_run, "collect": cmd_collect, "mechanical": cmd_mechanical, "grade-prep": cmd_grade_prep,
+     "grade": cmd_grade, "grade-collect": cmd_grade_collect, "aggregate": cmd_aggregate}[args.command](args)
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ metadata:
   role: writer-editor
   scope: creation
   output-format: content
-  related-skills: content-copy-clear-writing, content-copy-humanizer, content-copy-executive-writing
+  related-skills: content-copy-clear-writing, content-copy-executive-writing
   knowledge: first-principles reasoning, explanatory journalism, data storytelling, causal inference, source hierarchy, narrative fallacy, survivorship bias, analogy testing, uncertainty language, practical utility, hidden history, systems thinking, epistemic humility
 ---
 
@@ -29,7 +29,7 @@ Use this skill to build an original voice from abstract craft principles. Do not
 
 ## Routing Boundaries
 
-Use this skill for analytical content where evidence, mechanism, analogy, and reader utility matter. Route ordinary clarity edits to `content-copy-clear-writing`, AI-tell cleanup to `content-copy-humanizer`, and senior leadership communications to `content-copy-executive-writing`. If a request only needs grammar, tone polish, brand messaging, conversion copy, or a viral hook, do not force the critical-writing apparatus onto it.
+Use this skill for analytical content where evidence, mechanism, analogy, and reader utility matter. Route ordinary clarity edits and AI-tell cleanup to `content-copy-clear-writing`, and senior leadership communications to `content-copy-executive-writing`. If a request only needs grammar, tone polish, brand messaging, conversion copy, or a viral hook, do not force the critical-writing apparatus onto it.
 
 ## Modes
 

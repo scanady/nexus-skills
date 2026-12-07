@@ -10,7 +10,7 @@ metadata:
   role: specialist
   scope: creation
   output-format: content
-  related-skills: marketing-seo-keyword-strategy, marketing-content-brand-copywriter, content-copy-humanizer, marketing-seo-structured-data, marketing-seo-answer-engine, marketing-seo-search-performance
+  related-skills: marketing-seo-keyword-strategy, marketing-content-brand-copywriter, marketing-seo-structured-data, marketing-seo-answer-engine, marketing-seo-search-performance
 ---
 
 # SEO Article
@@ -102,7 +102,7 @@ Advisory. Stay inside this skill's row and name the neighbor when work belongs e
 
 - Choosing the target query, or which page owns it → `marketing-seo-keyword-strategy`
 - Brand voice, ad copy, sales and landing-page copy → `marketing-content-brand-copywriter`
-- Making stiff or machine-sounding prose read naturally → `content-copy-humanizer`
+- Making stiff or machine-sounding prose read naturally → `content-copy-clear-writing`
 - JSON-LD for the article, author, and dates → `marketing-seo-structured-data`
 - Structuring for AI citation → `marketing-seo-answer-engine`
 - Finding which pages are decaying, reading Search Console trends → `marketing-seo-search-performance`

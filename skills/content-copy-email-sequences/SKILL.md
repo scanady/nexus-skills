@@ -10,7 +10,7 @@ metadata:
   role: specialist
   scope: creation
   output-format: content
-  related-skills: content-copy-humanizer, content-copy-caveman, content-copy-email-template-builder
+  related-skills: content-copy-caveman, content-copy-email-template-builder
 ---
 
 # Email Sequence Specialist

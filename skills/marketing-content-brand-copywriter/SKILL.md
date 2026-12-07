@@ -125,7 +125,7 @@ For copy the user already wrote. Goal: enhance, not rewrite. Keep the core messa
 6. **Hand back control.** Author makes final calls. Offer to re-run the sweeps on the revised copy.
 
 Edit mode does not rewrite from scratch. Draft is beyond saving or has no usable core message → say so, offer Write mode.
-Draft reads as raw AI output (stock phrases, uniform rhythm) → recommend `content-copy-humanizer` first. Polishing AI filler yields polished AI filler.
+Draft reads as raw AI output (stock phrases, uniform rhythm) → recommend `content-copy-clear-writing` first. Polishing AI filler yields polished AI filler.
 
 ---
 

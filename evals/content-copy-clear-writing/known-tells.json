@@ -1,0 +1,23 @@
+{
+  "about-page": {
+    "source": "files/about-page/about.md, written for this suite",
+    "critical_defects": [
+      {"id": "t1-unlock-growth", "where": "paragraph 1", "text": "partner with visionary leaders to unlock transformational growth", "why": "Abstraction with no actor, action, or mechanism; 'visionary leaders' is flattery."},
+      {"id": "t2-not-just-consult", "where": "paragraph 2", "text": "We don't just consult — we co-create.", "why": "Negative parallelism ('not just X, Y') with an em dash; says nothing about what they do."},
+      {"id": "t3-lean-align-drive", "where": "paragraph 2", "text": "empowers organizations to lean into change, align around purpose, and drive meaningful impact", "why": "Consultant-speak triple: three abstract imperatives, no mechanism, forced rule of three."},
+      {"id": "t4-people-bullet", "where": "People bullet", "text": "Elevating leadership capability and fostering a culture of continuous improvement.", "why": "Abstract, AI vocabulary ('fostering'); unlike the Operations bullet it gives no result or method."},
+      {"id": "t5-strategy-bullet", "where": "Strategy bullet", "text": "Navigating the ever-evolving landscape to future-proof your business.", "why": "Cliché with no content ('ever-evolving landscape', 'future-proof')."},
+      {"id": "t6-closing", "where": "last paragraph", "text": "In an increasingly complex world, Brightpath is your trusted partner for the journey ahead. Together, let's build what's next.", "why": "Generic upbeat close true of any firm."}
+    ],
+    "moderate_defects": [
+      {"id": "m1-passion-excellence", "where": "paragraph 4", "text": "brings deep expertise and a passion for excellence", "why": "Generic claim true of any firm."},
+      {"id": "m2-inline-header-list", "where": "practice list", "text": "bold inline-header bullets", "why": "Bold label + sentence bullets; the Operations line would read fine as a sentence."}
+    ],
+    "done_well": [
+      "Concrete facts to keep: founded 2016 in Leeds; 140 mid-sized manufacturers in the north of England; changeover time cut 30 to 45 percent within six months; 22 consultants; two-week on-site diagnostic at a fixed £18,000."
+    ],
+    "not_defects": [
+      "The numbers and the diagnostic fee are specific and should be praised or kept, not flagged."
+    ]
+  }
+}

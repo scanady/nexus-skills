@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-06T20:35:16Z",
+  "generated_at": "2026-12-07T00:23:41Z",
   "sources": [
     {
       "id": "source-1",
@@ -11,25 +11,25 @@
     }
   ],
   "summary": {
-    "total_skills": 152,
-    "evaluated": 96,
+    "total_skills": 151,
+    "evaluated": 95,
     "parse_errors": 0,
-    "avg_usage_value": 2.53,
-    "avg_executability": 1.8,
+    "avg_usage_value": 2.52,
+    "avg_executability": 1.79,
     "avg_invocability": 1.34,
     "security_risk_distribution": {
-      "low": 113,
+      "low": 112,
       "medium": 36,
       "high": 3
     },
     "complexity_distribution": {
       "compact": 65,
       "detailed": 38,
-      "comprehensive": 49
+      "comprehensive": 48
     },
     "pattern_distribution": {
       "A": 118,
-      "B": 33,
+      "B": 32,
       "C": 1
     },
     "over_specification_flagged": 0
@@ -1041,27 +1041,27 @@
       "frontmatter": {
         "name": "content-copy-clear-writing",
         "disable_model_invocation": false,
-        "description": "Apply Strunk writing rules to produce clear, concise prose for humans. Use when writing or editing documentation, README files, commit messages, UI copy, error messages, or any human-facing text.",
+        "description": "Write, edit, or review text so it reads like a clear-thinking person wrote it, with every fact kept and none made up. Use for docs, READMEs, commit messages, PR descriptions, release notes, error messages, UI copy, emails, and posts, or when asked to \"tighten this up\", \"get to the point\", \"make this sound human\", or \"fix the AI-sounding parts\".",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
-          "triggers": "write documentation, draft README, edit for clarity, make this concise, tighten this up, write UI copy, write error message, omit needless words, apply strunk",
+          "version": "2.0.0",
+          "triggers": "edit for clarity, too wordy, cut it down, de-slop this, does this sound AI-written, remove the consultant-speak, review this copy, write a commit message, write an error message, fix unidiomatic English",
           "role": "editor",
           "scope": "creation",
           "output_format": "content",
-          "related_skills": "content-copy-humanizer"
+          "related_skills": "content-technical-project-docs, content-copy-critical-writing, content-copy-executive-writing, content-style-extractor"
         }
       },
       "structure": {
-        "has_scripts": false,
+        "has_scripts": true,
         "has_references": true,
         "has_agents": false,
         "has_assets": false,
         "has_license_file": false,
-        "file_count": 7,
-        "estimated_tokens": 756,
+        "file_count": 10,
+        "estimated_tokens": 1742,
         "complexity_class": "compact",
         "skill_pattern": "A"
       },
@@ -1116,7 +1116,7 @@
           "none"
         ],
         "script_languages": [
-          "none"
+          "python"
         ],
         "license": "MIT"
       }
@@ -1143,7 +1143,7 @@
           "role": "writer-editor",
           "scope": "creation",
           "output_format": "content",
-          "related_skills": "content-copy-clear-writing, content-copy-humanizer, content-copy-executive-writing"
+          "related_skills": "content-copy-clear-writing, content-copy-executive-writing"
         }
       },
       "structure": {
@@ -1222,7 +1222,7 @@
           "role": "specialist",
           "scope": "creation",
           "output_format": "content",
-          "related_skills": "content-copy-humanizer, content-copy-caveman, content-copy-email-template-builder"
+          "related_skills": "content-copy-caveman, content-copy-email-template-builder"
         }
       },
       "structure": {
@@ -1314,7 +1314,7 @@
           "role": "specialist",
           "scope": "creation",
           "output_format": "code",
-          "related_skills": "content-copy-email-sequences, content-copy-humanizer, content-style-extractor"
+          "related_skills": "content-copy-email-sequences, content-style-extractor"
         }
       },
       "structure": {
@@ -1464,98 +1464,6 @@
       }
     },
     {
-      "name": "content-copy-humanizer",
-      "disable_model_invocation": false,
-      "source_id": "source-1",
-      "path": "content-copy-humanizer/SKILL.md",
-      "url": null,
-      "plugins": [
-        "content"
-      ],
-      "frontmatter": {
-        "name": "content-copy-humanizer",
-        "disable_model_invocation": false,
-        "description": "Review and edit copy so it reads like a human wrote it. Catch and fix AI-writing tells, unidiomatic phrasing, consultant-speak, and faux-profound brand or strategy copy. Default is a clean rewrite with changes shown; review-only mode flags issues without editing. Use when asked to humanize text, de-slop writing, review copy for AI patterns, flag unnatural phrasing, or fix unidiomatic English.",
-        "license": "MIT",
-        "compatibility": null,
-        "allowed_tools": {},
-        "metadata": {
-          "version": "2.0.0",
-          "triggers": "make this sound human, does this sound AI-written, clean up this chatbot output, remove the consultant-speak, edit out the AI voice, rewrite this AI-generated content, check this copy for AI tells, make this read naturally",
-          "role": "editor",
-          "scope": "creation",
-          "output_format": "content",
-          "related_skills": "content-copy-clear-writing, content-copy-caveman, content-style-extractor"
-        }
-      },
-      "structure": {
-        "has_scripts": true,
-        "has_references": true,
-        "has_agents": false,
-        "has_assets": false,
-        "has_license_file": false,
-        "file_count": 7,
-        "estimated_tokens": 1417,
-        "complexity_class": "comprehensive",
-        "skill_pattern": "B"
-      },
-      "evaluation": {
-        "name": "content-copy-humanizer",
-        "usage_value": {
-          "score": 4,
-          "rationale": "Domain-specific skill with clear purpose.",
-          "sub_scores": {
-            "problem_clarity": 5,
-            "audience_breadth": 3,
-            "capability_gap": 3,
-            "actionability": 4,
-            "reusability": 3
-          },
-          "weighted_score": 3.7,
-          "domain_calibration_bonus": 0,
-          "method_version": "weighted-v2"
-        },
-        "security_risk": {
-          "rating": "low",
-          "rationale": "No obvious credential handling or risky execution patterns detected.",
-          "findings": [],
-          "sub_scores": {
-            "data_privacy": 5,
-            "prompt_injection": 5,
-            "illegal_content": 5,
-            "bias": 5,
-            "system_integrity": 5,
-            "untrusted_communication": 5
-          }
-        },
-        "executability": {
-          "score": 3,
-          "completeness": 3,
-          "determinism": 4,
-          "consistency": 4,
-          "usability": 4,
-          "rationale": "Workflow is well-structured with clear guidance."
-        },
-        "invocability": {
-          "score": 2,
-          "rationale": "Name and triggers clearly signal skill purpose."
-        },
-        "over_specification_risk": {
-          "flagged": false,
-          "rationale": "Provides generalizable patterns."
-        },
-        "core_capabilities": "Remove signs of AI-generated writing from text. Use when asked to humanize text, de-slop writing, make AI text sound human, rewrite AI-generated content, clean up AI writing, or detect AI patterns.",
-        "external_requirements_indicator": "self-contained",
-        "external_requirements": [
-          "none"
-        ],
-        "script_languages": [
-          "python"
-        ],
-        "license": "MIT"
-      }
-    },
-    {
       "name": "content-meta-design",
       "disable_model_invocation": false,
       "source_id": "source-1",
@@ -1577,7 +1485,7 @@
           "role": "analyst",
           "scope": "analysis",
           "output_format": "report",
-          "related_skills": "content-copy-humanizer, content-technical-doc-coauthoring, marketing-content-brand-copywriter"
+          "related_skills": "content-technical-doc-coauthoring, marketing-content-brand-copywriter"
         }
       },
       "structure": {
@@ -1720,7 +1628,7 @@
           "role": "analyst",
           "scope": "analysis",
           "output_format": "report",
-          "related_skills": "content-copy-humanizer, content-technical-doc-coauthoring, marketing-content-brand-copywriter"
+          "related_skills": "content-technical-doc-coauthoring, marketing-content-brand-copywriter"
         }
       },
       "structure": {
@@ -3384,7 +3292,7 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.5.0",
+          "version": "1.6.0",
           "triggers": "audit a web app's UX, how well does the app guide users, users get lost or stuck, what should the user do next, make the app frictionless, design a dashboard, redesign our portal, validate this design, plan settings and profile pages, what should every app have, pick the right form control, add dark mode properly, check the app's accessibility, review an approval or payment flow",
           "role": "specialist",
           "scope": "design",
@@ -3455,7 +3363,7 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.2.0",
+          "version": "1.3.0",
           "triggers": "plan our marketing site, review our website, design the pricing page, visitors do not book demos, nobody finds the pricing, restructure our product pages, plan the website sitemap, add a contact sales page, design a resources hub, should we show prices, demo or free trial, add customer stories, build a comparison page, check our site for search and AI assistants, our website does not explain what we do",
           "role": "specialist",
           "scope": "design",
@@ -7535,7 +7443,7 @@
           "role": "specialist",
           "scope": "creation",
           "output_format": "content",
-          "related_skills": "marketing-seo-keyword-strategy, marketing-content-brand-copywriter, content-copy-humanizer, marketing-seo-structured-data, marketing-seo-answer-engine, marketing-seo-search-performance"
+          "related_skills": "marketing-seo-keyword-strategy, marketing-content-brand-copywriter, marketing-seo-structured-data, marketing-seo-answer-engine, marketing-seo-search-performance"
         }
       },
       "structure": {

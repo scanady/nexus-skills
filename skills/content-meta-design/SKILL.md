@@ -11,7 +11,7 @@ metadata:
   role: analyst
   scope: analysis
   output-format: report
-  related-skills: content-copy-humanizer, content-technical-doc-coauthoring, marketing-content-brand-copywriter
+  related-skills: content-technical-doc-coauthoring, marketing-content-brand-copywriter
 ---
 
 # Content Meta-Design Extractor

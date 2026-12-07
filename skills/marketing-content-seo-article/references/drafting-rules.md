@@ -71,7 +71,7 @@ When an AI assistant drafts or edits the text:
 - Do not use AI to produce many pages with little added value. Google's spam policies name scaled content abuse; the test is value to the reader, not the tool.
 - Say how the content was made when readers would reasonably expect to know. Google's guidance asks whether use of automation is self-evident and whether the page explains how and why it was used. A short note in the byline area or an editorial note meets that.
 - Never invent an author, a headshot, or credentials. A real, named, accountable author or organization stands behind the page.
-- A draft that reads as machine-written is a quality problem to fix with specifics, not a detection problem. For rewriting stiff prose, consider `content-copy-humanizer`.
+- A draft that reads as machine-written is a quality problem to fix with specifics, not a detection problem. For rewriting stiff prose, consider `content-copy-clear-writing`.
 
 Re-check Google's current guidance on generative AI content and spam policies before advising on edge cases.
 

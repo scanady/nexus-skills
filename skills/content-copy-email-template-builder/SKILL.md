@@ -10,7 +10,7 @@ metadata:
   role: specialist
   scope: creation
   output-format: code
-  related-skills: content-copy-email-sequences, content-copy-humanizer, content-style-extractor
+  related-skills: content-copy-email-sequences, content-style-extractor
 ---
 
 # Email HTML Template Builder
