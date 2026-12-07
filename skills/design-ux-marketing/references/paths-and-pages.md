@@ -128,7 +128,7 @@ Choose the pages the paths need. A small site has eight or ten of these. A platf
 | **Sign-up or trial** | Can I start now? | What the account needs, what it costs, what comes next | The first screen of the product, with the plan kept |
 | **Customer story** | Did it work for someone like me? | The customer and the outcome first, a number with its source (H2, H4) | The feature or product it used, a trial, talk |
 | **Customers hub** | Who uses it? | Stories sorted by industry, size, and job; logos with permission (H1) | A story, or the product |
-| **Comparison and alternatives** | How does it differ from the one I know? | An accurate, dated, sourced comparison (H3), and who each suits | Pricing, a trial, a migration guide |
+| **Comparison and alternatives** | Why this over the one I know? | Differentiators aimed at that product's gap, accurate and dated (H3) | A trial, pricing, a migration guide |
 | **Integrations** | Does it work with what I use? | What each connects and does (D7) | The integration's own page, docs, the trial |
 | **Security and trust** | Can I let it near our data? | Certifications, data location, subprocessors, how to report a problem (H6) | Contact sales, the privacy policy, the questionnaire |
 | **Resources hub** | Where do I learn about this? | Topics by job and stage (I1) | A topic hub or an article |

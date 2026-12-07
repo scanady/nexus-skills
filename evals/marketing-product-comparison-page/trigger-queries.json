@@ -1,0 +1,10 @@
+[
+  {"query": "Write a SpikeForge vs Tallybrook page for our marketing site. It should make the case for switching.", "should_trigger": true},
+  {"query": "Our competitor comparison pages read like neutral reviews. Rewrite them so they sell why customers pick us over each rival.", "should_trigger": true},
+  {"query": "We need a 'HubSpot alternative' landing page that explains why small agencies should choose us instead.", "should_trigger": true},
+  {"query": "Research Calendly and Acuity and build vs pages for each with our differentiators up top.", "should_trigger": true},
+  {"query": "Redesign the whole marketing site: navigation, page map, and the pricing page layout.", "should_trigger": false, "expected_skill": "design-ux-marketing"},
+  {"query": "Our demo page gets traffic but nobody books. Audit it for conversion and give me test ideas.", "should_trigger": false, "expected_skill": "marketing-seo-cro"},
+  {"query": "Write three Facebook ads for our scheduling app.", "should_trigger": false, "expected_skill": "marketing-content-brand-copywriter"},
+  {"query": "Find the keywords we should target for competitor searches like 'X vs Y' and 'X alternatives'.", "should_trigger": false, "expected_skill": "marketing-seo-keyword-strategy"}
+]

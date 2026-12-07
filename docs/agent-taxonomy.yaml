@@ -44,6 +44,9 @@ domains:
       - name: Brand & Identity
         prefix: marketing-brand
         description: Define or refine brand voice, positioning, and visual identity
+      - name: Product Marketing
+        prefix: marketing-product
+        description: Position a product against its alternatives and make the case for choosing it
       - name: Campaign & Growth
         prefix: marketing-campaign
         description: Plan go-to-market strategies, launches, and growth programs
