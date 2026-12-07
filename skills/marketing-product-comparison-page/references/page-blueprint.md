@@ -18,9 +18,9 @@ Proof, price, and table support the reasons. Nothing between the hero and the re
 
 | Element | Pattern | Example |
 |---|---|---|
-| Label (small, above the headline) | `[Product] vs [Competitor]` | SpikeForge vs Paperbell |
-| Headline (H1) | `Why [buyers] choose [Product] over [Competitor]` | Why practices choose SpikeForge over Paperbell |
-| Promise (one sentence) | The wedge as an outcome, with the competitor's limit named | Start on your own for less than Paperbell, and grow into a practice with a team without changing systems. |
+| Label (small, above the headline) | `[Product] vs [Competitor]` | SpikeForge vs Tallybrook |
+| Headline (H1) | `Why [buyers] choose [Product] over [Competitor]` | Why practices choose SpikeForge over Tallybrook |
+| Promise (one sentence) | The wedge as an outcome, with the competitor's limit named | Start on your own for less than Tallybrook, and grow into a practice with a team without changing systems. |
 | Primary call to action | Trial or demo | Start free trial |
 | Secondary call to action | Something to see now | See a sample practice website |
 | Terms line | Trial length, card policy | 14-day free trial |
@@ -46,7 +46,7 @@ Ordering: the wedge first, shown largest. Price as its own reason only when the 
 Example:
 
 > **01 · Grow from one coach to a practice without switching**
-> Start on your own for $49/month. When you bring on coaches, they join the same website, clients and records. On Paperbell every coach is a separate account, and its advice for a team is to share a login.
+> Start on your own for $49/month. When you bring on coaches, they join the same website, clients and records. On Tallybrook every coach is a separate account, and its advice for a team is to share a login.
 
 Choosing reasons per competitor type:
 

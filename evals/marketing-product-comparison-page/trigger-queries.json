@@ -1,5 +1,5 @@
 [
-  {"query": "Write a SpikeForge vs Paperbell page for our marketing site. It should make the case for switching.", "should_trigger": true},
+  {"query": "Write a SpikeForge vs Tallybrook page for our marketing site. It should make the case for switching.", "should_trigger": true},
   {"query": "Our competitor comparison pages read like neutral reviews. Rewrite them so they sell why customers pick us over each rival.", "should_trigger": true},
   {"query": "We need a 'HubSpot alternative' landing page that explains why small agencies should choose us instead.", "should_trigger": true},
   {"query": "Research Calendly and Acuity and build vs pages for each with our differentiators up top.", "should_trigger": true},

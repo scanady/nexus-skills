@@ -18,7 +18,7 @@ Mistakes that turn a comparison page into a report, or argue against the product
 
 | Anti-pattern | Example | Instead |
 |---|---|---|
-| Excluding a segment the product serves | "Paperbell is built for one coach. SpikeForge is built for a practice with several." | "Start on your own for less than Paperbell, and grow into a practice with a team without changing systems." |
+| Excluding a segment the product serves | "Tallybrook is built for one coach. SpikeForge is built for a practice with several." | "Start on your own for less than Tallybrook, and grow into a practice with a team without changing systems." |
 | Praising the alternative's breadth or popularity | "Each tool is widely used, and you can replace any one of them." | Recast as a cost: "Three logins, three sets of settings, and three places client details live." |
 | Treating a burden as a strength | "Full design freedom for the website" (when it means building every coach's page by hand) | "Add a coach without building a page" |
 | Feature list without an outcome | "Capacity-aware assignment" | "The right coach for every client: assign clients with each coach's capacity in view" |
