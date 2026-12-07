@@ -1,7 +1,7 @@
 ---
 name: content-copy-executive-writing
 disable-model-invocation: false
-description: 'Rewrite or edit a technical leader''s existing draft for senior, non-technical executives, matching structure to objective and keeping the author''s voice. Use for "rewrite this for my CIO", "make this executive-ready", "translate this for leadership", or feedback on a board or steering-committee update.'
+description: 'Rewrite or edit a technical leader''s existing draft or notes for senior, non-technical executives, matching structure to objective and keeping the author''s voice. Use for "rewrite this for my CIO", "make this executive-ready", "translate this for leadership", "make my notes make sense to the board", or feedback on a board or steering-committee update.'
 license: MIT
 metadata:
   version: "1.0.1"

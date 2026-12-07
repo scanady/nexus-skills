@@ -1,7 +1,7 @@
 ---
 name: product-spec-feature-forge
 disable-model-invocation: false
-description: 'Use to turn a feature idea into an implementation-ready spec: requirements workshop, EARS requirements, Given/When/Then acceptance criteria, error handling and a TODO checklist. Also has a quick mode that asks 1-5 clarifying questions when a request is ambiguous, and an options mode that compares 2-3 approaches before specifying. Not for product-level PRDs (product-spec-prd-generator) or specs reverse-engineered from code (product-spec-reverse-engineer).'
+description: 'Use to turn a feature idea into an implementation-ready spec: requirements workshop, EARS requirements, Given/When/Then acceptance criteria, error handling and a TODO checklist. Also has a quick mode that asks 1-5 clarifying questions when a task could mean several things and a wrong guess is costly, and an options mode that compares 2-3 approaches before specifying. Not for product-level PRDs (product-spec-prd-generator) or specs reverse-engineered from code (product-spec-reverse-engineer).'
 license: MIT
 metadata:
   author: Jeffallan

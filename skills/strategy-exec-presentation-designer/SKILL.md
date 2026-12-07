@@ -1,7 +1,7 @@
 ---
 name: strategy-exec-presentation-designer
 disable-model-invocation: false
-description: "Outline an executive meeting or deck: objective, narrative flow, action-title sections, speaker notes, visual guidance, discussion catalysts and next steps, plus an optional pre-read and post-meeting template. Use for \"build an exec deck\", \"design a steering committee presentation\", \"structure a decision meeting\", \"outline a progress review\". Not for writing the briefing text (strategy-tech-exec-narrative) or rewriting a draft (content-copy-executive-writing)."
+description: "Outline an executive meeting or deck: objective, narrative flow, action-title sections, speaker notes, visual guidance, discussion catalysts and next steps, plus an optional pre-read and post-meeting template. Use for \"build an exec deck\", \"design a steering committee presentation\", \"structure a decision meeting\", \"outline a progress review\", \"prepare our quarterly program review with the COO\". Not for writing the briefing text (strategy-tech-exec-narrative) or rewriting a draft (content-copy-executive-writing)."
 metadata:
   version: "1.0.1"
   domain: strategy

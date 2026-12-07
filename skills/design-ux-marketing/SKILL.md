@@ -1,6 +1,6 @@
 ---
 name: design-ux-marketing
-description: 'Design, review, and improve public marketing and sales websites so no visitor is left wondering whether the product is for them, what it will take, or what to do next. Page map and navigation, product and solution pages, pricing, demo and contact-sales, sign-up and trial, customer proof, education and docs hubs, comparison pages, forms, honesty and consent, speed, and search and AI readiness, against verifiable checks. Produces a site spec, a scored review, or the pages in code. Use for "plan our marketing site", "review our website", "design the pricing page", "why do visitors not book demos", or "restructure our product pages".'
+description: 'Design, review, and improve public marketing and sales websites so no visitor is left wondering whether the product is for them, what it will take, or what to do next. Page map and navigation, product and solution pages, pricing, demo and contact-sales, sign-up and trial, customer proof, education and docs hubs, comparison pages, forms, honesty and consent, speed, and search and AI readiness, against verifiable checks. Produces a site spec, a scored review, or the pages in code. Use for "plan our marketing site", "review our website", "design the pricing page", "why do visitors not book demos", or "restructure our product pages". Not for building a product tour page from screenshots (design-product-overview-builder).'
 license: MIT
 metadata:
   author: nexus-agents

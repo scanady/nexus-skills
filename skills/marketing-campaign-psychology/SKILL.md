@@ -1,7 +1,7 @@
 ---
 name: marketing-campaign-psychology
 disable-model-invocation: false
-description: 'Explains which cognitive biases and persuasion principles drive a buyer behavior and how to apply them ethically in a campaign, page, or price. Use for "why do visitors abandon checkout", "which bias explains this", "how should we frame our pricing", "is this urgency tactic manipulative".'
+description: 'Explains which cognitive biases and persuasion principles drive a buyer behavior and how to apply them ethically in a campaign, page, or price. Use for "why do visitors abandon checkout", "which bias explains this", "how should we frame our pricing", "is this urgency tactic manipulative". Not for designing a full nudge or behavioural-intervention program (content-behavioral-nudge-unit).'
 license: MIT
 metadata:
   version: "1.0.1"

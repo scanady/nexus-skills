@@ -1,7 +1,7 @@
 ---
 name: data-analysis-validator
 disable-model-invocation: false
-description: Audit an existing analysis for decision readiness, tracing its claims through methods, calculations, visuals, and evidence. Use when asked to "review this analysis", "check these numbers", "QA this dashboard", "verify this conclusion", or "is this ready to share". Not for profiling a raw dataset or fitting a new model.
+description: Audit an existing analysis for decision readiness, tracing its claims through methods, calculations, visuals, and evidence. Use when asked to "review this analysis", "check these numbers", "QA this dashboard", "verify this conclusion", or "is this ready to share", including working out which of two conflicting numbers is wrong. Not for profiling a raw dataset or fitting a new model.
 license: MIT
 metadata:
   author: nexus

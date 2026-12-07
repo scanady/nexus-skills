@@ -1,7 +1,7 @@
 ---
 name: marketing-seo-answer-engine
 disable-model-invocation: false
-description: 'Reviews whether AI assistants and AI search can fetch, parse, and quote a site, labelling every recommendation documented, observed, or speculation, with a crawler-policy check and a citation log. Use when asked to "show up in ChatGPT", "get cited by AI", "allow or block GPTBot", "answer engine optimization", or "track AI referral traffic".'
+description: 'Reviews whether AI assistants and AI search can fetch, parse, and quote a site, labelling every recommendation documented, observed, or speculation, with a crawler-policy check and a citation log. Use when asked to "show up in ChatGPT", "get cited by AI", "allow or block GPTBot", "answer engine optimization", or "track AI referral traffic". Not for reviewing a marketing site''s indexable pages and page content as a whole (design-ux-marketing).'
 license: MIT
 metadata:
   author: scanady

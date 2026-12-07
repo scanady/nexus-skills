@@ -1,7 +1,7 @@
 ---
 name: ai-product-specialist
 disable-model-invocation: false
-description: 'Ship and operate LLM-powered product features: fallback behavior when the model fails, trust UX, cost control, and evaluation gates before release. Use for "what happens when the model times out or is down", "how should the UI show sources and confidence", "our LLM bill tripled", "can we ship this AI feature", or an AI feature production-readiness review. Not for choosing a vector DB or chunking (ai-rag-architect) or writing prompts (ai-prompt-engineer).'
+description: 'Ship and operate LLM-powered product features: fallback behavior when the model fails, trust UX, cost control, and evaluation gates before release. Use for "what happens when the model times out or is down", "how should the UI show sources and confidence", "our LLM bill tripled", "can we ship this AI feature", or an AI feature production-readiness review. Not for choosing a vector DB or chunking (ai-rag-architect) writing prompts (ai-prompt-engineer), or deciding where an AI feature sits in the app''s screens and flows (design-ux-application).'
 license: Apache-2.0
 metadata:
   version: "1.1.0"

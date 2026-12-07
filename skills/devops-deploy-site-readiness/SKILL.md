@@ -1,7 +1,7 @@
 ---
 name: devops-deploy-site-readiness
 disable-model-invocation: false
-description: 'Review, fix, and verify a website''s production plumbing: canonical www/apex host, redirects and DNS, robots.txt and sitemap.xml, favicons and social previews, analytics and consent, security headers, email DNS (SPF/DKIM/DMARC), and Search Console setup (not performance reports). Use when asked to "make my site launch-ready", "do a go-live check", or "why is Search Console failing for my site".'
+description: 'Review, fix, and verify a website''s production plumbing: canonical www/apex host, redirects and DNS, robots.txt and sitemap.xml, favicons and social previews, analytics and consent, security headers, email DNS (SPF/DKIM/DMARC), and Search Console setup (not performance reports or migration search-risk reviews, which belong to marketing-seo-audit). Use when asked to "make my site launch-ready", "do a go-live check", or "why is Search Console failing for my site".'
 license: MIT
 metadata:
   author: nexus-agents
