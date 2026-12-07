@@ -8,5 +8,7 @@
   {"query": "Turn our quarterly revenue numbers into a bar chart for the board deck.", "should_trigger": false, "expected_skill": "data-visual-chart-designer"},
   {"query": "Build a product overview page for our SaaS from the repo.", "should_trigger": false, "expected_skill": "design-product-overview-builder"},
   {"query": "Make a 60-second explainer video for our onboarding flow.", "should_trigger": false, "expected_skill": "design-visual-video"},
-  {"query": "Plan a consistent set of hero and service-page images for our whole website so they feel like one campaign before we generate anything.", "should_trigger": false, "expected_skill": "design-visual-image-system-director"}
+  {"query": "Plan a consistent set of hero and service-page images for our whole website so they feel like one campaign before we generate anything.", "should_trigger": false, "expected_skill": "design-visual-image-system-director"},
+  {"query": "Generate an app icon and a matching avatar for our support chatbot.", "should_trigger": false, "expected_skill": "agents-design-visual-identity"},
+  {"query": "Design a logo for my coffee roastery.", "should_trigger": false, "expected_skill": "agents-design-visual-identity"}
 ]
