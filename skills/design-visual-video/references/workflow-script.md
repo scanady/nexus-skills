@@ -87,6 +87,8 @@ node <skill>/scripts/mix.mjs        # prints voice/music/sfx/mix loudness; targe
 node <skill>/scripts/build.mjs      # embeds the final mix in the HTML player
 ```
 
+3. **Sound check: stop for the user.** Give them the path to `music/music.wav` (the track alone) and `out.html` (the whole video with the final mix, playable in a browser with no render). Ask whether the track fits, and whether the music sits right under the voice. Do not run `render.mjs` until they approve. Fixes: `references/audio.md` → Sound check. Skip the stop only when the user asked you to work autonomously, and then report the music as unheard.
+
 ## 8. Final render, verify, deliver
 
 ```bash

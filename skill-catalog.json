@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-07T22:00:23Z",
+  "generated_at": "2026-12-11T20:54:21Z",
   "sources": [
     {
       "id": "source-1",
@@ -4396,7 +4396,7 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "3.1.1",
+          "version": "3.2.0",
           "triggers": "animate how X works, explain this codebase in a video, turn this into a short animated video, produce a narrated animation, make a product overview video, film a feature demo, show our dashboard in a video, make an onboarding video of the product, explain our product in a video, create a feature announcement video",
           "role": "specialist",
           "scope": "creation",
@@ -4411,8 +4411,8 @@
         "has_assets": true,
         "has_license_file": false,
         "file_count": 88,
-        "estimated_tokens": 134624,
-        "skill_md_tokens": 6207,
+        "estimated_tokens": 135590,
+        "skill_md_tokens": 6417,
         "complexity_class": "comprehensive",
         "skill_pattern": "B"
       },

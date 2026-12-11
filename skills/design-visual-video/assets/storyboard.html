@@ -417,10 +417,22 @@ function feedback() {
   return out.join("\n");
 }
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
+// navigator.clipboard exists only in secure contexts (https, localhost) and can be refused; execCommand works
+// from a click on file:// or plain http. Only when both fail does the text show for a manual copy.
+function execCopy(txt) {
+  const t = Object.assign(document.createElement("textarea"), { value: txt, readOnly: true });
+  t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+  document.body.append(t); t.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch {}
+  t.remove(); return ok;
+}
 async function copy() {
   const txt = feedback();
-  try { await navigator.clipboard.writeText(txt); toast("Feedback copied: paste it into the chat"); }
-  catch { const f = $("fallback"); f.hidden = false; f.value = txt; f.focus(); f.select(); toast("Select all and copy the text below"); f.scrollIntoView({ behavior: "smooth" }); }
+  let ok = false;
+  if (navigator.clipboard?.writeText) { try { await navigator.clipboard.writeText(txt); ok = true; } catch {} }
+  if (!ok) ok = execCopy(txt);
+  if (ok) { $("fallback").hidden = true; toast("Feedback copied: paste it into the chat"); return; }
+  const f = $("fallback"); f.hidden = false; f.value = txt; f.focus(); f.select(); toast("Select all and copy the text below"); f.scrollIntoView({ behavior: "smooth" });
 }
 $("copy").onclick = copy; $("copy2").onclick = copy;
 // Clear between review rounds: notes persist across reloads, so the last round's notes would otherwise come back.

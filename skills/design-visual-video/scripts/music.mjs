@@ -85,3 +85,4 @@ else if (head.startsWith("ID3") || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0) || 
 fs.writeFileSync(jobPath("music/prompt.txt"), prompt);
 writeJson("music/manifest.json", { provider, model: config.music.model, file, key, cost: r.cost });
 console.log(`music: ${config.music.model} → ${file} $${r.cost.toFixed(3)} (job total $${r.total.toFixed(3)})`);
+console.log("next: mix.mjs and build.mjs, then the user listens to music/music.wav and out.html before render.mjs");

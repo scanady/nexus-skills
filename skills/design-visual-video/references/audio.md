@@ -84,6 +84,17 @@ Set the speed for a video in `lines.json` → `voice.speed` (0.5–2). The first
 - If Lyria fails or the user wants no generated music: `EXPLAINER_MUSIC_PROVIDER=synth` uses the engine's seeded bed (call `music({bpm, key, mood})` in `scenes.js`). Use `file` with `EXPLAINER_MUSIC_FILE` for a licensed track, or `none`.
 - Lyria output carries a SynthID watermark. Say so in the delivery README.
 
+## Sound check
+
+No script and no reviewer can tell whether a track is good: `mix.mjs` measures loudness, not taste. The user listens before the final render, because a track found wrong after it costs the whole render again.
+
+- Hand over two things: the track alone (`music/music.wav`, or the file `music/manifest.json` names for a supplied track; the synth bed has no file, so `out.html` only), and `out.html`, the whole video with the final mix, played in a browser with no render. Say the prompt in one line (`music/prompt.txt` holds the full one).
+- Ask two questions: does the track fit the video (mood, genre, energy), and does it sit right under the voice (too loud, too quiet, distracting)?
+- The track is wrong: change `music.json` → `prompt` (the instruments, the genre, the mood, in the user's words), then `music.mjs`, `mix.mjs`, `build.mjs`, and ask again. Each new track costs about $0.08. The same prompt is cached; `--force` asks for a new take of it, also paid. After two takes the user does not like, offer their own track (`EXPLAINER_MUSIC_PROVIDER=file`), the synth bed, or no music.
+- The energy or tempo is wrong (too busy, too driving, too sleepy): in a shot-led video that comes from `music.json` → `style`, the motion level's line plus the pace's BPM (`scripts/lib/levels.mjs`), not from `prompt`. Changing `prompt` alone leaves it in place. Choose another pace or motion level if the video should change too; otherwise edit `style` after the last `cut.mjs` run (the next `cut.mjs` writes it again), then `music.mjs`, `mix.mjs`, `build.mjs`. In a script-led video the tempo is in your `prompt`.
+- The level is wrong, not the track: `mix.mjs --under <dB>` (higher puts the music lower under the voice) or a section's `gain` in `music.json`, then `build.mjs`. No new track, no cost.
+- Render only after the user approves the sound. When the user asked you to work autonomously, render without the stop and report the music as unheard.
+
 ## Mix targets (what `mix.mjs` does)
 
 | Item | Target |
