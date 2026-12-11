@@ -76,7 +76,8 @@ Set the speed for a video in `lines.json` → `voice.speed` (0.5–2). The first
 }
 ```
 
-- Take the section times from `cues.json` (scene changes and the payoff line). `music.mjs` adds "instrumental only, no vocals", the target length, and "leave room for a voice-over".
+- Take the section times from `cues.json` (scene changes and the payoff line). `music.mjs` adds the target length and opens and closes the prompt with "instrumental only: no vocals, no singing, no humming, no choir, no lyrics".
+- The track is always instrumental. Never write a voice, a singer, a choir, lyrics, humming, "vocal", or "voice-over" into `prompt` or a section's `text`: Lyria sings when a prompt names a voice. If Lyria returns lyrics anyway, `music.mjs` prints a warning; run it again with `--force`.
 - Lyria 3 Pro follows the requested length only sometimes. Measured on 2026-09-26: it returned 61 s for a 19 s request, but 126 s for a 127 s request (44.1 kHz stereo WAV both times). Treat the section times as mood hints, not sync points. `mix.mjs` handles it: when the track is longer than the video, it keeps the natural start and splices the track's real ending onto the video's last few seconds (up to 8 s) with a 1.5 s crossfade. `--loop` forces loop-and-fade instead.
 - Tie visual beats to the voice, never to the music.
 - Match genre to tone: pizzicato, glockenspiel, or ukulele for whimsical; soft piano or pads for calm; a light electronic pulse for tech; felt piano or strings for serious.
