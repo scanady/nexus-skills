@@ -85,7 +85,7 @@ It indexes the whole site (B4): products, pricing, resources, company, contact, 
 
 Beside the columns: the company's legal name and address, a way to reach a person (H7), the language or region switch (section 9), and the social links.
 
-- **The footer is for finding, not for selling.** A newsletter form is welcome. A second primary action competes with the one in the header.
+- **The footer is for finding, not for selling.** A newsletter form is welcome as a closed disclosure ("Leave your email") that opens in place, so the closing call to action stays the last strong thing on the page. Leave it off the pages that complete a conversion. A second primary action competes with the one in the header.
 - **Every link is a link to a page that exists.** A footer link to a removed page is the first thing a crawl finds.
 - **It is the same on every page,** including the docs and the blog (M1).
 - **A small site's footer is small:** a few links, the company's identity, and the legal links.

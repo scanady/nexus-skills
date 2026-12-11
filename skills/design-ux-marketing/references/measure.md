@@ -25,6 +25,7 @@ A page's visits say little. What matters is whether a visitor on a path reaches 
 - **Carry the source through.** The campaign, the entry page, and the plan chosen travel with the visitor to the decision (G3, C11), so a decision can be traced to what led to it.
 - **Count the handoff.** A trial path continues in the product. Measure the first action there too, because a funnel that ends at "account created" hides the visitors who never did anything (G4).
 - **Mind consent.** Measure what the visitor has agreed to, and nothing before (K1). Counts will be partial where visitors refuse. Say so in the report, and never work around the choice.
+- **Collect as little as the question needs.** Analytics that set no cookies and keep nothing personal answer most path questions, and in most places need no consent banner; confirm for the markets served. Load them on the marketing site only, never in the product or on pages built for customers.
 - **Where a step is lost, say whether it is the page or the step.** A page that nobody scrolls and a form that people abandon at one field are different faults with different fixes.
 
 Hand the events, their names, and their properties to `marketing-analytics-tracking-plan`. For campaign attribution, `marketing-analytics-campaign-attribution`.

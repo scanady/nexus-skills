@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-11T20:54:21Z",
+  "generated_at": "2026-12-11T21:01:25Z",
   "sources": [
     {
       "id": "source-1",
@@ -3878,7 +3878,7 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.6.0",
+          "version": "1.9.0",
           "triggers": "audit a web app's UX, how well does the app guide users, users get lost or stuck, what should the user do next, make the app frictionless, design a dashboard, redesign our portal, validate this design, plan settings and profile pages, what should every app have, pick the right form control, add dark mode properly, check the app's accessibility, review an approval or payment flow",
           "role": "specialist",
           "scope": "design",
@@ -3893,8 +3893,8 @@
         "has_assets": true,
         "has_license_file": false,
         "file_count": 20,
-        "estimated_tokens": 49126,
-        "skill_md_tokens": 6231,
+        "estimated_tokens": 54100,
+        "skill_md_tokens": 6645,
         "complexity_class": "comprehensive",
         "skill_pattern": "B"
       },
@@ -3981,7 +3981,7 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.4.0",
+          "version": "1.5.0",
           "triggers": "plan our marketing site, review our website, design the pricing page, visitors do not book demos, nobody finds the pricing, restructure our product pages, plan the website sitemap, add a contact sales page, design a resources hub, should we show prices, demo or free trial, add customer stories, check our site for search and AI assistants, our website does not explain what we do",
           "role": "specialist",
           "scope": "design",
@@ -3996,8 +3996,8 @@
         "has_assets": true,
         "has_license_file": false,
         "file_count": 18,
-        "estimated_tokens": 72360,
-        "skill_md_tokens": 6980,
+        "estimated_tokens": 75110,
+        "skill_md_tokens": 7115,
         "complexity_class": "comprehensive",
         "skill_pattern": "B"
       },
@@ -6530,8 +6530,8 @@
         "has_assets": true,
         "has_license_file": false,
         "file_count": 28,
-        "estimated_tokens": 35694,
-        "skill_md_tokens": 6531,
+        "estimated_tokens": 35744,
+        "skill_md_tokens": 6541,
         "complexity_class": "comprehensive",
         "skill_pattern": "B"
       },

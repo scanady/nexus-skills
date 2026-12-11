@@ -14,6 +14,8 @@ The rules are in `checks.md`, groups L, M, N, and O, and are cited by ID here. T
 6. [Small screens](#6-small-screens)
 7. [Access](#7-access)
 8. [Traps that marketing sites fall into](#8-traps-that-marketing-sites-fall-into)
+9. [Decoration that says nothing](#9-decoration-that-says-nothing)
+10. [Sites built from templates](#10-sites-built-from-templates)
 
 ## 1. A speed budget
 
@@ -38,6 +40,7 @@ The words, prices, and calls to action are in the first response and work with s
 - **A control that needs script says so and has a fallback.** A price toggle reads as a list of both prices without script. A form posts without script, or says plainly that it needs it.
 - **Progressive enhancement:** build the working page first. Add the tabs, the calculator, and the animation on top.
 - **Prices and plans are never drawn into a canvas, an image, or a widget** that loads after the page. A buyer, a crawler, and an assistant read the same text.
+- **Nothing waits for script to appear (M8).** Sections that fade or slide in as they scroll into view are visible without script, and anything on screen at load is never hidden. One team found its home and features pages blank to every crawler and to every visitor whose script failed, until it removed the reveals.
 - **Test:** disable script and load pricing, a product page, and the demo form. Read the plans and prices. Press the main button.
 
 ## 3. Third parties
@@ -66,7 +69,7 @@ Each analytics, chat, tag, testing, and advertising script is a risk to speed, t
 
 ## 5. The shared parts and tokens
 
-*Checks: M1 to M7.*
+*Checks: M1 to M9.*
 
 A marketing site grows by many hands and across tools: the pages, the docs, the blog, the help center, the status page. Without shared parts it fragments, and a visitor feels it as a different company on every click.
 
@@ -76,18 +79,21 @@ A marketing site grows by many hands and across tools: the pages, the docs, the 
 - **Few sizes (M4).** If the probe's `system` shows more type sizes or radii than the system lists, one was added by hand.
 - **The accent is kept for the action (M5).** A page where everything is accent has no primary action.
 - **One complete theme (M6).** A dark theme is designed as a theme, with every page and every image checked in it. The page declares `color-scheme`.
+- **Secondary text reads as copy.** Aim for 7 to 1 on its surface; 4.5 to 1 is the floor (O1), not the goal. Pale grey copy is the commonest contrast failure on marketing pages.
+- **Figures that are compared** (prices, times, counts, percentages) are set in tabular lining figures, so they align and do not jump.
 - **Dated facts live on one page and are linked (M7).** A price, a limit, a version, a customer count, or a certification is stated once, with an owner. Other pages link to it. See `measure.md`.
 - **A campaign page may depart for a reason,** and keeps the header, the footer, and the honest defaults.
 
 ## 6. Small screens
 
-*Checks: N1 to N6.*
+*Checks: N1 to N7.*
 
 Most first visits are on a phone, and a link shared in chat opens on one. Design the phone page as the page, not as a shrunk desktop.
 
 - **Build at 390 px first,** then widen. Test the layout at the widths in the screen review.
 - **No sideways scroll (N1).** The probe's `scrolling.cause` names the element that causes it. A wide table, an image, or a fixed-width embed are the usual causes.
 - **The primary action is in the first screen and again at the end (N2).** A bar that stays on screen is fine while it covers nothing. Check it over the form, the cookie banner, and the chat button.
+- **A sticky action bar steps aside (N7).** It hides while the same action is on screen (the hero's button, the open times), returns when it is not, and is absent on the page that completes the action. Hidden means out of the tab order too.
 - **A plan comparison needs a phone layout (N3).** Stack the plans, or let the visitor pick a plan to compare against, and keep the plan names in view as the page scrolls. A seven-column table that scrolls sideways hides the plan names.
 - **Targets are sized for a thumb (N4),** with space between. Footer links and a cookie banner's choices are the usual misses.
 - **Nothing depends on hover (N5).** A mega menu, a tooltip on a price, or a card that reveals its button on hover has a touch and keyboard route.
@@ -131,3 +137,45 @@ Marketing pages use patterns that product pages do not. Each is a common source 
 - **Pop-ups (K6).** A newsletter pop-up that traps focus and has no visible close is both an access fault and an honesty fault.
 - **Cookie banners.** The banner is the first thing a keyboard and screen reader meet. It is in the tab order, its choices are named, and it does not cover the page (K1, O3).
 - **A form that clears on error (F2).** Errors beside each field, named and announced (O10), with the typed text kept.
+
+## 9. Decoration that says nothing
+
+*Checks: M8, M5, O1, O8.*
+
+Generated pages share a look, because they repeat what was common in the examples they learned from. Visitors now read that look as "nobody decided this", and a buyer judging whether to trust a company reads it too. Use a pattern below only when the site gives the reason, and write it down.
+
+| Pattern | Why it fails | Instead |
+|---|---|---|
+| A small uppercase label above every section heading | Says the heading twice, smaller; the commonest mark of a template | The heading alone. A label that belongs to an item ("Step 1") stays on the item. |
+| Gradient text in a headline, gradients on buttons | Hard to read, hard to keep at contrast | Solid text, and one emphasized phrase (below) |
+| A colored stripe on a card's left or top edge | Means nothing; across the page the colors cancel out | No stripe. A card's kind in its words. |
+| An icon in a tinted tile beside every feature | Carries nothing the heading does not, and every such grid looks alike | A real screen of the feature, a bare icon, or none |
+| Glows, blobs, frosted glass, a mesh behind the hero | Competes with the words and the product, and fails contrast over its brightest part | A solid band, or a quiet lift of the band's own color |
+| Sections that fade or slide in on scroll, numbers that count up | Blank without script, slow to read, fails reduced motion (O8) | Content present in the page; motion only on what is already visible |
+| Hover lifts on every card | Says everything is a link, including what is not | Hover marks what is a link |
+| A new saturated hue for each section | Nothing stands out when everything does | Two or three surfaces that repeat, and the accent on the action (M5) |
+
+**What carries a page instead:**
+
+- **Bands mark the sections.** Two or three surfaces (the page, a tint, a dark band) alternate, so each section shows where it starts and no label has to announce it.
+- **The closing call to action is the strongest band on the page,** and nothing after it competes: the footer finds, it does not sell (`structure.md` section 4).
+- **One emphasized phrase** where a headline carries the promise: the words of the promise, marked once, with a highlight, a weight, or the accent's ink. Not on every heading.
+- **The product itself,** in real screens with fictional data (D9), is the best image a page can carry.
+
+When reviewing, look for these on the screenshots at a glance, before reading anything.
+
+## 10. Sites built from templates
+
+*Checks: M9, O1, H1.*
+
+Some products publish pages for their customers: a site builder, a storefront, a booking page, a public profile. Each template ships to every customer, filled with words, people, and colors the product does not control. A template is judged by the range of pages it produces, never by its best rendering.
+
+- **Judge the matrix, not a page.** Every template, in every theme (the darkest and the most saturated included), with real content at its extremes: day one (no photos, starter words, no proof), sparse (one person, one offer), and rich (many people, a long name, full proof). Capture it automatically at desktop and phone widths, and review from the captures.
+- **Each band computes its colors from its background.** Text, secondary text, lines, the focus ring, and the button are derived from the band, raised to the contrast O1 asks for. On a mid-tone band that neither a light nor a dark tint reads on, use white or black. Where the customer's button color falls below 3 to 1 on a band, the button takes the first brand color that stands out there, or the band's text color. Store each computed color at the precision the contrast check used, so the browser paints the color that passed.
+- **No color the customer did not choose.** The product adds no hue, gradient, or ornament of its own to a customer's page. Every color comes from the customer's theme or is computed from it.
+- **Empty is hidden, never sampled (H1).** A section with no content hides on the live page and is flagged in the editor. Starter words are the product's own and true for any customer; proof (quotes, logos, figures) starts empty. A checklist before publishing says what blocks it and what is only worth improving.
+- **The layout follows the count.** One person is a feature beside their words, two are two wide cards, three and four are columns. A section that only repeats what the opening already shows is a warning in the editor.
+- **Missing pictures have a designed fallback.** A person without a photo gets their initials on the plate a photo would fill, in the band's colors. Default photographs show places, objects, and hands, never a face a visitor could take for the customer's own staff or clients.
+- **Names wrap, never truncate.** The brand in the header takes the room the navigation leaves and wraps onto more lines.
+- **Switching template keeps the content.** Templates render one document, so a customer tries a template on their own content, and nothing changes until they keep it.
+- **The customer's brand travels.** Emails, invoices, link previews, and the browser tab's icon (a monogram in the brand color when there is none) come from the same theme.

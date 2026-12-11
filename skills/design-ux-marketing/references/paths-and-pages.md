@@ -148,7 +148,7 @@ Not every site needs every row. A site with one buyer and one product needs no s
 
 ## 7. The home page
 
-*Checks: C2, C5, C8.*
+*Checks: C2, C5, C8, C14, C15, D8.*
 
 The home is for the visitor who knows only the name: who is this, is it for me, where do I go. It is also the page that carries the others. It is not a summary of the whole site.
 
@@ -159,10 +159,13 @@ The home is for the visitor who knows only the name: who is this, is it for me, 
 | Headline | The outcome or the job, in the buyer's words |
 | Line below | The product and the buyer it is for |
 | Primary action | The leading path, labeled for what it does |
-| Secondary action | The next path, looking secondary (C5) |
-| Product | The product working, not a decorative image (D2) |
+| Secondary action | The next path, looking secondary (C5). Where the product can be shown live, "See a sample account" (D8). |
+| Terms | One line under the buttons: "14-day free trial · from $49/month · $0 today · card required" (C14). The full terms stay on pricing. |
+| Product | The product working, not a decorative image (D2), with fictional data (D9) |
 
 Test it by showing it to someone outside the company for five seconds. Can they say what it is, who it is for, and what to click?
+
+**When the decision is a booking (C15),** the first screen shows the next real open times, each one step from booking, in place of a "Book a call" button. On a phone they come straight after the line below the headline, before any proof. The button is the fallback while no time is open.
 
 **Sections after it follow the visitor's questions (C8).** Start from this order and remove what the product does not need:
 

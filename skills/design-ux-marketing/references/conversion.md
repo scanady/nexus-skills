@@ -57,7 +57,7 @@ A button that starts a trial and one that books a demo have different labels, an
 
 ## 3. The paths: try, see, talk, read
 
-*Checks: C4, C3, D4, F8.*
+*Checks: C4, C3, D4, D8, F8.*
 
 People decide in four ways. A site offers the paths its fit calls for (`fit.md`), and labels each for what it is.
 
@@ -76,6 +76,8 @@ How fit decides which leads:
 - **Services and quotes:** talk leads, in the form of a quote or a call, supported by examples of past work.
 
 Each path is reachable from the home in one step (C4). A path the product does not support is not offered: no "Start free trial" on a product that needs a migration, no demo gate where a person could try it in ten minutes.
+
+**A live sample (D8)** is often the strongest "see": the real product, filled with a believable fictional account, open without a form. Link it from the hero and the menu ("See a sample account"). It runs on the same build as the product, so it never drifts from what a buyer gets. It is marked as a sample on every screen, refuses anything that would reach a real person (a booking, a message, a payment) with a message saying it is a sample, carries `noindex`, and invents nothing a visitor could take as a real customer's proof.
 
 ## 4. Forms
 

@@ -34,7 +34,7 @@ People keep an app open among thirty tabs. The tab is its smallest screen.
 
 ## 2. The shell
 
-*Checks: B1, B6.*
+*Checks: B1, B6, B8, C18.*
 
 Use the same regions on every screen. People find things by position before they read.
 
@@ -49,8 +49,13 @@ Use the same regions on every screen. People find things by position before they
 - Dock panels. A floating panel covers the work, and the teams that tried it for dense work reversed it.
 - Remember what the user arranged: sidebar collapsed, panel width.
 - In a product where the work is a document or a canvas, offer one command that hides the chrome.
+- **The frame sits apart from the work.** The sidebar and header share one surface, a different level or color from the content, so the work is the brightest thing on screen. The active item is marked with a fill across the whole item, not a stripe at its edge.
 
-**The sidebar.** Order it by the user's jobs, not by the company's product names: the person's own work first, then the shared objects, then pinned items. Seven items in a group is about the limit before a "More" is kinder. Show only what this role can use. In a product with many records, let people pin any record or view.
+**The sidebar.** Order it by the user's jobs, not by the company's product names: the person's own work first, then the shared objects, then pinned items. Seven items in a group is about the limit before a "More" is kinder. Past about ten items, group pages into areas: each area is one item, its pages become tabs at the top of the area (section 3), and its count is the sum of theirs. Show only what this role can use. In a product with many records, let people pin any record or view.
+
+**Counts in the sidebar (C18)** sit at the item's right edge in tabular figures. Collapsed to icons, the count sits on the icon's corner. Hold its space while it loads, so the items do not shift (I7).
+
+**Two places, one person (B8).** A person who works in two places (their own work and the team's, two workspaces) switches with a segmented control in the header, not in the account menu, shown only to people who have both. The place they are not in shows its waiting count on its segment, so work in one never hides work in the other. On a phone the control takes its own row under the header.
 
 **Home.** The first screen answers: where am I, what needs me, what do I do next. Different roles need different first screens, so decide the landing by role, and let daily users choose their own. See `work-and-views.md` for what a home holds and what it sends elsewhere.
 
@@ -60,8 +65,8 @@ Use the same regions on every screen. People find things by position before they
 
 - **Three levels:** section, list, record. Detail below a record opens as a tab or a panel on that record, not as a fourth page.
 - **Two levels of navigation:** the sidebar, and one row of tabs in a page. A third bar is a sign that the structure should change.
-- **Tabs** are for sibling views of one thing. They keep their order and do not change with the data.
-- **Breadcrumbs** show position, not history. They earn their place when records nest or the path has three levels.
+- **Tabs** are for sibling views of one thing. They keep their order and do not change with the data. An area with one page has no tab row. A count on a tab is neutral: the attention color belongs to the sidebar's count for the same work.
+- **Breadcrumbs** show position, not history. They earn their place when records nest or the path has three levels. In a product two levels deep, a top-level page has none and a detail page has one link back to its parent ("← Clients").
 - **A wizard** suits steps that truly depend on each other. Show the steps and allow going back. Elsewhere, steer without locking: a hub that marks the next step, where every step has an address and can be skipped and returned to (C15).
 - **A test for depth:** describe how to reach the screen in one sentence. More than three "then"s is too deep.
 - **Draw the page map** before detailing any screen: every page as a tree, with its address, who sees it, and whether it opens as a page, a panel, or a dialog. Group by the user's jobs. A page nobody can name a job for is not needed. The template is in `assets/design-spec.md`.
@@ -82,6 +87,8 @@ Use the same regions on every screen. People find things by position before they
 *Checks: C6.*
 
 One order, on every page: the title (in the navigation's word), any parent as context, the views or tabs, then the actions, with one primary action. Controls that change what the content shows (filter, sort, display) sit on their own row above the content.
+
+Under the title, at most one line of context: a count, a period, the parent, the state. Never a sentence describing the page (C9). The primary action sits on the title's row.
 
 An action sits beside what it affects: page actions in the header, row actions on the row, field actions on the field.
 

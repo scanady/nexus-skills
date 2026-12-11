@@ -62,6 +62,8 @@ A check applies only where its subject exists. A site with no prices skips most 
 | C11 | A page reached from a campaign continues the promise that brought the visitor: the same offer, the same words, and the same next step | Default | Use: follow each live ad or email link |
 | C12 | Nothing sits between a selector (tabs, a toggle, a filter) and the content it changes | Default | Look |
 | C13 | A visitor who is already a customer reaches sign-in, docs, and support in one step from every page | Default | Use |
+| C14 | A trial or purchase button in the first screen carries its terms on one line beneath it: the length, the starting price, what is charged today, and whether a card is needed | Default, where the site sells a trial or a plan | Look |
+| C15 | Where the decision is a booking, the first screen shows the next real open times, each one step from booking. A generic "Book a call" button is the fallback when none is open. | Default, where visitors book a time | Look, at 1440 and 390 px |
 
 ## D. Showing the product
 
@@ -74,6 +76,8 @@ A check applies only where its subject exists. A site with no prices skips most 
 | D5 | Each main job the product does has a page or section that shows it done, step by step | Default | Look |
 | D6 | Features are grouped by what the buyer gets done, never by internal module names | Default | Look |
 | D7 | Integrations are listed with what each connects and what it does, and can be searched or filtered once there are about twenty | Default | Use |
+| D8 | A live sample of the product (a believable, fictional account) can be browsed from the first screen and the menu without a form. It says it is a sample, refuses real actions with a message, and is kept out of search. | Default, where the product can be shown this way | Use |
+| D9 | Product screens and samples show fictional data, never a real customer's records or a real person who did not agree | Default | Look |
 
 ## E. Pricing
 
@@ -188,6 +192,8 @@ A check applies only where its subject exists. A site with no prices skips most 
 | M5 | The accent color is kept for the primary action, links, and focus | Default | Look |
 | M6 | The site has one complete theme. A dark theme, if offered, is complete on every page. `color-scheme` is declared. | Default | Look, Probe `identity` |
 | M7 | Every dated fact (a price, a limit, a version, a customer count, a certification) is stated on one page and linked from the others, and has an owner | Default | Code, ask the owner |
+| M8 | No decoration that carries no meaning: no small uppercase label over every heading, no gradient text, no colored stripe on a card's edge, no icon in a tinted tile beside every feature, no glow or glass, no section that appears only once script reveals it. Each one present has a written reason. | Default | Look, Use: script off |
+| M9 | Where pages are built from templates and each customer's content and colors, every template is judged with the emptiest, the sparsest, and the richest real content, in every theme. Text and buttons on each band take colors computed from that band. A section with no content is hidden, never filled with samples. | Default, where pages come from templates | Use, Tool |
 
 ## N. Small screens
 
@@ -199,6 +205,7 @@ A check applies only where its subject exists. A site with no prices skips most 
 | N4 | Primary controls are 44 px or more on a phone, and every control is 24 px or more | Default | Probe `controls`, at 390 px |
 | N5 | No action depends on hover or on a gesture with no visible alternative | Must | Use |
 | N6 | The phone menu holds the full navigation, sign-in, and the primary action | Default | Use, at 390 px |
+| N7 | A bar that repeats the primary action on a phone hides while the same action is on screen, returns when it is not, and is absent on the page that completes it | Default, where such a bar exists | Use, at 390 px |
 
 ## O. Access
 
@@ -243,6 +250,7 @@ A check that runs by itself is kept. A check that needs eyes is skipped under pr
 | A link check that follows every call to action and records where it lands | A button that goes to the wrong place, two labels for one place | C6, J4 |
 | A consent test that loads the site, refuses, and records which scripts and cookies still run | Tracking before consent | K1 |
 | The page probe on each template at desktop and phone widths, with limits on its values | Sideways scroll, small targets, unnamed controls, mixed capitalization, long forms | F5, J3, N1, N4, O4 |
+| A capture of every template in every theme, with the emptiest, sparsest, and richest content, at desktop and phone widths, compared with the last accepted set | A template that only works with ideal content, a theme whose buttons vanish on one band | M9, O1 |
 
 Where a project already has a design system, a brand guide, or its own checks, those come first. Run them before anything here.
 
@@ -272,3 +280,5 @@ Keep a short ranked list, for each site, of the faults that have really shipped,
 6. A cookie banner with "Accept" and no "Reject".
 7. A redesign that dropped pages without redirects, and their search traffic with them.
 8. The docs and the blog on another platform, with another header and no way back.
+9. Content that fades in on scroll, and is blank without script or for a crawler (M8, L2).
+10. The marks of a generated page: an uppercase label over every heading, gradient text, an icon tile on every feature, glows (M8).

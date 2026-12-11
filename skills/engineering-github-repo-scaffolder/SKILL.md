@@ -101,7 +101,7 @@ The source repository stores skills at either `skills/<name>/` or `.agents/skill
 
 ### Shared standards (optional)
 
-Some organizations keep cross-project standards (`.github/instructions/coding-principles.instructions.md`, `core-principles.instructions.md`, and a shared preamble block in `AGENTS.md`) in a standards repository and sync them into every repo. This skill does not bundle that sync tool and has no default source. The step runs only when the user asks for it and names the source repository. Details: [`references/path-rules.json`](references/path-rules.json) → `shared_standards`.
+Some organizations keep cross-project standards (`.github/instructions/coding-principles.instructions.md`, `core-principles.instructions.md`, `ux-design-principles.instructions.md`, and a shared preamble block in `AGENTS.md`) in a standards repository and sync them into every repo. This skill does not bundle that sync tool and has no default source. The step runs only when the user asks for it and names the source repository. Details: [`references/path-rules.json`](references/path-rules.json) → `shared_standards`.
 
 The sync script lives in a remote repository, so running it means executing fetched code. The scaffold scripts enforce this sequence:
 

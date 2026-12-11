@@ -50,19 +50,23 @@ A record in progress opens with the same frame, in this order. Each part is a fi
 
 ## 3. A person's work
 
-*Checks: C7, C11.*
+*Checks: C7, C11, C13, C18, C20.*
 
 A person's list of work is a list of things to decide or do, in their words. It is not a list of records or of system tasks.
 
 - **One row per record.** Fold every piece of work a person has on a record into one row. Three tasks on one case are one row, with the others shown as what blocks it.
 - **The title is in the person's words:** "Approve or decline Elena Brennan's request".
 - **The row carries what is needed to act:** why it is here, the due day, what it holds up, the outcomes on offer.
-- **Ordered by due day.**
+- **Ordered by due day,** with what needs the person now first.
+- **What can wait is folded (C20)** behind its count: "6 more can wait", opening in place. When nothing is urgent, the folded list becomes the list, under a heading that says so ("When you have a moment").
+- **Many of one kind fold into one row (C20):** "Reply to 4 inquiries", with who ("Ana Ruiz, Ben Cole and 2 more") and how long the oldest has waited, linking to their list.
+- **The row names its action in the person's verb:** Reply, Confirm, Assign, Book. Never "Open". The whole row is one link. A second control on the row is a real button only where it acts in place, and its error shows under the row.
 - **Work that moves without the person is one line:** "12 moving without you", with a link.
 - **The work happens in the record,** through the record's own commands. A separate screen for each kind of task is rarely needed.
 - **A judgement is asked as a question** with set answers, each opening the outcomes it allows. A recommendation sits below it and never pre-selects the answer.
 - **Routine steps are settings.** A step that needs a person only out of habit runs by itself, and becomes work only when a named rule stops it. That rule is shown as the reason.
-- **One count, defined once.** The navigation, the bell, and the list count the same rows. Show a count only when it is known.
+- **One count, defined once.** The navigation, the bell, and the list count the same rows. Show a count only when it is known. An area's count in the navigation is the sum of its pages' counts, and a person who works in two places sees the other place's count on the control that switches to it (B8). How counts look is in C18.
+- **The next step has one ordered rule (C13).** Write the precedence as one list in one function, first match wins (a session today, then a payment owed, then a booking to make), so the home, the list, and the email agree, and the rule can be tested. The top item shows once, as the home's next-step band, and the list below leaves it out. With nothing waiting, the band says so: "You're all caught up".
 
 ## 4. Who does each piece
 
