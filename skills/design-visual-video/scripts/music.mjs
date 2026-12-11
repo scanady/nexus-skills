@@ -47,15 +47,19 @@ const base = a.prompt ?? spec?.prompt; // music.json may also carry "style": a l
 if (!base) die("write music.json with a \"prompt\" (instruments, mood, tempo, key) before running music.mjs");
 const sections = (spec?.sections ?? []).slice().sort((x, y) => x.at - y.at);
 const timeline = sections.map((s, k) => `[${mmss(s.at)} - ${mmss(sections[k + 1]?.at ?? dur)}] ${s.text}`).join("\n");
+// Lyria sings unless told not to, and words like "voice" or "voice-over" in the prompt invite a vocal line:
+// the prompt never names a voice, and the instrumental rule opens and closes it.
+const NO_VOCALS = "Instrumental only: no vocals, no singing, no humming, no choir, no vocal chops, no lyrics, no spoken words.";
 const prompt = [
-  `Instrumental ${!voiced ? "score for a short product video with no voice-over" : shots ? "score for a short product film with a voice-over" : "background score for a narrated explainer video"}. Instrumental only, no vocals, no lyrics, no spoken words.`,
+  `Instrumental ${!voiced ? "score for a short product video" : shots ? "underscore for a short product film" : "background underscore for an explainer video"}. ${NO_VOCALS}`,
   base,
   spec?.style,
   `Total length about ${Math.ceil(dur)} seconds, ending on a clean final chord with a short natural ring-out.`,
   !voiced ? `The music is the only sound: give it a clear pulse and shape, with no long silences.`
-    : shots ? `The music supports a story and has a shape: it starts small, grows through the middle, reaches one clear high point, and resolves. Leave room for a voice: one simple motif, a sparse mid-range, no busy lead melody.`
-    : `Keep the mid-range sparse and the dynamics steady so a voice-over sits clearly on top.`,
+    : shots ? `The music supports a story and has a shape: it starts small, grows through the middle, reaches one clear high point, and resolves. Keep it understated: one simple instrumental motif, a sparse mid-range, no busy lead melody.`
+    : `Keep it understated: a sparse mid-range and steady dynamics, no busy lead melody.`,
   timeline && `Structure:\n${timeline}`,
+  NO_VOCALS,
 ].filter(Boolean).join("\n\n");
 
 const key = hash(config.music.model, prompt);
@@ -83,6 +87,7 @@ else if (head.startsWith("ID3") || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0) || 
   console.log("music: stream was headerless PCM, decoded as s16le 48 kHz stereo (override with --rate)");
 }
 fs.writeFileSync(jobPath("music/prompt.txt"), prompt);
+if (r.transcript.trim()) console.log(`music: WARNING the model returned lyrics, so the track may have vocals: "${r.transcript.trim().slice(0, 200)}". Run music.mjs --force for a new take.`);
 writeJson("music/manifest.json", { provider, model: config.music.model, file, key, cost: r.cost });
 console.log(`music: ${config.music.model} → ${file} $${r.cost.toFixed(3)} (job total $${r.total.toFixed(3)})`);
 console.log("next: mix.mjs and build.mjs, then the user listens to music/music.wav and out.html before render.mjs");

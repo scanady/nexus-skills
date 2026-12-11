@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-11T21:01:25Z",
+  "generated_at": "2026-12-11T22:37:28Z",
   "sources": [
     {
       "id": "source-1",
@@ -4411,7 +4411,7 @@
         "has_assets": true,
         "has_license_file": false,
         "file_count": 88,
-        "estimated_tokens": 135590,
+        "estimated_tokens": 135785,
         "skill_md_tokens": 6417,
         "complexity_class": "comprehensive",
         "skill_pattern": "B"
