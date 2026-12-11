@@ -101,7 +101,7 @@ Two cases, each with one job (J1, J2).
 - **Never an all-numeric date in text.** 03/04/25 is two different days to two readers.
 - **Two styles, by place.** In a sentence, the month in full: "November 16, 2026". In a field, the short month: "Nov 16, 2026".
 - **One format in a column.**
-- **Times in the user's zone,** with the zone named where people in different zones read the same thing.
+- **Times in the user's zone,** with the zone named where people in different zones read the same thing. Until the zone is known, hold the time's place; never show it in the server's zone first.
 - **A date without a time** (a due date) never shifts by a day across zones.
 - **Typing a date** accepts "tomorrow", "next Fri", and "3d".
 - **One formatter for the whole product.** No screen formats a date or number its own way, and none relies on the browser's default locale.

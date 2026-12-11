@@ -28,6 +28,8 @@ The rules are in `checks.md`, group E and F, and are cited by ID here. This file
   - Actions hold the right edge, in the same place on every row.
   - Labels sit with what they describe: under the title in a list row, in their own column in a table.
   - A label never looks like an action. A state is a badge, a kind is a tag, an action is a button.
+  - **Quiet normal, loud exceptions (C19).** A badge marks a state that needs attention or differs from the usual. A list of active clients carries no "Active" badge on each row; the one that is paused does. A table where every row has a badge has a column, not a signal.
+  - A badge that summarizes several signals ("At risk") names them one step away: on focus or tap, with its accessible name giving the count ("At risk: 3 active signals").
 - **Stable rows.** A row does not change height on hover, selection, or load. Hover and selection keep the row's own surface: an outline, not a fill in the page's color.
 - **Groups** have headings that stick, collapse, and carry a count or total.
 - **Order by what is active.** Sorted by status, the items nearest to done come first and finished ones last.
@@ -152,3 +154,5 @@ For work that arrives as a stream to be cleared. What each row says is in `work-
 - Reminders escalate on a schedule and then stop.
 - Records made by an integration do not notify by default.
 - Each notification links to the exact record, not to a task.
+- **The bell** shows the unread count (C18), the five newest, "Mark all read", and "See all" to a page that lists every notification. Its name carries the count: "Notifications, 3 unread".
+- **A notification is a real link** (it opens in a new tab and can be copied), and opening it marks it read. One with nowhere to go says what happened in full, and says that there is nothing to open.

@@ -66,6 +66,8 @@ Logo wall habits that earn trust:
 - Fewer logos, linked to their stories, over a long wall that links nowhere.
 - A text name or alt text on every logo (O4).
 - No marquee that moves without a pause control (O8).
+- One treatment for every logo, in greyscale, never recolored. Where a logo may not read on the band, it sits on a neutral tile.
+- Rows balanced by count, never one logo alone on the last row.
 
 Video testimonials have captions and a transcript (O7), and state their length (D3).
 
@@ -215,6 +217,7 @@ A dark pattern works once and costs the brand for years. It breaks a Must, so it
 | A countdown that resets on reload, "Offer ends in 09:59" with no end | Fake urgency (K2) | A real deadline, stated as a date and time, that holds. Or no deadline. |
 | "Only 2 left", "[number] people are looking at this" | A figure that is not true (K2) | A real stock count from the system, or no count |
 | "Last chance" every week | Scarcity that is never real (K2) | Say when the offer really ends, and end it |
+| "Only a few places left" with no number | Scarcity nobody can check (K2) | The real number from live data, "3 of 5 places open", and the offer gone when none is left |
 | A fee, a minimum, or an add-on revealed at checkout | Hidden cost (K3, E3) | Put it on the pricing page, beside the plan |
 | A pre-ticked add-on, a donation, or insurance | Consent by default (K3, F4) | An unticked option, with its price, and the visitor ticks it |
 | An item put in the cart without asking | A purchase nobody chose (K3) | Offer it, and the visitor adds it |

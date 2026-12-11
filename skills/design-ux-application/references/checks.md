@@ -42,6 +42,7 @@ A check applies only where its subject exists. An app with no figures skips grou
 | B5 | Navigation is a real link (opens in a new tab, can be copied). An action is a button. | Default | Probe `controls.mouseOnly`, Code |
 | B6 | Each role lands on the view that matches its job | Default | Use, with two roles |
 | B7 | Search is reachable by one key and finds every kind of record | Default | Use |
+| B8 | A person who works in two places (two roles, two workspaces) switches with one visible control in the header, shown only to them. The place they are not in shows its waiting count on that control. | Default, where people hold two roles | Use, with a two-role account |
 
 ## C. Views and work
 
@@ -63,6 +64,10 @@ A check applies only where its subject exists. An app with no figures skips grou
 | C14 | Finishing a step and moving on is one control that names what comes next ("Done · next: Update balances"). No two controls on a view lead to the same place. | Default | Use |
 | C15 | Each step toward an outcome has an address and can be skipped or returned to. An order is enforced only where a step depends on an earlier one, and the product says why. | Default | Use |
 | C16 | Nothing sits between a selector (tabs, a segmented control, a filter) and the content it changes | Default | Look |
+| C17 | A view that holds several kinds of thing shows where each kind starts: a group opens with a heading at section size, the kind's mark, and one line saying what the kind is. A group heading is never smaller or greyer than the items under it. | Default | Look |
+| C18 | A count shows only when it is above zero and known. A count of work waiting on this person is in the attention color; any other count is neutral. A count is never red, caps at "99+", and has a text name ("3 waiting"). An area's count is the sum of its pages' counts. | Default | Look, Code |
+| C19 | A status badge appears only where the state needs attention or differs from the usual. Rows in the usual state carry none. | Default | Look |
+| C20 | A person's work list puts what needs them now first and folds what can wait behind its count. Many items of one kind fold into one row that says how many and opens their list. | Default | Look |
 
 ## D. Scrolling and containers
 
@@ -110,6 +115,8 @@ A check applies only where its subject exists. An app with no figures skips grou
 | G6 | An error says what happened and what to do, sits beside what failed, and is not only a toast | Must | Use: block a request |
 | G7 | A disabled or locked control says why, and who can | Default | Use |
 | G8 | The first run is useful before any setup | Default | Use: a new account |
+| G9 | Setup that only the person can do is one guide. Each task's completion is read from the data, each task links to the screen that does it, required tasks are apart from optional ones, and progress is counted once. It is reached from one docked place until it is finished, never floats over the work, and hiding it says how to bring it back. | Default, where the product needs setup | Use: a new account, then do one task elsewhere and return |
+| G10 | A checklist before a commitment (publish, launch, submit) puts what blocks it apart from what is only worth improving, and says of each group whether it stops the action | Default | Use |
 
 ## H. Account and settings
 
@@ -134,6 +141,9 @@ A check applies only where its subject exists. An app with no figures skips grou
 | I5 | A screen uses about five text sizes and three radii, not more | Default | Probe `system` |
 | I6 | The accent color is used only for the primary action, selection, and focus | Default | Look |
 | I7 | Nothing changes size or position on hover, selection, or loading | Default | Use |
+| I8 | Each kind people scan or choose by (a record type, a plan, a channel) has a category color, an icon, and a name, taken from one shared definition wherever the kind appears: cards, tags, filters, table cells, and the control that chooses it. Category hues stay clear of the accent and the status colors. | Default | Look, Code |
+| I9 | No decoration that carries no meaning: no colored stripe on a card's edge, no icon in a tinted box beside every item, no emoji as icons, no cards inside cards, no gradient, glow, or glass on work surfaces, no status dot without a state. Each one present has a written reason. | Default | Look |
+| I10 | Each color role has one job: the frame, the primary action, the attention color for what waits on the person, status colors for exceptions, category colors for kinds. No role borrows another's color. | Default | Look |
 
 ## J. Words
 
@@ -231,11 +241,13 @@ A check that runs by itself is kept. A check that needs eyes is skipped under pr
 | A token lint: contrast of every text and surface pair in both themes, and no raw color or size outside the token files | A color that passes in light and fails in dark. Screens that leave the system. | I3, I4, O1 |
 | A lint for theme aliases: a token defined as a reference to another only once keeps its light value in dark | Light colors shipped in dark mode | I3 |
 | A formatter lint: fail when code formats a date, a number, or money outside the shared formatter | Two date formats on one screen. Precision that drifts. | E7, J6, M6 |
+| A lint that fails when a kind's name, color, or icon is defined outside its one shared definition (a second map from type to color in a component) | Three maps for one type that disagree, one of them without a dark value | I3, I4, I8 |
 | A test that pages through each linked list and compares the total with the figure | A number that disagrees with its own list | M4 |
 | A test of permissions: what the server says a role may do, against what each endpoint enforces | A button the server will refuse | K4 |
 | The page probe on each core route, at each width and theme, with limits on its values | Nested scroll, sideways scroll, small targets, unnamed controls, mixed capitalization | A, D, J, N, O |
 | A speed check on the common interactions | A change that makes the product slower | G1 |
 | Screenshots of each core screen in each theme and state, compared with the last accepted set | A state nobody opened. A dark screen nobody looked at. | G5, I3 |
+| A test that each setup task follows the data: create the thing on its own screen, and the task turns done | A task the data contradicts, ticked by hand or never updated | G9 |
 | A test that requests each private route signed out and signed in, and fails unless the response carries `noindex` | A private page a crawler can index | P1 |
 
 Where a project already has a design system, its own lint and checklist come first. Run them before anything here.
@@ -253,6 +265,7 @@ Run this for every new or changed screen, in the running product, before handing
 7. Used with the keyboard alone.
 8. For a redesign: a parity table that lists every function and piece of content of the old screen, and says whether the new one keeps it or removes it. A removal is a decision someone made, never a side effect.
 9. Every screenshot looked at closely, region by region, with each screen getting the same attention as the first: hover and focus readable on every control, space between every pair of neighbors, rows aligned on shared columns, nothing tone on tone (a grey badge on a grey card), and every word read as the user would read it.
+10. Seen from a step back, at a glance: does the eye find where each group starts and which item is which kind, or is it one grey wall of identical cards, tags, and outline buttons? Neutral is not calm when everything is the same. And the opposite: does it carry the stock marks of a generated interface (I9)?
 
 ## The failures that actually happen
 
@@ -265,3 +278,8 @@ Keep a short ranked list, for each product, of the faults that have really shipp
 5. Title case on one screen and sentence case on the next.
 6. A control reachable by mouse only.
 7. A removal nobody decided, found after the redesign shipped.
+8. Kinds of record shown in one grey, so a list of different things reads as a wall of the same card (C17, I8).
+9. A status or category color typed as a palette value on one screen, with no dark value (I4).
+10. The marks of a generated interface: colored card stripes, icons in tinted boxes, cards in cards, gradients and glows (I9).
+11. A count in red, or a status badge on every row in the usual state (C18, C19).
+12. A setup checklist floating over the work, or offered in a banner, a card, a button, and a menu at once (G9).

@@ -122,6 +122,7 @@
     "files": {
       ".github/instructions/coding-principles.instructions.md": "Shared coding principles, when the standards source provides them.",
       ".github/instructions/core-principles.instructions.md": "Shared core principles, when the standards source provides them.",
+      ".github/instructions/ux-design-principles.instructions.md": "Shared UI and UX rules (applyTo UI files only), when the standards source provides them.",
       "AGENTS.md": "When the sync tool manages a shared preamble, only the block between <!-- shared-principles:start --> and <!-- shared-principles:end --> markers is synced; everything below the markers is repo-owned. The `.claude/CLAUDE.md` one-line shim (`@../AGENTS.md`) is written by the scaffolder, not the sync tool; the repo-root CLAUDE.md is retired and never scaffolded."
     }
   },
