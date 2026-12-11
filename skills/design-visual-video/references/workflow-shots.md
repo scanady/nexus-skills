@@ -86,17 +86,23 @@ node <skill>/scripts/cut.mjs         # again: the real lines have their own leng
 node <skill>/scripts/music.mjs       # about $0.08. If it fails, run it again; then set EXPLAINER_MUSIC_PROVIDER=synth, file, or none
 node <skill>/scripts/mix.mjs         # voice, music under it, and sound effects, to −16 LUFS
 node <skill>/scripts/build.mjs && node <skill>/scripts/check.mjs
+```
+
+   Never run `mix.mjs` after a failed `music.mjs`: it would mix the last track that worked, which may belong to another cut. To choose a voice first, audition one line: `voice.mjs --sample "A line from the plan" --voice Puck` (one small paid call each).
+
+3. **Sound check: stop for the user.** Give them the path to `music/music.wav` (the track alone) and `out.html` (the whole cut with the final mix, playable in a browser with no render). Ask whether the track fits, and whether the music sits right under the voice. Do not run `render.mjs` until they approve. Fixes: `references/audio.md` → Sound check. Skip the stop only when the user asked you to work autonomously, and then report the music as unheard.
+4. After approval:
+
+```bash
 node <skill>/scripts/render.mjs      # 1080p30; about 2 to 4 min per minute of video (three times that at cinematic)
 node <skill>/scripts/verify.mjs      # duration, streams, loudness, black frames, first frame, flashes, speech, size, spend
 node <skill>/scripts/review-pack.mjs
 node <skill>/scripts/deliver.mjs     # after the review passes, or after the last fix round
 ```
 
-   Never run `mix.mjs` after a failed `music.mjs`: it would mix the last track that worked, which may belong to another cut. To choose a voice first, audition one line: `voice.mjs --sample "A line from the plan" --voice Puck` (one small paid call each).
-
-3. Open `shots/verify.jpg` and `shots/hook.jpg`: frames from the encoded MP4. Fix every `FAIL`. `verify.mjs` asks about each stretch where nothing moves: a held result under a spoken line is fine, a shot that waits is not.
-4. Get a final review with the video brief in `references/reviewer-brief-shots.md`: a new agent each round, at most 2 fix rounds, then report the score and what stays open.
-5. Run `deliver.mjs`, and fill the TODO in the output folder's `README.md`.
+5. Open `shots/verify.jpg` and `shots/hook.jpg`: frames from the encoded MP4. Fix every `FAIL`. `verify.mjs` asks about each stretch where nothing moves: a held result under a spoken line is fine, a shot that waits is not.
+6. Get a final review with the video brief in `references/reviewer-brief-shots.md`: a new agent each round, at most 2 fix rounds, then report the score and what stays open.
+7. Run `deliver.mjs`, and fill the TODO in the output folder's `README.md`.
 
 ## Another motion level, another length
 

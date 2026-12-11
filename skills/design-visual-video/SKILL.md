@@ -5,7 +5,7 @@ description: 'Produce a finished narrated video (MP4) from a prompt: an animated
 license: MIT
 metadata:
   author: nexus-agents
-  version: "3.1.1"
+  version: "3.2.0"
   domain: design
   triggers: animate how X works, explain this codebase in a video, turn this into a short animated video, produce a narrated animation, make a product overview video, film a feature demo, show our dashboard in a video, make an onboarding video of the product, explain our product in a video, create a feature announcement video
   anti-triggers: generate a single image, logo animation only, edit existing footage, live-action video, scroll-driven web page, static product overview page
@@ -108,12 +108,13 @@ Each video is one output folder in a project folder `<parent>/<project>/` that t
 | Storyboard | `storyboard.html`, built with no spend: every scene or camera stop as a frame, the words on screen, the spoken lines, and a Direction panel where the user changes the audience, pace, feel, tone, voice, and length. A fresh agent reviews `plan-pack/` first. Then **stop for the user's approval**, and apply the feedback they paste back, its `## Direction` lines first (`references/direction.md`) |
 | Paid steps | Voice, images, and music only after approval, in the order the workflow gives |
 | Draft | A free half-size render and contact sheets, read as a viewer, before the final render |
+| Sound check | After `music.mjs`, `mix.mjs`, and `build.mjs`: **stop for the user to listen** to the music alone and to the mixed video in `out.html`, before the final render. An agent cannot hear the track; a bad one found after the render costs the whole render again (`references/audio.md` → Sound check) |
 | Final | `render.mjs`, `verify.mjs` (duration, loudness, speech understood, frozen stretches), then a fresh video review: a new agent each round, at most 2 fix rounds |
 | Deliver | `deliver.mjs`, then fill the TODOs in the output folder's `README.md` |
 
 ## Budget and autonomy rules
 
-- Spend order: script or plan (free) → storyboard (free) → **user approval of the storyboard** → voice (cents) → images (dimes; script-led only) → music (cents). Never generate voice, art, or music before approval, unless the user asked you to work autonomously.
+- Spend order: script or plan (free) → storyboard (free) → **user approval of the storyboard** → voice (cents) → images (dimes; script-led only) → music (cents) → **user approval of the sound** → final render (time). Never generate voice, art, or music before approval, unless the user asked you to work autonomously.
 - The ledger in `spend.json` stops paid calls at `EXPLAINER_BUDGET_USD` (exit 3). Never raise the budget without the user's consent. Report the spend and what remains.
 - Do not over-plan. The plan is one review document, then the first draft render must happen. A recorded shot or a drafted scene teaches more than a longer plan.
 - Keep context small: read the project docs, not the whole codebase. Read the workflow file of your type, not both. Delegate deep code exploration to a subagent when you can. Read contact sheets (4 frames per image read), not single frames.
@@ -164,13 +165,14 @@ Each video is one output folder in a project folder `<parent>/<project>/` that t
 - In a product video, start on an intro with the product's name, show the product within four seconds, keep it on screen for at least 60% of the video, and close on the name and the takeaway. (A hybrid explains first: the product by 40 seconds, for at least 40%.)
 - Open every recorded shot on the whole page before the camera goes in, so the viewer has the context.
 - Write only inside your output folder, your `project.json` entry, your README section, and additions to `shared/`. Never read another output's `work/` folder.
-- State in the final report what you could not verify: audio is checked by measurement only, so no person heard it, and no person watched it at full speed. Also state any word times that stayed estimated, and any fix made after the last review.
+- State in the final report what you could not verify: audio is checked by measurement only, so no person heard it unless the user approved it at the sound check, and no person watched it at full speed. Also state any word times that stayed estimated, and any fix made after the last review.
 
 ### MUST NOT DO
 
 - Hard-code or print API keys or credentials, or write them into the job, output, or README files. Never copy `.env`, `spend.json`, or a saved session (`clips/state.json`, `screens/.session.json`) out of `work/`.
 - Choose the project location yourself, or put video work anywhere outside the project folder.
 - Start voice, image, music, or final render work before the user approves the storyboard (unless they asked you to work autonomously).
+- Start the final render before the user has listened to the music and the mix and approved them (unless they asked you to work autonomously; then report the music as unheard).
 - Create, change, send, or delete anything in a product without the user's word that it is allowed.
 - Invent how a product is operated, or animate a physical action (flipping, squashing, shaking a device) that the product does not do.
 - Use a screenshot where a product video should record the product. (A drawn scene in an explainer may show illustrative UI: say in the plan that it is illustrative.)
@@ -195,6 +197,8 @@ Each video is one output folder in a project folder `<parent>/<project>/` that t
 ## Output Template
 
 **At the review gate**, report the path to `storyboard.html`. Then, in 3–5 lines: the audience, the type and length and why, the concept (takeaway, signature moment) and the alternatives you set aside, the scene or beat flow, the direction (pace, feel, tone, voice), the look, the build cost, and for a recorded product what the capture did and did not touch. Then what the plan review found (the intended takeaway beside its **Remember** sentence, and where it drifted) and what you fixed, and your open questions. For a series, add the series plan. Then stop.
+
+**At the sound check**, report the paths to `music/music.wav` and `out.html`, the music prompt in one line, the loudness `mix.mjs` printed, and the music spend so far. Ask whether the track fits and whether it sits right under the voice. Then stop.
 
 **After delivery**, report in this order:
 
