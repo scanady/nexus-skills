@@ -3998,8 +3998,8 @@
       "Host capability to spawn parallel sub-agents (Task/agent tool)"
     ]
   },
-  "design-ux-polish": {
-    "name": "design-ux-polish",
+  "design-ux-flow": {
+    "name": "design-ux-flow",
     "usage_value": {
       "score": 4,
       "rationale": "Turns a vague 'bug fix and polish round' request into a repeatable pass: walk the product's critical journeys as a newcomer, inject failures, triage by severity, fix at the root across code, copy and docs, then re-walk with before-and-after step counts. A frontier model polishes when asked but usually reads code instead of running the product, skips failure states, and leaves docs stale; the walkthrough, failure-injection list and per-surface friction patterns close that gap. Applies to any product with users and integrators.",
@@ -4045,7 +4045,7 @@
       "flagged": false,
       "rationale": "Patterns are framework-neutral and defer to the project's own style, components and message conventions."
     },
-    "core_capabilities": "design-ux-polish helps product teams run a bug-fix and polish round: walk install, integration, core and recovery journeys as a newcomer, break them on purpose, and fix bugs and friction in code, copy, defaults and docs so owners reach their goal and developers get one-command setup and errors that name the fix. Primary output: edited product files plus a findings table with before-and-after step counts.",
+    "core_capabilities": "design-ux-flow helps product teams run a bug-fix and polish round: walk install, integration, core and recovery journeys as a newcomer, break them on purpose, and fix bugs and friction in code, copy, defaults and docs so owners reach their goal and developers get one-command setup and errors that name the fix. Primary output: edited product files plus a findings table with before-and-after step counts.",
     "external_requirements_indicator": "self-contained",
     "external_requirements": [
       "none"

@@ -1,5 +1,5 @@
 ---
-name: design-ux-polish
+name: design-ux-flow
 disable-model-invocation: false
 description: "Run a bug-fix and polish round on a working product: walk it as a newcomer, then fix whatever blocks or slows people on the way to their goal, from broken flows and setup steps to integrations, error messages, and empty or failure states. Use when asked to \"do a bug fix and polish round\", \"make installs and integrations painless\", \"fix the rough edges before launch\", or \"make errors say how to fix them\"."
 license: MIT
