@@ -1,0 +1,12 @@
+[
+  {"query": "Let's do a bug fix and polish round on the app. I want people focused on growing their business, not wrestling with setup.", "should_trigger": true},
+  {"query": "New users keep getting stuck installing our CLI. Go through the whole setup like a first-timer and fix whatever trips them up.", "should_trigger": true},
+  {"query": "Our errors just say 'Something went wrong'. Make every failure tell people what happened and how to fix it, then clean up anything else rough you find.", "should_trigger": true},
+  {"query": "Connecting Stripe and the email provider in our product takes like nine steps and half of them are copy-pasting keys. Make it painless.", "should_trigger": true},
+  {"query": "We launch next week. Click through everything, find the bugs and rough edges, and fix them so it feels effortless.", "should_trigger": true},
+  {"query": "Developers integrating our SDK say the quickstart doesn't run as written and the error messages are useless. Fix the developer experience.", "should_trigger": true},
+  {"query": "Simplify the function I just wrote, the nesting is out of hand. Don't change behavior.", "should_trigger": false, "expected_skill": "engineering-quality-code-simplifier"},
+  {"query": "We're starting a new SaaS for property managers. Plan the screens and navigation before we write any code.", "should_trigger": false, "expected_skill": "design-ux-application"},
+  {"query": "Check our redirects, sitemap, security headers, and DMARC before the site goes live.", "should_trigger": false, "expected_skill": "devops-deploy-site-readiness"},
+  {"query": "Get a panel of reviewers to critique my changes and give a verdict. Don't edit anything.", "should_trigger": false, "expected_skill": "engineering-quality-critique-panel"}
+]

@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-11T22:37:28Z",
+  "generated_at": "2026-12-16T02:00:35Z",
   "sources": [
     {
       "id": "source-1",
@@ -11,32 +11,32 @@
     }
   ],
   "summary": {
-    "total_skills": 136,
-    "evaluated": 136,
+    "total_skills": 137,
+    "evaluated": 137,
     "parse_errors": 0,
     "avg_usage_value": 3.58,
     "avg_executability": 4.07,
     "avg_invocability": 3.86,
     "security_risk_distribution": {
-      "low": 66,
+      "low": 67,
       "medium": 64,
       "high": 6
     },
     "complexity_distribution": {
       "compact": 23,
-      "detailed": 70,
+      "detailed": 71,
       "comprehensive": 43
     },
     "pattern_distribution": {
-      "A": 96,
+      "A": 97,
       "B": 37,
       "C": 3
     },
     "over_specification_flagged": 18,
     "routing": {
-      "skills": 106,
-      "passed": 731,
-      "total": 732
+      "skills": 107,
+      "passed": 741,
+      "total": 742
     }
   },
   "skills": [
@@ -4063,6 +4063,107 @@
         },
         "script_languages": [
           "javascript"
+        ],
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "design-ux-polish",
+      "disable_model_invocation": false,
+      "source_id": "source-1",
+      "path": "design-ux-polish/SKILL.md",
+      "url": null,
+      "plugins": [
+        "design"
+      ],
+      "frontmatter": {
+        "name": "design-ux-polish",
+        "disable_model_invocation": false,
+        "description": "Run a bug-fix and polish round on a working product: walk it as a newcomer, then fix whatever blocks or slows people on the way to their goal, from broken flows and setup steps to integrations, error messages, and empty or failure states. Use when asked to \"do a bug fix and polish round\", \"make installs and integrations painless\", \"fix the rough edges before launch\", or \"make errors say how to fix them\".",
+        "license": "MIT",
+        "compatibility": null,
+        "allowed_tools": null,
+        "metadata": {
+          "version": "1.0.0",
+          "triggers": "polish this before we ship, too many steps to get started, install keeps failing for users, integration setup is confusing, users can't tell what went wrong, improve developer experience, make setup one command, smooth out onboarding for developers",
+          "role": "engineer",
+          "scope": "implementation",
+          "output_format": "code",
+          "related_skills": "design-ux-application, design-ux-marketing, engineering-quality-code-simplifier, engineering-quality-tdd, devops-deploy-site-readiness, engineering-quality-critique-panel"
+        }
+      },
+      "structure": {
+        "has_scripts": false,
+        "has_references": true,
+        "has_agents": false,
+        "has_assets": false,
+        "has_license_file": false,
+        "file_count": 3,
+        "estimated_tokens": 5944,
+        "skill_md_tokens": 2725,
+        "complexity_class": "detailed",
+        "skill_pattern": "A"
+      },
+      "evaluation": {
+        "name": "design-ux-polish",
+        "usage_value": {
+          "score": 4,
+          "rationale": "Turns a vague 'bug fix and polish round' request into a repeatable pass: walk the product's critical journeys as a newcomer, inject failures, triage by severity, fix at the root across code, copy and docs, then re-walk with before-and-after step counts. A frontier model polishes when asked but usually reads code instead of running the product, skips failure states, and leaves docs stale; the walkthrough, failure-injection list and per-surface friction patterns close that gap. Applies to any product with users and integrators.",
+          "sub_scores": {
+            "problem_clarity": 4,
+            "audience_breadth": 4,
+            "capability_gap": 3,
+            "actionability": 5,
+            "reusability": 4
+          },
+          "weighted_score": 4,
+          "domain_calibration_bonus": 0,
+          "method_version": "weighted-v2"
+        },
+        "security_risk": {
+          "rating": "low",
+          "rationale": "Instruction-only; edits the user's product and runs it locally. No scripts, URLs or credentials bundled.",
+          "findings": [
+            "Failure injection and integration walks may call third-party services; the skill requires sandbox or test-mode credentials and stops verification at that boundary when none are available."
+          ],
+          "sub_scores": {
+            "data_privacy": 5,
+            "prompt_injection": 5,
+            "illegal_content": 5,
+            "bias": 5,
+            "system_integrity": 4,
+            "untrusted_communication": 4
+          }
+        },
+        "executability": {
+          "score": 4,
+          "completeness": 4,
+          "determinism": 3,
+          "consistency": 4,
+          "usability": 4,
+          "rationale": "Six-step workflow with a severity table, an 11-point testable standard, a per-surface walkthrough and failure-injection table, and smell-fix-check patterns for install, config, integrations, UI states, copy, CLI, SDK and docs. Findings need evidence and fixes need a re-walk, so results are checkable; which journeys to walk still depends on judgment."
+        },
+        "invocability": {
+          "score": 4,
+          "rationale": "Description leads with 'bug-fix and polish round on a working product' and quotes user phrasing for setup, integrations and error messages. Anti-triggers separate it from visual redesign, app UX design specs, code simplification, review-only reports and go-live DNS/SEO checks."
+        },
+        "over_specification_risk": {
+          "flagged": false,
+          "rationale": "Patterns are framework-neutral and defer to the project's own style, components and message conventions."
+        },
+        "core_capabilities": "design-ux-polish helps product teams run a bug-fix and polish round: walk install, integration, core and recovery journeys as a newcomer, break them on purpose, and fix bugs and friction in code, copy, defaults and docs so owners reach their goal and developers get one-command setup and errors that name the fix. Primary output: edited product files plus a findings table with before-and-after step counts.",
+        "external_requirements_indicator": "self-contained",
+        "external_requirements": [
+          "none"
+        ],
+        "routing": {
+          "model": "sonnet",
+          "samples": 3,
+          "passed": 10,
+          "total": 10
+        },
+        "script_languages": [
+          "none"
         ],
         "license": "MIT"
       }
