@@ -40,14 +40,14 @@ TEMPLATES = {
         ("generate_lead", "Demo or contact form accepted by server", ["form_name", "source"], "high", True),
         ("sign_up", "Account created", ["method", "plan_name"], "critical", True),
         ("login", "Login succeeds", ["method"], "medium", False),
-        ("trial_started", "Free trial begins", ["plan_name", "trial_length_days"], "critical", True),
+        ("trial_started", "Trial begins later than the account (else sign_up is the trial start)", ["plan_name", "trial_length_days"], "high", False),
         ("onboarding_step_completed", "Each onboarding step done", ["step_name", "step_number"], "high", False),
         ("onboarding_completed", "Last onboarding step done", ["steps_total"], "high", False),
         ("feature_activated", "First use of a key feature", ["feature_name"], "medium", False),
         ("plan_selected", "User picks a plan", ["plan_name", "billing_period", "value", "currency"], "critical", False),
         ("begin_checkout", "Checkout opens", ["plan_name", "value", "currency"], "critical", False),
         ("purchase", "Payment confirmed", ["transaction_id", "value", "currency", "plan_name"], "critical", True),
-        ("subscription_cancelled", "Cancel confirmed", ["cancel_reason", "plan_name"], "high", False),
+        ("subscription_cancelled", "Cancel confirmed", ["reason", "plan_name"], "high", False),
     ],
     "ecommerce": [
         ("view_item_list", "Category or list shown", ["item_list_name", "items"], "medium", False),
@@ -74,7 +74,7 @@ TEMPLATES = {
 }
 
 DIMENSION_CANDIDATES = [
-    "plan_name", "billing_period", "form_name", "cancel_reason", "feature_name",
+    "plan_name", "billing_period", "form_name", "reason", "feature_name",
     "content_name", "error_type", "step_name", "cta_name",
 ]
 

@@ -57,6 +57,24 @@ Over limit → GA4 drops the item. No error shown. Check names in the plan befor
 - Register only params you will report on. Slots are scarce.
 - Do not put high-cardinality values in a dimension (raw URLs, IDs per row). Report shows `(other)` row.
 
+Candidates, by scope. Count slots before you add.
+
+| Scope | Candidate params |
+|---|---|
+| User | `plan_name`, `billing_period`, `company_size` |
+| Event | `form_name`, `reason`, `feature_name`, `content_name`, `error_type`, `step_name` |
+| Item | `item_brand`, `item_variant` if used in reports |
+
+`user_id`: set through the Google tag config or the `set` command, not as a per-event param, when you use GA4 User-ID. Value = opaque internal id.
+
+## Where GA4 events fire
+
+| Fire from | When |
+|---|---|
+| App code → data layer | Success states in the browser: form accepted, account created when the page knows it |
+| Measurement Protocol | Money events and outcomes decided on the server or in a webhook. Send the `client_id` and `session_id` the browser had, stored with the order, so the event keeps its session and source. |
+| GTM click or form trigger | Static sites with no developer access. Weaker: breaks when the markup changes. |
+
 ## Data collection settings
 
 - **Enhanced measurement:** page views, scrolls, outbound clicks, site search, video engagement, file downloads, form interactions. Turn off any you replace with GTM tags to avoid double counting. Form interaction events are noisy. Prefer a data layer event for real submit success.

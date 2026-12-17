@@ -32,10 +32,11 @@ Run on the Prospects segment, then compare with all traffic when the gap matters
 3. Landing pages: `visitors`, `bounce_rate` by `visit:entry_page`.
 4. Goals: `visitors`, `conversion_rate` by `event:goal`.
 5. Goals by source: `group_conversion_rate` by `event:goal` and `visit:source`.
-6. Each saved funnel: `analytics_report` funnel with `compare: "previous_period"` and `breakdown: "visit:source"`.
-7. Paths: journey with `prefix: ["/pricing"]` and depth 3, and journey with `to` the main conversion.
-8. Attribution: main goal, `first_touch` by `visit:source`.
-9. Feedback: `feedback_query` by topic and page for the window.
+6. Each saved funnel: `analytics_report` funnel with `funnel_id`, `compare: "previous_period"`, and `breakdown: "visit:source"`.
+7. Paths: journey with `prefix: ["/pricing"]` and `depth: 3`; journey with `to: {type: "event", value: "<main conversion>"}`.
+8. Attribution: the main goal's display name, `first_touch` by `visit:source`.
+9. Refusals and failures: `events` by `event:props:reason` on `<event>_refused` and `<event>_failed`.
+10. Feedback: `feedback_query` by topic and page for the window.
 
 ## Reading results
 
@@ -64,3 +65,7 @@ Action: keep the funnel; drive pricing traffic; revisit at 50.
 - Rank actions: traffic, biggest funnel drop, page fixes, tracking gaps.
 - Update the plan: status of each event, new known limits, change log row for the review date.
 - Note the next review date and what count must be reached before it.
+
+## Compare ventures
+
+Sites set up with the standard names (`insights-connector.md`) answer the same queries. Run the query set per site key, then put the ventures side by side: prospects, main-conversion rate, the biggest funnel drop, and the top source. Compare only ventures that each pass the sample floors, and only over windows after both started sending the events.

@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-17T18:32:56Z",
+  "generated_at": "2026-12-17T20:08:48Z",
   "sources": [
     {
       "id": "source-1",
@@ -12,14 +12,14 @@
   ],
   "summary": {
     "total_skills": 138,
-    "evaluated": 137,
+    "evaluated": 138,
     "parse_errors": 0,
-    "avg_usage_value": 3.56,
-    "avg_executability": 4.04,
-    "avg_invocability": 3.83,
+    "avg_usage_value": 3.59,
+    "avg_executability": 4.07,
+    "avg_invocability": 3.86,
     "security_risk_distribution": {
-      "low": 68,
-      "medium": 64,
+      "low": 67,
+      "medium": 65,
       "high": 6
     },
     "complexity_distribution": {
@@ -34,9 +34,9 @@
     },
     "over_specification_flagged": 18,
     "routing": {
-      "skills": 107,
-      "passed": 741,
-      "total": 742
+      "skills": 108,
+      "passed": 749,
+      "total": 750
     }
   },
   "skills": [
@@ -7508,12 +7508,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.1",
+          "version": "1.0.2",
           "triggers": "run first-touch versus last-touch, split revenue credit across touchpoints, find the funnel bottleneck, rank campaigns by CPA, compare segment funnels, reallocate channel budget, work out blended CAC, benchmark CTR and CPC, set time-decay half-life",
           "role": "analyst",
           "scope": "analysis",
           "output_format": "report",
-          "related_skills": "marketing-analytics-tracking-plan, marketing-analytics-social-performance, data-analysis-kpi-reporting, data-analysis-statistical-methods"
+          "related_skills": "marketing-analytics-tracking-plan, marketing-analytics-insights-instrumentation, marketing-analytics-social-performance, data-analysis-kpi-reporting, data-analysis-statistical-methods"
         }
       },
       "structure": {
@@ -7523,8 +7523,8 @@
         "has_assets": true,
         "has_license_file": false,
         "file_count": 16,
-        "estimated_tokens": 15122,
-        "skill_md_tokens": 2082,
+        "estimated_tokens": 15225,
+        "skill_md_tokens": 2185,
         "complexity_class": "detailed",
         "skill_pattern": "B"
       },
@@ -7606,13 +7606,13 @@
       "frontmatter": {
         "name": "marketing-analytics-insights-instrumentation",
         "disable_model_invocation": false,
-        "description": "Adds @ifoundry/insights conversion events to a site's code, keeps a tracking plan in the repo, and sets up goals, funnels, segments, and boards through the Insights connector, then reviews results. Use for \"instrument my site\", \"track signups in Insights\", \"conversions are missing in Insights\", \"review how my venture is converting\". Not for GA4, GTM, or Plausible.",
+        "description": "Instruments sites on Insights (@ifoundry/insights, trackd): server-side conversion events, a repo tracking plan, and goals, funnels, segments, and boards via the Insights connector, then reviews results. Use for \"track signups in Insights\", \"conversions are missing in Insights\", \"set up Insights goals and funnels\", \"review how my venture converts in Insights\". Not for GA4, GTM, or Plausible.",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
-          "triggers": "add analytics events to the code, send signup event from the server, create Insights goals and funnels, separate internal traffic from prospects, write tracking-plan.md, check that events arrive in Insights, set up a growth board",
+          "version": "1.1.0",
+          "triggers": "add trackd events to the app code, send a webhook conversion with a visit id, separate team traffic from prospects, create an Insights growth board, check that an event arrived in trackd, write tracking-plan.md for a venture, roll the same tracking out to another venture",
           "role": "specialist",
           "scope": "implementation",
           "output_format": "code",
@@ -7626,38 +7626,73 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 7,
-        "estimated_tokens": 8170,
-        "skill_md_tokens": 3047,
+        "estimated_tokens": 12349,
+        "skill_md_tokens": 3583,
         "complexity_class": "comprehensive",
         "skill_pattern": "A"
       },
       "evaluation": {
+        "name": "marketing-analytics-insights-instrumentation",
         "usage_value": {
-          "score": 0,
-          "rationale": "Not evaluated"
+          "score": 4,
+          "rationale": "Real, recurring problem for every venture on the Insights stack: conversions that never reach analytics, conversions counted from pages failures also reach, and webhook outcomes with no source. Value over baseline: an end-to-end loop (plan file, server-side events placed where outcomes are decided, visit ids for webhook conversions, once-per-outcome dedupe, delivery check, connector setup with standard names, data-checked review) plus SDK and connector references checked against the code. A baseline model does not know the trackd drop rules, the proxy-secret requirement, or the connector's query constraints. Audience: anyone running a site on @ifoundry/insights; narrower than GA4.",
+          "sub_scores": {
+            "problem_clarity": 5,
+            "audience_breadth": 3,
+            "capability_gap": 5,
+            "actionability": 5,
+            "reusability": 4
+          },
+          "weighted_score": 4.4,
+          "domain_calibration_bonus": 0,
+          "method_version": "weighted-v2"
         },
         "security_risk": {
-          "rating": "low",
-          "findings": [],
-          "rationale": "No obvious credential handling or risky execution patterns detected."
+          "rating": "medium",
+          "rationale": "Edits application code on a branch and configures analytics through a connector that can apply changes in act mode. Mitigations stated in the skill: branch only, no merge, deploy, or push without the user; plan approval before code; propose mode honoured; connector output treated as data, not instructions; no PII in events; server secrets only in host settings and production.",
+          "findings": [
+            "SKILL.md tells the agent to change app code and add server variables; it forbids committing secrets and setting them outside production.",
+            "Connector change tools can apply at once in act mode; the skill orders a plan approval first and lists proposals in propose mode.",
+            "Visitor-supplied pages, referrers, and properties returned by the connector are named as untrusted data."
+          ],
+          "sub_scores": {
+            "data_privacy": 4,
+            "prompt_injection": 4,
+            "illegal_content": 5,
+            "bias": 5,
+            "system_integrity": 4,
+            "untrusted_communication": 4
+          }
         },
         "executability": {
-          "score": 0,
-          "rationale": "Not evaluated"
+          "score": 4,
+          "completeness": 4,
+          "determinism": 4,
+          "consistency": 5,
+          "usability": 4,
+          "rationale": "Tool names, query rules, report parameters, and SDK fields checked against the trackd, connector, and SDK source (December 2026). Steps are ordered with checks. Version-gated features (visit ids, event ids, headers) are marked 0.1.6 with a fallback; until that version is published the fallback path is the one most sites run. Piloted on one venture (SpikeForge) at the code level; post-deploy verification and connector setup not yet exercised live."
         },
         "invocability": {
-          "score": 0,
-          "rationale": "Not evaluated"
+          "score": 4,
+          "rationale": "Opens with the platform (Insights, @ifoundry/insights, trackd), quoted Insights-specific phrases, and 'Not for GA4, GTM, or Plausible'; marketing-analytics-tracking-plan now ends 'Not for sites on Insights'. Remaining overlap: generic 'what should we track' asks with no platform named route to tracking-plan, which hands off on Insights sites."
         },
         "over_specification_risk": {
           "flagged": false,
-          "rationale": "Not evaluated"
+          "rationale": "Standard event and goal names are defaults chosen for cross-venture comparison; the plan file and the user's approval decide the final set."
         },
-        "core_capabilities": "Adds @ifoundry/insights conversion events to a site's code, keeps a tracking plan in the repo, and sets up goals, funnels, segments, and boards through the Insights connector, then reviews results. Use for \"instrument my site\", \"track signups in Insights\", \"conversions are missing in Insights\", \"review how my venture is converting\". Not for GA4, GTM, or Plausible.",
-        "external_requirements_indicator": "unknown",
+        "core_capabilities": "Insights instrumentation helps a growth engineer measure a venture on @ifoundry/insights: it writes a tracking plan in the repo, adds server-side conversion events where outcomes are decided (with visit ids for webhook conversions and once-per-outcome dedupe), verifies delivery, sets up goals, funnels, segments, and a growth board through the Insights connector with names shared across ventures, and reviews results against sample floors. Primary output: code on a branch, a tracking plan, and Insights setup or review findings.",
+        "external_requirements_indicator": "has-external-dependencies",
         "external_requirements": [
-          "unknown"
+          "Insights connector (MCP) for the trackd instance",
+          "@ifoundry/insights in the app (0.1.6+ for visit ids and event ids)",
+          "Node 20+ and the app's own test runner"
         ],
+        "routing": {
+          "model": "sonnet",
+          "samples": 3,
+          "passed": 7,
+          "total": 7
+        },
         "script_languages": [
           "none"
         ],
@@ -7779,12 +7814,12 @@
       "frontmatter": {
         "name": "marketing-analytics-tracking-plan",
         "disable_model_invocation": false,
-        "description": "Writes a tracking plan and debugs GA4, Google Tag Manager, and Plausible setups: event names, key events or goals, GTM tags, missing or double-counted hits. Use for \"write a tracking plan\", \"set up GA4 events\", \"GTM tag not firing\", \"events missing in GA4\", \"set up Plausible goals\".",
+        "description": "Writes a tracking plan and debugs GA4, Google Tag Manager, and Plausible setups: event names, key events or goals, GTM tags, missing or double-counted hits. Use for \"write a tracking plan\", \"set up GA4 events\", \"GTM tag not firing\", \"events missing in GA4\", \"set up Plausible goals\". Not for sites on Insights (@ifoundry/insights).",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.1.2",
+          "version": "1.2.0",
           "triggers": "draft event taxonomy, set up GTM data layer, mark GA4 key events, fix duplicate GA4 hits, audit analytics setup, track Plausible custom events, add Plausible custom properties, configure consent mode",
           "role": "specialist",
           "scope": "implementation",
@@ -7798,9 +7833,9 @@
         "has_agents": false,
         "has_assets": false,
         "has_license_file": false,
-        "file_count": 7,
-        "estimated_tokens": 13719,
-        "skill_md_tokens": 2462,
+        "file_count": 8,
+        "estimated_tokens": 15508,
+        "skill_md_tokens": 2676,
         "complexity_class": "detailed",
         "skill_pattern": "B"
       },
@@ -7846,7 +7881,7 @@
         },
         "invocability": {
           "score": 4,
-          "rationale": "Names GA4, GTM and Plausible explicitly with action-shaped quoted triggers and populated metadata. Narrow neighbour risk: devops-deploy-site-readiness also touches analytics and consent wiring (handoff already stated), and marketing-seo-search-performance for GA4/GSC linking."
+          "rationale": "Names GA4, GTM and Plausible explicitly with action-shaped quoted triggers and populated metadata. Narrow neighbour risk: devops-deploy-site-readiness also touches analytics and consent wiring (handoff already stated), and marketing-seo-search-performance for GA4/GSC linking. The description now ends 'Not for sites on Insights (@ifoundry/insights)', handing that platform to marketing-analytics-insights-instrumentation."
         },
         "over_specification_risk": {
           "flagged": false,
@@ -7860,8 +7895,8 @@
         "routing": {
           "model": "sonnet",
           "samples": 3,
-          "passed": 6,
-          "total": 6
+          "passed": 7,
+          "total": 7
         },
         "script_languages": [
           "python"

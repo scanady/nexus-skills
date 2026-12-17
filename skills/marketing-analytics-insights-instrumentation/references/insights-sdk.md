@@ -1,6 +1,6 @@
 # @ifoundry/insights SDK
 
-One package sends web analytics (trackd) and in-app feedback (Feedbackr). Parts you do not configure do not load. Confirm details against the package README of the installed version (`node_modules/@ifoundry/insights/README.md`) when they matter.
+One package sends web analytics (trackd) and in-app feedback (Feedbackr). Parts you do not configure do not load. Check details against the installed version's README (`node_modules/@ifoundry/insights/README.md`) when they matter. Features marked **0.1.6** need that version and a trackd that has `/api/visit`; on older versions use the fallback given with each.
 
 ## Find existing tracking
 
@@ -8,109 +8,148 @@ Search the app's source, not `node_modules` or build output:
 
 | Pattern | Means |
 |---|---|
-| `@ifoundry/insights` | Package in use. Check which entry points. |
-| `<Insights` , `<Analytics` | Tracker loaded in a layout |
+| `@ifoundry/insights` | Package in use. Check which entry points and the version. |
+| `<Insights`, `<Analytics` | Tracker loaded in a layout |
 | `track(` | Custom events. Check the import: Insights, Plausible, or other. |
-| `plausible(` , `window.plausible` | Plausible events. Insights does not receive them. |
-| `gtag(` , `dataLayer.push` | GA4 or GTM. Insights does not receive them. |
+| `plausible(`, `@plausible-analytics/tracker` | Plausible events. Insights does not receive them. |
+| `gtag(`, `dataLayer.push` | GA4 or GTM. Insights does not receive them. |
 | `posthog.capture`, `analytics.track`, `mixpanel.track` | Other tools |
-| `feedbackr`, `Feedbackr.init` | Feedback widget |
+| `feedbackr`, `Feedbackr.init`, `feedback.` | Feedback widget |
+| `IFOUNDRY_` | Settings: public (`NEXT_PUBLIC_IFOUNDRY_*`, `VITE_IFOUNDRY_*`) and server (`IFOUNDRY_TRACKD_*`) |
 
-An event sent only to another tool is a gap. Fix it by adding an Insights call next to the existing one, not by removing the other tool, unless the user asks.
+An event sent only to another tool is a gap. Add the Insights call beside it. Remove the other tool only when the user asks.
 
 ## Entry points
 
 | Import | Provides |
 |---|---|
-| `@ifoundry/insights` | `init`, `track`, `flags`, `identify`, `feedback` (plain JS) |
-| `@ifoundry/insights/react` | `<Analytics />`, `<SpeedInsights />`, `<Feedback />`, `<Insights env={import.meta.env} />`, `flags()`, `identify()`, `useTrack()`, `useFeedback()` |
-| `@ifoundry/insights/next` | `<Insights />`, `createProxyHandler()` |
-| `@ifoundry/insights/vue` | `app.use(insights, {...})`, `useInsights()` |
-| `@ifoundry/insights/nuxt` | Nuxt module |
-| `@ifoundry/insights/svelte` | `initInsights($env)` |
-| `@ifoundry/insights/astro` | `integrations: [insights()]` |
-| `@ifoundry/insights/server` | Server `track()` and `flush()` |
+| `@ifoundry/insights` | `init`, `track`, `flags`, `identify`, `feedback`, `enableVitals` (plain JS) |
+| `@ifoundry/insights/react` | `<Analytics />`, `<SpeedInsights />`, `<Feedback />`, `<Insights env={import.meta.env} />`, `useTrack()`, `useFeedback()` |
+| `@ifoundry/insights/next` | `<Insights userId={…} />`, `<SpeedInsights />`, `createProxyHandler()` |
+| `@ifoundry/insights/vue`, `/nuxt`, `/svelte`, `/astro` | Framework setup |
+| `@ifoundry/insights/server` | `track`, `flush`, `init`, `createTracker`; `visit` (0.1.6) |
+| `@ifoundry/insights/proxy`, `/proxy/vercel`, `/proxy/cloudflare`, `/proxy/netlify` | First-party proxy handlers |
 
 ## Browser events
+
+For intent only (checkout opened, plan selected). Outcomes go on the server.
 
 ```ts
 import { track, flags, identify } from "@ifoundry/insights";
 
-track("begin_checkout", { props: { plan_name: "pro", billing_period: "monthly" } });
-flags({ pricing_page: "v2" });   // later events carry the flag; split metrics by event:flag:pricing_page
-identify(user?.id ?? null);      // only on identified sites; call on each page load
+track("plan_selected", { props: { plan_name: "pro", billing_period: "monthly" } });
+flags({ pricing_page: "v2" });   // later events carry it; split by event:flag:pricing_page
+identify(user?.id ?? null);      // identified sites only; call on each page load
 ```
 
-- `track` queues calls made before `init` or before the script loads.
-- On the server, browser `init`, `track`, and `feedback` do nothing.
-- `localhost` and `file:` pages send nothing. The console logs what would go. `local: true` sends anyway.
-- React: `useTrack()` returns `track`. Next: `<Insights userId={user?.id ?? null} />` calls `identify` for you.
+- `track` queues calls made before `init` or before the script loads. On the server, browser `init`, `track`, and `feedback` do nothing.
+- `localhost`, `*.localhost`, and `file:` pages send nothing and log what would go. `local: true` sends anyway.
 
 ## Server events
 
-Use for outcomes: account created, payment confirmed, lead accepted.
+Settings: `IFOUNDRY_TRACKD_URL`, `IFOUNDRY_TRACKD_DOMAIN`, `IFOUNDRY_TRACKD_PROXY_SECRET`, or `createTracker({ url, domain, proxySecret })`. The proxy secret is required in practice: without it the visitor's address travels in `X-Forwarded-For`, which trackd trusts only from proxies in its `TRUST_PROXY`, so on most hosts every server event is dropped as data-center traffic. Node 20 or later.
 
 ```ts
-import { track, flush } from "@ifoundry/insights/server";
+import { createTracker } from "@ifoundry/insights/server";
 
-track("purchase", {
-  request,                                   // the visitor's request: required for a real visitor
-  userId: user.id,                           // kept only on identified sites
-  props: { plan_name: "pro" },
-  revenue: { currency: "USD", amount: 19 },
+const tracker = createTracker({ url, domain, proxySecret });   // only when all three are set
+tracker.track("sign_up", {
+  request,                                    // or headers (0.1.6), or ip + userAgent
+  url: `${origin}/get-started`,               // the page the visitor acted on
+  props: { method: "email", plan_name: "pro" },
 });
-await flush();                               // serverless: before the handler returns
+after(() => tracker.flush());                 // Next.js; else waitUntil(...) or await flush() before returning
 ```
 
-- Reads `IFOUNDRY_TRACKD_URL`, `IFOUNDRY_TRACKD_DOMAIN`, `IFOUNDRY_TRACKD_PROXY_SECRET`, or `init({ url, domain, proxySecret })`.
-- Without `request` (or `ip` and `userAgent`) trackd sees the server and drops the event as a bot.
-- Batches of up to 20, or after one second.
-- Server events also take `url` (the page the event belongs to; default the front page) and `referrer`. A failed send calls `onError` and is not retried.
-- Webhooks (Stripe and similar) have no visitor request, so trackd drops their events as bot traffic. Send the event from a handler the visitor's browser calls: for example the success page's server code, after it confirms the payment status with the provider. Store the visitor's IP and user agent with the pending order only if the privacy policy allows it.
-- For tests, `createTracker({ fetch })` takes a fake `fetch`.
+| Field | Use |
+|---|---|
+| `request` | Fills address, browser, page, referrer. Before 0.1.6 the page is `request.url`: from an API route that is the route, not a page, so pass `url`. 0.1.6 uses the `Referer` as the page for any request that is not a page navigation. |
+| `headers` (0.1.6) | For code with headers only (`await headers()` in Next.js server actions and server components). Before 0.1.6 pass `ip` and `userAgent` read from the headers. |
+| `ip`, `userAgent` | The visitor's address (first `X-Forwarded-For` entry) and `User-Agent` |
+| `url` | Full URL of the page the event belongs to. Default: the site's front page. |
+| `props`, `revenue` | Properties; `{ currency, amount }` for money |
+| `userId` | Opaque id, kept on identified sites only |
+| `id` (0.1.6) | The outcome key (order, checkout session, lead id). trackd records an id once per site for 30 days, so retries and repeat observations count once. |
+| `visit` (0.1.6) | A visit id from `visit()`: the event joins that visitor's session and source, from any server, any time within 90 days. No `ip` or `userAgent` needed. |
+| `environment`, `deployment` options (0.1.6) | Marks every server event (`IFOUNDRY_ENVIRONMENT`, `IFOUNDRY_DEPLOYMENT`) |
+
+Behaviour:
+- Queued; sent in batches of 20 or after a second; a failed send goes to `onError` and is not retried.
+- Before 0.1.6, `track()` throws synchronously when url or domain is missing. Wrap the SDK so an unconfigured app never calls it. 0.1.6 never throws: it reports once and drops.
+- There is no localhost guard on the server. Keep the variables out of local and staging environments.
+
+## Outcomes decided outside the visitor's request
+
+A payment webhook, an async job, or a trial that turns paid days later has no visitor request. Without a link, trackd drops the event as server traffic or counts it with no source.
+
+0.1.6:
+
+```ts
+import { createTracker } from "@ifoundry/insights/server";
+
+// 1. In the visitor's request that starts it (create checkout):
+const visitId = await tracker.visit(request);              // string | null, never throws
+await stripe.checkout.sessions.create({ …, metadata: { …, insights_visit: visitId ?? "" } });
+
+// 2. Where the outcome is decided (webhook), any time within 90 days:
+tracker.track("sign_up", { visit: session.metadata.insights_visit || undefined, id: session.id, url: `${origin}/get-started/success`, props: { plan_name } });
+await tracker.flush();
+```
+
+- Keep the visit id where the order lives (checkout or subscription metadata, the order row). It is an opaque reference, not personal data. Do not store the visitor's IP or user agent instead.
+- A trial conversion (`invoice.paid` on the first real charge) uses the same id from the subscription's metadata, with `revenue` and `id: invoice.id`.
+
+Before 0.1.6: send the outcome from the next request of that visitor that sees it (the success page's server code, the status endpoint it polls), as that visitor, once per outcome key (claim the key in the app's store first). Write in the plan's known limits that outcomes decided after the visitor left are not counted.
 
 ## Where to put each event
 
 | Event kind | Place | Why |
 |---|---|---|
 | Account created, payment confirmed, lead stored | Server, after the write succeeds | Ad blockers cannot drop it. Failures do not count. |
-| Checkout started, form opened, plan selected | Browser, on the action | Only the browser knows |
-| Form sent and accepted | Server action or API route, after validation | A failed submit must not count |
-| Confirmation shown in place (no new page) | Server, where the form is accepted | No page view exists to count |
+| Decided in a webhook or job | Server, with `visit` and `id` | No visitor request exists there |
+| Checkout started, form opened, plan selected | Browser, or server where the session is created | Intent |
+| Confirmation shown in place | Server, where the form is accepted | No page view exists to count |
+
+## The app's analytics module
+
+One file wraps the server SDK, so call sites stay one line and nothing in the user's path can fail:
+
+- Creates the tracker only when url, domain, and proxy secret are all set; otherwise every call does nothing.
+- Validates the three variables with the app's other settings, all or none.
+- Types the allowed events and their properties (a union), so a call site cannot invent a name.
+- Sends after the response.
+- Claims the outcome key before sending when the SDK has no `id`.
 
 ## Proxy
 
 Ad blockers block known analytics hosts. The first-party proxy serves the tracker and ingest from the site's own domain.
+- Next.js App Router: `init` adds the route unless `--no-proxy`. Vercel, Cloudflare, Netlify: the `/proxy/*` handlers. Other Fetch hosts: `createProxyHandler({ trackd, trackdSecret, clientIp })`.
+- Set `NEXT_PUBLIC_IFOUNDRY_TRACKD_PROXY=/_i`. Run it only behind a host that sets `X-Forwarded-For`.
+- A site Content-Security-Policy must allow the trackd origin when the proxy is off; `init` prints the sources.
 
-- Next.js App Router: `init` adds the route unless `--no-proxy`.
-- Vercel, Cloudflare, Netlify: `@ifoundry/insights/proxy/vercel`, `/cloudflare`, `/netlify`.
-- Other Fetch hosts: `createProxyHandler({ trackd, trackdSecret, feedbackr, feedbackrSecret, clientIp })` from `@ifoundry/insights/proxy`.
-- Set `NEXT_PUBLIC_IFOUNDRY_TRACKD_PROXY=/_i` (and `..._FEEDBACKR_PROXY=/_i/f`).
-- Run it only behind a host that sets `X-Forwarded-For`.
-
-## Optional tracker settings
+## Tracker settings
 
 | Setting | Effect | Caution |
 |---|---|---|
-| `..._TRACKD_OUTBOUND_LINKS=true` | `Outbound Link: Click` events | Safe |
-| `..._TRACKD_FILE_DOWNLOADS=true` | `File Download` events | Safe |
-| `..._TRACKD_VITALS=true` | Core Web Vitals | Safe |
-| `..._TRACKD_QUERY=a,b` | Keep named query params as props | Never list params that carry PII |
-| `..._TRACKD_HEATMAPS=true` | Click and scroll positions | Covers every page the tracker runs on |
-| `..._TRACKD_REPLAY=true` | Session replay | Needs a legal basis and visitor notice. Mask with `data-trackd-mask`, block with `data-trackd-block`. |
+| `…_TRACKD_OUTBOUND_LINKS=true` | `Outbound Link: Click` events | Safe |
+| `…_TRACKD_FILE_DOWNLOADS=true` | `File Download` events | Safe |
+| `…_TRACKD_VITALS=true` | Core Web Vitals | Safe |
+| `…_TRACKD_QUERY=a,b` | Keep named query parameters as properties | Never list parameters that carry PII |
+| `…_TRACKD_HEATMAPS=true` | Click and scroll positions | Every page the tracker runs on |
+| `…_TRACKD_REPLAY=true` | Session replay | Needs a legal basis and visitor notice. Mask with `data-trackd-mask`, block with `data-trackd-block`. |
 
-With a tracker id (`..._TRACKD_SCRIPT=tk-...`), these follow the site's console settings instead.
-
-`localStorage.trackd_ignore = "true"` in a browser stops that browser from sending. Use it on team machines.
+With a tracker id (`…_TRACKD_SCRIPT=tk-…`) these follow the site's console settings instead. `localStorage.trackd_ignore = "true"` stops one browser from sending: set it on team machines.
 
 ## Tests
 
-Mock the module and check the call:
+Mock the module and check what would be sent:
 
 ```ts
-vi.mock("@ifoundry/insights/server", () => ({ track: vi.fn(), flush: vi.fn() }));
-// ...run the handler...
-expect(track).toHaveBeenCalledWith("sign_up", expect.objectContaining({ props: { method: "email" } }));
+const tracker = vi.hoisted(() => ({ track: vi.fn(), flush: vi.fn(async () => {}) }));
+vi.mock("@ifoundry/insights/server", () => ({ createTracker: () => tracker }));
+// set the three variables before the app reads its environment
+
+expect(tracker.track).toHaveBeenCalledWith("sign_up", expect.objectContaining({ url: "https://example.com/get-started", props: { method: "email", plan_name: "pro" } }));
 ```
 
-Add one test for the failure path: a rejected signup sends no `sign_up`.
+Cover: the event with its page and properties; a refused or failed attempt sends nothing; the same outcome seen twice sends once. With `after()` mocked to run its callback, await the scheduled work before asserting.

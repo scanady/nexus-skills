@@ -5,14 +5,14 @@ description: 'Credits channels for conversions from journey data, finds funnel d
 license: MIT
 metadata:
   author: scanady
-  version: "1.0.1"
+  version: "1.0.2"
   domain: marketing
   triggers: run first-touch versus last-touch, split revenue credit across touchpoints, find the funnel bottleneck, rank campaigns by CPA, compare segment funnels, reallocate channel budget, work out blended CAC, benchmark CTR and CPC, set time-decay half-life
-  anti-triggers: product-event funnel or retention cohorts (data-analysis-product-cohorts), setting up tracking (marketing-analytics-tracking-plan)
+  anti-triggers: product-event funnel or retention cohorts (data-analysis-product-cohorts), setting up tracking (marketing-analytics-tracking-plan, marketing-analytics-insights-instrumentation)
   role: analyst
   scope: analysis
   output-format: report
-  related-skills: marketing-analytics-tracking-plan, marketing-analytics-social-performance, data-analysis-kpi-reporting, data-analysis-statistical-methods
+  related-skills: marketing-analytics-tracking-plan, marketing-analytics-insights-instrumentation, marketing-analytics-social-performance, data-analysis-kpi-reporting, data-analysis-statistical-methods
 ---
 
 # Campaign Attribution Analytics
@@ -36,6 +36,7 @@ Ask only for what is missing:
 - Data on hand: journey paths (needed for attribution), funnel counts, campaign spend and results. Load `references/input-schemas.md` for shapes.
 - Attribution window, currency, and period.
 - Whether `other_costs` (creative, tools, labor) are known.
+- Site on Insights with the connector available: take funnel counts from `analytics_report` funnel and goal conversions by source from `analytics_stats_query` instead of asking for exports. Insights' own attribution report has first and last touch only; the scripts add the other models when journey paths are exported.
 
 No path data → skip attribution. Say so. Run the other two scripts.
 
