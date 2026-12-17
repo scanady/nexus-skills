@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-16T02:19:29Z",
+  "generated_at": "2026-12-17T18:32:56Z",
   "sources": [
     {
       "id": "source-1",
@@ -11,24 +11,24 @@
     }
   ],
   "summary": {
-    "total_skills": 137,
+    "total_skills": 138,
     "evaluated": 137,
     "parse_errors": 0,
-    "avg_usage_value": 3.58,
-    "avg_executability": 4.07,
-    "avg_invocability": 3.86,
+    "avg_usage_value": 3.56,
+    "avg_executability": 4.04,
+    "avg_invocability": 3.83,
     "security_risk_distribution": {
-      "low": 67,
+      "low": 68,
       "medium": 64,
       "high": 6
     },
     "complexity_distribution": {
       "compact": 23,
       "detailed": 71,
-      "comprehensive": 43
+      "comprehensive": 44
     },
     "pattern_distribution": {
-      "A": 97,
+      "A": 98,
       "B": 37,
       "C": 3
     },
@@ -7595,6 +7595,76 @@
       }
     },
     {
+      "name": "marketing-analytics-insights-instrumentation",
+      "disable_model_invocation": false,
+      "source_id": "source-1",
+      "path": "marketing-analytics-insights-instrumentation/SKILL.md",
+      "url": null,
+      "plugins": [
+        "marketing"
+      ],
+      "frontmatter": {
+        "name": "marketing-analytics-insights-instrumentation",
+        "disable_model_invocation": false,
+        "description": "Adds @ifoundry/insights conversion events to a site's code, keeps a tracking plan in the repo, and sets up goals, funnels, segments, and boards through the Insights connector, then reviews results. Use for \"instrument my site\", \"track signups in Insights\", \"conversions are missing in Insights\", \"review how my venture is converting\". Not for GA4, GTM, or Plausible.",
+        "license": "MIT",
+        "compatibility": null,
+        "allowed_tools": null,
+        "metadata": {
+          "version": "1.0.0",
+          "triggers": "add analytics events to the code, send signup event from the server, create Insights goals and funnels, separate internal traffic from prospects, write tracking-plan.md, check that events arrive in Insights, set up a growth board",
+          "role": "specialist",
+          "scope": "implementation",
+          "output_format": "code",
+          "related_skills": "marketing-analytics-tracking-plan, marketing-seo-cro, marketing-analytics-campaign-attribution, data-analysis-kpi-designer, devops-deploy-site-readiness"
+        }
+      },
+      "structure": {
+        "has_scripts": false,
+        "has_references": true,
+        "has_agents": false,
+        "has_assets": false,
+        "has_license_file": false,
+        "file_count": 7,
+        "estimated_tokens": 8170,
+        "skill_md_tokens": 3047,
+        "complexity_class": "comprehensive",
+        "skill_pattern": "A"
+      },
+      "evaluation": {
+        "usage_value": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "security_risk": {
+          "rating": "low",
+          "findings": [],
+          "rationale": "No obvious credential handling or risky execution patterns detected."
+        },
+        "executability": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "invocability": {
+          "score": 0,
+          "rationale": "Not evaluated"
+        },
+        "over_specification_risk": {
+          "flagged": false,
+          "rationale": "Not evaluated"
+        },
+        "core_capabilities": "Adds @ifoundry/insights conversion events to a site's code, keeps a tracking plan in the repo, and sets up goals, funnels, segments, and boards through the Insights connector, then reviews results. Use for \"instrument my site\", \"track signups in Insights\", \"conversions are missing in Insights\", \"review how my venture is converting\". Not for GA4, GTM, or Plausible.",
+        "external_requirements_indicator": "unknown",
+        "external_requirements": [
+          "unknown"
+        ],
+        "script_languages": [
+          "none"
+        ],
+        "license": "MIT"
+      }
+    },
+    {
       "name": "marketing-analytics-social-performance",
       "disable_model_invocation": false,
       "source_id": "source-1",
@@ -7714,12 +7784,12 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.1.1",
+          "version": "1.1.2",
           "triggers": "draft event taxonomy, set up GTM data layer, mark GA4 key events, fix duplicate GA4 hits, audit analytics setup, track Plausible custom events, add Plausible custom properties, configure consent mode",
           "role": "specialist",
           "scope": "implementation",
           "output_format": "specification",
-          "related_skills": "marketing-seo-search-performance, marketing-analytics-campaign-attribution, marketing-seo-cro, devops-deploy-site-readiness, data-analysis-kpi-designer, data-analysis-kpi-reporting"
+          "related_skills": "marketing-analytics-insights-instrumentation, marketing-seo-search-performance, marketing-analytics-campaign-attribution, marketing-seo-cro, devops-deploy-site-readiness, data-analysis-kpi-designer, data-analysis-kpi-reporting"
         }
       },
       "structure": {
@@ -7729,8 +7799,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 7,
-        "estimated_tokens": 13667,
-        "skill_md_tokens": 2410,
+        "estimated_tokens": 13719,
+        "skill_md_tokens": 2462,
         "complexity_class": "detailed",
         "skill_pattern": "B"
       },
