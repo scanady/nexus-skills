@@ -1,5 +1,5 @@
 ---
-name: marketing-analytics-insights-instrumentation
+name: marketing-analytics-tracking-instrumentation
 disable-model-invocation: false
 description: 'Instruments sites on Insights (@ifoundry/insights, trackd): server-side conversion events, a repo tracking plan, and goals, funnels, segments, and boards via the Insights connector, then reviews results. Use for "track signups in Insights", "conversions are missing in Insights", "set up Insights goals and funnels", "review how my venture converts in Insights". Not for GA4, GTM, or Plausible.'
 license: MIT

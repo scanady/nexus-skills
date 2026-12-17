@@ -11,7 +11,7 @@ metadata:
   role: specialist
   scope: implementation
   output-format: specification
-  related-skills: marketing-analytics-insights-instrumentation, marketing-seo-search-performance, marketing-analytics-campaign-attribution, marketing-seo-cro, devops-deploy-site-readiness, data-analysis-kpi-designer, data-analysis-kpi-reporting
+  related-skills: marketing-analytics-tracking-instrumentation, marketing-seo-search-performance, marketing-analytics-campaign-attribution, marketing-seo-cro, devops-deploy-site-readiness, data-analysis-kpi-designer, data-analysis-kpi-reporting
 ---
 
 # Analytics Tracking Plan
@@ -38,7 +38,7 @@ Mixed ask → run Audit, then Plan for the gaps.
 
 Ask only for what is missing.
 
-1. Platform: GA4, Plausible, or both. Tag Manager in use? Stack (static, Next.js/React SPA, WordPress, other)? Site on Insights (`@ifoundry/insights`, trackd) → hand off to `marketing-analytics-insights-instrumentation`.
+1. Platform: GA4, Plausible, or both. Tag Manager in use? Stack (static, Next.js/React SPA, WordPress, other)? Site on Insights (`@ifoundry/insights`, trackd) → hand off to `marketing-analytics-tracking-instrumentation`.
 2. Goals: top 1–3 conversions, key micro-steps, paid channels (Google Ads, Meta, LinkedIn).
 3. Constraints: consent platform, EU users, cross-domain funnel, server-side tagging, Plausible plan tier (custom props and funnels need Business or higher).
 4. Debug mode: exact event, exact page, expected vs seen, browser used.
@@ -137,7 +137,7 @@ Advisory. This skill designs and debugs event tracking; these skills take neighb
 - Channel credit, funnel drop-off, ROI → `marketing-analytics-campaign-attribution`
 - KPI definitions and dashboards → `data-analysis-kpi-designer`, `data-analysis-kpi-reporting`
 - What to change or test on the page → `marketing-seo-cro`
-- Sites on Insights (`@ifoundry/insights`): events in code, goals, funnels, segments, boards, and results review → `marketing-analytics-insights-instrumentation`
+- Sites on Insights (`@ifoundry/insights`): events in code, goals, funnels, segments, boards, and results review → `marketing-analytics-tracking-instrumentation`
 
 ## Constraints
 

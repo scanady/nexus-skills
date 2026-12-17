@@ -4395,8 +4395,8 @@
       "total": 6
     }
   },
-  "marketing-analytics-insights-instrumentation": {
-    "name": "marketing-analytics-insights-instrumentation",
+  "marketing-analytics-tracking-instrumentation": {
+    "name": "marketing-analytics-tracking-instrumentation",
     "usage_value": {
       "score": 4,
       "rationale": "Real, recurring problem for every venture on the Insights stack: conversions that never reach analytics, conversions counted from pages failures also reach, and webhook outcomes with no source. Value over baseline: an end-to-end loop (plan file, server-side events placed where outcomes are decided, visit ids for webhook conversions, once-per-outcome dedupe, delivery check, connector setup with standard names, data-checked review) plus SDK and connector references checked against the code. A baseline model does not know the trackd drop rules, the proxy-secret requirement, or the connector's query constraints. Audience: anyone running a site on @ifoundry/insights; narrower than GA4.",
@@ -4561,7 +4561,7 @@
     },
     "invocability": {
       "score": 4,
-      "rationale": "Names GA4, GTM and Plausible explicitly with action-shaped quoted triggers and populated metadata. Narrow neighbour risk: devops-deploy-site-readiness also touches analytics and consent wiring (handoff already stated), and marketing-seo-search-performance for GA4/GSC linking. The description now ends 'Not for sites on Insights (@ifoundry/insights)', handing that platform to marketing-analytics-insights-instrumentation."
+      "rationale": "Names GA4, GTM and Plausible explicitly with action-shaped quoted triggers and populated metadata. Narrow neighbour risk: devops-deploy-site-readiness also touches analytics and consent wiring (handoff already stated), and marketing-seo-search-performance for GA4/GSC linking. The description now ends 'Not for sites on Insights (@ifoundry/insights)', handing that platform to marketing-analytics-tracking-instrumentation."
     },
     "over_specification_risk": {
       "flagged": false,
