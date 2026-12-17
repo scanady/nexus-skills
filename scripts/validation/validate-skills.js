@@ -185,11 +185,11 @@ const SHARED_REFERENCES = {
   ],
   'event-taxonomy.md': [
     'marketing-analytics-tracking-plan',
-    'marketing-analytics-insights-instrumentation'
+    'marketing-analytics-tracking-instrumentation'
   ],
   'tracking-plan-template.md': [
     'marketing-analytics-tracking-plan',
-    'marketing-analytics-insights-instrumentation'
+    'marketing-analytics-tracking-instrumentation'
   ]
 };
 

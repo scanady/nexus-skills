@@ -54,6 +54,9 @@ Status: planned, in code (<branch>), deployed, verified <date> (<count>), retire
 ## Known limits
 
 - <for example: a sign-up decided after the visitor left the page is not counted>
+- <orders started before YYYY-MM-DD carry no visit link: their webhook conversions are not sent>
+- <purchase counts every paid invoice, renewals included: revenue by source, not new customers>
+- <another tool still receives some events, with different names or values: list them until it is switched off>
 - <data before YYYY-MM-DD lacks these events>
 
 ## Change log

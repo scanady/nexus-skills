@@ -109,6 +109,7 @@ Use these on every venture's site, so boards and review queries read the same ev
 | Segment | `Prospects` | marketing hosts, without login, admin, app, or portal pages |
 | Segment | `Internal` | team, admin, and staging hosts or pages |
 | Segment | `App: <host>`, `Sample` | each app or workspace host; demo or sample hosts |
+| Segment | `Customer sites` | customers' own hosts and custom domains: hostname is not the marketing host or an app host |
 | Funnel | `Signup` | pricing page → sign-up page → `Begin checkout` → `Sign up` (adjust the pages, keep the name) |
 | Funnel | `Lead` | landing or offer page → `Lead` |
 | Board | `<Venture> growth` | the layout below |

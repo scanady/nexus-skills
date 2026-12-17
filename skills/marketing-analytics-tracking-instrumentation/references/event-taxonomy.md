@@ -107,6 +107,9 @@ Rules:
 - Fire success, not intent. A click on "Buy" is not a purchase.
 - A refused or failed attempt never counts as the conversion. Send `<event>_refused` or `<event>_failed` with `reason` when a decision needs it.
 - Once per outcome. Give each outcome a stable key (checkout session, order, or lead id) and dedupe on it: the platform's event id or `transaction_id`, or a claim on the key in the app's own store before sending.
+- Store the visit link wherever a later outcome reads from: the order or checkout session for the sign-up, the subscription for each invoice. No link → send nothing and record the gap in the plan; an unlinked server event has no source.
+- `purchase` from a recurring invoice: skip zero-amount invoices (a trial's own), send the amount in major units with the ISO currency, key it by the invoice id. Renewals then count too: write in the plan that `purchase` is revenue by source, not a count of new customers.
+- Browser and server events join one visit only when the platform sees the same visitor in both. Platforms that match visitors by address and browser (Insights, Plausible) can see two addresses for one visitor: the browser may reach the analytics host over IPv6 or a privacy relay and the site over IPv4. Serve the browser tracker through a first-party proxy on the site's own domain, and send server events with the visitor's address and browser. GA4 joins on the `client_id` and `session_id` instead.
 - Analytics never breaks the conversion. Unconfigured analytics does nothing; events go after the response; a failed send is logged, never thrown into the user's request.
 - Only production sends. Local, preview, and staging send nothing, or send to a separate site.
 

@@ -5,5 +5,5 @@
   {"query": "I want newsletter signups and clicks on the pricing page counted as goals in Plausible.", "should_trigger": true},
   {"query": "Which changes on my landing page would raise the demo request rate? Here is the page copy and layout.", "should_trigger": false, "expected_skill": "marketing-seo-cro"},
   {"query": "Define the KPIs and thresholds for our weekly business review scorecard.", "should_trigger": false, "expected_skill": "data-analysis-kpi-designer"},
-  {"query": "Our site already sends page views to Insights through @ifoundry/insights. Add server-side sign-up and lead events and the matching Insights goals.", "should_trigger": false, "expected_skill": "marketing-analytics-insights-instrumentation"}
+  {"query": "Our site already sends page views to Insights through @ifoundry/insights. Add server-side sign-up and lead events and the matching Insights goals.", "should_trigger": false, "expected_skill": "marketing-analytics-tracking-instrumentation"}
 ]

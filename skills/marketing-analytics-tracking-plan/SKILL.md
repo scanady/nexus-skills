@@ -5,13 +5,13 @@ description: 'Writes a tracking plan and debugs GA4, Google Tag Manager, and Pla
 license: MIT
 metadata:
   author: scanady
-  version: "1.2.0"
+  version: "1.3.0"
   domain: marketing
   triggers: draft event taxonomy, set up GTM data layer, mark GA4 key events, fix duplicate GA4 hits, audit analytics setup, track Plausible custom events, add Plausible custom properties, configure consent mode
   role: specialist
   scope: implementation
   output-format: specification
-  related-skills: marketing-analytics-insights-instrumentation, marketing-seo-search-performance, marketing-analytics-campaign-attribution, marketing-seo-cro, devops-deploy-site-readiness, data-analysis-kpi-designer, data-analysis-kpi-reporting
+  related-skills: marketing-analytics-tracking-instrumentation, marketing-seo-search-performance, marketing-analytics-campaign-attribution, marketing-seo-cro, devops-deploy-site-readiness, data-analysis-kpi-designer, data-analysis-kpi-reporting
 ---
 
 # Analytics Tracking Plan
@@ -38,7 +38,7 @@ Mixed ask → run Audit, then Plan for the gaps.
 
 Ask only for what is missing.
 
-1. Platform: GA4, Plausible, or both. Tag Manager in use? Stack (static, Next.js/React SPA, WordPress, other)? Site on Insights (`@ifoundry/insights`, trackd) → hand off to `marketing-analytics-insights-instrumentation`.
+1. Platform: GA4, Plausible, or both. Tag Manager in use? Stack (static, Next.js/React SPA, WordPress, other)? Site on Insights (`@ifoundry/insights`, trackd) → hand off to `marketing-analytics-tracking-instrumentation`.
 2. Goals: top 1–3 conversions, key micro-steps, paid channels (Google Ads, Meta, LinkedIn).
 3. Constraints: consent platform, EU users, cross-domain funnel, server-side tagging, Plausible plan tier (custom props and funnels need Business or higher).
 4. Debug mode: exact event, exact page, expected vs seen, browser used.
@@ -87,6 +87,9 @@ Flag without being asked:
 - Event custom parameter unused in reports → not registered as custom dimension (GA4) or goal/prop (Plausible).
 - Plausible custom event with no matching goal → invisible in dashboard.
 - Conversion fired from a page that failures also reach (a checkout return URL), or only from the browser → count it where the outcome succeeds, on the server or the data layer push after success.
+- Webhook conversion (payment, trial turning paid) sent with no link to the visitor's visit → no source. Store the link (GA4 `client_id` and `session_id`) on the order and the subscription at checkout; no link, send nothing and note it in the plan.
+- `purchase` sent for a zero-amount trial invoice, or renewals read as new customers.
+- Server conversions on Plausible while the browser script goes straight to plausible.io → the two can carry different addresses and split into separate visitors. Proxy the script.
 - Mixed names for one action (`signup`, `Sign Up`, `sign_up`) → one name, fix the rest.
 
 ## Output Format
@@ -134,7 +137,7 @@ Advisory. This skill designs and debugs event tracking; these skills take neighb
 - Channel credit, funnel drop-off, ROI → `marketing-analytics-campaign-attribution`
 - KPI definitions and dashboards → `data-analysis-kpi-designer`, `data-analysis-kpi-reporting`
 - What to change or test on the page → `marketing-seo-cro`
-- Sites on Insights (`@ifoundry/insights`): events in code, goals, funnels, segments, boards, and results review → `marketing-analytics-insights-instrumentation`
+- Sites on Insights (`@ifoundry/insights`): events in code, goals, funnels, segments, boards, and results review → `marketing-analytics-tracking-instrumentation`
 
 ## Constraints
 

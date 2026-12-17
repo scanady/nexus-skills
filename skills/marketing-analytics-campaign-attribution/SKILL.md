@@ -8,11 +8,11 @@ metadata:
   version: "1.0.2"
   domain: marketing
   triggers: run first-touch versus last-touch, split revenue credit across touchpoints, find the funnel bottleneck, rank campaigns by CPA, compare segment funnels, reallocate channel budget, work out blended CAC, benchmark CTR and CPC, set time-decay half-life
-  anti-triggers: product-event funnel or retention cohorts (data-analysis-product-cohorts), setting up tracking (marketing-analytics-tracking-plan, marketing-analytics-insights-instrumentation)
+  anti-triggers: product-event funnel or retention cohorts (data-analysis-product-cohorts), setting up tracking (marketing-analytics-tracking-plan, marketing-analytics-tracking-instrumentation)
   role: analyst
   scope: analysis
   output-format: report
-  related-skills: marketing-analytics-tracking-plan, marketing-analytics-insights-instrumentation, marketing-analytics-social-performance, data-analysis-kpi-reporting, data-analysis-statistical-methods
+  related-skills: marketing-analytics-tracking-plan, marketing-analytics-tracking-instrumentation, marketing-analytics-social-performance, data-analysis-kpi-reporting, data-analysis-statistical-methods
 ---
 
 # Campaign Attribution Analytics
