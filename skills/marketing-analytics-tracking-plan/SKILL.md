@@ -5,13 +5,13 @@ description: 'Writes a tracking plan and debugs GA4, Google Tag Manager, and Pla
 license: MIT
 metadata:
   author: scanady
-  version: "1.1.1"
+  version: "1.1.2"
   domain: marketing
   triggers: draft event taxonomy, set up GTM data layer, mark GA4 key events, fix duplicate GA4 hits, audit analytics setup, track Plausible custom events, add Plausible custom properties, configure consent mode
   role: specialist
   scope: implementation
   output-format: specification
-  related-skills: marketing-seo-search-performance, marketing-analytics-campaign-attribution, marketing-seo-cro, devops-deploy-site-readiness, data-analysis-kpi-designer, data-analysis-kpi-reporting
+  related-skills: marketing-analytics-insights-instrumentation, marketing-seo-search-performance, marketing-analytics-campaign-attribution, marketing-seo-cro, devops-deploy-site-readiness, data-analysis-kpi-designer, data-analysis-kpi-reporting
 ---
 
 # Analytics Tracking Plan
@@ -131,6 +131,7 @@ Advisory. This skill designs and debugs event tracking; these skills take neighb
 - Channel credit, funnel drop-off, ROI → `marketing-analytics-campaign-attribution`
 - KPI definitions and dashboards → `data-analysis-kpi-designer`, `data-analysis-kpi-reporting`
 - What to change or test on the page → `marketing-seo-cro`
+- Sites on Insights (`@ifoundry/insights`): events in code, goals, funnels, segments, boards, and results review → `marketing-analytics-insights-instrumentation`
 
 ## Constraints
 
