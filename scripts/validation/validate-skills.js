@@ -182,6 +182,14 @@ const SHARED_REFERENCES = {
   'brief-engine.md': [
     'research-ai-landscape-brief',
     'research-dtc-insurance-market-intelligence'
+  ],
+  'event-taxonomy.md': [
+    'marketing-analytics-tracking-plan',
+    'marketing-analytics-insights-instrumentation'
+  ],
+  'tracking-plan-template.md': [
+    'marketing-analytics-tracking-plan',
+    'marketing-analytics-insights-instrumentation'
   ]
 };
 

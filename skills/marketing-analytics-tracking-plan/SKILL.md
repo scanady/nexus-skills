@@ -1,17 +1,17 @@
 ---
 name: marketing-analytics-tracking-plan
 disable-model-invocation: false
-description: 'Writes a tracking plan and debugs GA4, Google Tag Manager, and Plausible setups: event names, key events or goals, GTM tags, missing or double-counted hits. Use for "write a tracking plan", "set up GA4 events", "GTM tag not firing", "events missing in GA4", "set up Plausible goals".'
+description: 'Writes a tracking plan and debugs GA4, Google Tag Manager, and Plausible setups: event names, key events or goals, GTM tags, missing or double-counted hits. Use for "write a tracking plan", "set up GA4 events", "GTM tag not firing", "events missing in GA4", "set up Plausible goals". Not for sites on Insights (@ifoundry/insights).'
 license: MIT
 metadata:
   author: scanady
-  version: "1.1.1"
+  version: "1.2.0"
   domain: marketing
   triggers: draft event taxonomy, set up GTM data layer, mark GA4 key events, fix duplicate GA4 hits, audit analytics setup, track Plausible custom events, add Plausible custom properties, configure consent mode
   role: specialist
   scope: implementation
   output-format: specification
-  related-skills: marketing-seo-search-performance, marketing-analytics-campaign-attribution, marketing-seo-cro, devops-deploy-site-readiness, data-analysis-kpi-designer, data-analysis-kpi-reporting
+  related-skills: marketing-analytics-insights-instrumentation, marketing-seo-search-performance, marketing-analytics-campaign-attribution, marketing-seo-cro, devops-deploy-site-readiness, data-analysis-kpi-designer, data-analysis-kpi-reporting
 ---
 
 # Analytics Tracking Plan
@@ -38,7 +38,7 @@ Mixed ask → run Audit, then Plan for the gaps.
 
 Ask only for what is missing.
 
-1. Platform: GA4, Plausible, or both. Tag Manager in use? Stack (static, Next.js/React SPA, WordPress, other)?
+1. Platform: GA4, Plausible, or both. Tag Manager in use? Stack (static, Next.js/React SPA, WordPress, other)? Site on Insights (`@ifoundry/insights`, trackd) → hand off to `marketing-analytics-insights-instrumentation`.
 2. Goals: top 1–3 conversions, key micro-steps, paid channels (Google Ads, Meta, LinkedIn).
 3. Constraints: consent platform, EU users, cross-domain funnel, server-side tagging, Plausible plan tier (custom props and funnels need Business or higher).
 4. Debug mode: exact event, exact page, expected vs seen, browser used.
@@ -50,12 +50,13 @@ No product page or funnel known → ask for URL list and signup/purchase flow be
 ### Plan
 
 1. **Funnel map.** List steps from first visit to value. Mark each as page view, click, form, or backend event.
-2. **Name events.** Load `references/event-taxonomy.md`. Use a GA4 recommended name when one fits (`sign_up`, `generate_lead`, `purchase`). Else `object_action` snake_case. Same names on both platforms.
+2. **Name events.** Load `references/event-taxonomy.md`. Use a GA4 recommended name when one fits (`sign_up`, `generate_lead`, `purchase`). Else `object_action` snake_case. Same names on every platform and every site the owner runs. Place each conversion where it really happens (the taxonomy's "Where conversions fire").
 3. **Choose key events / goals.** Few. Tie each to a decision or ad optimization. Rules per platform: `references/ga4-rules.md`, `references/plausible-guide.md`.
 4. **Generate draft.** Run `scripts/tracking_plan.py` with a funnel JSON. Review every name and param. Edit to fit the product.
 5. **Map to implementation.** GA4: data layer → GTM tag (`references/gtm-patterns.md`). Plausible: script options, `plausible()` calls, CSS-class events.
 6. **Consent and privacy.** Decide consent mode (GA4) or confirm no-PII rule (both). See `references/ga4-rules.md`.
 7. **Test plan.** Per event: where to see it, expected params. Use `references/debugging-playbook.md` checklist.
+8. **Write the plan file.** In the site's repo, from `references/tracking-plan-template.md`. It is the record later audits compare against.
 
 ### Audit
 
@@ -85,11 +86,12 @@ Flag without being asked:
 - PII (email, name, phone) in event params, user_id, or Plausible props → stop, remove, delete data path.
 - Event custom parameter unused in reports → not registered as custom dimension (GA4) or goal/prop (Plausible).
 - Plausible custom event with no matching goal → invisible in dashboard.
+- Conversion fired from a page that failures also reach (a checkout return URL), or only from the browser → count it where the outcome succeeds, on the server or the data layer push after success.
 - Mixed names for one action (`signup`, `Sign Up`, `sign_up`) → one name, fix the rest.
 
 ## Output Format
 
-Plan output = this table plus checklists:
+Plan output = the plan file (`references/tracking-plan-template.md`) with this table plus checklists:
 
 | Event | Trigger | Params | GA4 key event | Plausible goal | Priority |
 |---|---|---|---|---|---|
@@ -104,8 +106,9 @@ Tag every claim: verified (seen in tool/output), estimated, or assumed.
 
 | Topic | Reference | Load when |
 |---|---|---|
-| Event names, params, catalog, governance | `references/event-taxonomy.md` | Naming or reviewing events |
-| GA4 limits, key events, consent, cross-domain, attribution | `references/ga4-rules.md` | Any GA4 config or limit question |
+| Event names, params, catalog, where conversions fire, change protocol | `references/event-taxonomy.md` | Naming, placing, or reviewing events |
+| Tracking plan file format | `references/tracking-plan-template.md` | Writing or updating the plan |
+| GA4 limits, key events, custom dimensions, Measurement Protocol, consent, cross-domain, attribution | `references/ga4-rules.md` | Any GA4 config or limit question |
 | GTM container patterns, versioning | `references/gtm-patterns.md` | Building or reviewing GTM tags |
 | Plausible install, goals, props, funnels, revenue | `references/plausible-guide.md` | Plausible in scope |
 | Debug stack, issue fixes, checklist (GA4 and Plausible) | `references/debugging-playbook.md` | Debug mode or test plan |
@@ -131,6 +134,7 @@ Advisory. This skill designs and debugs event tracking; these skills take neighb
 - Channel credit, funnel drop-off, ROI → `marketing-analytics-campaign-attribution`
 - KPI definitions and dashboards → `data-analysis-kpi-designer`, `data-analysis-kpi-reporting`
 - What to change or test on the page → `marketing-seo-cro`
+- Sites on Insights (`@ifoundry/insights`): events in code, goals, funnels, segments, boards, and results review → `marketing-analytics-insights-instrumentation`
 
 ## Constraints
 

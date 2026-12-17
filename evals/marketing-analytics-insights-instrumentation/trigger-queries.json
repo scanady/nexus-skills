@@ -1,0 +1,9 @@
+[
+  {"query": "Our Next.js app uses @ifoundry/insights, but sign-ups never show up as conversions in Insights. The Stripe success page is the only thing counted. Fix the tracking.", "should_trigger": true},
+  {"query": "Add trackd events for our demo request and contact forms, and create the goals and a funnel in Insights for them.", "should_trigger": true},
+  {"query": "Our Stripe webhook decides whether a trial sign-up is accepted. How do I get that conversion into Insights with the visitor's source still attached?", "should_trigger": true},
+  {"query": "We launched a second venture on the same Insights instance. Set it up with the same events, goals, and growth board as the first so we can compare them.", "should_trigger": true},
+  {"query": "Pull last month's numbers from the Insights connector and tell me where prospects drop off before signing up, leaving out our team's own visits.", "should_trigger": true},
+  {"query": "Set up GA4 key events and a GTM data layer for our free-trial sign-up flow.", "should_trigger": false, "expected_skill": "marketing-analytics-tracking-plan"},
+  {"query": "Here is our CRM export with every lead's touchpoints and our ad spend per channel. Which channel deserves more budget under a time-decay model?", "should_trigger": false, "expected_skill": "marketing-analytics-campaign-attribution"}
+]
