@@ -5,7 +5,7 @@ description: 'Writes a tracking plan and debugs GA4, Google Tag Manager, and Pla
 license: MIT
 metadata:
   author: scanady
-  version: "1.2.0"
+  version: "1.3.0"
   domain: marketing
   triggers: draft event taxonomy, set up GTM data layer, mark GA4 key events, fix duplicate GA4 hits, audit analytics setup, track Plausible custom events, add Plausible custom properties, configure consent mode
   role: specialist
@@ -87,6 +87,9 @@ Flag without being asked:
 - Event custom parameter unused in reports → not registered as custom dimension (GA4) or goal/prop (Plausible).
 - Plausible custom event with no matching goal → invisible in dashboard.
 - Conversion fired from a page that failures also reach (a checkout return URL), or only from the browser → count it where the outcome succeeds, on the server or the data layer push after success.
+- Webhook conversion (payment, trial turning paid) sent with no link to the visitor's visit → no source. Store the link (GA4 `client_id` and `session_id`) on the order and the subscription at checkout; no link, send nothing and note it in the plan.
+- `purchase` sent for a zero-amount trial invoice, or renewals read as new customers.
+- Server conversions on Plausible while the browser script goes straight to plausible.io → the two can carry different addresses and split into separate visitors. Proxy the script.
 - Mixed names for one action (`signup`, `Sign Up`, `sign_up`) → one name, fix the rest.
 
 ## Output Format

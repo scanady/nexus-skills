@@ -87,17 +87,25 @@ A payment webhook, an async job, or a trial that turns paid days later has no vi
 ```ts
 import { createTracker } from "@ifoundry/insights/server";
 
-// 1. In the visitor's request that starts it (create checkout):
-const visitId = await tracker.visit(request);              // string | null, never throws
-await stripe.checkout.sessions.create({ …, metadata: { …, insights_visit: visitId ?? "" } });
+// 1. In the visitor's request that starts it (create checkout). From an API route, pass the page the visitor is on.
+const visit = await tracker.visit(request, { url: `${origin}/get-started` });   // string | null, never throws
+const link = visit ? { insightsVisit: visit } : {};
+await stripe.checkout.sessions.create({
+  …,
+  metadata: { …, ...link },                                  // read by checkout.session.completed
+  subscription_data: { metadata: { …, ...link } },           // read by every later invoice.paid
+});
 
-// 2. Where the outcome is decided (webhook), any time within 90 days:
-tracker.track("sign_up", { visit: session.metadata.insights_visit || undefined, id: session.id, url: `${origin}/get-started/success`, props: { plan_name } });
+// 2. Where the outcome is decided (webhook), any time within 90 days. No visit → send nothing.
+const visit = session.metadata?.insightsVisit;
+if (visit) tracker.track("sign_up", { visit, id: session.id, url: `${origin}/get-started/success`, props: { plan_name } });
 await tracker.flush();
 ```
 
-- Keep the visit id where the order lives (checkout or subscription metadata, the order row). It is an opaque reference, not personal data. Do not store the visitor's IP or user agent instead.
-- A trial conversion (`invoice.paid` on the first real charge) uses the same id from the subscription's metadata, with `revenue` and `id: invoice.id`.
+- Keep the visit id everywhere a later outcome reads from: the checkout session for the sign-up, the subscription for every invoice. It is an opaque reference, not personal data. Do not store the visitor's IP or user agent instead.
+- Never send a webhook event without `visit`: trackd drops it as server traffic. Send nothing and record the gap.
+- `purchase` from `invoice.paid`: the visit from `invoice.parent.subscription_details.metadata`, `id: invoice.id`, `revenue: { currency: invoice.currency.toUpperCase(), amount: invoice.amount_paid / 100 }`. Skip invoices with `amount_paid` 0 (the trial's own). Renewals count too: the plan says `purchase` is revenue by source, not a count of new customers.
+- Write in the plan's known limits: orders started before the deploy carry no visit and are not counted; when `visit()` returns null (trackd unreachable), that order is not counted.
 
 Before 0.1.6: send the outcome from the next request of that visitor that sees it (the success page's server code, the status endpoint it polls), as that visitor, once per outcome key (claim the key in the app's store first). Write in the plan's known limits that outcomes decided after the visitor left are not counted.
 
@@ -122,10 +130,17 @@ One file wraps the server SDK, so call sites stay one line and nothing in the us
 
 ## Proxy
 
-Ad blockers block known analytics hosts. The first-party proxy serves the tracker and ingest from the site's own domain.
-- Next.js App Router: `init` adds the route unless `--no-proxy`. Vercel, Cloudflare, Netlify: the `/proxy/*` handlers. Other Fetch hosts: `createProxyHandler({ trackd, trackdSecret, clientIp })`.
-- Set `NEXT_PUBLIC_IFOUNDRY_TRACKD_PROXY=/_i`. Run it only behind a host that sets `X-Forwarded-For`.
+Ad blockers block known analytics hosts. The first-party proxy serves the tracker and ingest from the site's own domain. It also makes trackd see the visitor at the same address as the server events: without it, the browser can reach trackd over IPv6 or a privacy relay and the site over IPv4, and a server conversion lands in a different visit from the page views that led to it. Turn the proxy on whenever the site sends server events.
+- Next.js App Router: `init` adds the route unless `--no-proxy`. Next treats a folder named `_i` as private, so the route lives at `app/%5Fi/[...path]/route.ts` and exports `createProxyHandler()` as `GET` and `POST`. Vercel, Cloudflare, Netlify: the `/proxy/*` handlers. Other Fetch hosts: `createProxyHandler({ trackd, trackdSecret, clientIp })`.
+- Exclude `/_i` from the app's middleware matcher (auth, host rewrites, locale redirects). Middleware that redirects or rewrites it breaks every browser event.
+- Set `NEXT_PUBLIC_IFOUNDRY_TRACKD_PROXY=/_i`, in production only, beside the server variables the proxy needs (`IFOUNDRY_TRACKD_URL`, `IFOUNDRY_TRACKD_PROXY_SECRET`). Run it only behind a host that sets `X-Forwarded-For`.
 - A site Content-Security-Policy must allow the trackd origin when the proxy is off; `init` prints the sources.
+
+## Where the tracker loads
+
+- Load the analytics tracker once, in the root layout, on every host. Separate prospects from app, portal, and customer hosts with segments, not by leaving the tracker out: a visitor who moves from marketing to the app keeps one visit.
+- Another `<Insights />` on the page (a portal's feedback widget) sets `analytics={false}`; the root one sets `feedback={false}` when feedback runs in only some areas.
+- Session replay and heatmaps stay off on pages that show private client data.
 
 ## Tracker settings
 

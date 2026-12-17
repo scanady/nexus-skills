@@ -111,6 +111,15 @@ Allowed, but you lose some simplicity. Use only if the site already runs GTM and
 
 Many blockers drop requests to `plausible.io`. Route script and `/api/event` via your own domain (reverse proxy on CDN or host). Set `endpoint` to your path. Test with a blocker on. Keep proxy rules from caching event POSTs.
 
+## Server-side events
+
+For outcomes the browser cannot be trusted with (sign-up, purchase, lead stored). Plausible's Events API (**verify** current docs): `POST <endpoint>` with JSON `{ name, url, domain, props, revenue }` and the visitor's own `User-Agent` and `X-Forwarded-For` headers.
+
+- Send from the visitor's request, after the write succeeds. Plausible joins the event to the visit by address and browser.
+- Serve the browser script through the proxy above. Without it, the browser can reach plausible.io over IPv6 or a privacy relay while the server forwards an IPv4 address, and the conversion lands on a different visitor from the page views that led to it.
+- `url` is the page the visitor acted on, never the API route.
+- Plausible has no visit id. An outcome decided later (payment webhook, trial turning paid) cannot keep its source: send it from the visitor's next request that sees it (status poll, return page), once per outcome key, or record it in the plan's known limits.
+
 ## Excluding yourself
 
 - Dashboard: Settings → Exclusions (IP, path, hostname) (**verify** names).

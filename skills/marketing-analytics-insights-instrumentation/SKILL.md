@@ -81,7 +81,8 @@ Load `references/insights-sdk.md`.
 - Package missing → the user runs `npx @ifoundry/insights init` in the app folder (it signs in through a browser).
 - One small analytics module wraps the server SDK. It does nothing unless the trackd URL, site domain, and proxy secret are all set; it sends after the response (`after()` in Next.js, `waitUntil` where the host has it, else `await flush()`); it never throws into the user's request. Validate the three variables where the app validates its environment, all or none, and set them in production only.
 - Outcome in the visitor's request → server `track()` after the write succeeds, with the visitor's address and browser (`request`, `headers`, or `ip` + `userAgent`) and `url` set to the page the visitor acted on. An API route's own URL is not a page.
-- Outcome outside the visitor's request → SDK 0.1.6: `visit()` in the request that starts it (checkout), store the id with the order (for example the Stripe session's metadata), `track(name, { visit, id })` when it is decided. Older SDK: send from the next request of that visitor that sees the outcome (status poll, return page), and write the gap in the plan's known limits.
+- Outcome outside the visitor's request → SDK 0.1.6: `visit()` in the request that starts it (checkout), store the id wherever a later outcome reads it (the Stripe session's metadata for the sign-up, the subscription's for every invoice), `track(name, { visit, id })` when it is decided, and nothing when no visit is stored. Older SDK: send from the next request of that visitor that sees the outcome (status poll, return page), and write the gap in the plan's known limits.
+- Site sends server events → serve the browser tracker through the first-party proxy (`/_i`) and exclude that path from the app's middleware, so page views and server conversions land in one visit.
 - Once per outcome: `id` (0.1.6), or claim the outcome key in the app's own store before sending.
 - Intent (checkout opened, plan selected) → browser `track()`.
 - Properties: stable, scalar, from the plan. No PII.
@@ -101,8 +102,8 @@ Local hosts send no browser events by default. Server events send wherever the v
 
 Load `references/insights-connector.md` and use its standard names, so every venture's board reads the same. In order:
 1. `analytics_custom_prop_add` for each property a report breaks down by.
-2. `analytics_goal_put` for each goal in the plan: event goals for events, page goals only where the page view is the outcome. `currency` for revenue goals.
-3. `analytics_segment_create`: Prospects, Internal, and one per app or sample host. Test each filter with `analytics_stats_query` first.
+2. `analytics_goal_put` for each goal in the plan: event goals for events, page goals only where the page view is the outcome. `currency` for revenue goals. Once an event goal shows counts, delete any page goal it replaces (a checkout return page that refusals also reach).
+3. `analytics_segment_create`: Prospects, Internal, and one per app or sample host, plus one for customer custom domains (hostname is not the marketing host) when the venture has them. Test each filter with `analytics_stats_query` first.
 4. `analytics_funnel_put`: one funnel per path to the main conversion, 2 to 8 steps.
 5. `analytics_board_put`: one growth board.
 
@@ -128,7 +129,9 @@ Flag without being asked:
 - A signup or purchase tracked only in the browser: ad blockers drop it.
 - A server event without the visitor's address and browser, or without the proxy secret: trackd drops it as data-center traffic.
 - A server event whose page is an API route: page funnels and the Prospects segment miss it.
-- A webhook conversion with no visit link: dropped, or counted without a source.
+- A webhook conversion with no visit link: dropped, or counted without a source. The visit stored only on the checkout session, not the subscription: trial conversions and renewals lose it.
+- Server events sent while the browser tracker goes straight to trackd: page views and conversions split into separate visits. Proxy on, `/_i` outside the middleware matcher.
+- `purchase` sent for a zero-amount invoice (the trial's own), or read as new customers when it includes renewals.
 - The same outcome sent more than once (polls, reloads, webhook retries).
 - Server `track()` that can throw or delay the user's request; an unconfigured tracker that crashes instead of doing nothing.
 - Server variables set on staging or locally: test sign-ups in production numbers.
