@@ -5,7 +5,7 @@ description: 'Produce a finished narrated video (MP4) from a prompt: an animated
 license: MIT
 metadata:
   author: nexus-agents
-  version: "3.2.0"
+  version: "3.3.0"
   domain: design
   triggers: animate how X works, explain this codebase in a video, turn this into a short animated video, produce a narrated animation, make a product overview video, film a feature demo, show our dashboard in a video, make an onboarding video of the product, explain our product in a video, create a feature announcement video
   anti-triggers: generate a single image, logo animation only, edit existing footage, live-action video, scroll-driven web page, static product overview page

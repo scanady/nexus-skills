@@ -5,7 +5,7 @@ description: 'Generate square visual identity assets (icons, avatars, and logos)
 license: MIT
 metadata:
   author: scanady
-  version: "1.0.1"
+  version: "1.1.0"
   domain: agents
   triggers: create an icon, make an avatar, generate a logo, design an agent icon, make a profile picture, agent branding, bot avatar, visual brand mark
   anti-triggers: create a persona, agent backstory, behavioral guide, persona bundle, personality profile, general artwork, illustration, brand name, naming
@@ -51,7 +51,7 @@ Present the concept to the user for approval before generating.
 
 ### Step 3: Generate with Nano Banana
 
-Use the Google AI Studio API to generate the image. Load [references/api-guide.md](references/api-guide.md) for the API call format and parameters.
+Run this skill's `scripts/generate.mjs` with Node.js 20.12+ and a Google AI Studio API key. See [references/api-guide.md](references/api-guide.md) for setup, model selection and the command.
 
 **Prompt construction rules:**
 - Always specify "1:1 aspect ratio, square" in the generation prompt
@@ -87,7 +87,7 @@ If the user wants adjustments, refine the prompt and regenerate. Common refineme
 
 | Topic | Reference | Load When |
 |-------|-----------|-----------|
-| API call format & parameters | `references/api-guide.md` | Always — required for image generation |
+| Generation and resizing | `references/api-guide.md` | Always — required for image generation |
 | Size specifications | `references/sizing-guide.md` | When determining output dimensions or the user asks about sizes |
 | Prompt patterns | `references/prompt-patterns.md` | When constructing the generation prompt or refining results |
 
@@ -97,12 +97,12 @@ If the user wants adjustments, refine the prompt and regenerate. Common refineme
 - Always generate images at 1:1 aspect ratio — no exceptions
 - Always specify square aspect ratio explicitly in the generation prompt
 - Use the Google AI Studio Nano Banana model (Gemini) for all image generation
-- Require a Google AI Studio API key before attempting generation — prompt the user if not configured
+- If no key is configured, ask the user to set it locally before generation. Never ask them to paste it into chat.
 - Generate at the largest appropriate size first, then resize down for smaller variants
 - Present the visual concept for user approval before generating (unless the user says to skip)
 - Limit color palette to 2-3 colors for icons and avatars to ensure clarity at small sizes
 - Save generated files with descriptive names: `{agent-name}-{type}-{size}.png`
-- Verify the API key is provided via environment variable `GOOGLE_AI_STUDIO_API_KEY` or direct input
+- Read `GOOGLE_AI_STUDIO_API_KEY` from the environment or this skill's `.env` file.
 
 ### MUST NOT DO
 - Generate non-square images — all outputs must be 1:1 ratio

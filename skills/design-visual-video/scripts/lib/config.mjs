@@ -56,8 +56,8 @@ export const config = {
   },
   budgetUsd: num("EXPLAINER_BUDGET_USD", 10),
   image: {
-    model: env("EXPLAINER_IMAGE_MODEL", "google/gemini-3.1-flash-image"),
-    fallbackModel: env("EXPLAINER_IMAGE_FALLBACK_MODEL", "google/gemini-2.5-flash-image"),
+    model: env("EXPLAINER_IMAGE_MODEL", "latest"),
+    fallbackModel: env("EXPLAINER_IMAGE_FALLBACK_MODEL"),
     resolution: env("EXPLAINER_IMAGE_RESOLUTION", "1K"),
     concurrency: num("EXPLAINER_IMAGE_CONCURRENCY", 3),
   },

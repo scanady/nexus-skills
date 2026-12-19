@@ -5,7 +5,7 @@ description: 'Build a product overview page, feature tour, or platform showcase 
 license: MIT
 metadata:
   author: nexus-agents
-  version: "3.2.0"
+  version: "3.3.0"
   domain: design
   triggers: product overview, product tour, feature page, feature showcase, platform walkthrough, product marketing page, feature tour, product demo page, architecture diagram, process flow, product screenshots
   anti-triggers: marketing site structure, sitemap and pricing page planning, award-style concept work, product video, scroll-driven parallax scenes
@@ -23,8 +23,7 @@ This skill combines three disciplines: **visual storytelling** (the screenshots 
 
 - **Playwright** browser automation for live URL screenshot capture (preferred over Puppeteer for reliability and API quality)
 - A live URL, local dev server, or project repository to analyze
-- **Python 3** with `google-genai` and `python-dotenv` packages for image generation (`pip install -r ./scripts/requirements.txt`)
-- **Google AI Studio API key** — copy `.env.example` to `.env` and set `GOOGLE_AI_STUDIO_API_KEY` for generating architecture diagrams, process flows, and other supplementary visuals via the bundled `scripts/generate.py`
+- For generated diagrams and illustrations: **Node.js 20.12+** and **Google AI Studio**. Set `GOOGLE_AI_STUDIO_API_KEY` in the environment or copy `.env.example` to `.env` in this skill folder and add the key. No extra packages are needed for generation.
 - If no live product exists, the skill generates realistic HTML/CSS UI mockups as screenshot substitutes
 - If no API key is available, skip generated images and rely on screenshots + HTML/CSS mockups only
 
@@ -206,18 +205,18 @@ Check that `GOOGLE_AI_STUDIO_API_KEY` is available — either in `.env` file or 
 
 #### 4.5c. Generate each image
 
-For each identified visual, use the bundled `scripts/generate.py` script:
+For each identified visual, use this skill's `scripts/generate.mjs`:
 
 1. **Construct the prompt** using templates from `./references/image-generation.md` — always use brand colors from `shared/brand.json` or, when it is absent, those extracted during screenshot capture (Step 4f)
 2. **Run the script**:
    ```bash
-   python3 ./scripts/generate.py \
+   node ./scripts/generate.mjs \
      --prompt "Generate an image: [constructed prompt]" \
      --output <project-dir>/overview/generated/generated-<type>-<descriptive-name>.png
    ```
    Or for long prompts, save to a file first and use `--prompt-file`.
-3. **The script handles** model selection (a default model with automatic fallback), retries on transient errors, and auto-corrects the output file extension based on actual format
-4. **Verify** the output file was saved successfully (check terminal output for path and size)
+3. The script selects the latest stable Nano Banana model, retries transient HTTP errors and corrects the extension to match the file.
+4. Verify the saved path and size. Record the reported model with the prompt.
 
 **Prompt construction rules:**
 - Always specify aspect ratio ("wide 16:9" for diagrams, not square)
@@ -496,7 +495,7 @@ Tell the user:
 - Join or create the project folder before research, and read `project.json` and `shared/` when joining
 - Trace every claim on the page — features, stats, customer names, quotes — to a line in `shared/facts.md`
 - Capture real screenshots from the live product using **Playwright** when a URL is provided — never substitute illustrations or placeholders when real UI is available
-- Use **Google AI Studio Gemini** via the bundled `scripts/generate.py` for generating supplementary visuals (architecture diagrams, process flows, integration maps) — never for faking product UI screenshots
+- Use **Google AI Studio Gemini** via the bundled `scripts/generate.mjs` for supplementary visuals (architecture diagrams, process flows, integration maps). Never generate fake product UI screenshots.
 - Verify `GOOGLE_AI_STUDIO_API_KEY` is configured in `.env` or environment before attempting image generation — prompt the user if not configured
 - Frame every section around buyer psychology — each section has a conversion job (awareness → interest → consideration → action)
 - Use the tabbed "Explore the Platform" pattern for products with 5+ features to prevent scroll fatigue

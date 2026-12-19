@@ -49,7 +49,7 @@ else {
   }
 }
 ok("budget", `$${config.budgetUsd} per job (EXPLAINER_BUDGET_USD)`);
-if (!shots) ok("image model", `${config.image.model} (fallback ${config.image.fallbackModel}), ${config.image.resolution}`);
+if (!shots) ok("image model", `${config.image.model} (fallback ${config.image.fallbackModel ?? "automatic"}), ${config.image.resolution}`);
 const t = config.tts;
 if (t.provider === "elevenlabs" && !(config.elevenlabs.apiKey && config.elevenlabs.voiceId)) bad("tts", "elevenlabs needs ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID");
 else if (t.provider === "edge") {

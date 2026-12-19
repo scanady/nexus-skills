@@ -13,11 +13,12 @@ import "./lib/job.mjs";
 import fs from "node:fs";
 import { args, config, ff, hash, jobPath, readJson, writeJson, pool, spent, die, isStop } from "./lib/config.mjs";
 import { generateImage } from "./lib/openrouter.mjs";
+import { fallbackImageModel, latestImageModels } from "./image-models.mjs";
 
 const a = args();
 const doc = readJson("assets.json");
 const only = a.only ? new Set(String(a.only).split(",")) : null;
-const model = a.model ?? config.image.model;
+const requested = a.model ?? config.image.model;
 fs.mkdirSync(jobPath("assets/raw"), { recursive: true });
 const manifestPath = "assets/manifest.json";
 const manifest = readJson(manifestPath, {});
@@ -30,6 +31,26 @@ function fullPrompt(img) {
   const bgText = img.background === "green" ? GREEN : img.background === "transparent" ? TRANSPARENT : "";
   return [doc.style, img.prompt].filter(Boolean).join("\n\n") + bgText + (img.allowText ? "" : NO_TEXT);
 }
+async function resolveModels() {
+  if (requested !== "latest") return [requested, `google/${fallbackImageModel}`];
+  const ids = await latestImageModels(async () => {
+    const response = await fetch(`${config.openrouter.baseUrl}/models?output_modalities=image`, {
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) {
+      await response.body?.cancel();
+      return [];
+    }
+    const { data } = await response.json();
+    return data.filter(m => m.id.startsWith("google/")).map(m => m.id.slice("google/".length));
+  });
+  return ids.map(id => `google/${id}`);
+}
+
+// A newer release must not invalidate a paid, unchanged asset. Resolve once per
+// batch on the first cache miss; the manifest records the concrete model used.
+let models;
+
 
 const ids = new Set();
 for (const img of doc.images ?? []) {
@@ -47,7 +68,7 @@ while (todo.length) {
   if (!wave.length) die(`circular refs among: ${todo.map(x => x.id).join(", ")}`);
   await pool(wave, config.image.concurrency, async img => {
     const prompt = fullPrompt(img);
-    const key = hash(model, prompt, img.aspect ?? "1:1", img.seed ?? "", img.ref ?? [], config.image.resolution);
+    const key = hash(requested, prompt, img.aspect ?? "1:1", img.seed ?? "", img.ref ?? [], config.image.resolution);
     const out = jobPath(`assets/${img.id}.png`);
     if (!a.force && manifest[img.id]?.key === key && fs.existsSync(out)) { console.log(`${img.id}: cached`); done.add(img.id); return; }
     const references = (img.ref ?? []).map(r => {
@@ -55,13 +76,15 @@ while (todo.length) {
       if (!fs.existsSync(f)) die(`${img.id}: ref "${r}" has no generated image yet`);
       return "data:image/png;base64," + fs.readFileSync(f).toString("base64");
     });
+    const [model, previous] = await (models ??= resolveModels());
+    const fallback = config.image.fallbackModel ?? previous;
     let r, used = model;
     try { r = await generateImage({ id: img.id, model, prompt, aspect: img.aspect, seed: img.seed, references, background: img.background }); }
     catch (e) {
       if (isStop(e)) throw e;
-      if (!config.image.fallbackModel || config.image.fallbackModel === model || e.status === 401 || e.status === 403) { console.error(`${img.id}: FAILED ${e.message}`); failures++; return; }
-      console.error(`${img.id}: ${model} failed (${e.message.slice(0, 160)}), trying ${config.image.fallbackModel}`);
-      used = config.image.fallbackModel;
+      if (!fallback || fallback === model || e.status === 401 || e.status === 403) { console.error(`${img.id}: FAILED ${e.message}`); failures++; return; }
+      console.error(`${img.id}: ${model} failed (${e.message.slice(0, 160)}), trying ${fallback}`);
+      used = fallback;
       try { r = await generateImage({ id: img.id, model: used, prompt, aspect: img.aspect, seed: img.seed, references, background: img.background }); }
       catch (e2) { if (isStop(e2)) throw e2; console.error(`${img.id}: FAILED ${e2.message}`); failures++; return; }
     }
