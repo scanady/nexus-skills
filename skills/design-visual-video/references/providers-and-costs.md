@@ -1,11 +1,12 @@
 # Providers, models, and costs
 
-All paid calls go through `scripts/lib/openrouter.mjs` (or the ElevenLabs branch in `tts.mjs`). Each call adds a line to `spend.json` in the job folder. A script stops with exit code 3 before a call that would pass `EXPLAINER_BUDGET_USD`. Model slugs were checked against `GET https://openrouter.ai/api/v1/models` on 2026-09-26.
+All paid calls go through `scripts/lib/openrouter.mjs` (or the ElevenLabs branch in `tts.mjs`). Each call adds a line to `spend.json` in the job folder. A script stops with exit code 3 before a call that would pass `EXPLAINER_BUDGET_USD`.
 
 ## Endpoints used
 
 | Purpose | Endpoint | Cost source |
 |---|---|---|
+| Image model lookup | `GET /api/v1/models?output_modalities=image` on the first uncached image with `latest` | Free |
 | Images | `POST /api/v1/images` (`model`, `prompt`, `aspect_ratio`, `resolution`, `seed`, `input_references`, `background`) → `data[0].b64_json` | `usage.cost` in the response |
 | Speech | `POST /api/v1/audio/speech` (`model`, `input`, `voice`, `response_format`, `provider.options.<provider>.speech_metadata.style`) → raw audio bytes. Gemini TTS accepts only `response_format: "pcm"` and returns `audio/pcm;rate=24000;channels=1` (16-bit). `tts.mjs` wraps it into WAV, and retries once with the format a 400 error names | `GET /api/v1/generation?id=<X-Generation-Id>` → `data.total_cost`; the script estimates the cost when the lookup fails |
 | Music | `POST /api/v1/chat/completions` with `stream: true`, `modalities: ["text","audio"]`, `audio.format` → base64 slices in `choices[0].delta.audio.data` | `usage.cost` in the last chunk |
@@ -18,7 +19,7 @@ A 402 response means the key's credit limit or the account balance is used up. T
 
 | Role | Default | Alternatives |
 |---|---|---|
-| Images | `google/gemini-3.1-flash-image` (Nano Banana 2) | `google/gemini-3-pro-image` (Pro, about 2× the price, better detail and text), `google/gemini-3.1-flash-lite-image` (cheaper), `google/gemini-2.5-flash-image` (fallback), `openai/gpt-image-2`, `black-forest-labs/flux.2-pro`, `recraft/recraft-v4.1*` (vector/SVG) |
+| Images | `latest` (newest stable numbered Nano Banana release on OpenRouter) | Set `EXPLAINER_IMAGE_MODEL` to a slug such as `google/gemini-nano-banana-3` or `google/gemini-3-pro-image`. `EXPLAINER_IMAGE_FALLBACK_MODEL` overrides the automatic fallback. |
 | Speech | `google/gemini-3.8-flash-tts` | `google/gemini-3.1-flash-tts-preview` (the Reddit run), `google/gemini-3.8-flash-lite-tts`, `openai/gpt-4o-mini-tts-2025-12-15`, `minimax/speech-2.8-hd`, `fish-audio/s2.1-pro` |
 | Music | `google/lyria-3-pro-preview` | `google/lyria-3-clip-preview` (30 s clips) |
 
@@ -29,7 +30,7 @@ Model names change often. When a call fails with "model not found", list the cur
 
 | Item | 60 s video | Notes |
 |---|---|---|
-| Images, 6–10 at 1K | $0.40–$0.70 | measured: $0.067 per 1K image on Nano Banana 2; re-rolls add cost |
+| Images, 6–10 at 1K | $0.40–$0.70 | Historical estimate on Nano Banana 2. Check current pricing before generating. |
 | Voice, 8–10 lines | $0.01–$0.05 | measured: about $0.0015 per line on `gemini-3.8-flash-tts`; the cache means edits re-voice only changed lines |
 | Music | about $0.08 | one track; the cache skips it unless the prompt changes |
 | **API total** | **$0.40–$1.50** | the Reddit run spent $3.21 with no cache and more images |
@@ -50,4 +51,6 @@ See `.env.example` for the full list with defaults. The scripts look for setting
 
 ## Keeping model slugs current
 
-Preview and versioned model slugs age quickly. Before a job, check the slugs in `.env.example` against `GET https://openrouter.ai/api/v1/models`, and update the dated line at the top of this file when you do.
+`images.mjs` resolves `latest` once per batch, skips preview and batch variants, and uses the previous stable release as fallback when available. If discovery fails, it warns and uses bundled defaults. `assets/manifest.json` records the actual model. A new release does not re-render cached images. Use `--force` only when you intend to pay for new renders.
+
+For repeatable model selection, set explicit slugs. Check speech and music slugs against `GET https://openrouter.ai/api/v1/models` before a job.

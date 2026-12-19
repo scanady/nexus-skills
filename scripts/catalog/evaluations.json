@@ -115,7 +115,7 @@
     "name": "agents-design-visual-identity",
     "usage_value": {
       "score": 3,
-      "rationale": "Clear ask (square icon/avatar/logo for an agent or app) and broad audience, but a frontier model with an image tool already does this; the skill adds a concept-approval step, a 2-3 colour rule, size tables (icon 512->32, logo 1024->256) and prompt patterns. No bundled script: the agent must hand-roll curl, base64 decode and resizing from a guide that targets a stale model.",
+      "rationale": "Square icons, avatars and logos for agents or apps. The skill adds concept approval, palette and size rules, prompt patterns and a bundled Gemini generator. Exporting a size ladder still requires a separate resizing tool.",
       "sub_scores": {
         "problem_clarity": 4,
         "audience_breadth": 3,
@@ -129,10 +129,10 @@
     },
     "security_risk": {
       "rating": "medium",
-      "rationale": "No scripts, but references/api-guide.md instructs POSTing prompts to generativelanguage.googleapis.com with the key interpolated into the URL query string and writes decoded files to disk. External API call with credential from env var (GOOGLE_AI_STUDIO_API_KEY) -> medium by escalation rules; no hardcoded secrets, user prompted for key.",
+      "rationale": "The bundled generator sends the approved prompt to Google with the user's API key and writes the returned image to disk.",
       "findings": [
-        "api-guide.md:15 and cURL example: API key passed in URL query string (appears in shell history/logs)",
-        "Sends the user's agent description and any workspace brand docs (docs/brand-*) to Google as prompt context"
+        "scripts/generate.mjs loads GOOGLE_AI_STUDIO_API_KEY from the environment or skill .env and sends it in the x-goog-api-key header",
+        "The prompt may contain brand details from workspace documents"
       ],
       "sub_scores": {
         "data_privacy": 4,
@@ -149,7 +149,7 @@
       "determinism": 3,
       "consistency": 3,
       "usability": 3,
-      "rationale": "Step 4 now points to a concrete crop-to-square and resize procedure (ImageMagick with a Pillow fallback) and the API guide uses the current model pair; generation still depends on a user-supplied API key and a live model whose behavior is not deterministic."
+      "rationale": "The bundled Node generator discovers stable Nano Banana releases. Step 4 gives a crop-to-square and resize procedure (ImageMagick with a Pillow fallback). Generation still needs an API key and a live model."
     },
     "invocability": {
       "score": 4,
@@ -157,13 +157,13 @@
     },
     "over_specification_risk": {
       "flagged": true,
-      "rationale": "Defaults to Google AI Studio (gemini-3-pro-image with a flash fallback) and an `output/icons/` folder the user can override; optionally reads a `docs/brand-*/brand-elements-*.md` brand-doc convention when present."
+      "rationale": "Defaults to Google AI Studio and an `output/icons/` folder the user can override; optionally reads a `docs/brand-*/brand-elements-*.md` brand-doc convention when present."
     },
     "core_capabilities": "Agent Icon Creator helps people giving an AI agent or app a visual identity produce square icon, avatar or logo PNGs by confirming a symbol/colour concept, building a Gemini image prompt from templates, and delivering the size ladder. Primary output: PNG files, generation prompt and file manifest.",
     "external_requirements_indicator": "has-external-dependencies",
     "external_requirements": [
       "Google AI Studio (Gemini) API + GOOGLE_AI_STUDIO_API_KEY",
-      "curl and Python/ImageMagick-style tooling for base64 decode and resize (unspecified)"
+      "Node.js 20.12+ for generation; ImageMagick or Pillow for resizing"
     ],
     "routing": {
       "model": "sonnet",
@@ -2043,7 +2043,7 @@
     "name": "design-product-overview-builder",
     "usage_value": {
       "score": 3,
-      "rationale": "Clear outcome (a production HTML product page with real Playwright screenshots, a tabbed tour, and 2-4 Gemini diagrams) for SaaS teams and solo founders. Capability gap is moderate: the screenshot-capture workflow (references/screenshot-capture.md), the shared project-folder protocol, and the generate.py bridge add real value, but the page design guidance (hero, stats bar, 'How It Works', conversion order) is largely what a frontier model produces unprompted. Output is hard-wired to one single-file HTML shape with mandated animations, which limits reuse.",
+      "rationale": "Clear outcome (a production HTML product page with real Playwright screenshots, a tabbed tour, and 2-4 Gemini diagrams) for SaaS teams and solo founders. The screenshot workflow, shared project folder and bundled Node image generator add value. The page design guidance is largely what a frontier model produces unprompted. The single-file HTML format and mandated animations limit reuse.",
       "sub_scores": {
         "problem_clarity": 4,
         "audience_breadth": 3,
@@ -2057,10 +2057,10 @@
     },
     "security_risk": {
       "rating": "high",
-      "rationale": "Needs a Google AI Studio API key from .env and POSTs prompts to the Gemini API through scripts/generate.py; drives a browser against arbitrary live URLs (untrusted page content) and asks the user to pip install packages.",
+      "rationale": "Sends prompts to Gemini with a Google AI Studio key and drives a browser against arbitrary live URLs (untrusted page content).",
       "findings": [
-        "scripts/generate.py reads GOOGLE_AI_STUDIO_API_KEY (dotenv) and calls genai.Client.generate_content (external API call with credential)",
-        "SKILL.md Prerequisites: `pip install -r ./scripts/requirements.txt` and Playwright install",
+        "scripts/generate.mjs reads GOOGLE_AI_STUDIO_API_KEY from the environment or skill .env and sends it in a header to the Gemini API",
+        "Playwright and Chromium are needed for live screenshots",
         "Step 3-4 browse and screenshot arbitrary URLs; no instruction to treat page text as untrusted data",
         "Writes into a user-named project folder and edits project.json/shared/ (bounded by explicit write rules)"
       ],
@@ -2092,7 +2092,7 @@
     "core_capabilities": "Product Overview Builder helps founders and product marketers turn a live URL or repository into a single-file, conversion-structured product overview page by capturing real Playwright screenshots and adding Gemini-generated diagrams. Primary output: inline-CSS/JS HTML page plus screenshots, generated images and a capture manifest in a shared project folder.",
     "external_requirements_indicator": "has-external-dependencies",
     "external_requirements": [
-      "Python 3 with google-genai and python-dotenv (pip install)",
+      "Node.js 20.12+ for image generation (no additional packages)",
       "Google AI Studio API key (GOOGLE_AI_STUDIO_API_KEY)",
       "Playwright with Chromium",
       "Network access to the product URL and Gemini API"
@@ -2347,7 +2347,7 @@
     "name": "design-visual-image-generator",
     "usage_value": {
       "score": 4,
-      "rationale": "Clear job: turn a rough idea into approved brief, prompt file, and rendered image(s) via Gemini, or hand back a prompt. The bundled generate.py (model fallback, retries, magic-byte extension fix) is the real gap, because a model without it cannot render. The brief interview, prompt template, People and Facts rules and critique loop add moderate value; much of the prompt-craft advice is baseline.",
+      "rationale": "Turns a rough idea into a brief, a prompt file and rendered images, or hands back a prompt. The bundled Node generator adds stable model discovery, fallback, retries and file-format detection. The brief interview, People and Facts rules and critique loop add moderate value.",
       "sub_scores": {
         "problem_clarity": 4,
         "audience_breadth": 4,
@@ -2361,10 +2361,10 @@
     },
     "security_risk": {
       "rating": "high",
-      "rationale": "scripts/generate.py loads GOOGLE_AI_STUDIO_API_KEY from .env and sends the user's prompt to the Gemini API via google-genai (external POST with a credential); setup asks for pip install.",
+      "rationale": "scripts/generate.mjs reads GOOGLE_AI_STUDIO_API_KEY from the environment or skill .env and sends the user's prompt to Google.",
       "findings": [
-        "generate.py: genai.Client(api_key=...).models.generate_content (credential + external call)",
-        "Reads API key via python-dotenv from skill folder .env; .gitignore excludes .env (good)",
+        "The generator lists Gemini models and calls generateContent using an x-goog-api-key header",
+        "The skill excludes .env from version control",
         "Includes a People rule forbidding images of real identifiable people (positive)",
         "Writes image files to a user-approved output directory"
       ],
@@ -2383,7 +2383,7 @@
       "determinism": 4,
       "consistency": 4,
       "usability": 4,
-      "rationale": "Six-step generator workflow with a tested script, prompt-file discipline and a People rule. The clarifying-question rules now agree (ask up to five questions about missing items, or proceed on stated defaults), the model IDs live only in the script, and the persona and keyword padding are removed. Logos and icons still route to agents-design-visual-identity."
+      "rationale": "Six-step workflow with a bundled CLI, prompt files and a People rule. The CLI reports the actual model and saved path. The default follows stable releases, so results can change between runs."
     },
     "invocability": {
       "score": 4,
@@ -2391,12 +2391,12 @@
     },
     "over_specification_risk": {
       "flagged": false,
-      "rationale": "Model IDs are the only fixed values; env var override exists and all creative parameters come from the user."
+      "rationale": "The default follows stable Nano Banana releases. The user can specify the model and all creative parameters."
     },
     "core_capabilities": "Image Generator helps anyone needing a one-off image turn an idea into an approved brief, a structured prompt file and a Gemini-rendered image with critique, or a prompt-only handoff. Primary output: image files, prompt files, short report.",
     "external_requirements_indicator": "has-external-dependencies",
     "external_requirements": [
-      "Python 3.11+ with google-genai and python-dotenv (pip install)",
+      "Node.js 20.12+ for rendering (no additional packages)",
       "Google AI Studio API key (GOOGLE_AI_STUDIO_API_KEY)",
       "Network access to the Gemini API"
     ],
@@ -2549,7 +2549,7 @@
       "rating": "high",
       "rationale": "Reads OPENROUTER_API_KEY, optional ELEVENLABS_API_KEY and DEMO_USER/DEMO_PASSWORD; POSTs text and images to OpenRouter and ElevenLabs, fetches Google Fonts, installs npm packages and Chromium, spawns ffmpeg, records authenticated sessions into clips/state.json, and deletes working files with fs.rmSync.",
       "findings": [
-        "scripts/lib/openrouter.mjs: fetch POST to OR.baseUrl/images and audio endpoints with Authorization header; GET /key",
+        "scripts/images.mjs lists OpenRouter image models. scripts/lib/openrouter.mjs sends authenticated requests to the image, audio and key endpoints.",
         "scripts/tts.mjs: fetch to api.elevenlabs.io with ELEVENLABS_API_KEY; optional msedge-tts unofficial endpoint",
         "assets/example-shots/shots/_session.mjs signs in with env DEMO_PASSWORD; session saved to clips/state.json (SKILL.md forbids copying it out of work/)",
         "scripts/fonts.mjs fetches fonts.googleapis.com CSS and font files",

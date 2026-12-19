@@ -21,186 +21,49 @@ Generate architectural diagrams, process flows, comparison graphics, and concept
 
 ---
 
-## Generation Script — `scripts/generate.py`
+## Generate an image
 
-The **preferred method** for image generation is the bundled Python script at `./scripts/generate.py`. It wraps the `google-genai` SDK with retry logic, model fallback, and auto-format detection.
-
-### Setup
-
-```bash
-# Install dependencies (one-time)
-pip install -r ./scripts/requirements.txt
-
-# Configure API key — copy .env.example and add your key
-cp .env.example .env
-# Edit .env and set GOOGLE_AI_STUDIO_API_KEY=your-key-here
-```
-
-### Usage
+Run these commands from the skill folder with Node.js 20.12 or later. Set `GOOGLE_AI_STUDIO_API_KEY` in the environment or copy `.env.example` to `.env` and add the key there. The script needs no npm packages.
 
 ```bash
 # Generate with inline prompt
-python3 ./scripts/generate.py \
+node ./scripts/generate.mjs \
   --prompt "Generate an image: A wide 16:9 architecture diagram showing..." \
   --output <project-dir>/overview/generated/generated-architecture-overview.png
 
 # Generate from a prompt file (useful for long prompts)
-python3 ./scripts/generate.py \
+node ./scripts/generate.mjs \
   --prompt-file <project-dir>/overview/work/architecture-prompt.txt \
   --output <project-dir>/overview/generated/generated-architecture-overview.png
 
 # Override model (optional)
-python3 ./scripts/generate.py \
+node ./scripts/generate.mjs \
   --prompt "Generate an image: ..." \
-  --model gemini-3.1-flash-image \
+  --model gemini-nano-banana-3 \
   --output <project-dir>/overview/generated/generated-process-flow.png
 ```
 
-### Script Behavior
+`latest` is the default. It selects the newest stable numbered Nano Banana model that supports `generateContent`. If the catalog is unavailable, the script warns and uses its bundled defaults. To request a specific model, use `--model` or `GOOGLE_AI_STUDIO_MODEL` (the flag wins).
 
-- **Default model**: `gemini-3-pro-image` (override via `--model` or `GOOGLE_AI_STUDIO_MODEL` env var)
-- **Fallback model**: `gemini-3.1-flash-image` — automatic fallback if the primary model is unavailable
-- **Retry logic**: Up to 3 retries with exponential backoff on transient errors (429, 500, 503)
-- **Format detection**: Auto-corrects file extension based on actual image magic bytes (PNG, JPG, WebP)
-- **API key**: Read from `GOOGLE_AI_STUDIO_API_KEY` env var or `.env` file in the skill root
-
-### Output
-
-The script saves the image to the `--output` path, auto-correcting the file extension to match the actual format. Check the terminal output for the final saved path.
-
----
-
-## Authentication
-
-The API key must be available via:
-
-1. **`.env` file** in skill root (loaded automatically by the script): copy `.env.example` to `.env`
-2. **Environment variable**: `GOOGLE_AI_STUDIO_API_KEY`
-3. **Direct input**: Ask the user to provide the key when not found
-
-**Never hardcode API keys.** Always use `.env` or environment variables.
-
----
-
-## API Details (for direct API calls)
-
-When the script is not available, use the REST API directly:
-
-**Endpoint:**
-```
-POST https://generativelanguage.googleapis.com/v1beta/models/{MODEL_ID}:generateContent?key={API_KEY}
-```
-
-**Default model:** `gemini-3-pro-image`
-**Fallback model:** `gemini-3.1-flash-image`
-
----
-
-## Request / Response Format
-
-### Request
-
-```json
-{
-  "contents": [
-    {
-      "parts": [
-        {
-          "text": "Generate an image: [your prompt here]"
-        }
-      ]
-    }
-  ],
-  "generationConfig": {
-    "responseModalities": ["TEXT", "IMAGE"],
-    "temperature": 1.0
-  }
-}
-```
-
-### Response
-
-```json
-{
-  "candidates": [
-    {
-      "content": {
-        "parts": [
-          {
-            "inlineData": {
-              "mimeType": "image/png",
-              "data": "<base64-encoded-image-data>"
-            }
-          },
-          {
-            "text": "Here is the generated image..."
-          }
-        ]
-      }
-    }
-  ]
-}
-```
-
-### Extracting the Image
-
-1. Find the part with `inlineData` in the response
-2. Decode the base64 `data` field
-3. Save with the correct extension based on `mimeType` (typically `image/png`)
-
----
+The script retries transient HTTP errors twice, after 2 and 4 seconds. Only a missing model (404) triggers fallback. Record the reported model and the final path: the script checks the file bytes and corrects the extension to `.png`, `.jpg` or `.webp`.
 
 ## Quick Examples
 
-### Using the script (preferred)
-
 ```bash
 # Architecture diagram
-python3 ./scripts/generate.py \
+node ./scripts/generate.mjs \
   --prompt "Generate an image: A wide 16:9 aspect ratio technical architecture diagram showing a SaaS platform with microservices. Components: API gateway, auth service, data layer, client apps. Style: flat minimal, technical illustration. Colors: deep blue (#1E3A5F) and cyan (#00D4FF) on white background. Professional quality, production-ready." \
   --output ~/projects/my-product/overview/generated/generated-architecture-overview.png
 
 # Process flow
-python3 ./scripts/generate.py \
+node ./scripts/generate.mjs \
   --prompt "Generate an image: A wide 16:9 aspect ratio process flow diagram showing user onboarding. Steps: 1. Sign up, 2. Connect data, 3. Configure dashboard, 4. Go live. Style: flat minimal with numbered steps and connecting arrows. Colors: slate (#334155) and green (#059669) on light background. Professional quality, production-ready." \
   --output ~/projects/my-product/overview/generated/generated-process-onboarding.png
 
 # From a prompt file (useful for long prompts)
-python3 ./scripts/generate.py \
+node ./scripts/generate.mjs \
   --prompt-file ~/projects/my-product/overview/work/architecture-prompt.txt \
   --output ~/projects/my-product/overview/generated/generated-architecture-overview.png
-```
-
-### Using cURL (fallback when script is unavailable)
-
-```bash
-curl -s -X POST \
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image:generateContent?key=${GOOGLE_AI_STUDIO_API_KEY}" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "contents": [
-      {
-        "parts": [
-          {
-            "text": "Generate an image: A clean, modern architecture diagram showing a SaaS platform with microservices. Style: flat minimal, technical illustration. Colors: deep blue (#1E3A5F) and cyan (#00D4FF) on white background. Professional quality, production-ready."
-          }
-        ]
-      }
-    ],
-    "generationConfig": {
-      "responseModalities": ["TEXT", "IMAGE"]
-    }
-  }' | python3 -c "
-import sys, json, base64
-resp = json.load(sys.stdin)
-for part in resp['candidates'][0]['content']['parts']:
-    if 'inlineData' in part:
-        data = base64.b64decode(part['inlineData']['data'])
-        with open('output.png', 'wb') as f:
-            f.write(data)
-        print('Image saved to output.png')
-        break
-"
 ```
 
 ---
@@ -342,7 +205,7 @@ Generate at the largest size. Resize down for responsive use if needed.
 | 401 Unauthorized | Invalid or missing API key | Verify `GOOGLE_AI_STUDIO_API_KEY` is set correctly |
 | 429 Too Many Requests | Rate limit exceeded | Wait and retry after a brief delay |
 | 500 Internal Server Error | Server-side issue | Retry after a few seconds |
-| No `inlineData` in response | Model returned text-only | Retry with "Generate an image:" prefix and more explicit prompt |
+| No image returned | Text-only or blocked response | Check the reported reason. For text-only output, make the image request explicit. |
 
 ---
 

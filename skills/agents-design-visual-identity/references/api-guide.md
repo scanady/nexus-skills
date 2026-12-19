@@ -1,77 +1,18 @@
 # Google AI Studio API Guide — Nano Banana Image Generation
 
-## Authentication
+## Generate the source image
 
-The Google AI Studio API requires an API key. The key must be available via:
+Set `GOOGLE_AI_STUDIO_API_KEY` in the environment or copy `.env.example` to `.env` in this skill folder and add the key there. Run with Node.js 20.12 or later. Generation needs no npm packages.
 
-1. **Environment variable** (preferred): `GOOGLE_AI_STUDIO_API_KEY`
-2. **Direct input**: Ask the user to provide the key when not found in environment
+Save the approved square prompt to a file, then run:
 
-**Never hardcode API keys.** Always read from environment or prompt the user.
-
-## API Endpoint
-
-```
-POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image:generateContent?key={API_KEY}
+```bash
+node "<skill-root>/scripts/generate.mjs" --prompt-file icon.txt --output icon-src.png
 ```
 
-**Model identifier:** `gemini-3-pro-image` (Nano Banana). If it is unavailable, retry with `gemini-3.1-flash-image`. This is the same model pair the `design-visual-image-generator` skill uses; check that skill if the ids change.
+By default, `latest` selects the newest stable numbered Nano Banana model that supports `generateContent`. If the catalog is unavailable, the script warns and uses its bundled defaults. It retries transient HTTP errors and switches models only on a 404. Use `--model` or `GOOGLE_AI_STUDIO_MODEL` for a specific model (the flag wins).
 
-The API has no size or aspect-ratio parameter, so state the square format in the prompt and enforce size afterwards (see Resize and verify).
-
-## Image Generation Request
-
-### Basic Structure
-
-```json
-{
-  "contents": [
-    {
-      "parts": [
-        {
-          "text": "Generate an image: [your prompt here]"
-        }
-      ]
-    }
-  ],
-  "generationConfig": {
-    "responseModalities": ["TEXT", "IMAGE"],
-    "temperature": 1.0
-  }
-}
-```
-
-### Response Structure
-
-The response contains `candidates` with `content.parts`. Image data is returned as inline base64:
-
-```json
-{
-  "candidates": [
-    {
-      "content": {
-        "parts": [
-          {
-            "inlineData": {
-              "mimeType": "image/png",
-              "data": "<base64-encoded-image-data>"
-            }
-          },
-          {
-            "text": "Here is the generated image..."
-          }
-        ]
-      }
-    }
-  ]
-}
-```
-
-### Extracting the Image
-
-1. Find the part with `inlineData` in the response
-2. Decode the base64 `data` field
-3. Save with the correct extension based on `mimeType` (typically `image/png`)
+Record the reported model and use the actual saved path below. The script corrects the extension to match the file bytes. Export the final sizes as PNG.
 
 ## Prompt Construction for 1:1 Icons/Avatars/Logos
 
@@ -127,39 +68,6 @@ Clean edges, centered composition, transparent background.
 Distinctive mark, scalable, professional quality, production-ready.
 ```
 
-## cURL Example
-
-```bash
-curl -s -X POST \
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image:generateContent?key=${GOOGLE_AI_STUDIO_API_KEY}" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "contents": [
-      {
-        "parts": [
-          {
-            "text": "Generate an image: A square 1:1 aspect ratio icon for an AI agent. Style: flat minimal. Colors: blue and white. Clean edges, centered composition, dark background. Professional quality."
-          }
-        ]
-      }
-    ],
-    "generationConfig": {
-      "responseModalities": ["TEXT", "IMAGE"],
-      "temperature": 1.0
-    }
-  }' | python3 -c "
-import sys, json, base64
-resp = json.load(sys.stdin)
-for part in resp['candidates'][0]['content']['parts']:
-    if 'inlineData' in part:
-        data = base64.b64decode(part['inlineData']['data'])
-        with open('output.png', 'wb') as f:
-            f.write(data)
-        print('Image saved to output.png')
-        break
-"
-```
-
 ## Resize and verify
 
 Generated images come back at a model-chosen size. After saving the largest file:
@@ -194,4 +102,4 @@ If neither tool is installed, tell the user and deliver the single generated siz
 | 429 Too Many Requests | Rate limit exceeded | Wait and retry after a brief delay |
 | 500 Internal Server Error | Server-side issue | Retry after a few seconds |
 
-If the response does not contain an `inlineData` part, the model returned text-only. Retry with a more explicit image generation prompt (prepend "Generate an image:").
+If no image arrives, check the reported reason. For a text-only response, make the image request explicit (prepend "Generate an image:").

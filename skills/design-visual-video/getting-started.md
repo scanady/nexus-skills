@@ -119,7 +119,7 @@ Every setting and its default is in `.env.example`. The ones people change most:
 | `EXPLAINER_TTS_VOICE` | Gemini voice name (`Charon`, `Puck`, `Kore`, `Aoede`, …; list in `references/audio.md`) |
 | `EXPLAINER_TTS_PROVIDER` | `openrouter` (word timing measured by local Whisper), `elevenlabs` (exact word timing, own key), `edge` (free, unofficial), `silent` |
 | `EXPLAINER_MUSIC_PROVIDER` | `openrouter` (Lyria), `synth` (free), `file`, `none` |
-| `EXPLAINER_IMAGE_MODEL` | e.g. `google/gemini-3-pro-image` for more detail |
+| `EXPLAINER_IMAGE_MODEL` | `latest` for the newest stable Nano Banana model. Set an OpenRouter slug to pin it. Remove old model and fallback overrides from `.env` to follow new releases. |
 | `EXPLAINER_WIDTH` / `EXPLAINER_HEIGHT` | `1080` / `1920` for vertical video |
 
 ## Troubleshooting

@@ -4,7 +4,7 @@ disable-model-invocation: false
 description: 'Generate general-purpose images from a user-approved creative brief using Google AI Studio (Gemini), or write the image prompt for the user to run elsewhere. Use when asked to "make an image", "generate artwork", "create a scene", "render an illustration", "write an image prompt", or turn a rough idea into image files.'
 license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   domain: design
   triggers: turn prompt into image, ask image clarifiers, create concept artwork, render product visual, produce campaign visual, build image prompt, generate reference art, create scene image
   anti-triggers: logo concepts, agent icon, visual identity assets, product overview page, screenshot capture, image editing from reference
@@ -23,21 +23,12 @@ Use this for broad image generation: illustrations, editorial visuals, concept a
 
 ## Prerequisites
 
-- Python 3.11+
-- A Google AI Studio API key in `.env` in this skill folder
+- For rendering only: Node.js 20.12+ and a Google AI Studio API key. Prompt-only requests need neither.
 - The user's creative goal, gathered through the clarification workflow below
 
 ## Setup
 
-1. Copy `.env.example` to `.env` in this skill folder and add the API key:
-   ```
-   GOOGLE_AI_STUDIO_API_KEY=your-key-here
-   ```
-2. Install dependencies from this skill's scripts folder:
-   ```bash
-   cd <skill-root>/scripts
-   pip install -r requirements.txt
-   ```
+Set `GOOGLE_AI_STUDIO_API_KEY` in the environment, or copy `.env.example` to `.env` in this skill folder and add the key there. No package install is needed.
 
 ## Workflow
 
@@ -119,8 +110,7 @@ When the user asks for several directions, vary the prompt across composition, m
 For each approved prompt, run the bundled generator:
 
 ```bash
-cd <skill-root>/scripts
-python generate.py \
+node "<skill-root>/scripts/generate.mjs" \
   --prompt-file "<path-to-prompt.txt>" \
   --output "<output-dir>/<image-slug>.jpg"
 ```
@@ -129,7 +119,7 @@ The script detects the actual image format returned by the API and adjusts the f
 
 Use descriptive file names that reflect the brief, such as `hero-quiet-lab-workbench.jpg`, `campaign-visual-solar-rooftop.jpg`, or `concept-art-rainy-neon-market.jpg`.
 
-The generator uses a default model and falls back to a second one when the first is unavailable; both are set in `scripts/generate.py`. Override the default with `GOOGLE_AI_STUDIO_MODEL` in `.env` or with `--model`.
+The default `latest` selects the newest stable numbered Nano Banana model that supports `generateContent`. If the catalog is unavailable, the script warns and uses its bundled defaults. It retries transient HTTP errors and switches models only on a 404. Record the reported model with the prompt. To request a specific model, use `--model` or `GOOGLE_AI_STUDIO_MODEL` (the flag wins).
 
 ### Step 5: Critique and Iterate
 

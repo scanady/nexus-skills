@@ -193,14 +193,26 @@ const SHARED_REFERENCES = {
   ]
 };
 
-function validateSharedReferences() {
+const GENERATOR_SKILLS = [
+  'design-visual-image-generator',
+  'design-product-overview-builder',
+  'agents-design-visual-identity'
+];
+const SHARED_SCRIPTS = {
+  'generate.mjs': GENERATOR_SKILLS,
+  'image-models.mjs': [...GENERATOR_SKILLS, 'design-visual-video']
+};
+
+function validateSharedCopies(files, sourceDir, folder) {
   const errors = [];
-  for (const [file, skills] of Object.entries(SHARED_REFERENCES)) {
-    const canonical = fs.readFileSync(path.join(SHARED_REFERENCES_DIR, file));
+  for (const [file, skills] of Object.entries(files)) {
+    const source = path.join(sourceDir, file);
+    const canonical = fs.readFileSync(source);
+    const from = path.relative(path.dirname(SKILLS_DIR), source);
     for (const skill of skills) {
-      const copy = path.join(SKILLS_DIR, skill, 'references', file);
-      if (!fs.existsSync(copy)) errors.push(`${skill}: missing references/${file} (copy docs/shared-references/${file})`);
-      else if (!canonical.equals(fs.readFileSync(copy))) errors.push(`${skill}: references/${file} differs from docs/shared-references/${file}`);
+      const copy = path.join(SKILLS_DIR, skill, folder, file);
+      if (!fs.existsSync(copy)) errors.push(`${skill}: missing ${folder}/${file} (copy ${from})`);
+      else if (!canonical.equals(fs.readFileSync(copy))) errors.push(`${skill}: ${folder}/${file} differs from ${from}`);
     }
   }
   return errors;
@@ -268,10 +280,15 @@ function main() {
     console.log(`\nValidated ${listPluginNames().length} plugin packages — ${plugins.errors.length} error(s)`);
     errors += plugins.errors.length;
 
-    const shared = validateSharedReferences();
+    const shared = validateSharedCopies(SHARED_REFERENCES, SHARED_REFERENCES_DIR, 'references');
     shared.forEach(e => console.log(`❌ ${e}`));
     console.log(`\nChecked ${Object.keys(SHARED_REFERENCES).length} shared reference(s) — ${shared.length} error(s)`);
     errors += shared.length;
+
+    const scripts = validateSharedCopies(SHARED_SCRIPTS, path.join(__dirname, '..', 'shared'), 'scripts');
+    scripts.forEach(e => console.log(`❌ ${e}`));
+    console.log(`\nChecked ${Object.keys(SHARED_SCRIPTS).length} shared script(s) — ${scripts.length} error(s)`);
+    errors += scripts.length;
 
     const related = validateRelatedSkills(all);
     related.forEach(e => console.log(`❌ ${e}`));
