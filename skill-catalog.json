@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-22T00:26:37Z",
+  "generated_at": "2026-12-22T00:32:33Z",
   "sources": [
     {
       "id": "source-1",
@@ -3981,7 +3981,7 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.0.0",
+          "version": "1.1.0",
           "triggers": "polish this before we ship, too many steps to get started, install keeps failing for users, integration setup is confusing, users can't tell what went wrong, improve developer experience, make setup one command, smooth out onboarding for developers",
           "role": "engineer",
           "scope": "implementation",
@@ -3996,7 +3996,7 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 3,
-        "estimated_tokens": 5944,
+        "estimated_tokens": 6032,
         "skill_md_tokens": 2724,
         "complexity_class": "detailed",
         "skill_pattern": "A"
@@ -4082,7 +4082,7 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.5.0",
+          "version": "1.6.0",
           "triggers": "plan our marketing site, review our website, design the pricing page, visitors do not book demos, nobody finds the pricing, restructure our product pages, plan the website sitemap, add a contact sales page, design a resources hub, should we show prices, demo or free trial, add customer stories, check our site for search and AI assistants, our website does not explain what we do",
           "role": "specialist",
           "scope": "design",
@@ -4097,7 +4097,7 @@
         "has_assets": true,
         "has_license_file": false,
         "file_count": 18,
-        "estimated_tokens": 75110,
+        "estimated_tokens": 75343,
         "skill_md_tokens": 7115,
         "complexity_class": "comprehensive",
         "skill_pattern": "B"

@@ -102,7 +102,7 @@ A **stated reason** to depart is real: content that is licensed or sensitive, or
 
 Each category or product term is defined in plain words where it first appears (I5). A visitor who meets an unfamiliar category word cold, on a page they were sent, will either guess or leave.
 
-- **Define in the sentence,** not behind a hover: "[Term] is [what it is, in plain words]." A tooltip cannot be reached by touch, by a keyboard, or by an assistant that reads the text.
+- **Define in the sentence,** not behind a hover: "[Term] is [what it is, in plain words]." A hover tooltip is missed by touch, and often by a keyboard or an assistant that reads the text. The exception is a row in a comparison table, which has no room for a sentence (`pricing.md`, section 5).
 - **Define it once, then use it.** The first appearance on the page carries the definition. A later use does not need it.
 - **Link to a glossary entry** where the term has a page, for the reader who wants more. The entry is its own page, with a definition that stands alone, an example, and the next step.
 - **Prefer the buyer's word (J1).** Where the company's term and the buyer's word differ, lead with the buyer's, and introduce the company's once.

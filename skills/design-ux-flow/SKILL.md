@@ -5,7 +5,7 @@ description: "Run a bug-fix and polish round on a working product: walk it as a 
 license: MIT
 metadata:
   author: nexus-agents
-  version: "1.0.0"
+  version: "1.1.0"
   domain: design
   triggers: polish this before we ship, too many steps to get started, install keeps failing for users, integration setup is confusing, users can't tell what went wrong, improve developer experience, make setup one command, smooth out onboarding for developers
   anti-triggers: visual redesign, pick a color palette, design a new app, plan the sitemap, simplify this code, review-only report, DNS and SEO go-live check, write a PRD

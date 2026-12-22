@@ -105,6 +105,7 @@ Each field is a decision: who uses this answer, and what do they do differently 
 - A visible label above every field. A placeholder shows an example and never replaces the label (F1). The probe finds it: `forms[].placeholderOnlyLabel`.
 - Each field declares its `type` (email, tel, url, number) and, on personal data, an `autocomplete` token such as `name`, `email`, `organization`, `tel` (F6). The phone then shows the right keyboard and the browser fills in what it knows.
 - Mark the exception: say "optional" beside an optional field, and treat it as the minority.
+- Help is one visible line under the field, only where a visitor would hesitate: why it is asked, or what happens with it ("We call once, to confirm the time"). Not a tooltip or an info icon: on a form this short, a field that needs one is reworded or removed (F5).
 
 ### Errors
 
