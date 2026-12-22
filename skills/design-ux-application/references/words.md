@@ -58,7 +58,7 @@ Two cases, each with one job (J1, J2).
 
 ## 3. Titles, buttons, and labels
 
-*Checks: J4, F1.*
+*Checks: J4, F1, F7.*
 
 - **One title per page,** the same word as the navigation item and the tab.
 - **A heading describes what is below,** in one to four words, and may name state and action together: "Ready to approve".
@@ -67,9 +67,27 @@ Two cases, each with one job (J1, J2).
 - **A button is verb plus noun,** says how many ("Delete 3 records"), and repeats the dialog's verb. Cancel is always "Cancel", except where the action itself is a cancellation: then the other button says what is kept ("Keep appointment").
 - **The same action has the same name** in the button, the menu, the command list, and the documentation.
 - **A label is a noun,** visible, above its field. A placeholder is an example and never the label.
-- **Help text** is one sentence under the field, saying what the user cannot guess.
+- **Help text** is one sentence under the field, saying what the user cannot guess. What only some users need goes behind an info button (below).
 - **Mark the minority:** optional fields if most are required, required ones if most are optional.
 - **A tooltip names the control and its shortcut.** It never holds something the user must know.
+
+**Where help goes (F7).** First try a clearer label. If help is still needed, choose by who needs it:
+
+| The user needs | Put it |
+|---|---|
+| Something most people need to answer: a format, a limit, a consequence | One line under the field, always visible |
+| Something some people need: what a term means, why it is asked, where to find the value, what a section covers | An info button beside the label or heading |
+| The name or shortcut of an icon button | A tooltip on the button |
+| More than a few sentences | A "Learn more" link in the help, to a page in a new tab |
+| What went wrong | An error under the field (F2), never in a tip |
+
+**The info button:**
+
+- **A visible icon, one style everywhere,** right after the label or section heading. Hovering may open it too, but hover on a bare label is never the only way: nobody can see that help is there, and touch has no hover (N5).
+- **A real button with its own name,** "About tax ID", outside the `<label>` so a click does not also focus the field. It says whether it is open (`aria-expanded`), and meets the target sizes (O10, N3).
+- **A small popover beside the field,** not a dialog or a new page, and not covering the field. Esc or a click outside closes it. Opened by hover, it stays while the pointer is over it.
+- **One to three short sentences that add something.** "Enter your city of birth" beside "City of birth" is noise. "The 9-digit number on your IRS letter. We use it to file your 1099." is help.
+- **Few of them.** An icon on every field hides the ones that matter, and shows that the labels need work. A product used all day needs fewer than a form filled in once a year.
 
 ## 4. Messages
 

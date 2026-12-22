@@ -51,7 +51,7 @@ Headline, picture, comparison.
 *Checks: M3.*
 
 - Each figure has a written definition: what is counted, out of what, over which period.
-- The definition is one step away, behind an info control.
+- The definition is one step away, behind the same info button that fields use (F7).
 - A calculated number can explain itself: the person can open the assumptions behind it, see how much each matters, and change them.
 - Nothing on screen says which system counted it.
 

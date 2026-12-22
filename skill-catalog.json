@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-19T19:04:41Z",
+  "generated_at": "2026-12-22T00:26:37Z",
   "sources": [
     {
       "id": "source-1",
@@ -3878,7 +3878,7 @@
         "compatibility": null,
         "allowed_tools": null,
         "metadata": {
-          "version": "1.9.0",
+          "version": "1.10.0",
           "triggers": "audit a web app's UX, how well does the app guide users, users get lost or stuck, what should the user do next, make the app frictionless, design a dashboard, redesign our portal, validate this design, plan settings and profile pages, what should every app have, pick the right form control, add dark mode properly, check the app's accessibility, review an approval or payment flow",
           "role": "specialist",
           "scope": "design",
@@ -3893,8 +3893,8 @@
         "has_assets": true,
         "has_license_file": false,
         "file_count": 20,
-        "estimated_tokens": 54100,
-        "skill_md_tokens": 6645,
+        "estimated_tokens": 54770,
+        "skill_md_tokens": 6670,
         "complexity_class": "comprehensive",
         "skill_pattern": "B"
       },

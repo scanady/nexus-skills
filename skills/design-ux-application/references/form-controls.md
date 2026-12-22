@@ -132,4 +132,6 @@ Past about ten fields, structure matters more than the controls.
 | A switch in a form that needs submitting | A checkbox or radio buttons |
 | A select that submits when changed | A button, or saving with undo |
 | A placeholder as the label | A label above the field (F1) |
+| Format or limits hidden in a tooltip | A line under the field (F7) |
+| Help that opens only on hover over the label | An info button beside the label (F7) |
 | Pasting blocked on a password | Allow it |

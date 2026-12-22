@@ -120,7 +120,7 @@ Each explanatory sentence may be accurate. Together they bury the one that matte
 - **Lists are lists.** Payees with amounts, failed checks, the effects of an action. Never run together in a sentence.
 - **Problems where they are.** A failed check shows at the field or row it concerns, with its action.
 - **Quiet when fine.** One status line: "Checks pass", "Saved". Never a list of things that are fine.
-- **Explanations on demand.** A concept needed once sits behind a "Why?" that opens by keyboard and touch. A tooltip alone is not enough.
+- **Explanations on demand.** A concept needed once sits behind a "Why?" or an info button that opens by keyboard and touch (F7; how to build it is in `words.md`, section 3). A hover tooltip alone is not enough.
 - **Say it once.** No subtitle that repeats its heading. No banner that repeats what a check already enforces.
 - **Draw what can be drawn:** a range, a split, a sequence of steps. The number stays beside it, and the sentence becomes its accessible label.
 - **A menu lists what the state allows.** A command the record's state rules out is not listed. One that a check blocks, or the person's role cannot run, stays, with its reason on demand.
