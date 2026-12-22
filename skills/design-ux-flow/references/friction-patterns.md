@@ -62,6 +62,7 @@ Owners see parts 1–3 first. Builders get all four, and a stable error code the
 | Smell | Fix | Check |
 |---|---|---|
 | Internal terms in the UI (job, worker, payload, 422) | Use the owner's words for the outcome (publishing, sending, saved) | Owner-facing text contains no implementation terms |
+| User can't tell what a field or setting wants | Detect it or set a default first. If the user must answer, reword the label, then add one line under the field with the format or where to find the value. Use an info button (opens by click, tap, and keyboard) only for what some users need | A newcomer fills it in correctly without leaving the page |
 | One concept, several names | Choose one name; apply it across UI, CLI, API, docs, and errors | Search the repo for each synonym; only the chosen name remains in user-facing text |
 | Labels that describe the control, not the result | Verb plus outcome: "Publish site", "Send test email" | Each primary button says what will happen |
 | Messages that blame ("You entered an invalid…") | State the requirement: "Use 8 or more characters" | No error copy addresses the user as the cause |

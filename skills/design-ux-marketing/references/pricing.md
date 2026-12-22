@@ -127,7 +127,13 @@ Plans exist because buyers differ in what they need. A plan is worth showing whe
 | Tier 2 SLA | Support: response within [time] |
 | Seats / Workspaces / Environments | People, projects |
 
-Each row says a quantity or a fact, not only a tick: "[number] projects", "[time] history", "Included", "Not included". A row a buyer cannot define needs a short explanation on tap, never a jargon term alone (J1, I5).
+Each row says a quantity or a fact, not only a tick: "[number] projects", "[time] history", "Included", "Not included". A row a buyer cannot define is reworded first. If the term must stay, it gets a short explanation, never a jargon term alone (J1, I5).
+
+**Explaining a row.** The table has no room for definitions, so this is the one place an info button fits:
+
+- A visible icon beside the row's name, as a real button with its own name ("About audit log"). It opens by click, tap, and keyboard, never only by hover (N5), and Esc closes it.
+- One or two sentences saying what the row is and what it does for the buyer, with the text in the page's source (P3).
+- Limits, fees, and conditions stay in the cell or in a line under the table, never behind the button (E3, E4).
 
 **Name every plan once and use that name everywhere** (J2, E11).
 

@@ -4,7 +4,7 @@ description: 'Design, review, and improve public marketing and sales websites so
 license: MIT
 metadata:
   author: nexus-agents
-  version: "1.5.0"
+  version: "1.6.0"
   domain: design
   triggers: plan our marketing site, review our website, design the pricing page, visitors do not book demos, nobody finds the pricing, restructure our product pages, plan the website sitemap, add a contact sales page, design a resources hub, should we show prices, demo or free trial, add customer stories, check our site for search and AI assistants, our website does not explain what we do
   anti-triggers: logged-in app, dashboard, admin console, brand identity, logo, pick a visual style, award-worthy look, audit one landing page for conversion, keyword research, write ad copy, email sequence, write a comparison page, build a vs page
