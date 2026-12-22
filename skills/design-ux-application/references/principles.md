@@ -36,7 +36,7 @@ Each principle has a rule, the reason, what it tends to look like, a check, and 
 - The question a view answers is written down, and anything that does not serve it has its own place.
 - Chrome is quiet. The accent color is kept for the primary action, selection, and focus.
 - Problems show where they are. When all is well, one quiet line says so.
-- Explanations are one click away. Consequences appear in the dialog the action opens.
+- Explanations are one click away, on the thing they explain: an info button beside a label or section heading where some users need it (F7). Consequences appear in the dialog the action opens.
 
 **Check.** Squint at the home screen: is the first thing you see the work? Count its sections. Count the sentences that would change nothing if removed.
 

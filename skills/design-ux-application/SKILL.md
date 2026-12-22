@@ -4,7 +4,7 @@ description: 'Design, review, and improve web applications so users never get st
 license: MIT
 metadata:
   author: nexus-agents
-  version: "1.9.0"
+  version: "1.10.0"
   domain: design
   triggers: audit a web app's UX, how well does the app guide users, users get lost or stuck, what should the user do next, make the app frictionless, design a dashboard, redesign our portal, validate this design, plan settings and profile pages, what should every app have, pick the right form control, add dark mode properly, check the app's accessibility, review an approval or payment flow
   anti-triggers: marketing website, landing page, brand identity, pick a visual style, logo, define design tokens only, user research plan
@@ -148,7 +148,7 @@ Load a reference when the work reaches its subject. Do not load them all at the 
 | Choosing an input control by the data: choice, numeric, text, date, file, long lists | `references/form-controls.md` | Designing or checking any form field |
 | Response budget, loading, messages, states, first run, setup guides, checklists before a commitment, real-time | `references/feedback.md` | How the app responds, what it shows when things are not normal, and any setup the person must do |
 | Risk ladder, review step, undo, approvals, permissions, history, rule builders, AI, agents | `references/trust.md` | The app pays, sends, deletes, has roles, or has automation or AI |
-| Naming, capitalization, messages, dates, numbers | `references/words.md` | Writing or checking any words |
+| Naming, capitalization, field and section help, messages, dates, numbers | `references/words.md` | Writing or checking any words, or deciding where help goes: under the field, an info button, or a tooltip |
 | Tokens, light and dark, color roles, type, density, motion, decoration that says nothing (the marks of a generated interface), access | `references/theming.md` | Setting up or checking themes, tokens, or accessibility, and before adding any visual treatment |
 | Figures, dashboards, charts, definitions, precision | `references/figures.md` | Any screen shows a number that is not a plain field |
 | Phone and tablet, size tiers | `references/mobile.md` | Planning or checking small screens |

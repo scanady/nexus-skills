@@ -102,6 +102,7 @@ A check applies only where its subject exists. An app with no figures skips grou
 | F4 | One saving model per form: saves by itself, or has a button. Never both. | Default | Use |
 | F5 | Leaving with unsaved input keeps a draft or asks | Must | Use |
 | F6 | The flow never asks again for something already given | Default | Use |
+| F7 | A field, section, or term that some users will not understand has help beside its label, opened from a visible control by click, tap, and keyboard. What everyone needs to fill it in (format, limits, consequences) is on the page, not in the help. Self-explanatory labels have none. | Default | Use, by touch and keyboard |
 
 ## G. Speed, feedback, and states
 

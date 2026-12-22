@@ -109,11 +109,12 @@ The row, a hover card, the panel, and the page are built from the same parts ove
 
 ## 8. Forms
 
-*Checks: F1 to F3, F6.*
+*Checks: F1 to F3, F6, F7.*
 
 - One column, a label above each field, related fields grouped in the order the user thinks.
 - **Controls:** a switch for on or off applied at once, radio buttons for one of a few, a select with search for one of many, checkboxes for several, a date field that accepts typing. The full guide to choosing a control by the data is in `form-controls.md`.
 - **Help the input:** field types and autofill hints, pasting allowed everywhere, formats accepted loosely and tidied on leaving.
+- **Explain where needed:** what everyone needs is a line under the field, and what some need is behind an info button beside the label. See `words.md`, section 3.
 - **Validate when the user leaves a field** and on submit, not while they first type. Clear the error once it is fixed.
 - **The submit button names the action,** shows progress, and cannot be pressed twice. Leave it enabled and say what is missing, in place of disabling it without a reason.
 - **An upload says its limits first:** kinds of file, largest size, how many.
