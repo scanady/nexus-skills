@@ -48,6 +48,7 @@ Netlify and Cloudflare run code before files too, but not on Node, so `pg` won't
 
 ## Whatever the stack
 
+- A Content-Security-Policy set by the host (`vercel.json`, nginx) may also reach the locked page. It must allow `form-action 'self'`, or no code can be entered, and inline scripts, or personal links won't enter the code by themselves. The check can't see this: enter a code in a browser.
 - `clientIp` in `settings.ts` must read a header the host sets itself.
 - Bodies of the site's own requests must pass through unread.
 - Add the headers from `{ headers }` to every response, files included. They stop shared caches from giving a private file to a stranger.
