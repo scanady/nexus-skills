@@ -1,0 +1,12 @@
+[
+  {"query": "We're not ready to announce. Make our marketing site private so only people I give a code to can see it.", "should_trigger": true},
+  {"query": "Turn my existing Next.js site into a stealth site with a locked landing page and an admin page to manage access codes.", "should_trigger": true},
+  {"query": "I want to send each investor their own link to the site and see which pages they looked at.", "should_trigger": true},
+  {"query": "Launch day! Open the locked site to everyone and make sure Google can index it now.", "should_trigger": true},
+  {"query": "Can anyone get at images or scripts on our invite-only site without entering a code? Check it.", "should_trigger": true},
+  {"query": "Password protect the whole static site, no accounts, just a code.", "should_trigger": true},
+  {"query": "We go live on Friday. Check redirects, sitemap, favicons, DMARC and security headers.", "should_trigger": false, "expected_skill": "devops-deploy-site-readiness"},
+  {"query": "Review our login endpoint for auth bypass and injection.", "should_trigger": false, "expected_skill": "devops-security-vulnerability-analyst"},
+  {"query": "Design the pricing page and the demo request flow for our public site.", "should_trigger": false, "expected_skill": "design-ux-marketing"},
+  {"query": "Plan our Product Hunt launch for next month.", "should_trigger": false, "expected_skill": "marketing-campaign-product-hunt-launch"}
+]
