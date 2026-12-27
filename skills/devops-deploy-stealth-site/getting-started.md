@@ -1,48 +1,37 @@
 # Getting Started
 
-## You need
-
-| Need | Why |
-|---|---|
-| Node 20 or later | Runs the gate and its check |
-| The `pg` package in the site (`@types/pg` with TypeScript) | Talks to the database |
-| A Postgres database | Holds people, codes, visits and the lock. Any works; hosted free tiers are plenty |
-
-The gate makes its tables on first use, in a schema named `gate`, apart from the site's own tables. Its database user must be allowed to create a schema. For serverless hosts use the provider's **pooled** connection string.
-
-## Settings
-
-Set these where the site runs. Keep them out of the repo.
+Nothing to sign up for. The gate needs two settings at the site's host, kept out of the repo:
 
 | Setting | Value |
 |---|---|
-| `GATE_SECRET` | Signs cookies. `openssl rand -base64 32`. Changing it makes everyone enter their code again |
-| `GATE_ADMIN_PASSWORD` | Opens `/gate`. At least 16 characters. Changing it signs every admin out |
-| `GATE_DATABASE_URL` | The Postgres connection string |
-| `GATE` | `off` removes the gate completely. Leave it unset in production until launch |
-| `GATE_FRONT_ORIGIN`, `GATE_SITE_ORIGIN` | Only for two addresses, such as `https://example.com` and `https://app.example.com`. Set both or neither |
+| `GATE_SECRET` | Signs the cookies. `openssl rand -base64 32`. Changing it makes everyone enter their code again |
+| `GATE_CODES` | Who may come in: `jane-acme=K7QM-4XRD-9TBW, bob=2N8C-VH5J-T0PA@2027-03-31`. Commas or new lines between people. The date, if any, is the last day the code works (UTC) |
+| `GATE` | Leave unset. `off` opens the site to everyone |
 
-Give previews and staging their own database, or a test there changes the live site's people.
+Don't use these example codes. A change takes effect with the next deployment. Hosts limit the size of a setting: 5 KB holds more than 100 people.
 
-With two addresses, point both at the same deployment. Every address other than `GATE_SITE_ORIGIN` then shows only the locked page, previews included.
-
-## Work on the site locally
-
-Put `GATE=off` in the file the framework reads only in development (`.env.development` in Next.js). To try the gate itself without installing Postgres:
-
-```bash
-npm i -D @electric-sql/pglite @electric-sql/pglite-socket
-npx pglite-server --db=./.data/gate --port=5433 --max-connections=10
-```
-
-Then run a production build with `GATE_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5433/postgres`. Add `.data/` to `.gitignore`.
+A mistake in either setting refuses everyone with a "can't check access" message, and the host's log says which entry is wrong.
 
 ## Give someone a code
 
-1. Open `/gate` on the site and sign in.
-2. Enter their name and make a code.
-3. **Copy link** and send it. One press opens the site. The code alone works too, typed on the locked page.
+```bash
+node scripts/gate-code.mjs jane-acme https://example.com 2027-03-31
+```
 
-**Turn off** can be undone. **Give a new code** replaces one that got around and keeps the person's history. **Remove** deletes the person and their visits. Each shuts out browsers already inside within about a minute.
+It prints the entry for `GATE_CODES` and the link to send. Leave out the date for no end. Add the entry, redeploy, then send the link. The code alone works too, typed on the locked page.
 
-Your own visits, signed in as admin, are not recorded.
+Names appear in the host's log, so pick ones you would recognize there.
+
+## Shut someone out
+
+Take their entry out of `GATE_CODES`, or replace it with a new code, and redeploy. Browsers already inside are shut out too.
+
+The previous deployment still has the old list at its own address. Keep the host's protection on for past deployments.
+
+## Work on the site locally
+
+Put `GATE=off` in the file your framework reads only in development (`.env.development` in Next.js).
+
+## See who came
+
+Search the host's log for `gate:`. It shows each code used and each page opened directly. Moves within a site that loads pages with scripts don't show. How long the log is kept depends on the host and plan.

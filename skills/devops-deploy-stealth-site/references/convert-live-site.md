@@ -1,45 +1,45 @@
-# Making a Live Site Private
+# Live Sites
 
-The gate closes the site from the moment it is deployed. It can't reach copies made before. Go through this list with the user before deploying.
+The gate closes the site once deployed. It can't reach copies made before.
 
-## Tell the user first
+## Tell the user before locking
 
-- **Search results go.** Pages drop out over days to weeks, and rankings may not come back as they were. For a site that earns traffic, ask whether locking only a new section, on its own address, would do.
-- **What was public stays known.** Archives, search caches, social previews and people's own copies remain. A site that has been public is unlisted, not secret.
-- **Existing customers are locked out** unless they get codes. If the site has accounts people rely on, it is the wrong tool: the marketing pages and the app should be on separate addresses, with the gate on one.
+- **Search results go.** Pages drop out over days to weeks, and rankings may not come back as they were.
+- **What was public stays known.** Archives, search caches and social previews remain.
+- **Existing visitors are locked out.** A site people have accounts on is the wrong one to lock.
 
 ## Find every caller
 
-Search the repo and the providers' dashboards. For each, note the path and how it proves who it is.
+Search the repo and the providers' dashboards.
 
-| Caller | Where to look |
+| Caller | Note |
 |---|---|
-| Payments, email, repository and chat webhooks | Route handlers that verify signatures; the provider's webhook settings |
+| Payment, email and repository webhooks | Add to `openPaths` if they verify signatures. Send a test event after deploying |
 | Scheduled jobs | `vercel.json` crons, workflow files, external schedulers |
-| Sign-in callbacks | Usually fine closed, as the person's browser carries the pass. Those that arrive as a cross-site form post don't carry it |
-| Health checks and uptime monitors | The host's settings. A page check still gets 200 from the locked page, so it no longer proves the site works |
-| Mobile apps, browser extensions, embeds, feeds, partner calls | API routes without a browser session |
-
-List only those that check their caller. After deploying, send a test event from each provider.
+| Sign-in callbacks | Usually fine closed: the person's browser carries the pass. One that arrives as a form post from another site doesn't |
+| Uptime monitors | They get 200 from the locked page, so they no longer prove the site works |
+| Mobile apps, embeds, feeds, partners | Stop working unless opened |
 
 ## Close what the gate isn't in front of
 
 | Leak | Do |
 |---|---|
-| Past and preview deployments at their own addresses | Turn on the host's deployment protection, or delete them. Open one while signed out to check |
-| Another domain or an old host still serving the site | Remove it, or redirect it |
-| A CDN in front with files already stored | Purge everything right after deploying |
-| Files in public storage buckets | The gate can't cover them. Make the bucket private and serve them through the site |
-| A public repository | Make it private if its contents matter |
-| A service worker (`sw.js`) | It keeps showing saved pages to past visitors. Ship one that clears its caches and unregisters, at an open path, before or with the gate |
-| Sitemap, feeds, newsletter archive | Closed by the gate, but copies may be elsewhere. Remove the sitemap from search consoles |
+| Past deployments at their own addresses | Turn on the host's deployment protection, or delete them |
+| Another domain or old host serving the site | Remove it |
+| A CDN in front with stored files | Purge everything right after deploying |
+| Public storage buckets, a public repository | Make them private |
+| A service worker | It keeps showing saved pages to past visitors. Ship one that clears its caches and unregisters, at an open path |
 
 ## Search
 
-- The gate sends `noindex` everywhere, and lets crawlers fetch the locked page so they can read it. A `Disallow` in `robots.txt` would stop them from seeing it.
-- To hurry, the owner can use the search engine's removal tool. In Google Search Console this hides results for about six months, not for good.
-- Don't redirect old pages anywhere. Each address shows the locked page, and works again at launch.
+The gate sends `noindex`, and lets crawlers fetch the locked page so they can read it. A `Disallow` in `robots.txt` would stop that. To hurry, the owner can use the search engine's removal tool.
 
-## Going back
+## Opening the site
 
-Set `GATE=off` and redeploy. The site is as it was, search results aside.
+Opening is public and can't be taken back. Confirm that the user means now.
+
+1. Look for `noindex` and `robots.txt` blocks in the site's own code, and wording meant for invited people.
+2. Set `GATE=off` and redeploy.
+3. Run `check-gate.mjs <address> --open --paths /,/pricing`.
+
+To lock it again, unset `GATE`, redeploy, and purge any CDN in front. When nobody expects to, delete `gate.ts`, the adapter and the settings.

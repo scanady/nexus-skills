@@ -8146,7 +8146,7 @@
     "name": "devops-deploy-stealth-site",
     "usage_value": {
       "score": 4,
-      "rationale": "Puts a whole site behind a locked page with per-person codes, an admin page, visit records and a lock switch, all in the site's own code and database. Ships working templates and a dependency-free check that tries to get in as a stranger. A frontier model asked for this usually hides content on the client, leaves static files outside the matcher, or misses old deployments. Narrow need, but high stakes when a launch is secret.",
+      "rationale": "Puts a whole site behind a locked page with a code or link per person: one file, a thin adapter and two settings, with no database or outside service. Ships working templates for four platforms and a dependency-free check that tries to get in as a stranger. A frontier model asked for this usually hides content on the client, leaves static files outside the matcher, or misses old deployments. Narrow need, but high stakes when a launch is secret.",
       "sub_scores": {
         "problem_clarity": 5,
         "audience_breadth": 3,
@@ -8160,15 +8160,15 @@
     },
     "security_risk": {
       "rating": "medium",
-      "rationale": "Installs access-control code and stores names, codes and visits in the site's Postgres. Fails closed; secrets come from the environment. The check script sends requests, one test person and, with --switch, a brief public opening to the address it is given.",
+      "rationale": "Installs access-control code. Fails closed; the secret and codes come from the host's settings. The check script sends requests to the address it is given.",
       "findings": [
-        "check-gate.mjs: fetches a user-supplied origin and reads GATE_ADMIN_PASSWORD from the environment",
-        "check-gate.mjs --switch opens the site to everyone for up to a minute; documented for local and staging only",
-        "Access codes are stored readable so an admin can copy one again; stated as a limit",
+        "check-gate.mjs: fetches a user-supplied origin and reads GATE_TEST_CODE from the environment",
+        "Visitor names and opened pages are written to the host's log; the locked page says so",
+        "No limit on wrong tries; codes carry 60 random bits instead, stated as a limit",
         "Deploying, opening a live site and deleting deployments need the user's request"
       ],
       "sub_scores": {
-        "data_privacy": 3,
+        "data_privacy": 4,
         "prompt_injection": 5,
         "illegal_content": 5,
         "bias": 5,
@@ -8182,7 +8182,7 @@
       "determinism": 4,
       "consistency": 4,
       "usability": 4,
-      "rationale": "Six steps with an adapter table, a decisions table with defaults, copy-in templates, and a pass or fail check to run locally and live. Next.js and a Node server in front are covered end to end; Netlify and Cloudflare need a different database driver and are marked untested."
+      "rationale": "Five steps, a platform table that says where each file goes, copy-in templates, and a pass or fail check to run locally and live. Tested on Next.js, Cloudflare and Netlify local servers and the Vercel build output."
     },
     "invocability": {
       "score": 4,
@@ -8192,12 +8192,10 @@
       "flagged": false,
       "rationale": "The templates fix the security rules; look, wording, address layout and audiences are left to the user."
     },
-    "core_capabilities": "devops-deploy-stealth-site helps site owners keep a new or live website private: a locked page, a code or link per person, an admin page with visits and a lock switch, and a check that proves files, data and pages stay closed. Primary output: gate code in the site's repo plus a check result, local and live.",
+    "core_capabilities": "devops-deploy-stealth-site helps site owners keep a new or live website private: one gate file in the site, a code or link per person kept in a setting, and a check that proves files, data and pages stay closed. Primary output: gate code in the site's repo plus a check result, local and live.",
     "external_requirements_indicator": "has-external-dependencies",
     "external_requirements": [
       "Node 20+",
-      "Postgres database",
-      "pg npm package",
       "@vercel/functions (Vercel sites not on Next.js)"
     ],
     "routing": {

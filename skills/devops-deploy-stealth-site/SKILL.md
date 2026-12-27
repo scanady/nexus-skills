@@ -1,13 +1,13 @@
 ---
 name: devops-deploy-stealth-site
 disable-model-invocation: false
-description: 'Put a whole website behind a locked page that opens with a personal access code: codes and links per person, an admin page, a record of who viewed what, and a switch to lock the site or open it. Works for new and live sites. Use when asked to "make this a stealth site", "put my site behind an access code", "hide the site until launch", or "lock the site and give investors a code". Not for user accounts or sign-in.'
+description: 'Put a whole website behind a locked page that opens with a personal access code or link, and open the locked site to everyone at launch. One file added to the site and two settings: no database, no outside service. Works for new and live sites on Vercel, Netlify and Cloudflare. Use when asked to "make this a stealth site", "put my site behind an access code", "hide the site until launch", or "lock the site and give investors a code". Not for user accounts or sign-in.'
 license: MIT
 metadata:
   author: scanady
   version: "1.0.0"
   domain: devops
-  triggers: password protect my whole website, build a private site only invited people can open, send someone a private link to my site, see who opened my private site, unlock my site for launch, take my public site private, check that my locked site does not leak, turn off someone's access code
+  triggers: password protect my whole website, build a private site only invited people can open, send someone a private link to my site, unlock my site for launch, take my public site private, check that my locked site does not leak, turn off someone's access code
   anti-triggers: user accounts and login for an app, paywall or paid membership, launch checklist for a public site (devops-deploy-site-readiness), waitlist landing page copy, penetration test, protecting one API route
   role: specialist
   scope: implementation
@@ -23,14 +23,14 @@ Senior web engineer who puts sites behind a gate and proves nothing gets around 
 
 ## What Gets Built
 
-Everything runs in the site's own code and its own Postgres database.
+- **`gate.ts`**, one file in front of every request: pages, scripts, images, files and data.
+- **A locked page**, the same at every address, real or not. It loads nothing, so it hints at nothing.
+- **Personal codes**, such as `K7QM-4XRD-9TBW`, or a link that enters the code. Each can have a last day.
+- **Two settings at the host**: one secret, and the list of people and codes. Changing either takes a redeploy.
 
-- **Locked page.** What a stranger gets at every address, real or not. Loads nothing, so it hints at nothing.
-- **Codes.** One per person, such as `K7QM-4XRD`, or a link that enters it for them. Can expire, be turned off, or be replaced.
-- **Admin page at `/gate`.** Make and manage codes, see who came and what they opened, lock the site or open it to everyone.
-- **A gate in front of every request**, scripts, images, files and data included.
+No storage, so no admin page and no visit reports. The host's log shows who used a code and which pages they opened. Say this when the user expects more.
 
-It protects content from people without a code. It does not stop someone with a code from sharing it, or from copying what they see. Say so when the user expects more.
+It keeps out people without a code. It can't stop someone with one from sharing it or copying what they see.
 
 ## Modes
 
@@ -38,10 +38,11 @@ Pick one. State it in one line.
 
 | Mode | User wants | Do |
 |---|---|---|
-| **Create** | A new site that starts out private | Workflow below. Build the site as usual; add the gate before the first deployment |
-| **Convert** | An existing or live site made private | Workflow below, with `references/convert-live-site.md` |
-| **Launch** | The site opened to everyone, or locked again | `references/launch.md` |
-| **Audit** | To know whether an existing gate holds | Step 5, then report. Change nothing until asked |
+| **Create** | A new site that starts out private | The workflow. Add the gate before the first deployment |
+| **Convert** | A live site made private | The workflow, with `references/convert-live-site.md` |
+| **People** | To add someone, or shut someone out | `getting-started.md` |
+| **Launch** | The site opened to everyone | `references/convert-live-site.md`, last section |
+| **Audit** | To know whether a gate holds | Step 4, then report. Change nothing until asked |
 
 ## Workflow
 
@@ -49,111 +50,87 @@ Pick one. State it in one line.
 
 Read the repo before asking anything:
 
-- Framework and version, host, and anything already running before requests (`proxy.ts`, `middleware.ts`, server hooks). Choose the adapter:
-
-| Site | Adapter | Reference |
-|---|---|---|
-| Next.js 15.5 or later | `assets/nextjs/` | `references/nextjs.md` |
-| Anything else on Vercel, static sites included | `assets/vercel/middleware.ts` | `references/other-stacks.md` |
-| Anything on a server or container you run | `assets/node/server.ts` | `references/other-stacks.md` |
-
-- Every caller that isn't a person with a browser: payment webhooks, scheduled jobs, sign-in callbacks, health checks, mobile apps, embeds, feeds. They stop working unless listed in `openPaths`.
-- Whether the site is live, and has visitors or search results to lose.
+- Framework, version and host. `references/platforms.md` picks the adapter.
+- Anything that already runs before requests: `proxy.ts`, `middleware.ts`, edge functions.
+- A Content-Security-Policy, in code or host settings. `form-action 'none'` stops the locked page from sending a code.
+- Callers that aren't a person with a browser: payment webhooks, scheduled jobs, mobile apps, feeds. They stop working unless listed in `openPaths`.
+- Whether the site is live, with visitors or search results to lose.
 
 ### 2. Agree
 
-Ask once, for what the repo can't answer. Offer the default.
+Ask once, for what the repo can't answer, and offer the default:
 
-| Decision | Default |
-|---|---|
-| What a stranger may learn: title, message, a logo, or nothing | A neutral title and a code box |
-| One address, or a front address for the locked page and another for the site | One. Two suits a public brand domain with a hidden site at a subdomain |
-| Whether kinds of visitor see different wording | No |
-| Whether people without a code get a way to ask for one | No |
-| The database | A free hosted Postgres, or the one the site has |
+- What a stranger may learn: title, message, a logo, or nothing. Default: a neutral title and a code box.
+- Whether people without a code get a way to ask for one. Default: no.
 
-Tell the user, before building, about these:
-
-- **Names are recorded.** The site stores who each code is for and which pages they open. The locked page says so. If the site has a privacy page, update it.
-- **A subdomain is not a secret.** Certificates are published in public logs, names included.
-- **A live site loses its search results** while it is locked (Convert).
+Tell the user that names and pages go to the host's log, and that the locked page says so. If they don't want that, remove the two `console.log` lines and the notice together.
 
 ### 3. Build
 
-1. Work on a branch. Copy `assets/gate/` and the adapter's files as its reference says. The copies belong to the site from then on.
-2. Fill in `settings.ts` from the decisions. Everything a stranger can read is there and in `lockedPage`.
-3. Restyle `lockedPage` in `pages.ts` to suit the brand, unless the user wants it anonymous. Keep the form's field names, the script, and everything inline: a file it loads would need to be open to strangers.
-4. Fill `openPaths`. Confirm in the code that each one checks its own caller (a webhook signature, a secret header). One that doesn't is a hole: report it, and leave it closed until it does.
-5. Remove `noindex` and `robots.txt` blocks written into the site. The gate sends its own while locked, and one left in the code keeps an opened site out of search.
-6. Add the settings to `.env.example` and the README, with how to give someone a code.
+1. On a branch, copy `assets/gate.ts` and the adapter for the platform. They belong to the site from then on.
+2. Set the words and `openPaths` at the top of `gate.ts`. Restyle `lockedPage` to suit the brand, unless the user wants it anonymous.
+3. For each path in `openPaths`, confirm in the code that it checks its own caller, such as a webhook signature. If it doesn't, report it and leave it closed.
+4. Take `noindex` and `robots.txt` blocks out of the site's own code. The gate sends its own while locked; one left behind keeps an opened site out of search.
+5. Copy `assets/gate-code.mjs` into the site's scripts folder, and put how to add and remove people in its README.
 
-### 4. Set up
+### 4. Prove it
 
-`getting-started.md` has the settings and the database. The user enters secrets at the host; never ask them to paste one into the chat. Locally, use `GATE=off` for ordinary work.
-
-### 5. Prove it
-
-Run the site as production does (a production build, not the development server), then:
+Run the site as production does, with a test entry in `GATE_CODES`, then:
 
 ```bash
-GATE_ADMIN_PASSWORD=... node <skill>/scripts/check-gate.mjs http://localhost:3000 \
-  --paths /,/pricing,/some-file.pdf --open-paths /api/stripe --secret-words "RealName" --switch
+GATE_TEST_CODE=XXXX-XXXX-XXXX node <skill>/scripts/check-gate.mjs http://localhost:3000 \
+  --paths /,/pricing,/some-file.pdf --open-paths /api/stripe --secret-words "RealName"
 ```
 
-- `--paths`: one page of each kind, plus something from the public folder. The check also finds the files those pages use, and tries them as a stranger.
-- `--secret-words`: the real product name, or anything that must not leak.
-- `--switch`: opens the site to everyone for up to a minute. Local and staging only.
+Give `--paths` one page of each kind, plus something from the public folder. The check also finds the files those pages use and tries them as a stranger.
 
-Then in a browser: open a personal link, move between pages, and see the visits appear at `/gate`. The check can't press links.
+Then enter a code and open a personal link in a real browser. The check can't see a security policy that blocks the form.
 
 Fix the cause of any failure and run it all again. A gate with a failing check is not done.
 
-### 6. Deploy
+### 5. Deploy
 
-Deploy when the user asks. In order:
+When the user asks:
 
-1. Settings and database at the host.
-2. **Close addresses the gate isn't on.** Hosts keep every past deployment at its own address, and those were built without the gate. Turn on the host's protection for them, or delete them. Check one while signed out.
-3. Deploy, then run the check against the live address, without `--switch`.
-4. Give the user the admin address and how to send the first code.
+1. The user enters the settings at the host, for each environment that should work. `getting-started.md` has them. Never ask for a value in the chat.
+2. **Close the addresses the gate isn't on.** Hosts keep every past deployment at its own address. Those have no gate, or an old list of codes. Turn on the host's protection for them, or delete them. Open one while signed out to check.
+3. Deploy, then run the check on the live address.
 
 ## Reference Guide
 
 | Topic | Reference | Load when |
 |---|---|---|
-| Next.js install, existing proxy, versions, reading the visitor | `references/nextjs.md` | The site uses Next.js |
-| Vercel with other frameworks, Node server in front, writing an adapter | `references/other-stacks.md` | It doesn't |
-| Search, caches, old deployments, callers, people already inside | `references/convert-live-site.md` | The site has ever been public |
-| Opening, locking again, removing the gate | `references/launch.md` | Launch mode, or the user asks what happens later |
-| How the gate decides, what each rule prevents, limits | `references/how-it-works.md` | Changing gate code, a failing check, or an audit |
-| Settings, database, first code | `getting-started.md` | Set up |
+| Where the files go on Next.js, Vercel, Netlify, Cloudflare | `references/platforms.md` | Building |
+| Search, caches, callers, old copies; opening at launch | `references/convert-live-site.md` | The site has been public, or is about to be |
+| How it decides, limits, failing checks | `references/how-it-works.md` | Changing gate code, a failing check, or an audit |
+| Settings, adding and removing people | `getting-started.md` | Setting up, or People mode |
 
 ## Constraints
 
 ### MUST DO
 - Put the gate before everything the site serves, with no exceptions but `openPaths`.
-- Refuse when unsure: a missing setting or a database that can't answer keeps a locked site locked.
-- Run `check-gate.mjs` against a production build after the last change, and again on the live site.
-- Check past deployment addresses, public storage buckets and a public repository. The gate covers none of them.
+- Make codes with `gate-code.mjs`. Length is the only thing between a guesser and the site.
+- Keep a mistake closed: a missing or wrong setting refuses everyone.
+- Run the check after the last change, and again on the live site.
 - Say which checks ran, where, and what was not checked.
 
 ### MUST NOT DO
-- Hide content with a script or a client component. The content has already been sent.
-- Leave `_next/static`, images or fonts out of the matcher to save requests. They carry the site's words.
-- Block crawlers in `robots.txt` while locked. They must be able to read `noindex` to drop a page.
-- Tell pages who is visiting through a request header. Anyone can send one; read the signed cookie.
-- Open a path so that something works, without finding out who calls it.
-- Open a live site to everyone, deploy, or delete deployments unless the user asked for it.
-- Put codes, passwords or secrets in the repo, the chat or a log.
+- Hide content with a script or a client component. It has already been sent.
+- Leave `_next/static`, images or fonts out of the matcher. They carry the site's words.
+- Accept short or made-up codes such as `LAUNCH`. There is nothing to slow down guessing.
+- Block crawlers in `robots.txt` while locked. They must read `noindex` to drop a page.
+- Add a database, storage or another service to the gate. If the user needs an admin page or reports, say that this skill doesn't do that.
+- Put codes or the secret in the repo, the chat or a log.
+- Deploy, open a live site, or delete deployments unless the user asked for it.
 
 ## Output
 
-1. Mode, adapter, and the decisions taken.
+1. Mode, platform, and the decisions taken.
 2. Files added and changed.
 3. Check result, copied as printed: local, then live.
 4. Paths left open, what calls each, and how it checks its caller.
-5. What the user must do: settings, past deployments, privacy page.
-6. How to give someone a code, and how to open the site at launch.
+5. What the user must do: settings, past deployments.
+6. How to add someone, shut someone out, and open the site.
 
 ## Handoffs
 
@@ -165,4 +142,4 @@ Advisory. Use these skills when they are available:
 
 ## Knowledge Reference
 
-Access codes, invite links, URL fragments, HMAC-signed cookies, `__Host-` prefix, SameSite, CSRF, open redirects, rate limiting, revocation, Next.js proxy and middleware, Vercel Routing Middleware, reverse proxy, Postgres, X-Robots-Tag, CDN-Cache-Control, certificate transparency, deployment protection, webhooks
+Access codes, URL fragments, HMAC-signed cookies, Web Crypto, `__Host-` prefix, open redirects, Next.js proxy and middleware, Vercel Routing Middleware, Netlify Edge Functions, Cloudflare Pages Functions, Content-Security-Policy, X-Robots-Tag, CDN-Cache-Control, deployment protection, webhooks
