@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}: storyboard</title>
+<style>
+{{THEME}}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html { scroll-behavior: smooth; scroll-padding-top: 88px }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.55 system-ui, "Segoe UI", sans-serif; accent-color: var(--accent) }
+::selection { background: var(--accent); color: var(--on-accent) }
+h1, h2, h3, h4, p, dl, dd, ol, ul, figure { margin: 0 }
+ol, ul { padding: 0; list-style: none }
+h1, h2, h3 { font-family: var(--display); line-height: 1.3; text-wrap: balance }
+h1 { font-size: clamp(34px, 5vw, 60px); color: var(--accent) }
+h2 { font-size: clamp(22px, 2.4vw, 30px); margin-bottom: 16px }
+h3 { font-size: 21px }
+h4 { font-size: 17px; margin-bottom: 8px }
+p { max-width: 68ch }
+a { color: var(--accent); text-underline-offset: 3px }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+.muted { color: var(--muted); font-size: 15px }
+
+button, textarea { font: inherit; color: var(--ink); background: var(--ground); border: 1px solid var(--edge); border-radius: 6px }
+button { min-height: 44px; padding: 8px 16px }
+button { cursor: pointer; font-weight: 600 }
+button:hover:not(:disabled) { border-color: var(--ink) }
+button:disabled { color: var(--muted); border-color: var(--line); cursor: not-allowed }
+.primary:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--on-accent) }
+textarea { display: block; width: 100%; min-height: 96px; padding: 10px 12px; resize: vertical; field-sizing: content; line-height: 1.45 }
+textarea::placeholder { color: var(--muted); opacity: 1 }
+textarea.has { border-color: var(--accent) }
+
+.bar { --side: max(28px, (100% - 1400px) / 2 + 28px); position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 10px var(--side); background: var(--surface); border-bottom: 1px solid var(--line) }
+.bar output { margin-right: auto }
+
+nav summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--edge); border-radius: 6px; background: var(--ground); font-weight: 600; cursor: pointer; list-style: none }
+nav summary::-webkit-details-marker { display: none }
+nav summary::after { content: "▾" }
+nav summary:hover, nav [open] summary { border-color: var(--ink) }
+/* As many columns as fit, so the whole list shows at once. It scrolls only when the screen is too short for it. */
+#links { position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100dvh - 68px); overflow-y: auto; padding: 20px var(--side) 24px; background: var(--surface); border-bottom: 1px solid var(--edge); box-shadow: 0 16px 32px rgb(0 0 0 / .3); font-size: 15px; line-height: 1.35 }
+#links ul, #links h4 { max-width: 320px }
+#list { columns: 230px; column-gap: 28px }
+#list > div { break-inside: avoid; padding-bottom: 16px }
+nav h4 { font-size: 15px; margin: 0 6px 4px }
+nav a { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px; padding: 5px 6px; border-radius: 4px; color: inherit; text-decoration: none }
+nav a:hover { background: var(--ground) }
+nav a > :first-child { color: var(--muted) }
+nav a.has { font-weight: 600 }
+nav a.has::after { content: "✎"; color: var(--accent) }
+main { max-width: 1400px; margin: 0 auto; padding: 40px 28px 96px }
+
+section { margin-top: 56px }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; margin: 0 }
+.intro.plain { grid-template-columns: minmax(0, 1fr) }
+.intro p { margin-top: 16px }
+.pitch { font-size: 21px; line-height: 1.4 }
+.loop { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center }
+.loop li { display: flex; gap: 12px }
+.loop li:not(:last-child)::after { content: "→"; color: var(--muted) }
+.loop li:last-child::after { content: "↺"; color: var(--muted) }
+.bullets { list-style: disc; padding-left: 22px }
+.bullets li { max-width: 68ch; margin-bottom: 6px }
+
+.pace ol { display: flex; flex-wrap: wrap; gap: 20px 16px }
+.pace .bars { display: flex; align-items: flex-end; gap: 3px; height: 124px; border-bottom: 1px solid var(--edge) }
+.pace .bars > * { display: flex; flex-direction: column; justify-content: flex-end; width: 24px; height: 100%; color: var(--muted); font-size: 13px; line-height: 1.5; text-align: center; text-decoration: none }
+.pace .bars i { display: block; height: calc(var(--level) * 20px); min-height: 3px; background: var(--edge); border: 2px solid var(--edge); border-bottom: 0 }
+.pace .bars .plan i { background: transparent; border-color: var(--accent) }
+.pace .bars a:hover { color: var(--ink) }
+.pace .bars a:hover i { background: var(--ink) }
+.pace .part { display: block; max-width: max(76px, calc(var(--count) * 27px)); margin-top: 6px; font-size: 14px; line-height: 1.3 }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 40px 48px }
+.scroll { overflow-x: auto }
+.scroll table { min-width: 680px }
+table { border-collapse: collapse; width: 100%; font-size: 16px }
+th, td { text-align: left; vertical-align: top; padding: 8px 20px 8px 0; border-top: 1px solid var(--line) }
+th { font-weight: 600 }
+tbody th { min-width: 110px }
+.facts th { width: 150px }
+.tag { display: inline-block; padding: 1px 8px; border: 1px solid var(--edge); border-radius: 4px; font-size: 14px; white-space: nowrap }
+.tag.new, .tag.updated { border-color: var(--accent); color: var(--accent) }
+.tag.change { border-color: var(--accent); background: var(--accent); color: var(--on-accent) }
+.tag.fix { border-color: var(--ink); background: var(--ink); color: var(--ground) }
+.tag.cut { text-decoration: line-through }
+
+.board { display: grid; grid-template: "shots head" auto "shots body" 1fr / minmax(0, 1.5fr) minmax(300px, 1fr); column-gap: 32px; align-items: start; padding: 32px 0; border-top: 1px solid var(--line) }
+.head { grid-area: head } .body { grid-area: body } .shots { grid-area: shots }
+.shots { display: flex; flex-wrap: wrap; gap: 20px }
+.shots > * { flex: 1 1 100%; min-width: 0 }
+.shots .tall { flex: 0 1 auto }
+figure img, figure video { display: block; width: 100%; height: auto; max-height: min(82vh, 760px); aspect-ratio: auto 16 / 9; object-fit: contain; background: var(--surface) }
+.tall img { width: auto; max-width: 100%; height: min(80vh, 560px) }
+.tall figcaption { max-width: 320px }
+.intro .tall img { height: min(70vh, 460px); margin-inline: auto }
+.pixel { image-rendering: pixelated }
+figcaption { margin-top: 6px; color: var(--muted); font-size: 15px }
+.empty { display: grid; place-items: center; aspect-ratio: 16 / 9; background: var(--surface); color: var(--muted) }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 8px 0 14px; color: var(--muted); font-size: 15px }
+.today { margin-bottom: 12px; padding: 10px 14px; background: var(--surface); border-radius: 6px }
+dl { display: grid; grid-template-columns: minmax(84px, max-content) minmax(0, 1fr); gap: 8px 16px; margin-top: 18px; font-size: 16px }
+dt { font-weight: 600 }
+.comment { display: block; margin: 18px 0 8px; font-weight: 600 }
+.old { margin-top: 6px; color: var(--muted); font-size: 15px }
+
+dialog { width: min(720px, calc(100% - 32px)); padding: 24px; border: 1px solid var(--edge); border-radius: 8px; background: var(--ground); color: var(--ink) }
+dialog::backdrop { background: rgb(0 0 0 / .55) }
+dialog p { margin: 12px 0 20px }
+dialog form { display: flex; flex-wrap: wrap; gap: 12px }
+dialog textarea { height: 50vh; field-sizing: fixed; margin-bottom: 20px; font: 14px/1.5 ui-monospace, monospace }
+
+@media (min-width: 1001px) { .board:has(.tall:only-child) { grid-template-columns: 340px minmax(300px, 720px) } }
+@media (max-width: 1000px) {
+  .intro { grid-template-columns: minmax(0, 1fr) }
+  .board { grid-template: "head" auto "shots" auto "body" auto / minmax(0, 1fr) } .body { margin-top: 20px }
+}
+@media (max-width: 720px) {
+  html { scroll-padding-top: 108px }
+  .bar { --side: 16px; display: grid; grid-template: "status status status" auto "nav reset copy" auto / auto auto 1fr; padding-block: 8px; gap: 8px }
+  .bar output { grid-area: status; font-size: 15px } nav { grid-area: nav } #reset { grid-area: reset } #copy { grid-area: copy }
+  #links { max-height: calc(100dvh - 94px); padding-block: 12px; font-size: 14px }
+  #list { columns: 2; column-gap: 12px }
+  .bar button, nav summary { padding-inline: 12px; font-size: 15px; white-space: nowrap }
+  main { padding: 28px 16px 72px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+<header class="bar">
+  <nav aria-label="Boards"><details id="jump"><summary>Boards</summary><div id="links"><div id="list"></div></div></details></nav>
+  <output id="status" aria-live="polite"></output>
+  <button id="reset" type="button">Reset</button>
+  <button id="copy" type="button" class="primary">Copy feedback</button>
+</header>
+<main id="main"></main>
+
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h3 id="confirm-title">Clear all your notes?</h3>
+  <p>This removes every note on this page. Copy your feedback first if you still need it.</p>
+  <form method="dialog"><button value="clear" class="primary">Clear notes</button><button value="keep" autofocus>Keep them</button></form>
+</dialog>
+<dialog id="manual" aria-labelledby="manual-title">
+  <h3 id="manual-title">Copy this text</h3>
+  <p>The browser blocked the copy. The text is selected: press Ctrl+C, or Cmd+C on a Mac, and paste it to the agent.</p>
+  <textarea id="prompt" readonly aria-label="Feedback prompt"></textarea>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<script type="application/json" id="data">
+{{DATA}}
+</script>
+<script>
+const SB = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const STATUS = { built: "In the game", fix: "Needs a fix", change: "Changing", new: "New", cut: "Proposed cut" };
+const PICTURE = { capture: "From the game", concept: "Concept art", mockup: "Mock-up", sketch: "Sketch" };
+// On a board that shows both, say which picture is which.
+const BEFORE_AFTER = { capture: "Today", concept: "Concept art", mockup: "Proposed, a mock-up", sketch: "Proposed, a sketch" };
+const boards = SB.boards.map((b, i) => ({ ...b, n: i + 1 }));
+const parts = [...new Set(boards.map(b => b.part))].map(name => ({ name, boards: boards.filter(b => b.part === name) }));
+const modifiers = new Map((SB.modifiers ?? []).map(m => [m.id, { ...m, boards: boards.filter(b => b.modifiers?.includes(m.id)) }]));
+// On a page where everything has the same status, the label says nothing.
+const mixed = new Set([...boards, ...modifiers.values()].map(x => x.status)).size > 1;
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs ?? {})) k.startsWith("on") ? e.addEventListener(k.slice(2), v) : v != null && e.setAttribute(k, v);
+  e.append(...kids.flat().filter(k => k != null && k !== false));
+  return e;
+}
+
+// ---------- feedback: one entry per place, { v: version it was written on, text } ----------
+const KEY = `game-storyboard:${SB.id}`;
+let feedback = {}, saving = true;
+try { feedback = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch {}
+const places = new Map();
+const given = () => [...places.keys()].filter(said);
+const said = key => feedback[key]?.text?.trim() ?? "";
+
+function store() {
+  try { localStorage.setItem(KEY, JSON.stringify(feedback)); saving = true; } catch { saving = false; }
+}
+function write(key, text) {
+  if (text.trim()) feedback[key] = { text, v: SB.version }; else delete feedback[key];
+  store();
+  show();
+}
+function show(message) {
+  const all = given(), old = all.filter(k => feedback[k].v !== SB.version).length;
+  for (const paint of places.values()) paint();
+  $("copy").disabled = $("reset").disabled = !all.length;
+  $("status").textContent = message
+    ?? (!saving ? "This browser is not saving your feedback. Copy it before you close the page."
+      : !all.length ? "No notes yet"
+      : `${all.length} ${all.length === 1 ? "note" : "notes"} saved in this browser${old ? `, ${old} from an earlier version` : ""}`);
+}
+
+function comment(key, label, placeholder, link) {
+  const id = `note-${key.replace(":", "-")}`;
+  const box = el("textarea", { id, placeholder, oninput: () => write(key, box.value) });
+  const old = el("p", { class: "old" });
+  places.set(key, () => {
+    const entry = feedback[key];
+    if (document.activeElement !== box || !entry) box.value = entry?.text ?? "";
+    box.classList.toggle("has", !!said(key));
+    link?.classList.toggle("has", !!said(key));
+    old.hidden = !entry || entry.v === SB.version;
+    old.textContent = old.hidden ? "" : `Written on version ${entry.v}. This is version ${SB.version}.`;
+  });
+  return [el("label", { class: "comment", for: id }, label), box, old];
+}
+
+// ---------- pieces ----------
+const section = (title, ...kids) => el("section", {}, el("h2", {}, title), ...kids);
+const tag = status => mixed && el("span", { class: `tag ${status}` }, STATUS[status]);
+const pairs = (title, rows) => rows?.length && el("div", {}, el("h4", {}, title), el("table", {}, el("tbody", {}, rows.map(r => el("tr", {}, el("th", { scope: "row" }, r.label), el("td", {}, r.text))))));
+const link = b => el("a", { href: `#board-${b.id}`, title: b.title }, String(b.n));
+const commas = nodes => nodes.flatMap((n, i) => (i ? [", ", n] : [n]));
+
+function picture(p, title, labels = PICTURE) {
+  const src = p.src.split("/").map(encodeURIComponent).join("/"), words = [labels[p.kind], p.caption].filter(Boolean).join(": ");
+  if (/\.(mp4|webm)$/i.test(p.src)) return el("figure", {}, el("video", { src, controls: "", loop: "", playsinline: "", preload: "metadata", "aria-label": `${title}. ${words}` }), el("figcaption", {}, words));
+  // decoding=sync: pictures stay painted when a link jumps far down the page
+  const img = el("img", { alt: `${title}. ${words}`, decoding: "sync", onload: () => {
+    img.classList.toggle("pixel", img.naturalWidth < 500 && !/\.svg$/i.test(p.src));
+    figure.classList.toggle("tall", img.naturalHeight > img.naturalWidth);
+  } });
+  const figure = el("figure", {}, el("a", { href: src, target: "_blank", rel: "noopener", title: "Open the picture in a new tab" }, img), el("figcaption", {}, words));
+  img.src = src;
+  return figure;
+}
+
+// ---------- overview ----------
+const O = SB.overview, main = $("main");
+const count = s => boards.filter(b => b.status === s).length;
+main.append(el("div", { class: SB.cover ? "intro" : "intro plain" },
+  el("div", {},
+    el("h1", {}, SB.title),
+    el("p", { class: "pitch" }, SB.pitch),
+    el("p", {}, O.summary),
+    el("p", { class: "muted" }, `Storyboard version ${SB.version}: ${boards.length} boards${mixed ? ` (${Object.keys(STATUS).filter(count).map(s => `${count(s)} ${STATUS[s].toLowerCase()}`).join(", ")})` : ""}.`),
+    el("p", { class: "muted" }, "Type notes under any board. They are saved in this browser until you reset them. When you are done, press Copy feedback and paste it to your agent. Only boards with notes are copied.")),
+  SB.cover && picture(SB.cover, SB.title)));
+if (SB.version > 1) main.append(section("What changed in this version", el("ul", { class: "bullets" }, SB.changes.map(c => el("li", {}, c)))));
+if (O.loop?.length) main.append(section("Core loop", el("ol", { class: "loop" }, O.loop.map(s => el("li", {}, s)))));
+const bar = (tag, attrs, words, level) => el(tag, attrs, String(words), el("i", { style: `--level: ${level ?? 0}` }));
+const chart = (lead, items) => main.append(section("Pacing", el("p", { class: "muted" }, lead), el("div", { class: "pace" }, el("ol", {}, items))));
+if (O.session?.length) {
+  const both = O.session.some(s => s.today);
+  chart(`How intense a typical session is from start to end, from 1 to 5.${both ? " Solid is today, outlined is the plan." : ""}`, O.session.map(s => el("li", { style: "--count: 6" },
+    el("div", { class: "bars", role: "img", "aria-label": `${s.label}: ${s.today ? `${s.today} today, ` : ""}${s.intensity}${both ? " planned" : ""}` },
+      s.today && bar("span", {}, s.today, s.today), bar("span", { class: both ? "plan" : null }, s.intensity, s.intensity)),
+    el("span", { class: "part" }, el("b", {}, s.label), s.note ? ` ${s.note}` : ""))));
+} else if (boards.some(b => b.intensity)) {
+  const plan = b => mixed && ["new", "change"].includes(b.status);
+  chart(`Bar height is intensity, from 1 to 5. Flat ones are screens and scenes, which are not rated.${boards.some(plan) ? " Outlined boards are new or changing." : ""} Select a bar to go to its board.`,
+    parts.map(p => el("li", { style: `--count: ${p.boards.length}` },
+      el("div", { class: "bars" }, p.boards.map(b => bar("a", { href: `#board-${b.id}`, class: plan(b) ? "plan" : null, title: b.title, "aria-label": `Board ${b.n}, ${b.title}: ${b.intensity ? `intensity ${b.intensity} of 5` : "not rated"}` }, b.n, b.intensity))),
+      el("span", { class: "part" }, p.name))));
+}
+const facts = [pairs("About the game", O.facts), pairs("Controls", O.controls), ...(O.sections ?? []).map(s => pairs(s.title, s.items))].filter(Boolean);
+if (facts.length) main.append(section("How the game works", el("div", { class: "facts" }, facts)));
+if (modifiers.size) main.append(section("Modifiers", el("div", { class: "scroll" }, el("table", {},
+  el("thead", {}, el("tr", {}, ["Name", "Kind", "What it does", "Boards", mixed && "Status"].filter(Boolean).map(h => el("th", { scope: "col" }, h)))),
+  el("tbody", {}, [...modifiers.values()].map(m => el("tr", {}, el("th", { scope: "row" }, m.name), el("td", {}, m.kind), el("td", {}, m.effect), el("td", {}, commas(m.boards.map(link))), mixed && el("td", {}, tag(m.status)))))))));
+
+// ---------- boards ----------
+const met = new Set();
+for (const p of parts) {
+  const links = el("ul");
+  $("list").append(el("div", {}, el("h4", {}, p.name), links));
+  main.append(section(p.name, p.boards.map(b => {
+    const key = `board:${b.id}`, jump = el("a", { href: `#board-${b.id}` }, el("span", {}, String(b.n)), el("span", {}, b.title));
+    links.append(el("li", {}, jump));
+    const shots = el("div", { class: "shots" }, b.pictures?.length ? b.pictures.map(x => picture(x, b.title, b.today ? BEFORE_AFTER : PICTURE)) : el("div", { class: "empty" }, "No picture yet"));
+    const rows = [["Happens", b.when], ["You do", b.player], ["Lasts", b.length], ...(b.notes ?? []).map(n => [n.label, n.text])].filter(r => r[1]);
+    const mods = (b.modifiers ?? []).map(id => {
+      const m = modifiers.get(id), first = !met.has(id);
+      met.add(id);
+      return el("li", {}, el("b", {}, m.name), `${first ? " (first time)" : ""}: ${m.effect}`);
+    });
+    const box = comment(key, "Notes", "Your notes on this board", jump);
+    return el("article", { class: "board", id: `board-${b.id}` }, el("div", { class: "head" },
+      el("h3", {}, `${b.n}. ${b.title}`),
+      el("div", { class: "meta" }, el("span", {}, b.kind), tag(b.status), b.changed && SB.version > 1 && el("span", { class: "tag updated" }, "Updated"))),
+    shots, el("div", { class: "body" },
+      b.changed && SB.version > 1 && el("p", { class: "muted" }, `In this version: ${b.changed}`),
+      b.today && el("p", { class: "today" }, el("b", {}, "Today: "), b.today),
+      el("p", {}, b.today && el("b", {}, "Proposed: "), b.what),
+      el("dl", {}, rows.flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)]), mods.length ? [el("dt", {}, "Modifiers"), el("dd", {}, el("ul", {}, mods))] : []),
+      box));
+  })));
+}
+main.append(section("Overall feedback", comment("overall", "Notes on the whole game", "")));
+if (SB.sources?.length) main.append(section("Sources", el("ul", { class: "bullets muted" }, SB.sources.map(s => el("li", {}, s)))));
+// The list closes when a board is chosen, on a click anywhere else, and on Esc.
+const list = $("jump");
+document.addEventListener("click", e => { if (e.target.closest("#links a") || !list.contains(e.target)) list.open = false; });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && list.open) { list.open = false; list.firstElementChild.focus(); } });
+// ?boards=5-8 shows only those boards: for a screenshot, or to point someone at a few
+const only = new URLSearchParams(location.search).get("boards")?.split("-").map(Number);
+if (only) {
+  boards.forEach(b => { $(`board-${b.id}`).hidden = b.n < only[0] || b.n > (only[1] ?? only[0]); });
+  for (const block of main.children) block.hidden = !block.querySelector(".board:not([hidden])");
+  main.prepend(el("p", {}, `Showing ${only.length > 1 ? "boards" : "board"} ${only.join(" to ")} of ${boards.length}. `, el("a", { href: location.pathname }, "Show the whole page")));
+}
+
+// ---------- the copied text: only what has notes, and one line that says which storyboard ----------
+function promptText() {
+  const notes = key => `Notes${feedback[key].v !== SB.version ? ` (written on version ${feedback[key].v})` : ""}: ${said(key)}`;
+  const out = [`# Storyboard feedback: ${SB.title}, version ${SB.version} (${SB.files.file})`];
+  for (const b of boards) {
+    if (!said(`board:${b.id}`)) continue;
+    const about = [`Status: ${STATUS[b.status]}.`, b.today && `Today: ${b.today} Proposed:`, b.what, `Happens: ${b.when}`, b.player && `Controls: ${b.player}`];
+    out.push(`### Board ${b.n}: ${b.title}\n${about.filter(Boolean).join(" ")}\n${notes(`board:${b.id}`)}`);
+  }
+  if (said("overall")) out.push(`### The whole game\n${notes("overall")}`);
+  return out.join("\n\n");
+}
+
+// navigator.clipboard needs https or localhost. execCommand also works on file:// and plain http.
+function execCopy(words) {
+  const box = el("textarea", { readonly: "", style: "position:fixed;top:0;left:0;opacity:0" });
+  box.value = words;
+  document.body.append(box);
+  box.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch {}
+  box.remove();
+  $("copy").focus();
+  return ok;
+}
+$("copy").onclick = async () => {
+  const words = promptText();
+  let ok = false;
+  try { await navigator.clipboard.writeText(words); ok = true; } catch { ok = execCopy(words); }
+  if (ok) return show("Copied. Paste it to your agent.");
+  $("prompt").value = words;
+  $("manual").showModal();
+  $("prompt").select();
+};
+$("reset").onclick = () => { $("confirm").returnValue = ""; $("confirm").showModal(); };
+$("confirm").onclose = () => {
+  if ($("confirm").returnValue !== "clear") return;
+  feedback = {};
+  store();
+  show("Notes cleared");
+};
+show();
+if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+</script>
+</html>

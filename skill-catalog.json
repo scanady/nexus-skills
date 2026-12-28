@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-28T13:55:00Z",
+  "generated_at": "2026-12-28T20:14:40Z",
   "sources": [
     {
       "id": "source-1",
@@ -11,32 +11,32 @@
     }
   ],
   "summary": {
-    "total_skills": 139,
-    "evaluated": 139,
+    "total_skills": 140,
+    "evaluated": 140,
     "parse_errors": 0,
     "avg_usage_value": 3.59,
-    "avg_executability": 4.06,
+    "avg_executability": 4.07,
     "avg_invocability": 3.86,
     "security_risk_distribution": {
-      "low": 67,
+      "low": 68,
       "medium": 66,
       "high": 6
     },
     "complexity_distribution": {
       "compact": 23,
-      "detailed": 72,
+      "detailed": 73,
       "comprehensive": 44
     },
     "pattern_distribution": {
       "A": 97,
-      "B": 39,
+      "B": 40,
       "C": 3
     },
     "over_specification_flagged": 18,
     "routing": {
-      "skills": 109,
-      "passed": 759,
-      "total": 760
+      "skills": 110,
+      "passed": 767,
+      "total": 768
     }
   },
   "skills": [
@@ -4161,6 +4161,109 @@
           "samples": 3,
           "passed": 25,
           "total": 25
+        },
+        "script_languages": [
+          "javascript"
+        ],
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "design-visual-game-storyboard",
+      "disable_model_invocation": false,
+      "source_id": "source-1",
+      "path": "design-visual-game-storyboard/SKILL.md",
+      "url": null,
+      "plugins": [
+        "design"
+      ],
+      "frontmatter": {
+        "name": "design-visual-game-storyboard",
+        "disable_model_invocation": false,
+        "description": "Storyboard a video game as an HTML review page: an overview, then a board for every level, cutscene, challenge, boss, and secret, with comment boxes and a button that copies the feedback as a prompt. For a new concept, a game in development, or an update. Use when asked to \"storyboard my game\", \"make a game walkthrough\", \"map out all the levels\", or \"flesh out this game idea\".",
+        "license": "MIT",
+        "compatibility": null,
+        "allowed_tools": null,
+        "metadata": {
+          "version": "1.0.0",
+          "triggers": "lay out the game from title screen to ending, plan the boss fights and bonus stages, show me every level so I can give notes, pitch a game concept visually, plan new levels for my game, review the pacing of my game, apply my game storyboard feedback, turn my game design doc into boards",
+          "role": "specialist",
+          "scope": "design",
+          "output_format": "document",
+          "related_skills": "design-visual-video, design-visual-image-generator, product-strategy-habit-loops, product-spec-prd-generator"
+        }
+      },
+      "structure": {
+        "has_scripts": true,
+        "has_references": true,
+        "has_agents": false,
+        "has_assets": true,
+        "has_license_file": false,
+        "file_count": 11,
+        "estimated_tokens": 8361,
+        "skill_md_tokens": 2439,
+        "complexity_class": "detailed",
+        "skill_pattern": "B"
+      },
+      "evaluation": {
+        "name": "design-visual-game-storyboard",
+        "usage_value": {
+          "score": 4,
+          "rationale": "Turns a game idea, a game in code, or a finished game into one reviewable page: overview, pacing chart, modifiers, and a board per level, scene, challenge and secret, each with its trigger and status. Notes typed under a board copy out for the next round, and only boards with notes. A model asked cold writes a design document or a one-off page with no review loop. Narrow audience: people who make games.",
+          "sub_scores": {
+            "problem_clarity": 5,
+            "audience_breadth": 2,
+            "capability_gap": 4,
+            "actionability": 5,
+            "reusability": 5
+          },
+          "weighted_score": 4.15,
+          "domain_calibration_bonus": 0,
+          "method_version": "weighted-v2"
+        },
+        "security_risk": {
+          "rating": "low",
+          "rationale": "The build script reads one JSON file and writes one HTML file beside it. No network, credentials or packages. Text from the data is escaped and set as text, not markup.",
+          "findings": [
+            "build.mjs reads the template and the named data file, and writes <game>.html",
+            "The page keeps comments in the browser's localStorage and writes to the clipboard on a click",
+            "The copied prompt holds the data file's path inside its git repository, or its full path outside one"
+          ],
+          "sub_scores": {
+            "data_privacy": 5,
+            "prompt_injection": 4,
+            "illegal_content": 5,
+            "bias": 5,
+            "system_integrity": 5,
+            "untrusted_communication": 5
+          }
+        },
+        "executability": {
+          "score": 5,
+          "completeness": 5,
+          "determinism": 4,
+          "consistency": 5,
+          "usability": 5,
+          "rationale": "Seven steps, a data format checked by a script that names each error, a fixed page template, a complete example, and rules for the next review round."
+        },
+        "invocability": {
+          "score": 4,
+          "rationale": "Description leads with a video game and quotes 'storyboard my game' and 'map out all the levels'. Anti-triggers separate it from video storyboards, game code, bug fixes, player guides and single images."
+        },
+        "over_specification_risk": {
+          "flagged": false,
+          "rationale": "The format fixes what every board must say; kinds, parts, extra sections, notes and theme are free. Coverage is given by kind of game, not for one genre."
+        },
+        "core_capabilities": "Game Storyboard helps game designers judge a whole game before building more of it by boarding every level, scene, challenge and secret from the title screen to the endings, with a feedback loop back to the agent. Primary output: an HTML storyboard page built from a JSON data file, with pictures.",
+        "external_requirements_indicator": "has-external-dependencies",
+        "external_requirements": [
+          "Node 20+"
+        ],
+        "routing": {
+          "model": "sonnet",
+          "samples": 3,
+          "passed": 8,
+          "total": 8
         },
         "script_languages": [
           "javascript"

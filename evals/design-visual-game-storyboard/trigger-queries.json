@@ -1,0 +1,37 @@
+[
+  {
+    "query": "I have an idea for a game where you run a ferry between haunted islands. Flesh it out and show it to me as pictures with notes so I can react to it.",
+    "should_trigger": true
+  },
+  {
+    "query": "Go through my platformer from the title screen to the credits and lay out every level, boss and cutscene so I can mark what to change.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our tower defense game came out last year and feels flat in the middle. Map it out as it is now and propose new waves and events for the update.",
+    "should_trigger": true
+  },
+  {
+    "query": "Here's my feedback on the Moon Diner game boards: cut the second boss, keep the bonus round, make level 3 darker. Update them.",
+    "should_trigger": true
+  },
+  {
+    "query": "Storyboard a 60 second narrated video that explains how our game's economy works.",
+    "should_trigger": false,
+    "expected_skill": "design-visual-video"
+  },
+  {
+    "query": "Generate a painting of the dragon boss for our loading screen.",
+    "should_trigger": false,
+    "expected_skill": "design-visual-image-generator"
+  },
+  {
+    "query": "People open our language app once and never come back. Which reward loop would bring them back every day?",
+    "should_trigger": false,
+    "expected_skill": "product-strategy-habit-loops"
+  },
+  {
+    "query": "The player falls through the floor in level 2 of my Godot game. Find the bug and fix it.",
+    "should_trigger": false
+  }
+]

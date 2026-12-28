@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="system-ui, sans-serif">
+<rect width="640" height="360" fill="#9fb3b5"/><path d="M0 0h70v360H0zM570 0h70v360h-70z" fill="#5a4a42"/><path d="M70 220h500v140H70z" fill="#4d7f88"/><path d="M110 220h90l-18 28h-54z" fill="#d9653b"/><path d="M230 60h340v240H230z" fill="#dfe6e6" opacity=".94"/><path d="M604 150L300 230v50z" fill="#f2d492" opacity=".7"/><text x="430" y="120" font-size="18" text-anchor="middle" fill="#12343b">fog hides the far half</text><text x="440" y="266" font-size="16" text-anchor="middle" fill="#12343b">the lamp shows one slice</text>
+</svg>
