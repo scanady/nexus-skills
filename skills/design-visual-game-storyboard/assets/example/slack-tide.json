@@ -1,0 +1,97 @@
+{
+  "id": "slack-tide",
+  "title": "Slack Tide",
+  "version": 2,
+  "stage": "development",
+  "pitch": "A one-screen puzzle game where you never touch the boats. You only move the sea.",
+  "theme": { "ground": "#f4f8f7", "ink": "#12343b", "accent": "#a8431c" },
+  "cover": { "src": "pictures/title.svg", "kind": "sketch" },
+  "overview": {
+    "summary": "You keep the harbor in a small fishing town. Turn the tide wheel to raise and lower the water, and get every boat home before dark. It is calm to look at and tight to play: the wheel is slow, so you plan ahead of the water.",
+    "loop": ["Read the harbor", "Raise or lower the tide", "Float a boat past the rocks", "Bank the light left over"],
+    "facts": [
+      { "label": "Kind", "text": "Puzzle, one screen, no scrolling" },
+      { "label": "Platform", "text": "Handheld and desktop, controller first" },
+      { "label": "Players", "text": "One" },
+      { "label": "Session", "text": "3 minutes a harbor, about 2 hours in all" },
+      { "label": "You win when", "text": "Every boat is home before dark" },
+      { "label": "You lose when", "text": "The light runs out, or a boat is wrecked" }
+    ],
+    "controls": [
+      { "label": "Left stick", "text": "Turn the tide wheel: up raises the water, down lowers it" },
+      { "label": "A", "text": "Hold the tide still for two seconds. Refills with each boat home" },
+      { "label": "Start", "text": "Pause, restart the harbor" }
+    ],
+    "sections": [
+      { "title": "Scoring", "items": [
+        { "label": "Bronze", "text": "Every boat home" },
+        { "label": "Silver", "text": "Every boat home with a quarter of the light left" },
+        { "label": "Gold", "text": "Silver, without holding the tide" }
+      ] }
+    ]
+  },
+  "modifiers": [
+    { "id": "rocks", "name": "Rocks", "kind": "hazard", "effect": "Wreck a boat that touches them. Covered at high water", "status": "built" },
+    { "id": "fog", "name": "Fog", "kind": "weather", "effect": "Hides half the harbor, except where the lamp points", "status": "change" },
+    { "id": "seal", "name": "The seal", "kind": "character", "effect": "Sleeps on one rock. Wake him and he nudges the nearest boat", "status": "new" }
+  ],
+  "changes": [
+    "The Rush is a new challenge after the first town, from your note that the game needs a break in the middle.",
+    "Fog now has a lamp. In version 1 it only hid the harbor, and you called it a guessing game."
+  ],
+  "sources": ["src/harbors/*.json for sizes and timers", "docs/design.md for the story", "Your feedback on version 1"],
+  "boards": [
+    {
+      "id": "title", "part": "Opening", "title": "Title screen", "kind": "screen", "status": "built",
+      "what": "The harbor at dusk with the tide going in and out by itself, so the first thing a player sees is the one thing they will control.",
+      "when": "The game starts, or you leave a harbor.", "player": "Any button.", "source": "src/screens/title.ts",
+      "pictures": [{ "src": "pictures/title.svg", "kind": "sketch" }]
+    },
+    {
+      "id": "first-boat", "part": "Town 1: Low Quay", "title": "One boat, one rock", "kind": "level", "status": "built",
+      "what": "One boat drifts right. One rock is in the way. Raise the water and it floats over. There is no text: nothing else on the screen can be moved.",
+      "when": "First harbor. Always.", "player": "Push the stick up, and wait.", "length": "40 seconds", "intensity": 1,
+      "modifiers": ["rocks"], "source": "src/harbors/01.json",
+      "notes": [{ "label": "Teaches", "text": "The wheel is slow. Turn it before you need it." }, { "label": "Fails when", "text": "The boat hits the rock. It restarts in one second." }],
+      "pictures": [{ "src": "pictures/level.svg", "kind": "sketch", "caption": "The rock is just under the surface at the right height" }]
+    },
+    {
+      "id": "seal", "part": "Town 1: Low Quay", "title": "The seal on the rock", "kind": "level", "status": "new",
+      "what": "A seal sleeps on the middle rock. Let the water touch him and he slides in and nudges the nearest boat: a way past for one boat, a wreck for another.",
+      "when": "Fourth harbor of Low Quay.", "player": "Choose which boat is nearest when he wakes.", "length": "2 minutes", "intensity": 2,
+      "modifiers": ["rocks", "seal"],
+      "notes": [{ "label": "Teaches", "text": "Water touches everything, not only boats." }],
+      "pictures": [{ "src": "pictures/level.svg", "kind": "sketch", "caption": "Same harbor, before the seal is drawn in" }]
+    },
+    {
+      "id": "rush", "part": "Town 1: Low Quay", "title": "The Rush", "kind": "challenge", "status": "new",
+      "changed": "New board.",
+      "what": "The whole fleet comes home at once: 20 boats in 45 seconds, in a fixed order you can learn. Nothing wrecks and you cannot lose. Get all 20 for a new boat color.",
+      "when": "After the last harbor of each town.", "player": "Rock the tide in time with the line of boats.", "length": "45 seconds", "intensity": 4,
+      "notes": [{ "label": "Reward", "text": "A boat color for all 20. Nothing for fewer, and no penalty." }],
+      "pictures": [{ "src": "pictures/rush.svg", "kind": "sketch" }]
+    },
+    {
+      "id": "fog", "part": "Town 2: Gull Point", "title": "Fog and the lamp", "kind": "level", "status": "change",
+      "changed": "Added the lamp.",
+      "what": "Fog covers the far half of the harbor. The lighthouse lamp turns with the tide wheel, so moving the water also moves what you can see.",
+      "today": "Fog covers the far half and nothing clears it. Players remember the rocks from a failed try.",
+      "when": "First harbor of Gull Point, then every other one.", "player": "Turn the wheel to look, then turn it back to act.", "length": "3 minutes", "intensity": 4,
+      "modifiers": ["rocks", "fog"], "source": "src/harbors/07.json",
+      "pictures": [{ "src": "pictures/fog.svg", "kind": "sketch" }]
+    },
+    {
+      "id": "dark", "part": "Endings", "title": "Out of light", "kind": "fail", "status": "built",
+      "what": "The sun sets and the last boats stop where they are. The town lights come on and someone rows out to fetch them. Nobody drowns.",
+      "when": "The light runs out in any harbor.", "player": "Any button tries the harbor again.", "length": "3 seconds",
+      "source": "src/screens/dark.ts",
+      "pictures": [{ "src": "pictures/title.svg", "kind": "sketch" }]
+    },
+    {
+      "id": "still-water", "part": "Endings", "title": "Still water", "kind": "secret", "status": "new",
+      "what": "Leave the wheel alone for a full minute on the title screen. The tide stops, the seal climbs onto the quay, and he is on the title screen from then on.",
+      "when": "One minute without touching anything on the title screen.", "player": "Nothing.",
+      "pictures": [{ "src": "pictures/title.svg", "kind": "sketch" }]
+    }
+  ]
+}
