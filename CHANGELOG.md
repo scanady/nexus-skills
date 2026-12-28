@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/scanady/nexus-skills/compare/nexus-agents-v2.0.1...nexus-agents-v2.1.0) (2026-12-28)
+
+
+### Features
+
+* **design-visual:** add game storyboard skill ([#35](https://github.com/scanady/nexus-skills/issues/35)) ([b2836b0](https://github.com/scanady/nexus-skills/commit/b2836b0dd92993ad63ccfe52c95b51bb25ef473d))
+
 ## [2.0.1](https://github.com/scanady/nexus-skills/compare/nexus-agents-v2.0.0...nexus-agents-v2.0.1) (2026-12-28)
 
 
