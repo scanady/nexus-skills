@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.1](https://github.com/scanady/nexus-skills/compare/nexus-agents-v2.0.0...nexus-agents-v2.0.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **marketing-analytics:** use @ifoundry/kure-insights in the instrumentation skill ([#33](https://github.com/scanady/nexus-skills/issues/33)) ([00fac42](https://github.com/scanady/nexus-skills/commit/00fac4222985b5f93f08553fe93d06c252a50197))
+
 ## [2.0.0](https://github.com/scanady/nexus-skills/compare/nexus-agents-v1.4.0...nexus-agents-v2.0.0) (2026-12-28)
 
 
