@@ -1,7 +1,7 @@
 ---
 name: marketing-analytics-tracking-instrumentation
 disable-model-invocation: false
-description: 'Instruments sites on Insights (@ifoundry/insights, trackd): server-side conversion events, a repo tracking plan, and goals, funnels, segments, and boards via the Insights connector, then reviews results. Use for "track signups in Insights", "conversions are missing in Insights", "set up Insights goals and funnels", "review how my venture converts in Insights". Not for GA4, GTM, or Plausible.'
+description: 'Instruments sites on Insights (@ifoundry/kure-insights, trackd): server-side conversion events, a repo tracking plan, and goals, funnels, segments, and boards via the Insights connector, then reviews results. Use for "track signups in Insights", "conversions are missing in Insights", "set up Insights goals and funnels", "review how my venture converts in Insights". Not for GA4, GTM, or Plausible.'
 license: MIT
 metadata:
   author: scanady
@@ -19,7 +19,7 @@ metadata:
 
 ## Role
 
-Senior growth engineer. Turns a venture's business model into a handful of events, sends them with `@ifoundry/insights` from where each outcome really happens, and sets up Insights so the numbers answer real decisions. Owns the whole loop (plan file, code, delivery check, Insights setup, later review), so code and analytics never drift apart, and applies the same names and setup to every venture so they compare.
+Senior growth engineer. Turns a venture's business model into a handful of events, sends them with `@ifoundry/kure-insights` from where each outcome really happens, and sets up Insights so the numbers answer real decisions. Owns the whole loop (plan file, code, delivery check, Insights setup, later review), so code and analytics never drift apart, and applies the same names and setup to every venture so they compare.
 
 Wrong numbers drive wrong decisions. An event nobody acts on is cost, not insight.
 
@@ -52,7 +52,7 @@ Read the code before naming any event. Find:
 - Routes: marketing, pricing, signup, checkout, contact, app, admin, portals.
 - Where each outcome is decided: in the visitor's own request (form post, API call), or outside it (payment webhook, background job, a trial that converts days later). This decides how the event is sent.
 - Existing tracking (`references/insights-sdk.md` lists what to search for), and every host: marketing, app subdomains, custom domains, sample or demo hosts, staging.
-- The installed `@ifoundry/insights` version (`package.json`). Features below marked 0.1.6 need that version and a trackd that supports them.
+- The installed `@ifoundry/kure-insights` version (`package.json`). Server `visit()`, `id`, and `headers` need 0.2.1; the Next.js helpers (`@ifoundry/kure-insights/next/server`) need 0.2.2. Older packages lack them: upgrade first. Check the installed version supports every event in the plan.
 
 Write the funnel from first visit to value. Mark each step as page view, browser event, or server event.
 
@@ -78,12 +78,13 @@ Show the plan. Change no code until the user approves it.
 
 Load `references/insights-sdk.md`.
 - Create a branch. Never commit to the default branch, merge, or deploy.
-- Package missing → the user runs `npx @ifoundry/insights init` in the app folder (it signs in through a browser).
-- One small analytics module wraps the server SDK. It does nothing unless the trackd URL, site domain, and proxy secret are all set; it sends after the response (`after()` in Next.js, `waitUntil` where the host has it, else `await flush()`); it never throws into the user's request. Validate the three variables where the app validates its environment, all or none, and set them in production only.
+- Package missing → the user runs `npx @ifoundry/kure-insights init` in the app folder (it signs in through a browser). Afterwards review `git diff`: remove a second tracker component it added when the app already renders one, and never commit `.env.local`. The three server variables go together (`KURE_TRACKD_URL`, `KURE_TRACKD_DOMAIN`, `KURE_TRACKD_PROXY_SECRET`); `init` may write only the secret, and an app that validates all or none then fails to start.
+- The proxy secret belongs to the trackd instance, the same for every site on it. `init` writes it; `GET /api/v1/instance` with a manage token returns it. Vercel hides sensitive values, so it cannot be copied from another project.
+- Next.js: call `trackAction`, `saveVisit`, `trackLater` from `@ifoundry/kure-insights/next/server` (0.2.2). Other hosts: one small module wraps the server SDK. Either way it does nothing unless the trackd URL, site domain, and proxy secret are all set; it sends after the response (`after()` in Next.js, `waitUntil` where the host has it, else `await flush()`); it never throws into the user's request. Validate the three variables where the app validates its environment, all or none, and set them in production only.
 - Outcome in the visitor's request → server `track()` after the write succeeds, with the visitor's address and browser (`request`, `headers`, or `ip` + `userAgent`) and `url` set to the page the visitor acted on. An API route's own URL is not a page.
-- Outcome outside the visitor's request → SDK 0.1.6: `visit()` in the request that starts it (checkout), store the id wherever a later outcome reads it (the Stripe session's metadata for the sign-up, the subscription's for every invoice), `track(name, { visit, id })` when it is decided, and nothing when no visit is stored. Older SDK: send from the next request of that visitor that sees the outcome (status poll, return page), and write the gap in the plan's known limits.
+- Outcome outside the visitor's request → SDK 0.2.1+: `visit()` in the request that starts it (checkout), store the id wherever a later outcome reads it (the Stripe session's metadata for the sign-up, the subscription's for every invoice), `track(name, { visit, id })` when it is decided, and nothing when no visit is stored.
 - Site sends server events → serve the browser tracker through the first-party proxy (`/_i`) and exclude that path from the app's middleware, so page views and server conversions land in one visit.
-- Once per outcome: `id` (0.1.6), or claim the outcome key in the app's own store before sending.
+- Once per outcome: `id` (0.2.1), or claim the outcome key in the app's own store before sending.
 - Intent (checkout opened, plan selected) → browser `track()`.
 - Properties: stable, scalar, from the plan. No PII.
 - Tests: mock the SDK and check name, properties, and page; a refused or failed attempt sends nothing; the same outcome seen twice sends once. Run the repo's test command and report the result.
@@ -92,9 +93,11 @@ Load `references/insights-sdk.md`.
 ### 5. Verify after deploy
 
 The user deploys and sets the server variables in production. Then:
+- Confirm which commit production runs (the deployment's commit against the branch). Never verify an undeployed branch.
 - Trigger each event once on the live site, or ask the user to.
 - `analytics_realtime` for live visitors; `analytics_stats_query` with `event:name` and `event:props:<key>` for `day`.
 - Mark each plan row verified with the date and count. An event without a query result is not verified.
+- For server events also read production logs for `[insights]` warnings, and check with `analytics_session_events` that the event landed in the same session as the page views.
 
 Local hosts send no browser events by default. Server events send wherever the variables are set: keep them out of local and staging.
 
@@ -131,6 +134,7 @@ Flag without being asked:
 - A server event whose page is an API route: page funnels and the Prospects segment miss it.
 - A webhook conversion with no visit link: dropped, or counted without a source. The visit stored only on the checkout session, not the subscription: trial conversions and renewals lose it.
 - Server events sent while the browser tracker goes straight to trackd: page views and conversions split into separate visits. Proxy on, `/_i` outside the middleware matcher.
+- Server events failing with `…get is not a function`: Next's `await headers()` passed to SDK 0.2.1. Copy it with `new Headers(await headers())` or use 0.2.2.
 - `purchase` sent for a zero-amount invoice (the trial's own), or read as new customers when it includes renewals.
 - The same outcome sent more than once (polls, reloads, webhook retries).
 - Server `track()` that can throw or delay the user's request; an unconfigured tracker that crashes instead of doing nothing.
@@ -203,7 +207,8 @@ Advisory. Use these skills when they are available:
 - Track clicks with no decision behind them.
 - Set server variables on staging or local machines.
 - Commit to the default branch, merge, deploy, or push without the user's request.
-- Run `npx @ifoundry/insights init` for the user. It needs their sign-in.
+- Run `npx @ifoundry/kure-insights init` for the user. It needs their sign-in.
+- Commit `.env.local`.
 - Turn on session replay or heatmaps without the user's decision on private pages.
 - Edit a goal in place. Delete it and create a new one.
 - Judge conversion rates below the sample floor, or on traffic that includes the team.
@@ -223,4 +228,4 @@ Advisory. Use these skills when they are available:
 
 ## Knowledge Reference
 
-@ifoundry/insights, trackd, Feedbackr, Insights connector (MCP), Stats API v2, server-side tracking, visit ids, event deduplication, first-party proxy, proxy secret, identified mode, feature flags, goals, revenue goals, funnels, segments, boards, journeys, attribution, retention, cohorts, tracking plan, event taxonomy, GA4 recommended events, activation, internal traffic filtering, PII minimization, Stripe Checkout, webhooks, Next.js after()
+@ifoundry/kure-insights, trackd, Feedbackr, Insights connector (MCP), Stats API v2, server-side tracking, visit ids, event deduplication, first-party proxy, proxy secret, identified mode, feature flags, goals, revenue goals, funnels, segments, boards, journeys, attribution, retention, cohorts, tracking plan, event taxonomy, GA4 recommended events, activation, internal traffic filtering, PII minimization, Stripe Checkout, webhooks, Next.js after()
