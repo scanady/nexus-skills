@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-27T17:57:21Z",
+  "generated_at": "2026-12-28T13:36:57Z",
   "sources": [
     {
       "id": "source-1",
@@ -7814,7 +7814,7 @@
       "frontmatter": {
         "name": "marketing-analytics-tracking-instrumentation",
         "disable_model_invocation": false,
-        "description": "Instruments sites on Insights (@ifoundry/insights, trackd): server-side conversion events, a repo tracking plan, and goals, funnels, segments, and boards via the Insights connector, then reviews results. Use for \"track signups in Insights\", \"conversions are missing in Insights\", \"set up Insights goals and funnels\", \"review how my venture converts in Insights\". Not for GA4, GTM, or Plausible.",
+        "description": "Instruments sites on Insights (@ifoundry/kure-insights, trackd): server-side conversion events, a repo tracking plan, and goals, funnels, segments, and boards via the Insights connector, then reviews results. Use for \"track signups in Insights\", \"conversions are missing in Insights\", \"set up Insights goals and funnels\", \"review how my venture converts in Insights\". Not for GA4, GTM, or Plausible.",
         "license": "MIT",
         "compatibility": null,
         "allowed_tools": null,
@@ -7834,8 +7834,8 @@
         "has_assets": false,
         "has_license_file": false,
         "file_count": 7,
-        "estimated_tokens": 13467,
-        "skill_md_tokens": 3811,
+        "estimated_tokens": 13909,
+        "skill_md_tokens": 4110,
         "complexity_class": "comprehensive",
         "skill_pattern": "A"
       },
