@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0.0",
-  "generated_at": "2026-12-22T00:32:33Z",
+  "generated_at": "2026-12-27T17:57:21Z",
   "sources": [
     {
       "id": "source-1",
@@ -11,32 +11,32 @@
     }
   ],
   "summary": {
-    "total_skills": 138,
-    "evaluated": 138,
+    "total_skills": 139,
+    "evaluated": 139,
     "parse_errors": 0,
     "avg_usage_value": 3.59,
-    "avg_executability": 4.07,
+    "avg_executability": 4.06,
     "avg_invocability": 3.86,
     "security_risk_distribution": {
       "low": 67,
-      "medium": 65,
+      "medium": 66,
       "high": 6
     },
     "complexity_distribution": {
       "compact": 23,
-      "detailed": 71,
+      "detailed": 72,
       "comprehensive": 44
     },
     "pattern_distribution": {
       "A": 97,
-      "B": 38,
+      "B": 39,
       "C": 3
     },
     "over_specification_flagged": 18,
     "routing": {
-      "skills": 108,
-      "passed": 749,
-      "total": 750
+      "skills": 109,
+      "passed": 759,
+      "total": 760
     }
   },
   "skills": [
@@ -4798,6 +4798,111 @@
         },
         "script_languages": [
           "python"
+        ],
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "devops-deploy-stealth-site",
+      "disable_model_invocation": false,
+      "source_id": "source-1",
+      "path": "devops-deploy-stealth-site/SKILL.md",
+      "url": null,
+      "plugins": [
+        "devops"
+      ],
+      "frontmatter": {
+        "name": "devops-deploy-stealth-site",
+        "disable_model_invocation": false,
+        "description": "Put a whole website behind a locked page that opens with a personal access code or link, and open the locked site to everyone at launch. One file added to the site and two settings: no database, no outside service. Works for new and live sites on Vercel, Netlify and Cloudflare. Use when asked to \"make this a stealth site\", \"put my site behind an access code\", \"hide the site until launch\", or \"lock the site and give investors a code\". Not for user accounts or sign-in.",
+        "license": "MIT",
+        "compatibility": null,
+        "allowed_tools": null,
+        "metadata": {
+          "version": "1.0.0",
+          "triggers": "password protect my whole website, build a private site only invited people can open, send someone a private link to my site, unlock my site for launch, take my public site private, check that my locked site does not leak, turn off someone's access code",
+          "role": "specialist",
+          "scope": "implementation",
+          "output_format": "code",
+          "related_skills": "devops-deploy-site-readiness, devops-security-vulnerability-analyst, design-ux-marketing"
+        }
+      },
+      "structure": {
+        "has_scripts": true,
+        "has_references": true,
+        "has_agents": false,
+        "has_assets": true,
+        "has_license_file": false,
+        "file_count": 12,
+        "estimated_tokens": 6230,
+        "skill_md_tokens": 2026,
+        "complexity_class": "detailed",
+        "skill_pattern": "B"
+      },
+      "evaluation": {
+        "name": "devops-deploy-stealth-site",
+        "usage_value": {
+          "score": 4,
+          "rationale": "Puts a whole site behind a locked page with a code or link per person: one file, a thin adapter and two settings, with no database or outside service. Ships working templates for four platforms and a dependency-free check that tries to get in as a stranger. A frontier model asked for this usually hides content on the client, leaves static files outside the matcher, or misses old deployments. Narrow need, but high stakes when a launch is secret.",
+          "sub_scores": {
+            "problem_clarity": 5,
+            "audience_breadth": 3,
+            "capability_gap": 4,
+            "actionability": 5,
+            "reusability": 4
+          },
+          "weighted_score": 4.2,
+          "domain_calibration_bonus": 0,
+          "method_version": "weighted-v2"
+        },
+        "security_risk": {
+          "rating": "medium",
+          "rationale": "Installs access-control code. Fails closed; the secret and codes come from the host's settings. The check script sends requests to the address it is given.",
+          "findings": [
+            "check-gate.mjs: fetches a user-supplied origin and reads GATE_TEST_CODE from the environment",
+            "Visitor names and opened pages are written to the host's log; the locked page says so",
+            "No limit on wrong tries; codes carry 60 random bits instead, stated as a limit",
+            "Deploying, opening a live site and deleting deployments need the user's request"
+          ],
+          "sub_scores": {
+            "data_privacy": 4,
+            "prompt_injection": 5,
+            "illegal_content": 5,
+            "bias": 5,
+            "system_integrity": 3,
+            "untrusted_communication": 4
+          }
+        },
+        "executability": {
+          "score": 4,
+          "completeness": 5,
+          "determinism": 4,
+          "consistency": 4,
+          "usability": 4,
+          "rationale": "Five steps, a platform table that says where each file goes, copy-in templates, and a pass or fail check to run locally and live. Tested on Next.js, Cloudflare and Netlify local servers and the Vercel build output."
+        },
+        "invocability": {
+          "score": 4,
+          "rationale": "Description leads with a whole website behind a locked page and quotes 'make this a stealth site' and 'put my site behind an access code'. Anti-triggers separate it from app sign-in, paywalls, public launch checks and penetration tests."
+        },
+        "over_specification_risk": {
+          "flagged": false,
+          "rationale": "The templates fix the security rules; look, wording, address layout and audiences are left to the user."
+        },
+        "core_capabilities": "devops-deploy-stealth-site helps site owners keep a new or live website private: one gate file in the site, a code or link per person kept in a setting, and a check that proves files, data and pages stay closed. Primary output: gate code in the site's repo plus a check result, local and live.",
+        "external_requirements_indicator": "has-external-dependencies",
+        "external_requirements": [
+          "Node 20+",
+          "@vercel/functions (Vercel sites not on Next.js)"
+        ],
+        "routing": {
+          "model": "sonnet",
+          "samples": 3,
+          "passed": 10,
+          "total": 10
+        },
+        "script_languages": [
+          "javascript"
         ],
         "license": "MIT"
       }

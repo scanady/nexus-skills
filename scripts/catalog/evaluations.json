@@ -8141,5 +8141,68 @@
       "passed": 10,
       "total": 10
     }
+  },
+  "devops-deploy-stealth-site": {
+    "name": "devops-deploy-stealth-site",
+    "usage_value": {
+      "score": 4,
+      "rationale": "Puts a whole site behind a locked page with a code or link per person: one file, a thin adapter and two settings, with no database or outside service. Ships working templates for four platforms and a dependency-free check that tries to get in as a stranger. A frontier model asked for this usually hides content on the client, leaves static files outside the matcher, or misses old deployments. Narrow need, but high stakes when a launch is secret.",
+      "sub_scores": {
+        "problem_clarity": 5,
+        "audience_breadth": 3,
+        "capability_gap": 4,
+        "actionability": 5,
+        "reusability": 4
+      },
+      "weighted_score": 4.2,
+      "domain_calibration_bonus": 0.0,
+      "method_version": "weighted-v2"
+    },
+    "security_risk": {
+      "rating": "medium",
+      "rationale": "Installs access-control code. Fails closed; the secret and codes come from the host's settings. The check script sends requests to the address it is given.",
+      "findings": [
+        "check-gate.mjs: fetches a user-supplied origin and reads GATE_TEST_CODE from the environment",
+        "Visitor names and opened pages are written to the host's log; the locked page says so",
+        "No limit on wrong tries; codes carry 60 random bits instead, stated as a limit",
+        "Deploying, opening a live site and deleting deployments need the user's request"
+      ],
+      "sub_scores": {
+        "data_privacy": 4,
+        "prompt_injection": 5,
+        "illegal_content": 5,
+        "bias": 5,
+        "system_integrity": 3,
+        "untrusted_communication": 4
+      }
+    },
+    "executability": {
+      "score": 4,
+      "completeness": 5,
+      "determinism": 4,
+      "consistency": 4,
+      "usability": 4,
+      "rationale": "Five steps, a platform table that says where each file goes, copy-in templates, and a pass or fail check to run locally and live. Tested on Next.js, Cloudflare and Netlify local servers and the Vercel build output."
+    },
+    "invocability": {
+      "score": 4,
+      "rationale": "Description leads with a whole website behind a locked page and quotes 'make this a stealth site' and 'put my site behind an access code'. Anti-triggers separate it from app sign-in, paywalls, public launch checks and penetration tests."
+    },
+    "over_specification_risk": {
+      "flagged": false,
+      "rationale": "The templates fix the security rules; look, wording, address layout and audiences are left to the user."
+    },
+    "core_capabilities": "devops-deploy-stealth-site helps site owners keep a new or live website private: one gate file in the site, a code or link per person kept in a setting, and a check that proves files, data and pages stay closed. Primary output: gate code in the site's repo plus a check result, local and live.",
+    "external_requirements_indicator": "has-external-dependencies",
+    "external_requirements": [
+      "Node 20+",
+      "@vercel/functions (Vercel sites not on Next.js)"
+    ],
+    "routing": {
+      "model": "sonnet",
+      "samples": 3,
+      "passed": 10,
+      "total": 10
+    }
   }
 }
